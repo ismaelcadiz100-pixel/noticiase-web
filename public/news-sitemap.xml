@@ -218,7 +218,7 @@
         <news:language>es</news:language>
       </news:publication>
       <news:publication_date>2026-12-06T11:14:07.000Z</news:publication_date>
-      <news:title>Sánchez garantiza que la transición al futuro Gobierno de Feijóo será &quot;ejemplar&quot; porque somos &quot;una gran democracia&quot;</news:title>
+      <news:title>Sánchez garantiza una transición &quot;ejemplar&quot; al futuro Gobierno y acuerda reunirse con Feijóo en los próximos días</news:title>
     </news:news>
   </url>
   <url>
@@ -739,17 +739,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/93498b564c999f</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T10:11:55.000Z</news:publication_date>
-      <news:title>Sorpresa de última hora en la convocatoria del Barça para medirse al FIATC Girona</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/67858e3dba5783</loc>
     <news:news>
       <news:publication>
@@ -1223,17 +1212,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/c50304beac253d</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T09:01:00.000Z</news:publication_date>
-      <news:title>Vídeo en directo | Los actos por la celebración del 48.º aniversario de la Constitución</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/946189aeb8910b</loc>
     <news:news>
       <news:publication>
@@ -1663,17 +1641,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/873bf6928e3490</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:49:57.000Z</news:publication_date>
-      <news:title>Última hora sobre los actos del Día de la Constitución y la actualidad política, en directo</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/c775eb944ac435</loc>
     <news:news>
       <news:publication>
@@ -1773,72 +1740,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/1bfae77dc11200</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:31:39.000Z</news:publication_date>
-      <news:title>La Inmaculada Concepción llena de cultos la agenda de las cofradías en Córdoba</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/62305d2a7abcc3</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:31:27.000Z</news:publication_date>
-      <news:title>Córdoba pondrá en marcha en diciembre sus cuatro primeros puntos de recarga para coches eléctricos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/9c93a91ad2b9f3</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:31:23.000Z</news:publication_date>
-      <news:title>Rafi Crespín, coleccionista derrotas electorales: el PSOE de Córdoba se instala en el fracaso desde que es secretaria general</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/ca603d7936161e</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:31:09.000Z</news:publication_date>
-      <news:title>Rafael Agüera: «Sólo hay una sanidad y dos formas de ejercerla: pública o privada, y deben entenderse»</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/031909ae8281a9</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:31:05.000Z</news:publication_date>
-      <news:title>Una gran oportunidad</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/c04ed4a32cfe00</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T07:31:01.000Z</news:publication_date>
-      <news:title>El legado de Pedro Sánchez en Córdoba: pisos un 37% más caros, alquileres en máximos y alza de alimentos del 42%</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/3649ba812c44ce</loc>
     <news:news>
       <news:publication>
@@ -1857,7 +1758,7 @@
         <news:language>es</news:language>
       </news:publication>
       <news:publication_date>2026-12-06T07:17:33.000Z</news:publication_date>
-      <news:title>Última hora política, en directo | Armengol arranca su discurso defendiendo la Constitución como un &quot;éxito colectivo&quot; de la sociedad española</news:title>
+      <news:title>Última hora política, en directo | Armengol reivindica la España &quot;diversa&quot; y el uso de las lenguas cooficiales como su legado: &quot;Que no se detenga este camino&quot;</news:title>
     </news:news>
   </url>
   <url>
@@ -2077,7 +1978,7 @@
         <news:language>es</news:language>
       </news:publication>
       <news:publication_date>2026-12-06T06:37:19.000Z</news:publication_date>
-      <news:title>Israel afirma haber matado al jefe militar de Hamas en Gaza</news:title>
+      <news:title>Israel mata al quinto jefe militar de Hamas en Gaza desde 2023</news:title>
     </news:news>
   </url>
   <url>
@@ -2111,17 +2012,6 @@
       </news:publication>
       <news:publication_date>2026-12-06T06:30:00.000Z</news:publication_date>
       <news:title>Los mejores cofres de belleza para regalar esta Navidad: de cremas antiarrugas de lujo a planchas de pelo y perfumes para el invierno</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/224f68231d43f1</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T06:25:00.000Z</news:publication_date>
-      <news:title>Iván Martínez, a una final de 200 espalda en la que no estará Hugo González</news:title>
     </news:news>
   </url>
   <url>
@@ -2686,17 +2576,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/71f5229a0d4565</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T04:40:00.000Z</news:publication_date>
-      <news:title>Ariane Gorin, la CEO de Expedia que quiere salvar las agencias de viaje de la IA</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/117f7654e29dc7</loc>
     <news:news>
       <news:publication>
@@ -2705,6 +2584,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T04:40:00.000Z</news:publication_date>
       <news:title>La inmigración y el ciclo expansivo</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/71f5229a0d4565</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T04:40:00.000Z</news:publication_date>
+      <news:title>Ariane Gorin, la CEO de Expedia que quiere salvar las agencias de viaje de la IA</news:title>
     </news:news>
   </url>
   <url>
@@ -3313,17 +3203,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/772d7615b9a5cf</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-06T02:19:56.000Z</news:publication_date>
-      <news:title>Grenade injures Lebanese security forces during Hezbollah protests</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/8afc498802325d</loc>
     <news:news>
       <news:publication>
@@ -3497,17 +3376,6 @@
       </news:publication>
       <news:publication_date>2026-12-05T23:55:17.000Z</news:publication_date>
       <news:title>Did protest delay help Man Utd &apos;play angry&apos; against Coventry?</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/9c37f5389c971c</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T23:50:16.000Z</news:publication_date>
-      <news:title>The lowest-quality title race in years? Man City and Co stumble again</news:title>
     </news:news>
   </url>
   <url>
@@ -3819,17 +3687,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/7251b38585de9d</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T22:18:22.000Z</news:publication_date>
-      <news:title>1-1: El Manchester City se dispara en el pie antes de visitar al Barcelona y pierde a Kovacic</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/6adb803b4763fc</loc>
     <news:news>
       <news:publication>
@@ -3984,17 +3841,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/8c7ab1cdf55864</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T21:36:25.000Z</news:publication_date>
-      <news:title>El fútbol premia a Gordon con un golazo</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/a782e55f1ac9da</loc>
     <news:news>
       <news:publication>
@@ -4116,17 +3962,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/80a52d2970fb86</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T20:51:46.000Z</news:publication_date>
-      <news:title>🎙 PODCAST | La España que viene: La Constitución no se toca [R]</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/37349f892db4cd</loc>
     <news:news>
       <news:publication>
@@ -4149,6 +3984,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://noticiase.pages.dev/noticia/80a52d2970fb86</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T20:51:46.000Z</news:publication_date>
+      <news:title>🎙 PODCAST | La España que viene: La Constitución no se toca [R]</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/235a861699adfb</loc>
     <news:news>
       <news:publication>
@@ -4160,17 +4006,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/1401f0814b3148</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T20:51:45.000Z</news:publication_date>
-      <news:title>Los novios de la Muerte</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/b6101228bcf32b</loc>
     <news:news>
       <news:publication>
@@ -4179,6 +4014,17 @@
       </news:publication>
       <news:publication_date>2026-12-05T20:51:45.000Z</news:publication_date>
       <news:title>Los derechos de las mujeres no pueden negociarse</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/1401f0814b3148</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T20:51:45.000Z</news:publication_date>
+      <news:title>Los novios de la Muerte</news:title>
     </news:news>
   </url>
   <url>
@@ -4421,17 +4267,6 @@
       </news:publication>
       <news:publication_date>2026-12-05T19:40:41.000Z</news:publication_date>
       <news:title>Pochettino credits players after &apos;tough&apos; day</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/8a8174873c4b72</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T19:31:15.000Z</news:publication_date>
-      <news:title>Wiegman building England 2.0 as World Cup beckons</news:title>
     </news:news>
   </url>
   <url>
@@ -5411,17 +5246,6 @@
       </news:publication>
       <news:publication_date>2026-12-05T16:30:00.000Z</news:publication_date>
       <news:title>Charles Leclerc makes bleak admission ahead of F1 season finale in Abu Dhabi</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/e2b9cbf5d7bf94</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T16:28:37.000Z</news:publication_date>
-      <news:title>Francina Armengol, dentro del Comité Federal: &quot;Mi intención es hablar, escuchar y luego decidir juntos el calendario&quot;</news:title>
     </news:news>
   </url>
   <url>
@@ -6426,17 +6250,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/aac05acf1ef624</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T12:30:24.000Z</news:publication_date>
-      <news:title>Todos deberíamos saber lo que cobra todo el mundo: la idea a la que España siempre se ha resistido ya es inevitable</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/faa1125e7ed1b1</loc>
     <news:news>
       <news:publication>
@@ -7336,17 +7149,6 @@
       </news:publication>
       <news:publication_date>2026-12-05T08:58:00.000Z</news:publication_date>
       <news:title>Antonio López-Triviño, abogado: “Los padres pueden actuar como un banco para ayudar a sus hijos a comprar una vivienda sin tener que regalarles el dinero”</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/f0a7745034d912</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T08:54:40.000Z</news:publication_date>
-      <news:title>&apos;There&apos;s no way to prepare&apos;: The Americans who have witnessed firing squad executions</news:title>
     </news:news>
   </url>
   <url>
@@ -8582,17 +8384,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/101a2d10bb0776</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T23:01:54.000Z</news:publication_date>
-      <news:title>La amenaza cuántica pone en jaque al Bitcoin, rey de las criptomonedas</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/4f232840cebf81</loc>
     <news:news>
       <news:publication>
@@ -9671,17 +9462,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://noticiase.pages.dev/noticia/af7f8040e14b35</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T14:31:00.000Z</news:publication_date>
-      <news:title>El mercado laboral de EEUU se estanca inesperadamente en noviembre y pierde 6.000 puestos de trabajo</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://noticiase.pages.dev/noticia/f590fc3686f650</loc>
     <news:news>
       <news:publication>
@@ -10185,17 +9965,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T11:55:07.000Z</news:publication_date>
       <news:title>Bitcoin extends decline, tests $50,000 amid AI stock selloff, quantum-resistant tokens rally</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/e97618bfb49c88</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T11:54:14.000Z</news:publication_date>
-      <news:title>Fracaso en la OMI: el transporte marítimo podrá seguir arrojando CO2 sin cumplir el Acuerdo de París</news:title>
     </news:news>
   </url>
 </urlset>

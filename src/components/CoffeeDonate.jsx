@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Coffee, Heart, Star, Download, Radio, Share2, Check, X } from "lucide-react";
-import { SITE_CONFIG, getPayPalDonateUrl, getGoogleFavoritesUrl } from "../config/site.js";
+import { SITE_CONFIG, getPayPalDonateUrl } from "../config/site.js";
 
 export function CoffeeDonateInline({ compact = false }) {
   const [pwaPrompt, setPwaPrompt] = useState(
@@ -79,11 +79,11 @@ export function CoffeeDonateInline({ compact = false }) {
     );
   }
 
-  const googleUrl = getGoogleFavoritesUrl();
+  const pubUrl = (SITE_CONFIG.googleNewsPublicationUrl || "").trim();
 
   return (
     <section
-      aria-label="Seguir NOTICIASE y apoyo voluntario"
+      aria-label="Instalar aplicación y apoyo voluntario"
       className="rounded-xl border p-5 sm:p-6 my-6 space-y-4"
       style={{
         backgroundColor: "var(--bg-surface)",
@@ -98,20 +98,19 @@ export function CoffeeDonateInline({ compact = false }) {
           </div>
           <div>
             <p className="font-mono text-[10px] uppercase tracking-widest font-bold text-[#c8102e]">
-              Lectura abierta 24H · Síguenos gratis o invítanos a un café
+              Lectura abierta 24H · App directa, RSS y Café Voluntario
             </p>
             <h3 className="font-display text-2xl sm:text-3xl tracking-wide leading-tight mt-0.5">
-              Lleva NOTICIASE en tu móvil y síguenos sin algoritmos cerrados
+              ¿Te resulta útil NOTICIASE? Instala la App gratis o invítanos a un café
             </h3>
             <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
-              Instala gratis el acceso directo como App, márcanos como fuente en Google o suscríbete por RSS. Si te
-              resulta útil, puedes apoyar el proyecto desde 1 €.
+              Portal 100 % abierto, sin registros ni muros de pago. Añade NOTICIASE a tu pantalla de inicio, suscríbete
+              por RSS o apoya el proyecto desde 1 €.
             </p>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5 shrink-0">
-          {/* Bloque 1: Seguimiento real (App + Google con ?q= + RSS + Compartir) */}
           <div className="flex flex-wrap items-center gap-2">
             {!isInstalled && (
               <button
@@ -124,22 +123,22 @@ export function CoffeeDonateInline({ compact = false }) {
               </button>
             )}
 
-            <a
-              href={googleUrl}
-              data-label="source"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold hover:opacity-90 transition-all"
-              style={{
-                borderColor: "#c8102e",
-                color: "#c8102e",
-                backgroundColor: "rgba(200,16,46,0.08)",
-              }}
-              aria-label="Seguir a NOTICIASE en preferencias de Google"
-            >
-              <Star className="w-3.5 h-3.5 fill-[#c8102e] shrink-0" aria-hidden="true" />
-              <span>Seguir en Google</span>
-            </a>
+            {pubUrl && (
+              <a
+                href={pubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold hover:opacity-90 transition-all"
+                style={{
+                  borderColor: "#c8102e",
+                  color: "#c8102e",
+                  backgroundColor: "rgba(200,16,46,0.08)",
+                }}
+              >
+                <Star className="w-3.5 h-3.5 fill-[#c8102e] shrink-0" aria-hidden="true" />
+                <span>Google Noticias</span>
+              </a>
+            )}
 
             <a
               href="/feed.xml"
@@ -150,7 +149,7 @@ export function CoffeeDonateInline({ compact = false }) {
               aria-label="Suscribirse al Feed RSS de NOTICIASE"
             >
               <Radio className="w-3.5 h-3.5 text-[#f97316] shrink-0" aria-hidden="true" />
-              <span>RSS</span>
+              <span>Feed RSS</span>
             </a>
 
             <button
@@ -163,7 +162,7 @@ export function CoffeeDonateInline({ compact = false }) {
               {sharedOk ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-green-500 shrink-0" aria-hidden="true" />
-                  <span>Copiado</span>
+                  <span>Enlace copiado</span>
                 </>
               ) : (
                 <>
@@ -174,7 +173,6 @@ export function CoffeeDonateInline({ compact = false }) {
             </button>
           </div>
 
-          {/* Bloque 2: Donaciones voluntarias PayPal */}
           <div className="flex flex-wrap items-center gap-2">
             {SITE_CONFIG.donationAmounts.map((eur) => (
               <a
@@ -200,7 +198,7 @@ export function CoffeeDonateInline({ compact = false }) {
         >
           <div className="space-y-1" style={{ color: "var(--text-secondary)" }}>
             <p className="font-mono font-bold" style={{ color: "var(--text-primary)" }}>
-              Cómo instalar NOTICIASE en la pantalla de inicio de tu móvil:
+              Cómo añadir NOTICIASE a la pantalla de inicio de tu móvil:
             </p>
             <p>
               • <strong>Android (Chrome / Brave / Edge):</strong> toca el menú <strong>⋮</strong> arriba a la derecha y

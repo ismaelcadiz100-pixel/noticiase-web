@@ -232,7 +232,7 @@ export async function onRequest(context) {
 
     return new Response(html, {
       status: 200,
-      headers: applySecurityHeaders(indexRes.headers, "public, max-age=300, stale-while-revalidate=600"),
+      headers: applySecurityHeaders(indexRes.headers, "public, max-age=0, must-revalidate"),
     });
   }
 
@@ -279,7 +279,7 @@ export async function onRequest(context) {
 
     return new Response(html, {
       status: 200,
-      headers: applySecurityHeaders(indexRes.headers, "public, max-age=300, stale-while-revalidate=600"),
+      headers: applySecurityHeaders(indexRes.headers, "public, max-age=0, must-revalidate"),
     });
   }
 

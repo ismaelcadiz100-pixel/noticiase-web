@@ -1,19 +1,20 @@
 /**
- * NOTICIASE v4.0 — Service Worker Offline-First limpio y optimizado
- * - Normaliza claves de caché en /data/*.json (evita fugas por ?t=...)
- * - Cachea tipografías de Google Fonts para lectura offline idéntica
+ * NOTICIASE v9.0 — Service Worker con invalidación inmediata de cachés antiguas (v4-v8)
+ * - Purga automáticamente cualquier shell antiguo que mostrara botones obsoletos
+ * - Navegación HTML siempre fresca desde red (cache: "no-store") con respaldo offline
  */
 const SHELL_CACHE = "noticiase-shell-v9";
 const DATA_CACHE = "noticiase-data-v9";
 const FONT_CACHE = "noticiase-fonts-v9";
-const SHELL_URLS = ["/", "/manifest.webmanifest", "/favicon.svg", "/apple-touch-icon.png"];
+const SHELL_URLS = ["/manifest.webmanifest", "/favicon.svg", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
       .then((cache) => cache.addAll(SHELL_URLS))
-      .then(() => self.skipWaiting())
+      .catch(() => {})
   );
 });
 
@@ -32,7 +33,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  // Tipografías de Google Fonts (Cache-First con actualización silenciosa)
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     event.respondWith(
       caches.open(FONT_CACHE).then((cache) =>
@@ -52,7 +52,6 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  // Datos JSON (/data/*): Network-First con clave canónica sin query params (?t=...)
   if (url.pathname.startsWith("/data/")) {
     const canonicalKey = new Request(url.origin + url.pathname);
     event.respondWith(
@@ -69,10 +68,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navegación SPA: Network-First con fallback offline a "/"
+  // Navegación HTML: siempre fresca desde red sin caché intermedia
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then((res) => {
           if (res.ok && url.pathname === "/") {
             const copy = res.clone();
@@ -85,7 +84,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Bundles compilados de Vite (/assets/*): Cache-First inmutable
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
       caches.open(SHELL_CACHE).then((cache) =>
