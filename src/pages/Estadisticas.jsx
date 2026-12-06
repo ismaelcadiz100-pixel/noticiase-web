@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { CheckCircle2, XCircle, TrendingUp, ExternalLink, Search } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { fetchMeta } from "../lib/newsApi.js";
 import { applySectionSEO } from "../lib/seo.js";
@@ -264,6 +265,7 @@ export default function Estadisticas() {
             </div>
           </div>
         )}
+        <CoffeeDonateInline />
       </main>
 
       <Footer />

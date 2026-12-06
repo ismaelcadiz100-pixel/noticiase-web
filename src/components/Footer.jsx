@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { Shield, Cookie, SlidersHorizontal, Bookmark } from "lucide-react";
+import { Shield, Cookie, SlidersHorizontal, Bookmark, Star } from "lucide-react";
 import { SECTIONS } from "../config/sections.js";
-import { SITE_CONFIG } from "../config/site.js";
+import { SITE_CONFIG, getGoogleFavoritesUrl } from "../config/site.js";
 import { useConsent } from "../context/ConsentContext.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 
@@ -87,6 +87,15 @@ export function Footer() {
             <Link to="/aviso-legal" className="hover:underline">
               Política Editorial y Aviso Legal
             </Link>
+            <a
+              href={getGoogleFavoritesUrl()}
+              data-label="source"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 hover:underline text-[#c8102e]"
+            >
+              <Star className="w-3.5 h-3.5 fill-[#c8102e]" aria-hidden="true" /> Seguir en Google
+            </a>
             <a href="/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:underline text-[#f97316]">
               Feed RSS
             </a>

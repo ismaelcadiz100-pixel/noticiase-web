@@ -6,6 +6,19 @@ import { ConsentProvider } from "./context/ConsentContext.jsx";
 import App from "./App.jsx";
 import "./index.css";
 
+if (typeof window !== "undefined") {
+  window.__noticiasePwaPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    window.__noticiasePwaPrompt = e;
+    window.dispatchEvent(new Event("noticiase-pwa-ready"));
+  });
+  window.addEventListener("appinstalled", () => {
+    window.__noticiasePwaPrompt = null;
+    window.dispatchEvent(new Event("noticiase-pwa-installed"));
+  });
+}
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
