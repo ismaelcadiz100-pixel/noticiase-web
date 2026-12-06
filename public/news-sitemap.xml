@@ -57,6 +57,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://noticiase.pages.dev/noticia/2c9c3e21101ae9</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:28:15.000Z</news:publication_date>
+      <news:title>‘They know it’s racist’: Netherlands’ Black Pete tradition on its way out</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/1fbb89b6d1c512</loc>
     <news:news>
       <news:publication>
@@ -2705,6 +2716,17 @@
       </news:publication>
       <news:publication_date>2026-12-05T22:54:46.000Z</news:publication_date>
       <news:title>Sigue la fiesta del Barça en la Liga y Raphinha alcanza sus 100 goles</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/ea1ea82aff364a</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T22:46:47.000Z</news:publication_date>
+      <news:title>Brooklyn art space faces backlash after hosting Palantir holiday party</news:title>
     </news:news>
   </url>
   <url>

@@ -5,7 +5,7 @@
     <link>https://noticiase.pages.dev/</link>
     <description>Corredera de noticias en tiempo real de España y el mundo.</description>
     <language>es-es</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:50:56 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:52:00 GMT</lastBuildDate>
     <ttl>30</ttl>
     <atom:link href="https://noticiase.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -52,6 +52,14 @@
       <category>politica</category>
       <description><![CDATA[Los ataques han matado a otras tres personas y han destruido un apartamento de un edificio en el barrio de Al Sahaba del centro de la ciudad de Gaza. Más información: Israel levanta el veto a la fuerza internacional para Gaza y aprueba su despliegue en la Franja para desarmar a… — Fuente: El Español]]></description>
       <media:content url="https://s3.elespanol.com/k/imgp/cms/elespanol/11418988.jpg?p=c:3601:2027:nowe:168:102/w:1706/h:960&amp;h=d3uUQtmI" medium="image" />
+    </item>
+    <item>
+      <title>‘They know it’s racist’: Netherlands’ Black Pete tradition on its way out</title>
+      <link>https://noticiase.pages.dev/noticia/2c9c3e21101ae9</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/2c9c3e21101ae9</guid>
+      <pubDate>Sun, 06 Dec 2026 08:28:15 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[The racist depiction of St Nicholas's aide has long been a Dutch staple. That is now changing. — Fuente: Al Jazeera]]></description>
     </item>
     <item>
       <title>Qué complementos debes utilizar si ya tienes una VPN y poder así potenciar tu privacidad</title>
@@ -868,15 +876,6 @@
       <category>moda</category>
       <description><![CDATA[Las zapatillas de padre llegaron hace varias temporadas para quedarse. Y si hay un modelo que representa perfectamente este espíritu es sin lugar a dudas el 530 de New Balance, pero ¿es el único?. A la firma americana le ha salido competencia: unas zapatillas Skechers … — Fuente: Trendencias]]></description>
       <media:content url="https://i.blogs.es/615163/portada-1-/1024_2000.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>My Father’s Rusting Rifle and India’s Lost Love for Guns</title>
-      <link>https://noticiase.pages.dev/noticia/ebff9a6c0d7f0a</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ebff9a6c0d7f0a</guid>
-      <pubDate>Sun, 06 Dec 2026 05:01:11 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[The semiautomatic rifle, which he fired on police duty and as part of family celebrations, is locked away, seemingly forever. Guns like it are no longer a common sight. — Fuente: The New York Times]]></description>
-      <media:content url="https://static01.nyt.com/images/2026/08/25/world/00int-india-guns-promo/00int-india-guns-promo-mediumSquareAt3X.jpg" medium="image" />
     </item>
   </channel>
 </rss>
