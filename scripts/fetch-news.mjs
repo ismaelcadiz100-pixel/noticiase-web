@@ -812,9 +812,19 @@ async function main() {
 
   const indexHtmlPath = path.join(ROOT, "index.html");
   if (fs.existsSync(indexHtmlPath)) {
-    const rawIdx = fs.readFileSync(indexHtmlPath, "utf8");
-    const syncedIdx = rawIdx.replace(/https:\/\/[a-z0-9.-]+(?:\.pages\.dev|noticiase\.es)/gi, BASE_URL);
-    fs.writeFileSync(indexHtmlPath, syncedIdx);
+    let rawIdx = fs.readFileSync(indexHtmlPath, "utf8");
+    rawIdx = rawIdx.replace(/https:\/\/[a-z0-9.-]+(?:\.pages\.dev|noticiase\.es)/gi, BASE_URL);
+    if (!rawIdx.includes('NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0')) {
+      rawIdx = rawIdx.replace(
+        '<meta name="google-site-verification" content="4b06c79ed3e1f5b5" />',
+        '<meta name="google-site-verification" content="4b06c79ed3e1f5b5" />\n    <meta name="google-site-verification" content="NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0" />'
+      );
+    }
+    fs.writeFileSync(indexHtmlPath, rawIdx);
+  }
+  for (const t of ["4b06c79ed3e1f5b5", "db91d08ae33eb8b5", "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"]) {
+    const gf = `google${t}.html`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, gf), `google-site-verification: ${gf}`);
   }
 
   console.log(

@@ -1,5 +1,6 @@
 {
-  "enabled": false,
+  "enabled": true,
+  "publisherId": "3508032",
   "requireAepdConsent": true,
   "lazyRootMargin": "300px",
   "forbiddenFormats": [
@@ -16,7 +17,8 @@
       "height": 90,
       "minHeightPx": 90,
       "minViewportWidth": 768,
-      "adsterraKey": ""
+      "adsterraKey": "a5d9d86f73d3843ddf14e2eb337175f6",
+      "scriptSrc": "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6"
     },
     "sidebarCard": {
       "label": "Publicidad",
@@ -25,7 +27,8 @@
       "height": 250,
       "minHeightPx": 250,
       "minViewportWidth": 1024,
-      "adsterraKey": ""
+      "adsterraKey": "41bc725c1d40dbcdb00d834ca6919d56",
+      "scriptSrc": "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56"
     },
     "midFeedMobile": {
       "label": "Publicidad",
@@ -34,7 +37,8 @@
       "height": 50,
       "minHeightPx": 50,
       "maxViewportWidth": 767,
-      "adsterraKey": ""
+      "adsterraKey": "b5a67d69e7b0a28f8b306f5ff93ae7eb",
+      "scriptSrc": "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb"
     }
   }
 }

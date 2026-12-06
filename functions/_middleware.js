@@ -104,11 +104,37 @@ function injectHead(html, { title, desc, url, img, ogType = "website", extraMeta
 </head>`);
 }
 
+const ALLOWED_GSC_FILES = {
+  "google4b06c79ed3e1f5b5": "google4b06c79ed3e1f5b5.html",
+  "googledb91d08ae33eb8b5": "googledb91d08ae33eb8b5.html",
+  "googlenntcbhtdqhjxz9yryqetxav3vqgvmkfriaxitecboo0": "googleNNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0.html"
+};
+
 export async function onRequest(context) {
   const { request, env, next } = context;
+  const url = new URL(request.url);
+
+  // Verificación directa 200 OK para Google Search Console (evita redirección 308 de Pretty URLs y 404)
+  if (request.method === "GET" || request.method === "HEAD") {
+    const gscMatch = url.pathname.match(/^\/(google[a-z0-9_-]+?)(?:\.html)?$/i);
+    if (gscMatch) {
+      const exactFile = ALLOWED_GSC_FILES[gscMatch[1].toLowerCase()];
+      if (exactFile) {
+        const body = request.method === "HEAD" ? null : `google-site-verification: ${exactFile}`;
+        return new Response(body, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      }
+    }
+  }
+
   if (request.method !== "GET") return next();
 
-  const url = new URL(request.url);
   const ORIGIN = url.origin || DEFAULT_ORIGIN;
   const DEFAULT_IMG = `${ORIGIN}/og-default.png`;
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
