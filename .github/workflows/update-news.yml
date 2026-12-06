@@ -34,26 +34,21 @@ jobs:
         run: |
           BRANCH="${GITHUB_REF_NAME:-main}"
           rm -rf ./* ./.[!.]* ./..?* 2>/dev/null || true
-          git clone --depth 20 --branch "$BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git clone --depth 50 --branch "$BRANCH" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
-      - name: Auto-descomprimir cualquier ZIP subido desde el móvil
+      - name: Descomprimir únicamente el ZIP más reciente y limpiar antiguos
         id: unpack
         run: |
-          ZIPS=$(find . -maxdepth 2 -type f -iname "*.zip" | sed 's|^\./||' || true)
-          if [ -n "$ZIPS" ]; then
-            : > /tmp/ordered_zips.txt
-            while IFS= read -r zf; do
-              [ -z "$zf" ] && continue
-              TS=$(git log -1 --format="%ct" -- "$zf" 2>/dev/null || true)
-              printf "%s\t%s\n" "${TS:-9999999999}" "$zf" >> /tmp/ordered_zips.txt
-            done <<< "$ZIPS"
-            sort -n /tmp/ordered_zips.txt | cut -f2- > /tmp/sorted_zips.txt
-            while IFS= read -r zf; do
-              [ -z "$zf" ] && continue
-              echo "Descomprimiendo paquete móvil: $zf"
-              unzip -oq "$zf" -x ".github/*"
-              rm -f "$zf"
-            done < /tmp/sorted_zips.txt
+          HEAD_ZIP=$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null | grep -iE '\.zip$' | head -n 1 || true)
+          if [ -n "$HEAD_ZIP" ] && [ -f "$HEAD_ZIP" ]; then
+            TARGET_ZIP="$HEAD_ZIP"
+          else
+            TARGET_ZIP=$(find . -maxdepth 2 -type f -iname "*.zip" | sed 's|^\./||' | sort -V | tail -n 1 || true)
+          fi
+          if [ -n "$TARGET_ZIP" ] && [ -f "$TARGET_ZIP" ]; then
+            echo "Aplicando paquete más reciente: $TARGET_ZIP"
+            unzip -oq "$TARGET_ZIP" -x ".github/*"
+            find . -maxdepth 2 -type f -iname "*.zip" -delete
             echo "unpacked=true" >> "$GITHUB_OUTPUT"
           else
             echo "unpacked=false" >> "$GITHUB_OUTPUT"
@@ -69,7 +64,7 @@ jobs:
           node -v
           npm -v
 
-      - name: Reparar sintaxis y blindar rutas de Google Search Console (200 OK)
+      - name: Blindar rutas Google Search Console y purgar caché antigua de Service Worker
         run: |
           node --input-type=module << 'EOF'
           import fs from "node:fs";
@@ -80,78 +75,33 @@ jobs:
             "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"
           ];
 
-          // 1. Reparar salto de línea partido en scripts/fetch-news.mjs (línea 825)
           if (fs.existsSync("scripts/fetch-news.mjs")) {
             let fn = fs.readFileSync("scripts/fetch-news.mjs", "utf8");
             fn = fn.replace(
               /\s*fs\.writeFileSync\(path\.join\(PUBLIC_DIR,\s*"google[^"]+"\)[\s\S]*?\);\s*(?=\n\s*console\.log)/,
-              '\n  for (const t of ["4b06c79ed3e1f5b5", "db91d08ae33eb8b5", "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"]) {\n    const gf = `google${t}.html`;\n    fs.writeFileSync(path.join(PUBLIC_DIR, gf), `google-site-verification: ${gf}`);\n  }\n'
+              '\n  for (const t of ["4b06c79ed3e1f5b5", "db91d08ae33eb8b5", "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"]) {\n    const gf = "google" + t + ".html";\n    fs.writeFileSync(path.join(PUBLIC_DIR, gf), "google-site-verification: " + gf);\n  }\n'
             );
             fs.writeFileSync("scripts/fetch-news.mjs", fn);
           }
 
-          // 2. Archivos estáticos y etiquetas meta en index.html
           for (const t of tokens) {
             const fname = `google${t}.html`;
             fs.writeFileSync(`public/${fname}`, `google-site-verification: ${fname}`);
           }
-          if (fs.existsSync("index.html")) {
-            let html = fs.readFileSync("index.html", "utf8");
-            for (const t of tokens) {
-              if (!html.includes(`content="${t}"`)) {
-                html = html.replace("</head>", `    <meta name="google-site-verification" content="${t}" />\n  </head>`);
-              }
-            }
-            fs.writeFileSync("index.html", html);
-          }
 
-          // 3. Evitar redirección 308 de Pretty URLs en public/_routes.json
           if (fs.existsSync("public/_routes.json")) {
             const routes = JSON.parse(fs.readFileSync("public/_routes.json", "utf8"));
             routes.exclude = (routes.exclude || []).filter((p) => !p.startsWith("/google") && p !== "/*.html");
             fs.writeFileSync("public/_routes.json", JSON.stringify(routes, null, 2) + "\n");
           }
 
-          // 4. Respuesta 200 OK directa en functions/_middleware.js
-          if (fs.existsSync("functions/_middleware.js")) {
-            let mw = fs.readFileSync("functions/_middleware.js", "utf8");
-            if (!mw.includes("ALLOWED_GSC_FILES")) {
-              const gscBlock = `const ALLOWED_GSC_FILES = {
-            "google4b06c79ed3e1f5b5": "google4b06c79ed3e1f5b5.html",
-            "googledb91d08ae33eb8b5": "googledb91d08ae33eb8b5.html",
-            "googlenntcbhtdqhjxz9yryqetxav3vqgvmkfriaxitecboo0": "googleNNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0.html"
-          };
-
-          export async function onRequest(context) {
-            const { request, env, next } = context;
-            const url = new URL(request.url);
-            if (request.method === "GET" || request.method === "HEAD") {
-              const gscMatch = url.pathname.match(/^\\/(google[a-z0-9_-]+?)(?:\\.html)?$/i);
-              if (gscMatch) {
-                const exactFile = ALLOWED_GSC_FILES[gscMatch[1].toLowerCase()];
-                if (exactFile) {
-                  const body = request.method === "HEAD" ? null : "google-site-verification: " + exactFile;
-                  return new Response(body, {
-                    status: 200,
-                    headers: {
-                      "Content-Type": "text/html; charset=utf-8",
-                      "Cache-Control": "no-store",
-                      "X-Content-Type-Options": "nosniff"
-                    }
-                  });
-                }
-              }
-            }
-            if (request.method !== "GET") return next();`;
-
-              mw = mw.replace(
-                /export async function onRequest\(context\)\s*\{\s*const \{ request, env, next \} = context;\s*if \(request\.method !== "GET"\) return next\(\);\s*const url = new URL\(request\.url\);/,
-                gscBlock
-              );
-              fs.writeFileSync("functions/_middleware.js", mw);
-            }
+          if (fs.existsSync("public/sw.js")) {
+            let sw = fs.readFileSync("public/sw.js", "utf8");
+            sw = sw.replace(/noticiase-shell-v\d+/g, "noticiase-shell-v9");
+            sw = sw.replace(/noticiase-data-v\d+/g, "noticiase-data-v9");
+            sw = sw.replace(/noticiase-fonts-v\d+/g, "noticiase-fonts-v9");
+            fs.writeFileSync("public/sw.js", sw);
           }
-          console.log("[OK] Sintaxis reparada y rutas de Google Search Console blindadas.");
           EOF
 
       - name: Conectar o crear proyecto gratuito HTTPS en Cloudflare Pages
@@ -222,6 +172,5 @@ jobs:
         run: |
           echo "## ✅ NOTICIASE publicado 100% gratis con HTTPS" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Dirección pública:** $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Verificación Google (Archivo HTML):** $SITE_URL/google4b06c79ed3e1f5b5.html" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Sitemap Google:** $SITE_URL/sitemap.xml" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Sitemap Google News:** $SITE_URL/news-sitemap.xml" >> "$GITHUB_STEP_SUMMARY"
