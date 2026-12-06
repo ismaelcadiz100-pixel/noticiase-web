@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/e873e8993c62ba</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:37:13.000Z</news:publication_date>
+      <news:title>McLaren urges stewards to protect racing room after Lando Norris-George Russell Abu Dhabi battle</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/9f28e3de2a2c0f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:30:21.000Z</news:publication_date>
+      <news:title>Richard Socher, CEO de Recursive y experto automejora recursiva: &quot;No hay un camino para que la IA termine con la humanidad&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/c3958d664fc085</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:30:08.000Z</news:publication_date>
+      <news:title>Wilson to face O&apos;Sullivan in mouth-watering Masters clash</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/f6b76d11f311a8</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:27:13.000Z</news:publication_date>
+      <news:title>Siete personas y entidades de Córdoba reciben los XXI Premios Plaza de la Constitución</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/bfb5a3a43a2b37</loc>
     <news:news>
       <news:publication>
@@ -43,6 +87,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T15:22:22.000Z</news:publication_date>
       <news:title>Athletic - Real Madrid, en directo, el partido de LaLiga en vivo|Comienza el encuentro</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/486e6b6b1e058e</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:22:04.000Z</news:publication_date>
+      <news:title>Australians honour Bondi victims one year since mass shooting</news:title>
     </news:news>
   </url>
   <url>
@@ -109,6 +164,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T15:08:03.000Z</news:publication_date>
       <news:title>Por qué los fabricantes tardan meses en parchear un router y quién lo decide</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/bc420632b33bda</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:05:17.000Z</news:publication_date>
+      <news:title>2-0: Un mago llamado Aimar Oroz hunde al Elche</news:title>
     </news:news>
   </url>
   <url>
@@ -285,6 +351,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T14:55:52.000Z</news:publication_date>
       <news:title>Lando Norris under investigation as McLaren risk losing third in F1 standings</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/fcd809c1e3b645</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T14:54:10.000Z</news:publication_date>
+      <news:title>Así queda la clasificación final del mundial de Fórmula 1: confirmado el tercer puesto en pilotos y constructores</news:title>
     </news:news>
   </url>
   <url>
@@ -857,6 +934,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T13:40:02.000Z</news:publication_date>
       <news:title>Juan Roig mantiene el millón de premio en el Maratón de Valencia hasta que haya récord: &quot;Está en el banco&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/c636668b81b914</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T13:40:00.000Z</news:publication_date>
+      <news:title>Francia inicia las operaciones con sus drones Reaper en Yibuti para reforzar la vigilancia en el mar Rojo</news:title>
     </news:news>
   </url>
   <url>
@@ -9514,28 +9602,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T15:45:42.000Z</news:publication_date>
       <news:title>Standard Chartered Halves Long-Term Bitcoin Forecasts Over AI, Quantum Risks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/72098ce2e5ab48</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T15:39:27.000Z</news:publication_date>
-      <news:title>Uncrustables Is the Nvidia of Snacks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/bdc96e8a0d51c1</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T15:31:25.000Z</news:publication_date>
-      <news:title>This luxury brand could be making a sudden US exit</news:title>
     </news:news>
   </url>
 </urlset>
