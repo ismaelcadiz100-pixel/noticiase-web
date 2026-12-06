@@ -69,7 +69,7 @@ jobs:
           node -v
           npm -v
 
-      - name: Blindar rutas de verificación de Google Search Console (200 OK sin 308 ni 404)
+      - name: Reparar sintaxis y blindar rutas de Google Search Console (200 OK)
         run: |
           node --input-type=module << 'EOF'
           import fs from "node:fs";
@@ -80,6 +80,17 @@ jobs:
             "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"
           ];
 
+          // 1. Reparar salto de línea partido en scripts/fetch-news.mjs (línea 825)
+          if (fs.existsSync("scripts/fetch-news.mjs")) {
+            let fn = fs.readFileSync("scripts/fetch-news.mjs", "utf8");
+            fn = fn.replace(
+              /\s*fs\.writeFileSync\(path\.join\(PUBLIC_DIR,\s*"google[^"]+"\)[\s\S]*?\);\s*(?=\n\s*console\.log)/,
+              '\n  for (const t of ["4b06c79ed3e1f5b5", "db91d08ae33eb8b5", "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"]) {\n    const gf = `google${t}.html`;\n    fs.writeFileSync(path.join(PUBLIC_DIR, gf), `google-site-verification: ${gf}`);\n  }\n'
+            );
+            fs.writeFileSync("scripts/fetch-news.mjs", fn);
+          }
+
+          // 2. Archivos estáticos y etiquetas meta en index.html
           for (const t of tokens) {
             const fname = `google${t}.html`;
             fs.writeFileSync(`public/${fname}`, `google-site-verification: ${fname}`);
@@ -94,12 +105,14 @@ jobs:
             fs.writeFileSync("index.html", html);
           }
 
+          // 3. Evitar redirección 308 de Pretty URLs en public/_routes.json
           if (fs.existsSync("public/_routes.json")) {
             const routes = JSON.parse(fs.readFileSync("public/_routes.json", "utf8"));
             routes.exclude = (routes.exclude || []).filter((p) => !p.startsWith("/google") && p !== "/*.html");
             fs.writeFileSync("public/_routes.json", JSON.stringify(routes, null, 2) + "\n");
           }
 
+          // 4. Respuesta 200 OK directa en functions/_middleware.js
           if (fs.existsSync("functions/_middleware.js")) {
             let mw = fs.readFileSync("functions/_middleware.js", "utf8");
             if (!mw.includes("ALLOWED_GSC_FILES")) {
@@ -117,7 +130,7 @@ jobs:
               if (gscMatch) {
                 const exactFile = ALLOWED_GSC_FILES[gscMatch[1].toLowerCase()];
                 if (exactFile) {
-                  const body = request.method === "HEAD" ? null : \`google-site-verification: \${exactFile}\`;
+                  const body = request.method === "HEAD" ? null : "google-site-verification: " + exactFile;
                   return new Response(body, {
                     status: 200,
                     headers: {
@@ -138,7 +151,7 @@ jobs:
               fs.writeFileSync("functions/_middleware.js", mw);
             }
           }
-          console.log("[GSC OK] Rutas de verificación blindadas con HTTP 200 directo.");
+          console.log("[OK] Sintaxis reparada y rutas de Google Search Console blindadas.");
           EOF
 
       - name: Conectar o crear proyecto gratuito HTTPS en Cloudflare Pages
