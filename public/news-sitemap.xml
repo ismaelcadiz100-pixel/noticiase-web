@@ -2,6 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/6f2cba37a7a528</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T17:40:24.000Z</news:publication_date>
+      <news:title>La Casa Blanca advierte a María Corina Machado de que no &quot;toque los contratos petroleros&quot; pactados con EEUU</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/1f942e01fe85ea</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T17:38:34.000Z</news:publication_date>
+      <news:title>Giorgia Meloni and Marine Le Pen lock arms in Rome</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/ef2f76bcde5cd6</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T17:36:29.000Z</news:publication_date>
+      <news:title>F1 stewards drop verdict to decide McLaren-Red Bull P3 battle</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/1705df428837a5</loc>
     <news:news>
       <news:publication>
@@ -10,6 +43,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T17:30:23.000Z</news:publication_date>
       <news:title>Los hombres no la dejaban correr hace casi 100 años. Kay Petre batió tres récords a más de 200 km/h y fue de las primeras en completar las 24 Horas de Le Mans</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/c844ce410bdabc</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T17:30:21.000Z</news:publication_date>
+      <news:title>Los Pirineos esconden mucha más agua de la que aparece en los mapas: acabamos de descubrir cuántos lagos y charcas hay</news:title>
     </news:news>
   </url>
   <url>
@@ -208,6 +252,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T17:07:41.000Z</news:publication_date>
       <news:title>Los niños de Pastrana encienden la magia de la Navidad en el corazón de la villa ducal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/a2fdf21e23cdcf</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T17:07:33.000Z</news:publication_date>
+      <news:title>Los hutíes reivindican un ataque contra una emblemática torre del centro de Riad</news:title>
     </news:news>
   </url>
   <url>
@@ -7746,6 +7801,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://noticiase.pages.dev/noticia/25c5f6e2990d50</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T09:30:00.000Z</news:publication_date>
+      <news:title>México eleva sus expectativas de crecimiento económico para 2027 de la mano de un acuerdo comercial provisional con Estados Unidos</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/d1e1dd3f259332</loc>
     <news:news>
       <news:publication>
@@ -9415,17 +9481,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T17:47:35.000Z</news:publication_date>
       <news:title>Eisenkot Says He Hopes to Have New Israel Government in Place in the Next Week</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/ce9cbd74efb26b</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T17:36:03.000Z</news:publication_date>
-      <news:title>Mark Cuban Turns Bearish on Bitcoin, But Holds Millions &apos;Just in Case&apos;</news:title>
     </news:news>
   </url>
 </urlset>
