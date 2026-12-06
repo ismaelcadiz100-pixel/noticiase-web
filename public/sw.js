@@ -3,9 +3,9 @@
  * - Normaliza claves de caché en /data/*.json (evita fugas por ?t=...)
  * - Cachea tipografías de Google Fonts para lectura offline idéntica
  */
-const SHELL_CACHE = "noticiase-shell-v4";
-const DATA_CACHE = "noticiase-data-v4";
-const FONT_CACHE = "noticiase-fonts-v4";
+const SHELL_CACHE = "noticiase-shell-v9";
+const DATA_CACHE = "noticiase-data-v9";
+const FONT_CACHE = "noticiase-fonts-v9";
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/favicon.svg", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
