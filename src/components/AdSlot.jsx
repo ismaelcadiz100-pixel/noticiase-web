@@ -1,72 +1,43 @@
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useConsent } from "../context/ConsentContext.jsx";
 
-let cachedAdsConfig = null;
-let pendingConfigPromise = null;
+const ADSTERRA_UNITS = {
+  desktopHorizontal: {
+    width: 728,
+    height: 90,
+    key: "a5d9d86f73d3843ddf14e2eb337175f6",
+    altSrc: "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6",
+  },
+  mobileHorizontal: {
+    width: 320,
+    height: 50,
+    key: "b5a67d69e7b0a28f8b306f5ff93ae7eb",
+    altSrc: "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb",
+  },
+  rectangle: {
+    width: 300,
+    height: 250,
+    key: "41bc725c1d40dbcdb00d834ca6919d56",
+    altSrc: "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56",
+  },
+};
 
-function fetchAdsConfig() {
-  if (cachedAdsConfig) return Promise.resolve(cachedAdsConfig);
-  if (!pendingConfigPromise) {
-    pendingConfigPromise = fetch("/ads.config.json", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : { enabled: false }))
-      .then((cfg) => {
-        cachedAdsConfig = cfg || { enabled: false };
-        return cachedAdsConfig;
-      })
-      .catch(() => ({ enabled: false }));
-  }
-  return pendingConfigPromise;
-}
-
-function isValidAdsterraUrl(url) {
-  if (typeof url !== "string") return false;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === "https:" && parsed.hostname.endsWith("bauval.org");
-  } catch {
-    return false;
-  }
-}
-
-export function AdSlot({ slotKey = "midFeedDesktop" }) {
-  const { consent } = useConsent();
-  const [slot, setSlot] = useState(null);
+export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad" }) {
+  const { consent, acceptAll } = useConsent();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
   const [inView, setInView] = useState(false);
   const containerRef = useRef(null);
 
   useEffect(() => {
-    let active = true;
-    fetchAdsConfig().then((cfg) => {
-      if (!active || !cfg?.enabled) {
-        setSlot(null);
-        return;
-      }
-      if (cfg.requireAepdConsent && !consent?.ads) {
-        setSlot(null);
-        return;
-      }
-      const def = cfg.slots?.[slotKey];
-      if (!def?.adsterraKey || !isValidAdsterraUrl(def.scriptSrc)) {
-        setSlot(null);
-        return;
-      }
-      if (def.minViewportWidth && window.innerWidth < def.minViewportWidth) {
-        setSlot(null);
-        return;
-      }
-      if (def.maxViewportWidth && window.innerWidth > def.maxViewportWidth) {
-        setSlot(null);
-        return;
-      }
-      setSlot({ ...def, rootMargin: cfg.lazyRootMargin || "300px" });
-    });
-    return () => {
-      active = false;
-    };
-  }, [slotKey, consent?.ads]);
+    const onResize = () => setIsDesktop(window.innerWidth >= 768);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   useEffect(() => {
-    if (!slot || !containerRef.current) return;
+    if (!containerRef.current) return;
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -74,67 +45,100 @@ export function AdSlot({ slotKey = "midFeedDesktop" }) {
           obs.disconnect();
         }
       },
-      { rootMargin: slot.rootMargin || "300px" }
+      { rootMargin: "450px" }
     );
     obs.observe(containerRef.current);
     return () => obs.disconnect();
-  }, [slot]);
+  }, [placementId, slotKey]);
 
-  const srcDoc = useMemo(() => {
-    if (!slot || !inView) return "";
-    const w = Number(slot.width) || 300;
-    const h = Number(slot.height) || 250;
-    const key = String(slot.adsterraKey).replace(/[^a-zA-Z0-9_-]/g, "");
-    const src = String(slot.scriptSrc).replace(/"/g, "&quot;");
-    return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;width:${w}px;height:${h}px;}</style></head><body><script>var atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script data-cfasync="false" src="${src}"></script></body></html>`;
-  }, [slot, inView]);
+  // Si se usa slotKey heredado con par desktop/mobile, evitar duplicar hueco
+  if (slotKey === "midFeedDesktop" && !isDesktop) return null;
+  if (slotKey === "midFeedMobile" && isDesktop) return null;
 
-  if (!slot) return null;
+  // Respeto estricto si el lector rechazó explícitamente cookies publicitarias
+  if (consent?.ads === false) return null;
 
-  const boxWidth = Number(slot.width) || 300;
-  const boxHeight = Number(slot.height) || slot.minHeightPx || 90;
+  const isRect =
+    variant === "rectangle" ||
+    variant === "infeedCard" ||
+    variant === "sidebar" ||
+    slotKey === "sidebarCard";
+
+  const unit = isRect
+    ? ADSTERRA_UNITS.rectangle
+    : isDesktop
+      ? ADSTERRA_UNITS.desktopHorizontal
+      : ADSTERRA_UNITS.mobileHorizontal;
+
+  const frameUrl = `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&src=${encodeURIComponent(unit.altSrc)}&id=${encodeURIComponent(placementId || slotKey || "slot")}`;
+
+  const wrapperClass =
+    variant === "infeedCard"
+      ? "rounded-xl border p-3 flex flex-col items-center justify-center overflow-hidden min-h-[296px]"
+      : variant === "sidebar"
+        ? "border-t p-3 flex flex-col items-center justify-center overflow-hidden"
+        : variant === "compactRow"
+          ? "border-b py-2.5 px-3 flex flex-col items-center justify-center overflow-hidden"
+          : "my-5 rounded-xl border py-2.5 px-3 flex flex-col items-center justify-center overflow-hidden";
 
   return (
     <aside
       ref={containerRef}
       aria-label="Espacio publicitario"
-      className="my-6 rounded-lg border p-3 flex flex-col items-center justify-center overflow-hidden"
+      className={wrapperClass}
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-subtle)",
-        minHeight: `${boxHeight + 34}px`,
       }}
     >
-      <span className="font-mono text-[9px] uppercase tracking-widest mb-1.5" style={{ color: "var(--text-muted)" }}>
-        {slot.label || "Publicidad"}
-      </span>
-      <div
-        style={{
-          width: `${boxWidth}px`,
-          maxWidth: "100%",
-          height: `${boxHeight}px`,
-          minHeight: `${boxHeight}px`,
-          overflow: "hidden",
-        }}
+      <span
+        className="font-mono text-[9px] uppercase tracking-widest mb-1 select-none"
+        style={{ color: "var(--text-muted)" }}
       >
-        {inView && (
-          <iframe
-            title={slot.label || "Publicidad"}
-            srcDoc={srcDoc}
-            width={boxWidth}
-            height={boxHeight}
-            scrolling="no"
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-            style={{
-              border: 0,
-              width: "100%",
-              height: `${boxHeight}px`,
-              display: "block",
-              overflow: "hidden",
-            }}
-          />
-        )}
-      </div>
+        Publicidad
+      </span>
+
+      {consent === null ? (
+        <button
+          type="button"
+          onClick={acceptAll}
+          className="font-mono text-[11px] underline py-2 cursor-pointer text-center"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          Aceptar cookies para activar espacios patrocinados
+        </button>
+      ) : (
+        <div
+          style={{
+            width: `${unit.width}px`,
+            maxWidth: "100%",
+            height: `${unit.height}px`,
+            minHeight: `${unit.height}px`,
+            overflow: "hidden",
+          }}
+        >
+          {inView && (
+            <iframe
+              key={`${placementId}-${unit.key}`}
+              title={`Publicidad ${placementId}`}
+              src={frameUrl}
+              width={unit.width}
+              height={unit.height}
+              scrolling="no"
+              loading="lazy"
+              referrerPolicy="origin-when-cross-origin"
+              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+              style={{
+                border: 0,
+                width: "100%",
+                height: `${unit.height}px`,
+                display: "block",
+                overflow: "hidden",
+              }}
+            />
+          )}
+        </div>
+      )}
     </aside>
   );
 }

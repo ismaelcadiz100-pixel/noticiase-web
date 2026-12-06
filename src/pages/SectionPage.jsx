@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, Fragment } from "react";
 import { Link } from "react-router";
 import { Info, LayoutGrid, List, Star, ArrowUp } from "lucide-react";
 import { Header } from "../components/Header.jsx";
@@ -337,6 +337,7 @@ export default function SectionPage({ slug }) {
       </section>
 
       <main id="contenido-principal" className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-6">
+        <AdSlot variant="horizontal" placementId={`sec-${slug}-top`} />
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -382,19 +383,28 @@ export default function SectionPage({ slug }) {
           </div>
         ) : prefs.density === "compact" ? (
           <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--border-subtle)" }}>
-            {visibleItems.map((item) => (
-              <NewsCard key={item.id} item={item} compact accentOverride={config.accent} />
+            {visibleItems.map((item, idx) => (
+              <Fragment key={item.id}>
+                <NewsCard item={item} compact accentOverride={config.accent} />
+                {(idx + 1) % 7 === 0 && (
+                  <AdSlot variant="compactRow" placementId={`sec-${slug}-compact-${idx + 1}`} />
+                )}
+              </Fragment>
             ))}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleItems.map((item, idx) => (
-              <NewsCard
-                key={item.id}
-                item={item}
-                lead={idx === 0 && !hasActiveFilter}
-                accentOverride={config.accent}
-              />
+              <Fragment key={item.id}>
+                <NewsCard
+                  item={item}
+                  lead={idx === 0 && !hasActiveFilter}
+                  accentOverride={config.accent}
+                />
+                {(idx + 1) % 6 === 0 && (
+                  <AdSlot variant="infeedCard" placementId={`sec-${slug}-grid-${idx + 1}`} />
+                )}
+              </Fragment>
             ))}
           </div>
         )}
@@ -412,8 +422,7 @@ export default function SectionPage({ slug }) {
           </div>
         )}
 
-        <AdSlot slotKey="midFeedDesktop" />
-        <AdSlot slotKey="midFeedMobile" />
+        <AdSlot variant="horizontal" placementId={`sec-${slug}-bottom`} />
         <CoffeeDonateInline />
       </main>
 

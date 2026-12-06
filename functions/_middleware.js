@@ -141,6 +141,8 @@ export async function onRequest(context) {
 
   if (
     pathname === "/" ||
+    pathname === "/ad-frame" ||
+    pathname.startsWith("/ad-frame/") ||
     pathname.startsWith("/assets/") ||
     pathname.startsWith("/data/") ||
     pathname.startsWith("/.well-known/") ||

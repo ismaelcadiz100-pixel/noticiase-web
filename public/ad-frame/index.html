@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ad-root {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    iframe, img {
+      max-width: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-root">
+    <script>
+      (function () {
+        var p = new URLSearchParams(window.location.search);
+        var key = (p.get("key") || "").replace(/[^a-zA-Z0-9_-]/g, "");
+        var w = Math.max(120, Math.min(1200, Number(p.get("w")) || 300));
+        var h = Math.max(40, Math.min(600, Number(p.get("h")) || 250));
+        var altSrc = p.get("src") || "";
+        var root = document.getElementById("ad-root");
+        if (root) {
+          root.style.width = w + "px";
+          root.style.height = h + "px";
+        }
+        if (!key) return;
+
+        window.atOptions = {
+          key: key,
+          format: "iframe",
+          height: h,
+          width: w,
+          params: {}
+        };
+
+        var urls = ["https://bauval.org/" + key + "/invoke.js"];
+        if (altSrc && altSrc.indexOf("https://") === 0 && urls.indexOf(altSrc) === -1) {
+          urls.push(altSrc);
+        }
+        urls.push("https://www.highperformanceformat.com/" + key + "/invoke.js");
+
+        function hasBanner() {
+          return Boolean(root && root.querySelector("iframe, img, canvas, ins, a"));
+        }
+
+        document.write(
+          '<scr' + 'ipt data-cfasync="false" src="' + urls[0].replace(/"/g, "") + '"></scr' + 'ipt>'
+        );
+
+        function tryNext(idx) {
+          if (hasBanner() || idx >= urls.length) return;
+          window.atOptions = { key: key, format: "iframe", height: h, width: w, params: {} };
+          document.write = function (html) {
+            if (!root || !html) return;
+            try {
+              var frag = document.createRange().createContextualFragment(String(html));
+              root.appendChild(frag);
+            } catch (e) {}
+          };
+          var s = document.createElement("script");
+          s.async = true;
+          s.setAttribute("data-cfasync", "false");
+          s.src = urls[idx];
+          s.onload = function () {
+            setTimeout(function () {
+              if (!hasBanner()) tryNext(idx + 1);
+            }, 900);
+          };
+          s.onerror = function () {
+            tryNext(idx + 1);
+          };
+          root.appendChild(s);
+        }
+
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            if (!hasBanner()) tryNext(1);
+          }, 900);
+        });
+      })();
+    </script>
+  </div>
+</body>
+</html>

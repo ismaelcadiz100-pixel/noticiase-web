@@ -2,7 +2,7 @@
   "enabled": true,
   "publisherId": "3508032",
   "requireAepdConsent": true,
-  "lazyRootMargin": "300px",
+  "lazyRootMargin": "400px",
   "forbiddenFormats": [
     "popunder",
     "social_bar",
@@ -18,7 +18,8 @@
       "minHeightPx": 90,
       "minViewportWidth": 768,
       "adsterraKey": "a5d9d86f73d3843ddf14e2eb337175f6",
-      "scriptSrc": "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6"
+      "scriptSrc": "https://bauval.org/a5d9d86f73d3843ddf14e2eb337175f6/invoke.js",
+      "fallbackSrc": "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6"
     },
     "sidebarCard": {
       "label": "Publicidad",
@@ -26,9 +27,10 @@
       "width": 300,
       "height": 250,
       "minHeightPx": 250,
-      "minViewportWidth": 1024,
+      "minViewportWidth": 300,
       "adsterraKey": "41bc725c1d40dbcdb00d834ca6919d56",
-      "scriptSrc": "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56"
+      "scriptSrc": "https://bauval.org/41bc725c1d40dbcdb00d834ca6919d56/invoke.js",
+      "fallbackSrc": "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56"
     },
     "midFeedMobile": {
       "label": "Publicidad",
@@ -38,7 +40,8 @@
       "minHeightPx": 50,
       "maxViewportWidth": 767,
       "adsterraKey": "b5a67d69e7b0a28f8b306f5ff93ae7eb",
-      "scriptSrc": "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb"
+      "scriptSrc": "https://bauval.org/b5a67d69e7b0a28f8b306f5ff93ae7eb/invoke.js",
+      "fallbackSrc": "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb"
     }
   }
 }

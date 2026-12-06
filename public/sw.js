@@ -51,6 +51,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/ad-frame")) return;
 
   if (url.pathname.startsWith("/data/")) {
     const canonicalKey = new Request(url.origin + url.pathname);

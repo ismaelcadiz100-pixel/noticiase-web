@@ -434,6 +434,8 @@ export default function Home() {
           </div>
         )}
 
+        <AdSlot variant="horizontal" placementId="home-top" />
+
         {/* Portada Editorial Asimétrica 1 + 4 */}
         {showHero && heroLead && (
           <section className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-4" aria-label="Portada editorial">
@@ -550,6 +552,7 @@ export default function Home() {
                   );
                 })}
               </div>
+              <AdSlot variant="sidebar" placementId="home-sidebar-300x250" />
             </aside>
           </section>
         )}
@@ -593,6 +596,9 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
+                {(idx + 1) % 7 === 0 && (
+                  <AdSlot variant="compactRow" placementId={`home-compact-${idx + 1}`} />
+                )}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -606,6 +612,9 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
+                {(idx + 1) % 6 === 0 && (
+                  <AdSlot variant="infeedCard" placementId={`home-grid-${idx + 1}`} />
+                )}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />
@@ -629,8 +638,7 @@ export default function Home() {
         )}
 
         {feedItems.length <= 14 && <CoffeeDonateInline />}
-        <AdSlot slotKey="midFeedDesktop" />
-        <AdSlot slotKey="midFeedMobile" />
+        <AdSlot variant="horizontal" placementId="home-mid-sections" />
 
         {/* Bloques Editoriales por Sección */}
         {!query && spotlights.length > 0 && (
@@ -640,9 +648,9 @@ export default function Home() {
               <h2 className="font-display text-2xl tracking-wide">RESUMEN POR SECCIONES</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {spotlights.map(({ section, items }) => (
+              {spotlights.map(({ section, items }, sIdx) => (
+                <Fragment key={section.slug}>
                 <div
-                  key={section.slug}
                   className="rounded-xl border p-4 flex flex-col"
                   style={{
                     backgroundColor: "var(--bg-surface)",
@@ -676,6 +684,10 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
+                {(sIdx + 1) % 6 === 0 && (
+                  <AdSlot variant="infeedCard" placementId={`home-spotlight-${sIdx + 1}`} />
+                )}
+                </Fragment>
               ))}
             </div>
           </section>
@@ -715,6 +727,8 @@ export default function Home() {
             })}
           </div>
         </section>
+
+        <AdSlot variant="horizontal" placementId="home-bottom" />
       </main>
 
       {showTop && (
