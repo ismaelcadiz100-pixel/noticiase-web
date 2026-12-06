@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/index.html",
+    "/assets/*",
+    "/data/*",
+    "/.well-known/*",
+    "/favicon.svg",
+    "/apple-touch-icon.png",
+    "/og-default.png",
+    "/manifest.webmanifest",
+    "/sw.js",
+    "/robots.txt",
+    "/opensearch.xml",
+    "/feed.xml",
+    "/sitemap.xml",
+    "/sitemap-pages.xml",
+    "/news-sitemap.xml",
+    "/ads.config.json",
+    "/7d02f7c13e130cab99154639c3b36bb0.txt",
+    "/google4b06c79ed3e1f5b5.html",
+    "/googledb91d08ae33eb8b5.html"
+  ]
+}

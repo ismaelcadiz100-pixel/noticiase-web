@@ -1,0 +1,150 @@
+import { useState, useEffect } from "react";
+import { Link } from "react-router";
+import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
+import { useConsent } from "../context/ConsentContext.jsx";
+
+export function CookieConsent() {
+  const { consent, acceptAll, rejectAll, saveCustom, showModal, setShowModal } = useConsent();
+  const [analytics, setAnalytics] = useState(true);
+  const [ads, setAds] = useState(true);
+
+  useEffect(() => {
+    if (consent) {
+      setAnalytics(Boolean(consent.analytics));
+      setAds(Boolean(consent.ads));
+    }
+  }, [consent, showModal]);
+
+  useEffect(() => {
+    if (!showModal) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setShowModal(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showModal, setShowModal]);
+
+  const visible = consent === null || showModal;
+  if (!visible) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Configuración de privacidad y cookies"
+      className="fixed inset-x-0 bottom-0 z-[80] p-3 sm:p-5 bg-black/50 backdrop-blur-xs"
+    >
+      <div
+        className="max-w-3xl mx-auto rounded-xl border shadow-2xl p-5"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-subtle)",
+          color: "var(--text-primary)",
+        }}
+      >
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-[#c8102e] shrink-0" aria-hidden="true" />
+            <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
+              Privacidad y Cookies (RGPD / AEPD)
+            </h2>
+          </div>
+          {consent !== null && (
+            <button
+              type="button"
+              onClick={() => setShowModal(false)}
+              className="p-1 opacity-70 hover:opacity-100 cursor-pointer"
+              aria-label="Cerrar configuración"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <p className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
+          Usamos almacenamiento local técnico necesario para guardar tus preferencias de lectura. Con tu permiso,
+          activamos <strong>medición analítica anónima</strong> y, en su caso, espacios de patrocinio limpios sin
+          ventanas emergentes. Puedes aceptar, rechazar al mismo nivel o configurar tus preferencias cuando quieras.{" "}
+          <Link to="/aviso-legal#cookies" className="underline text-[#c8102e]">
+            Ver política de cookies
+          </Link>
+          .
+        </p>
+
+        {showModal && (
+          <div
+            className="mb-4 p-3 rounded-lg border space-y-3 text-xs"
+            style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
+          >
+            <label className="flex items-center justify-between gap-3 cursor-not-allowed opacity-80">
+              <span>
+                <strong>Técnicas esenciales</strong> — Siempre activas (tema, Mi Corredera, noticias guardadas).
+              </span>
+              <input type="checkbox" checked disabled className="accent-[#c8102e]" />
+            </label>
+            <label className="flex items-center justify-between gap-3 cursor-pointer">
+              <span>
+                <strong>Analítica (Google Analytics)</strong> — Medición agregada y anónima de audiencia.
+              </span>
+              <input
+                type="checkbox"
+                checked={analytics}
+                onChange={(e) => setAnalytics(e.target.checked)}
+                className="accent-[#c8102e] w-4 h-4"
+              />
+            </label>
+            <label className="flex items-center justify-between gap-3 cursor-pointer">
+              <span>
+                <strong>Banners publicitarios estáticos</strong> — Solo formatos limpios con altura reservada (sin pop-ups).
+              </span>
+              <input
+                type="checkbox"
+                checked={ads}
+                onChange={(e) => setAds(e.target.checked)}
+                className="accent-[#c8102e] w-4 h-4"
+              />
+            </label>
+          </div>
+        )}
+
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={rejectAll}
+            className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
+            style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+          >
+            Rechazar todo
+          </button>
+          {showModal ? (
+            <button
+              type="button"
+              onClick={() => saveCustom(analytics, ads)}
+              className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
+              style={{ borderColor: "#c8102e", color: "#c8102e" }}
+            >
+              Guardar selección
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowModal(true)}
+              className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85 cursor-pointer"
+              style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+              Configurar
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={acceptAll}
+            className="px-5 py-2.5 min-h-[44px] rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
+          >
+            Aceptar todo
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

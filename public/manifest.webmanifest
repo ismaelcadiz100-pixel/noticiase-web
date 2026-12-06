@@ -1,0 +1,27 @@
+{
+  "name": "NOTICIASE — La Corredera de Noticias",
+  "short_name": "NOTICIASE",
+  "description": "Corredera de noticias en tiempo real de España y el mundo en 26 secciones personalizables.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a1220",
+  "theme_color": "#0a1220",
+  "lang": "es-ES",
+  "categories": ["news", "magazines"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

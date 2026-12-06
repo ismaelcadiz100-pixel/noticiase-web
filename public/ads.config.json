@@ -1,0 +1,40 @@
+{
+  "enabled": false,
+  "requireAepdConsent": true,
+  "lazyRootMargin": "300px",
+  "forbiddenFormats": [
+    "popunder",
+    "social_bar",
+    "interstitial",
+    "direct_link"
+  ],
+  "slots": {
+    "midFeedDesktop": {
+      "label": "Publicidad",
+      "format": "banner_728x90",
+      "width": 728,
+      "height": 90,
+      "minHeightPx": 90,
+      "minViewportWidth": 768,
+      "adsterraKey": ""
+    },
+    "sidebarCard": {
+      "label": "Publicidad",
+      "format": "banner_300x250",
+      "width": 300,
+      "height": 250,
+      "minHeightPx": 250,
+      "minViewportWidth": 1024,
+      "adsterraKey": ""
+    },
+    "midFeedMobile": {
+      "label": "Publicidad",
+      "format": "banner_320x50",
+      "width": 320,
+      "height": 50,
+      "minHeightPx": 50,
+      "maxViewportWidth": 767,
+      "adsterraKey": ""
+    }
+  }
+}

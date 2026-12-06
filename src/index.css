@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", Menlo, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Tema Claro Papel */
+:root,
+html[data-theme="light"] {
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eaeff5;
+  --border-subtle: #d3dce8;
+  --text-primary: #0f172a;
+  --text-secondary: #3f4e63;
+  --text-muted: #64748b;
+  --brand-red: #c8102e;
+  --reader-scale: 1;
+}
+
+/* Tema Oscuro Editorial */
+html[data-theme="dark"],
+html.dark {
+  --bg-page: #0a1220;
+  --bg-surface: #0f1b30;
+  --bg-elevated: #152540;
+  --border-subtle: #21385c;
+  --text-primary: #eef4ff;
+  --text-secondary: #a5bddc;
+  --text-muted: #728fb4;
+  --brand-red: #c8102e;
+}
+
+/* Tema Sepia Lectura */
+html[data-theme="sepia"] {
+  --bg-page: #f4ecd8;
+  --bg-surface: #fbf6e9;
+  --bg-elevated: #ece2c9;
+  --border-subtle: #d5c59f;
+  --text-primary: #2b2216;
+  --text-secondary: #564733;
+  --text-muted: #78674f;
+  --brand-red: #b5122b;
+}
+
+html[data-font="sm"] { --reader-scale: 0.93; }
+html[data-font="md"] { --reader-scale: 1; }
+html[data-font="lg"] { --reader-scale: 1.12; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reader-prose {
+  font-size: calc(1.08rem * var(--reader-scale));
+  line-height: 1.78;
+}
+
+.card-title-scale {
+  font-size: calc(1.02rem * var(--reader-scale));
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 46s linear infinite;
+  will-change: transform;
+}
+.animate-ticker:hover,
+.animate-ticker:focus-within,
+.animate-ticker.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+::selection {
+  background: rgba(200, 16, 46, 0.35);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #c8102e;
+  outline-offset: 2px;
+}
