@@ -1,5 +1,5 @@
 /**
- * NOTICIASE v13.0 — Service Worker con invalidación inmediata de cachés antiguas (v4-v8)
+ * NOTICIASE v14.0 — Service Worker con invalidación inmediata de cachés antiguas (v4-v8)
  * - Purga automáticamente cualquier shell antiguo que mostrara botones obsoletos
  * - Navegación HTML siempre fresca desde red (cache: "no-store") con respaldo offline
  */

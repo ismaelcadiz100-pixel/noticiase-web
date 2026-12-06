@@ -6,19 +6,19 @@ const ADSTERRA_UNITS = {
     width: 728,
     height: 90,
     key: "a5d9d86f73d3843ddf14e2eb337175f6",
-    altSrc: "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6",
+    scriptSrc: "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6",
   },
   mobileHorizontal: {
     width: 320,
     height: 50,
     key: "b5a67d69e7b0a28f8b306f5ff93ae7eb",
-    altSrc: "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb",
+    scriptSrc: "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb",
   },
   rectangle: {
     width: 300,
     height: 250,
     key: "41bc725c1d40dbcdb00d834ca6919d56",
-    altSrc: "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56",
+    scriptSrc: "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56",
   },
 };
 
@@ -70,7 +70,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
       ? ADSTERRA_UNITS.desktopHorizontal
       : ADSTERRA_UNITS.mobileHorizontal;
 
-  const frameUrl = `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&src=${encodeURIComponent(unit.altSrc)}&id=${encodeURIComponent(placementId || slotKey || "slot")}`;
+  const frameUrl = `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&src=${encodeURIComponent(unit.scriptSrc)}&id=${encodeURIComponent(placementId || slotKey || "slot")}`;
 
   const wrapperClass =
     variant === "infeedCard"
@@ -127,7 +127,6 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
               scrolling="no"
               loading="lazy"
               referrerPolicy="origin-when-cross-origin"
-              sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
               style={{
                 border: 0,
                 width: "100%",

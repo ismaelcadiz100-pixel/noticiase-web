@@ -37,7 +37,7 @@
         var key = (p.get("key") || "").replace(/[^a-zA-Z0-9_-]/g, "");
         var w = Math.max(120, Math.min(1200, Number(p.get("w")) || 300));
         var h = Math.max(40, Math.min(600, Number(p.get("h")) || 250));
-        var altSrc = p.get("src") || "";
+        var paramSrc = (p.get("src") || "").trim();
         var root = document.getElementById("ad-root");
         if (root) {
           root.style.width = w + "px";
@@ -45,6 +45,7 @@
         }
         if (!key) return;
 
+        // Opciones globales exactas requeridas por Adsterra
         window.atOptions = {
           key: key,
           format: "iframe",
@@ -53,49 +54,52 @@
           params: {}
         };
 
-        var urls = ["https://bauval.org/" + key + "/invoke.js"];
-        if (altSrc && altSrc.indexOf("https://") === 0 && urls.indexOf(altSrc) === -1) {
-          urls.push(altSrc);
-        }
-        urls.push("https://www.highperformanceformat.com/" + key + "/invoke.js");
+        // 1º: URL oficial Anti-Adblock de Adsterra (https://bauval.org/22/<key>)
+        var primarySrc =
+          paramSrc && paramSrc.indexOf("https://") === 0
+            ? paramSrc
+            : "https://bauval.org/22/" + key;
+
+        var fallbacks = [
+          "https://bauval.org/22/" + key,
+          "https://www.highperformanceformat.com/" + key + "/invoke.js"
+        ].filter(function (u, i, arr) {
+          return u !== primarySrc && arr.indexOf(u) === i;
+        });
 
         function hasBanner() {
-          return Boolean(root && root.querySelector("iframe, img, canvas, ins, a"));
+          return Boolean(
+            root && root.querySelector("iframe, img, canvas, ins, a, div[id]")
+          );
         }
 
+        // Inyección síncrona exacta como el código oficial de Adsterra
         document.write(
-          '<scr' + 'ipt data-cfasync="false" src="' + urls[0].replace(/"/g, "") + '"></scr' + 'ipt>'
+          '<scr' + 'ipt data-cfasync="false" src="' + primarySrc.replace(/"/g, "") + '"></scr' + 'ipt>'
         );
 
-        function tryNext(idx) {
-          if (hasBanner() || idx >= urls.length) return;
+        function tryFallback(idx) {
+          if (hasBanner() || idx >= fallbacks.length) return;
           window.atOptions = { key: key, format: "iframe", height: h, width: w, params: {} };
-          document.write = function (html) {
-            if (!root || !html) return;
-            try {
-              var frag = document.createRange().createContextualFragment(String(html));
-              root.appendChild(frag);
-            } catch (e) {}
-          };
           var s = document.createElement("script");
-          s.async = true;
+          s.async = false;
           s.setAttribute("data-cfasync", "false");
-          s.src = urls[idx];
+          s.src = fallbacks[idx];
           s.onload = function () {
             setTimeout(function () {
-              if (!hasBanner()) tryNext(idx + 1);
-            }, 900);
+              if (!hasBanner()) tryFallback(idx + 1);
+            }, 1200);
           };
           s.onerror = function () {
-            tryNext(idx + 1);
+            tryFallback(idx + 1);
           };
           root.appendChild(s);
         }
 
         window.addEventListener("load", function () {
           setTimeout(function () {
-            if (!hasBanner()) tryNext(1);
-          }, 900);
+            if (!hasBanner()) tryFallback(0);
+          }, 1500);
         });
       })();
     </script>
