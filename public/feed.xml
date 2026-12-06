@@ -5,9 +5,18 @@
     <link>https://noticiase.pages.dev/</link>
     <description>Corredera de noticias en tiempo real de España y el mundo.</description>
     <language>es-es</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:23:14 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:29:17 GMT</lastBuildDate>
     <ttl>30</ttl>
     <atom:link href="https://noticiase.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Qué complementos debes utilizar si ya tienes una VPN y poder así potenciar tu privacidad</title>
+      <link>https://noticiase.pages.dev/noticia/1fbb89b6d1c512</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/1fbb89b6d1c512</guid>
+      <pubDate>Sun, 06 Dec 2026 08:23:50 GMT</pubDate>
+      <category>ccn-cert</category>
+      <description><![CDATA[Una VPN es un programa que puede venir bien para mejorar la privacidad . Sin embargo, esto no significa que vayas a navegar con completo anonimato por Internet. Tu privacidad no siempre va a estar a salvo, por lo que puede ser útil utilizar ciertos complementos. Vamos a… — Fuente: RedesZone]]></description>
+      <media:content url="https://www.redeszone.net/app/uploads-redeszone.net/2026/11/portatil-pantalla-vpn.jpg" medium="image" />
+    </item>
     <item>
       <title>Will Max Verstappen help Isack Hadjar to his first F1 victory?</title>
       <link>https://noticiase.pages.dev/noticia/96cad51d7e1beb</link>
@@ -34,6 +43,15 @@
       <category>tecnologia</category>
       <description><![CDATA[Esta semana la NSA se pronunciaba instando a una migración inmediata a una criptografía poscuántica, lo que hizo que saltaran todas las alarmas: la privacidad en internet (y todos los servicios que albergan) dependen de ello. Detrás, ocho empresas tecnológicas que rara vez… — Fuente: Xataka]]></description>
       <media:content url="https://i.blogs.es/3e9077/cerebro-y-claves-hacia-el-candado-digital/1024_2000.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Llegan 15 personas migrantes en dos pateras a Ibiza y Formentera</title>
+      <link>https://noticiase.pages.dev/noticia/2112770e6ce7ad</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/2112770e6ce7ad</guid>
+      <pubDate>Sun, 06 Dec 2026 08:17:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Los equipos de seguridad localizaron a cinco individuos en Figueretes y a otros diez en des Migjorn durante la jornada del sábado — Fuente: El Confidencial]]></description>
+      <media:content url="https://images.ecestaticos.com/_M2q93IjwSpyApPVgw6dgphPl4g=/0x0:2272x1514/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2F12e%2Fb07%2Ff61%2F12eb07f61a91569d3c90f0046371bd74.jpg" medium="image" />
     </item>
     <item>
       <title>Brutal Benavidez takes WBC cruiserweight crown</title>
@@ -861,24 +879,6 @@
       <category>politica</category>
       <description><![CDATA[El año cierra con seis crímenes con arma de fuego en la ciudad de Barcelona — Fuente: La Vanguardia]]></description>
       <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b144fffd79e6.r_d.2278-1519-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>José Alberto Carbonell: “Llevamos 25 años esperando los nuevos accesos ferroviarios”</title>
-      <link>https://noticiase.pages.dev/noticia/10af2ecb47c7aa</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/10af2ecb47c7aa</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[La infraestructura afronta el mayor plan inversor de su historia para estar preparada de cara a las próximas décadas — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b1457df437e6.r_d.4018-2680-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Las elecciones estarán en la mesa de Navidad: “Será un problema en muchas familias”</title>
-      <link>https://noticiase.pages.dev/noticia/e94aab4ffd714d</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/e94aab4ffd714d</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Con los comicios tan recientes, la alta polarización y el nuevo Gobierno aún por constituir, se avecinan unas comidas familiares movidas — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/04/6b129aed8a7e1.r_d.2252-1630-0.jpeg" medium="image" />
     </item>
   </channel>
 </rss>

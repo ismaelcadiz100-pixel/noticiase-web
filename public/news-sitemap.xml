@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/1fbb89b6d1c512</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:23:50.000Z</news:publication_date>
+      <news:title>Qué complementos debes utilizar si ya tienes una VPN y poder así potenciar tu privacidad</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/96cad51d7e1beb</loc>
     <news:news>
       <news:publication>
@@ -32,6 +43,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T08:17:08.000Z</news:publication_date>
       <news:title>OpenAI y Anthropic se ponen crípticas con las debilidades del cifrado de internet: &quot;no son una amenaza inmediata&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/2112770e6ce7ad</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:17:00.000Z</news:publication_date>
+      <news:title>Llegan 15 personas migrantes en dos pateras a Ibiza y Formentera</news:title>
     </news:news>
   </url>
   <url>
@@ -10856,17 +10878,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T08:32:51.000Z</news:publication_date>
       <news:title>Qué determina el valor de un proyecto renovable más allá del CAPEX</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/7de2fc2cad6242</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T08:28:59.000Z</news:publication_date>
-      <news:title>Jordi Roca: “Todos podemos contribuir a hacer del mundo un lugar más humano y más dulce”</news:title>
     </news:news>
   </url>
 </urlset>
