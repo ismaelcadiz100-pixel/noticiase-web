@@ -27,16 +27,21 @@ export const SITE_CONFIG = {
   // pega aquí el enlace para mostrar automáticamente el botón "Seguir en Google Noticias":
   googleNewsPublicationUrl: "",
 
-  // ── PAYPAL (cuenta independiente para donaciones voluntarias de café, 0 € cuota fija) ──
+  // ── PAYPAL (botón oficial alojado de donaciones, 0 € cuota fija) ──
   paypalEmail: "ismaelcadiz100@gmail.com",
   paypalMeUser: "Ismael726102",
-  donationAmounts: [1, 2, 5],
+  paypalHostedButtonId: "8TS2PD4ND9BSC",
+  paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
 
-export function getPayPalDonateUrl(amountEur) {
+export function getPayPalDonateUrl() {
+  const btnId = (SITE_CONFIG.paypalHostedButtonId || "").trim();
+  if (btnId) {
+    return `https://www.paypal.com/donate/?hosted_button_id=${encodeURIComponent(btnId)}`;
+  }
   const user = (SITE_CONFIG.paypalMeUser || "").trim();
   if (user) {
-    return `https://www.paypal.me/${encodeURIComponent(user)}/${amountEur}EUR`;
+    return `https://www.paypal.me/${encodeURIComponent(user)}`;
   }
-  return `https://www.paypal.com/donate/?business=${encodeURIComponent(SITE_CONFIG.paypalEmail)}&currency_code=EUR&amount=${amountEur}&item_name=${encodeURIComponent("Un café para NOTICIASE")}`;
+  return `https://www.paypal.com/donate/?business=${encodeURIComponent(SITE_CONFIG.paypalEmail)}&currency_code=EUR&item_name=${encodeURIComponent("Un café para NOTICIASE")}`;
 }
