@@ -820,12 +820,17 @@ async function main() {
         '<meta name="google-site-verification" content="4b06c79ed3e1f5b5" />\n    <meta name="google-site-verification" content="NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0" />'
       );
     }
+    if (!rawIdx.includes('24AAC54D6C7E8C77DF222C738F3BD86A')) {
+      rawIdx = rawIdx.replace('</head>', '    <meta name="msvalidate.01" content="24AAC54D6C7E8C77DF222C738F3BD86A" />\n  </head>');
+    }
     fs.writeFileSync(indexHtmlPath, rawIdx);
   }
   for (const t of ["4b06c79ed3e1f5b5", "db91d08ae33eb8b5", "NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0"]) {
     const gf = `google${t}.html`;
     fs.writeFileSync(path.join(PUBLIC_DIR, gf), `google-site-verification: ${gf}`);
   }
+
+  fs.writeFileSync(path.join(PUBLIC_DIR, "BingSiteAuth.xml"), `<?xml version="1.0"?>\n<users>\n\t<user>24AAC54D6C7E8C77DF222C738F3BD86A</user>\n</users>\n`);
 
   console.log(
     `[OK v5.0 Gratis] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Latencia media: ${avgLatencyMs}ms`

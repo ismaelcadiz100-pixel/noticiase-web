@@ -23,6 +23,7 @@
     "/ads.config.json",
     "/7d02f7c13e130cab99154639c3b36bb0.txt",
     "/ad-frame",
-    "/ad-frame/*"
+    "/ad-frame/*",
+    "/BingSiteAuth.xml"
   ]
 }
