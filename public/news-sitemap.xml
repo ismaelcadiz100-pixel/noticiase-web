@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/7df279121f3820</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:08:58.000Z</news:publication_date>
+      <news:title>Una ola de 32.000 BTC de depósitos llegaron a Binance en dos días de caída</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/cf828b57945bb5</loc>
     <news:news>
       <news:publication>
@@ -54,6 +65,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T16:00:21.000Z</news:publication_date>
       <news:title>Adiós al camión eléctrico. Mercedes tiene la alternativa: “Es más barato que dar servicio a 6 millones de camiones eléctricos”</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/14bba154040877</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:00:21.000Z</news:publication_date>
+      <news:title>En 1950, le pusieron cuatro termómetros a un perro y crearon el gran un mito sobre los huskies. Lamentablemente, su gran secreto contra el frío no es el pelo</news:title>
     </news:news>
   </url>
   <url>
@@ -142,6 +164,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T15:50:00.000Z</news:publication_date>
       <news:title>Lewis Hamilton consoles glum Isack Hadjar after “slowing down the team” in Abu Dhabi</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/463b3c67646235</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:49:09.000Z</news:publication_date>
+      <news:title>Iran’s FM: Blockade and sanctions are cost to pay for our sovereignty</news:title>
     </news:news>
   </url>
   <url>
