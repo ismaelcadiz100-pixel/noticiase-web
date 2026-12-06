@@ -2,6 +2,116 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/2bafb7c5b61f43</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:40:02.000Z</news:publication_date>
+      <news:title>Peripheral vision allows people to coordinate with bird flocks in VR</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/91ae6dc2d53c57</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:32:36.000Z</news:publication_date>
+      <news:title>Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/af07b2adae7906</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:31:23.000Z</news:publication_date>
+      <news:title>Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse this week</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/82f3389ab5d557</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:30:26.000Z</news:publication_date>
+      <news:title>Los parques eólicos marinos son gigantescos, están en mitad del océano y mantenerlos es un infierno. La solución pasa por enviar robots</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/ba1b9bdd927dc9</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:30:04.000Z</news:publication_date>
+      <news:title>Kim Kardashian gets behind wheel of Lewis Hamilton&apos;s Ferrari ahead of Abu Dhabi GP</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/fde5443c54eeda</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:28:05.000Z</news:publication_date>
+      <news:title>NAS o disco en el router: cuándo compensa cada opción</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/837e2ae5bf2c53</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:27:23.000Z</news:publication_date>
+      <news:title>Trump takes control of UK Championship final against Wu</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/cc828a77a2867f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:26:30.000Z</news:publication_date>
+      <news:title>Le Pen invoca en Roma un Renacimiento europeo de la mano de Meloni y Abascal</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/dc01b3a7d335f7</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:24:52.000Z</news:publication_date>
+      <news:title>Ayuso viaja a Reino Unido para reunirse con Kemi Badenoch, líder del Partido Conservador</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/7633fef1e4decd</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:21:57.000Z</news:publication_date>
+      <news:title>Piden 20 años de cárcel para un hombre que disparó a su expareja y a su padre en Verín</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/9a61501c5e930e</loc>
     <news:news>
       <news:publication>
@@ -10,6 +120,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T16:21:37.000Z</news:publication_date>
       <news:title>Sergio Perez praised by F1 fans for checking on struggling George Russell after Abu Dhabi GP</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/37a15557d782a0</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:21:15.000Z</news:publication_date>
+      <news:title>YouTube is demonetizing AI music</news:title>
     </news:news>
   </url>
   <url>
@@ -90,6 +211,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://noticiase.pages.dev/noticia/37658aea0c360e</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:09:26.000Z</news:publication_date>
+      <news:title>Fernando Alonso: &quot;Ha sido mi año más duro. En Minardi, en recta era tan rápido como los demás&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/7df279121f3820</loc>
     <news:news>
       <news:publication>
@@ -98,6 +230,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T16:08:58.000Z</news:publication_date>
       <news:title>Una ola de 32.000 BTC de depósitos llegaron a Binance en dos días de caída</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/d9d7ff00c41bd3</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T16:08:49.000Z</news:publication_date>
+      <news:title>Democratic Senate leader Chuck Schumer will not seek re-election in 2028</news:title>
     </news:news>
   </url>
   <url>
@@ -197,6 +340,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T15:59:05.000Z</news:publication_date>
       <news:title>Athletic - Real Madrid, en directo, el partido de LaLiga en vivo |Tchouameni, expulsado del encuentro</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/cc42ccc9323985</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T15:55:15.000Z</news:publication_date>
+      <news:title>¡El VAR expulsa a Tchouaméni por una entrada con los tacos por delante!</news:title>
     </news:news>
   </url>
   <url>
@@ -934,6 +1088,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T14:09:14.000Z</news:publication_date>
       <news:title>Oliver Bearman asked to sign $1.2million Richard Mille on a yacht at Abu Dhabi GP</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/5ca97fd2359d7d</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T14:08:35.000Z</news:publication_date>
+      <news:title>Violence in DR Congo is worsening Ebola outbreak, warns WHO chief</news:title>
     </news:news>
   </url>
   <url>
@@ -4322,6 +4487,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T04:30:00.000Z</news:publication_date>
       <news:title>Una década de la compañía valenciana que curte a los jóvenes bailarines en los escenarios</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/238c42c88e3737</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T04:30:00.000Z</news:publication_date>
+      <news:title>Grecia: transición exprés del carbón al sol</news:title>
     </news:news>
   </url>
   <url>
@@ -9613,61 +9789,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T16:48:15.000Z</news:publication_date>
       <news:title>Scientists uncover a hidden link between breathing, brainwaves, and memory</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/607cd4d0986f1d</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T16:40:07.000Z</news:publication_date>
-      <news:title>Bitcoin adds to plunge, falling under $46,000 for first time in nearly three years</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/1c22ae46734164</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T16:36:42.000Z</news:publication_date>
-      <news:title>Ryvid is teasing a mysterious new low-cost electric motorcycle called the Remix</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/b7af277cac417a</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T16:32:05.000Z</news:publication_date>
-      <news:title>Prisión para un multirreincidente de Malgrat de Mar que suma 28 detenciones y numerosos robos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/58463835ca5ce1</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T16:30:00.000Z</news:publication_date>
-      <news:title>En 1964 Enzo Ferrari se enfadó con la Fórmula 1. Se enfadó tanto que forzó la única vez que el título se lo llevase un Ferrari azul</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/1a7c66caa54029</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T16:25:19.000Z</news:publication_date>
-      <news:title>November&apos;s Outages Are a Resilience Wake-up Call</news:title>
     </news:news>
   </url>
 </urlset>
