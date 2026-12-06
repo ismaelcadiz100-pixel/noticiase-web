@@ -2,6 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/96cad51d7e1beb</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:19:26.000Z</news:publication_date>
+      <news:title>Will Max Verstappen help Isack Hadjar to his first F1 victory?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/3b70985aa47380</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:18:55.000Z</news:publication_date>
+      <news:title>Ucrania ataca una planta química en Tver, a 200 kilómetros de Moscú</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/7261816b5aed03</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:17:08.000Z</news:publication_date>
+      <news:title>OpenAI y Anthropic se ponen crípticas con las debilidades del cifrado de internet: &quot;no son una amenaza inmediata&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/2bc620086c56f7</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:16:35.000Z</news:publication_date>
+      <news:title>Brutal Benavidez takes WBC cruiserweight crown</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/46fb130f64add7</loc>
     <news:news>
       <news:publication>
@@ -32,6 +76,17 @@
       </news:publication>
       <news:publication_date>2026-12-06T08:02:20.000Z</news:publication_date>
       <news:title>Abigail, argentina viviendo en Tokio: “Al inicio ganaba 4 millones de yenes al año pero gastaba 1 millón en alquiler, otro millón en gastos y el resto lo ahorraba”</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/e137c1567fe946</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:00:50.000Z</news:publication_date>
+      <news:title>‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy</news:title>
     </news:news>
   </url>
   <url>

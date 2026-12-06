@@ -5,9 +5,45 @@
     <link>https://noticiase.pages.dev/</link>
     <description>Corredera de noticias en tiempo real de España y el mundo.</description>
     <language>es-es</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:12:39 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:23:14 GMT</lastBuildDate>
     <ttl>30</ttl>
     <atom:link href="https://noticiase.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Will Max Verstappen help Isack Hadjar to his first F1 victory?</title>
+      <link>https://noticiase.pages.dev/noticia/96cad51d7e1beb</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/96cad51d7e1beb</guid>
+      <pubDate>Sun, 06 Dec 2026 08:19:26 GMT</pubDate>
+      <category>motor</category>
+      <description><![CDATA[For the first time since the 2023 Miami Grand Prix, a Red Bull driver other than Max Verstappen is on pole position. Back then, the four-time Formula 1 world champion had to come through from ninth on the grid, but passed Perez for the lead on lap 48 and went on to win… — Fuente: Motorsport F1]]></description>
+      <media:content url="https://cdn-1.motorsport.com/images/amp/63QaRMg2/s6/isack-hadjar-red-bull-racing.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Ucrania ataca una planta química en Tver, a 200 kilómetros de Moscú</title>
+      <link>https://noticiase.pages.dev/noticia/3b70985aa47380</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/3b70985aa47380</guid>
+      <pubDate>Sun, 06 Dec 2026 08:18:55 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[El Ministerio de Defensa ruso informó de que sus defensas antiaéreas "interceptaron y aniquilaron 417 drones ucranianos de ala fija" sobre 12 regiones rusas y la anexionada península de Crimea Leer — Fuente: El Mundo Internacional]]></description>
+      <media:content url="https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/06/17965450943077.jpg" medium="image" />
+    </item>
+    <item>
+      <title>OpenAI y Anthropic se ponen crípticas con las debilidades del cifrado de internet: &quot;no son una amenaza inmediata&quot;</title>
+      <link>https://noticiase.pages.dev/noticia/7261816b5aed03</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/7261816b5aed03</guid>
+      <pubDate>Sun, 06 Dec 2026 08:17:08 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Esta semana la NSA se pronunciaba instando a una migración inmediata a una criptografía poscuántica, lo que hizo que saltaran todas las alarmas: la privacidad en internet (y todos los servicios que albergan) dependen de ello. Detrás, ocho empresas tecnológicas que rara vez… — Fuente: Xataka]]></description>
+      <media:content url="https://i.blogs.es/3e9077/cerebro-y-claves-hacia-el-candado-digital/1024_2000.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Brutal Benavidez takes WBC cruiserweight crown</title>
+      <link>https://noticiase.pages.dev/noticia/2bc620086c56f7</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/2bc620086c56f7</guid>
+      <pubDate>Sun, 06 Dec 2026 08:16:35 GMT</pubDate>
+      <category>deportes</category>
+      <description><![CDATA[The 27th knockout of an umblemished 33-fight career sees David Benavidez add the WBC cruiserweight title to his WBA and WBO belts. — Fuente: BBC Sport]]></description>
+      <media:content url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31f4/live/9db91630-f14b-11f1-a34c-57b88460837c.jpg" medium="image" />
+    </item>
     <item>
       <title>Do Chinese Citizens Have to Tell All to the Communist Party?</title>
       <link>https://noticiase.pages.dev/noticia/46fb130f64add7</link>
@@ -34,6 +70,15 @@
       <category>tecnologia</category>
       <description><![CDATA[Durante sus primeros años trabajando en Japón, Abigail conseguía ahorrar la mitad de lo que ganaba. La argentina, que llegó al país como estudiante hace más de 11 años, cobraba unos cuatro millones de yenes anuales. Destinaba una cuarta parte al alquiler, otra a sus gastos… — Fuente: Genbeta]]></description>
       <media:content url="https://i.blogs.es/0d4701/argentina-japon/1024_2000.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy</title>
+      <link>https://noticiase.pages.dev/noticia/e137c1567fe946</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/e137c1567fe946</guid>
+      <pubDate>Sun, 06 Dec 2026 08:00:50 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Move just before Christmas means losing festive sales but small businesses are angry their content could be used to train AI models Artists and makers are closing their shops on Etsy even though it means missing out on vital Christmas sales after the online marketplace said… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/c717b22b295c8cd9ac9f414fe76eeead52245385/36_26_4024_3221/master/4024.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=82b4970649181131424aacc56cc1c61b" medium="image" />
     </item>
     <item>
       <title>Dan igual las estrellas: las incomodidades de una habitación de hotel que siguen sacando de quicio a cualquier viajero</title>
@@ -834,51 +879,6 @@
       <category>politica</category>
       <description><![CDATA[Con los comicios tan recientes, la alta polarización y el nuevo Gobierno aún por constituir, se avecinan unas comidas familiares movidas — Fuente: La Vanguardia]]></description>
       <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/04/6b129aed8a7e1.r_d.2252-1630-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Familias distanciadas: ¿hay más rupturas que antes, o simplemente ahora ya no se tapan?</title>
-      <link>https://noticiase.pages.dev/noticia/ac0b9d6d8f3450</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ac0b9d6d8f3450</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Tras las recientes elecciones generales y con la Navidad a la vuelta de la esquina, crece el debate sobre el distanciamiento familiar —aunque los expertos advierten que los datos no prueban ninguna “epidemia” — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/10/23/6adb3403e8356.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>El riesgo de escalada en el Báltico por ataques ucranianos a barcos rusos alarma a Finlandia</title>
-      <link>https://noticiase.pages.dev/noticia/a582b186cf7a0a</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/a582b186cf7a0a</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Zelenski ve justificado enviar drones contra cargueros rusos en aguas clave para la logística militar de Putin, pero entiende los temores de los socios europeos y promete más comunicación — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b144c884e3e5.r_d.580-573-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Unos banquetes masivos de carácter identitario polarizan aún más Francia</title>
-      <link>https://noticiase.pages.dev/noticia/7f6e6804ad6690</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/7f6e6804ad6690</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Los ágapes son criticados por su presunto vínculo con la ultraderecha y generan protestas violentas — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/05/6b14525dbdb60.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Séan Russell, entre la esvástica y el trébol</title>
-      <link>https://noticiase.pages.dev/noticia/ca87fadfd8c024</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ca87fadfd8c024</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[El líder revolucionario del IRA buscó el apoyo de Hitler para expulsar a los ingleses de Irlanda del Norte — Fuente: La Vanguardia Internacional]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/05/6b147aaae947e.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>La ONU sigue sin hallar sustituto a Guterres después de diez votaciones</title>
-      <link>https://noticiase.pages.dev/noticia/bdc9973f17cbad</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/bdc9973f17cbad</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[La pinza de EE.UU. y Rusia puede llevar a la situación inédita de un jefe interino en la Organización de Naciones Unidas — Fuente: La Vanguardia Internacional]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/05/6b147882688a3.jpeg" medium="image" />
     </item>
   </channel>
 </rss>
