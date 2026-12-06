@@ -5,9 +5,27 @@
     <link>https://noticiase.pages.dev/</link>
     <description>Corredera de noticias en tiempo real de España y el mundo.</description>
     <language>es-es</language>
-    <lastBuildDate>Sun, 06 Dec 2026 08:29:17 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 08:41:01 GMT</lastBuildDate>
     <ttl>30</ttl>
     <atom:link href="https://noticiase.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sierra de las Nieves cumple cinco años de Parque Nacional con el plan rector aún en borrador</title>
+      <link>https://noticiase.pages.dev/noticia/7e5775a1ad8ce4</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/7e5775a1ad8ce4</guid>
+      <pubDate>Sun, 06 Dec 2026 08:35:00 GMT</pubDate>
+      <category>ecosistema</category>
+      <description><![CDATA[La Ley 9/2021 daba tres años para aprobar el Plan Rector de Uso y Gestión. El plazo venció en 2024 y la Junta lo llevará a información pública en 2027. — Fuente: Ecoticias]]></description>
+      <media:content url="https://www.ecoticias.com/media/1074-cresta-caliza-pinsapos-recortados-contra-cielo-azul-sierra-43.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Israel mata al máximo responsable del brazo armado de Hamás en un ataque contra el norte de la Franja de Gaza</title>
+      <link>https://noticiase.pages.dev/noticia/fa74d241901e94</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/fa74d241901e94</guid>
+      <pubDate>Sun, 06 Dec 2026 08:32:02 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Los ataques han matado a otras tres personas y han destruido un apartamento de un edificio en el barrio de Al Sahaba del centro de la ciudad de Gaza. Más información: Israel levanta el veto a la fuerza internacional para Gaza y aprueba su despliegue en la Franja para desarmar a… — Fuente: El Español]]></description>
+      <media:content url="https://s3.elespanol.com/k/imgp/cms/elespanol/11418988.jpg?p=c:3601:2027:nowe:168:102/w:1706/h:960&amp;h=d3uUQtmI" medium="image" />
+    </item>
     <item>
       <title>Qué complementos debes utilizar si ya tienes una VPN y poder así potenciar tu privacidad</title>
       <link>https://noticiase.pages.dev/noticia/1fbb89b6d1c512</link>
@@ -61,6 +79,40 @@
       <category>deportes</category>
       <description><![CDATA[The 27th knockout of an umblemished 33-fight career sees David Benavidez add the WBC cruiserweight title to his WBA and WBO belts. — Fuente: BBC Sport]]></description>
       <media:content url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31f4/live/9db91630-f14b-11f1-a34c-57b88460837c.jpg" medium="image" />
+    </item>
+    <item>
+      <title>How Republic of Ireland went from &apos;getting it wrong&apos; to World Cup</title>
+      <link>https://noticiase.pages.dev/noticia/c1627cac64e560</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/c1627cac64e560</guid>
+      <pubDate>Sun, 06 Dec 2026 08:16:02 GMT</pubDate>
+      <category>deportes</category>
+      <description><![CDATA[Republic of Ireland manager Carla Ward and captain Katie McCabe reflect on leading the Irish to a second successive World Cup after a 3-0 aggregate win against Poland in their play-off. — Fuente: BBC Sport]]></description>
+      <media:content url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cc87/live/1470bfe0-f105-11f1-881a-0f11ae8a8f1e.jpg" medium="image" />
+    </item>
+    <item>
+      <title>David Benavidez stops Michal Cieslak to win WBC cruiserweight belt</title>
+      <link>https://noticiase.pages.dev/noticia/11d09c1c008634</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/11d09c1c008634</guid>
+      <pubDate>Sun, 06 Dec 2026 08:14:56 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[The win, Benavidez's 27th by knockout, improves his professional career record to 33-0. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>El Barça, a cortar su mala racha en el fortín de Fontajau</title>
+      <link>https://noticiase.pages.dev/noticia/976ecf4451c6fc</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/976ecf4451c6fc</guid>
+      <pubDate>Sun, 06 Dec 2026 08:08:36 GMT</pubDate>
+      <category>deportes</category>
+      <description><![CDATA[El Barça (6-3) se enfrenta, este mediodía (12:00 horas/TV3) y en Fontajau , al FIATC Girona (4-5), en partido correspondiente a la 10ª jornada de la Liga Endesa. — Fuente: Mundo Deportivo]]></description>
+      <media:content url="https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/11/17/6afccf6878192.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Mike Waltz says he’ll be a ‘blocker, tackler, fighter’ as White House press</title>
+      <link>https://noticiase.pages.dev/noticia/659d89934118d1</link>
+      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/659d89934118d1</guid>
+      <pubDate>Sun, 06 Dec 2026 08:08:14 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Mike Waltz says he will be a ‘fighter’ for President Donald Trump as he prepares to become new White House — Fuente: Al Jazeera]]></description>
     </item>
     <item>
       <title>Do Chinese Citizens Have to Tell All to the Communist Party?</title>
@@ -825,60 +877,6 @@
       <category>politica</category>
       <description><![CDATA[“Este partido tiene esperanza”, alienta la líder de la gestora ante el comité federal — Fuente: La Vanguardia]]></description>
       <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/05/6b145b2b04cd3.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>¿Quién fabrica al sucesor?</title>
-      <link>https://noticiase.pages.dev/noticia/18fee039bd9e54</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/18fee039bd9e54</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[En Inglaterra emplean el término kingmaker (hacedor de reyes) para referirse a los grupos o personas que no quieren ocupar el poder ellos directamente, pero cuyo apoyo es crucial para determinar quién gana. En el caso del PSOE se supone que es la militancia del partido la que… — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b14350eacf6d.r_d.698-574-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>El largo camino para construir el millón de viviendas que promete Feijóo</title>
-      <link>https://noticiase.pages.dev/noticia/275984482f90b3</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/275984482f90b3</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[La patronal de constructores ve factible el hito pero los expertos dudan de los plazos — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b1459f787a9c.r_d.3354-3635-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Madrid empeora en accesibilidad a la vivienda frente a Catalunya</title>
-      <link>https://noticiase.pages.dev/noticia/c04e480667582a</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/c04e480667582a</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Las dos comunidades autónomas sufren la crisis residencial pese a apostar por modelos antagónicos — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/10/10/6aca7d5eac745.r_d.3000-2000-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Garamendi se invita a la negociación PP-Vox</title>
-      <link>https://noticiase.pages.dev/noticia/75513bcc0a2211</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/75513bcc0a2211</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Antonio Garamendi, el presidente de la gran patronal española CEOE, ha marcado la primera semana poselectoral con sus declaraciones sobre la importancia de la inmigración para la economía española. Se ha colocado en el centro del debate sobre uno de los ejes políticos de la… — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b145557268da.r_d.407-2457-0.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Alianza PP-Vox: ¿hasta dónde llegará las contrarreforma ambiental?</title>
-      <link>https://noticiase.pages.dev/noticia/56f276ee421eed</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/56f276ee421eed</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El acercamiento de los populares a la ultraderecha y la ofensiva en Europa para debilitar las directivas europeas sobre protección de la naturaleza marcarán el nuevo ciclo político — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/04/6b12ed6f56a28.jpeg" medium="image" />
-    </item>
-    <item>
-      <title>Morir a tiros por las drogas en Barcelona</title>
-      <link>https://noticiase.pages.dev/noticia/f8fd7b37b918b3</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f8fd7b37b918b3</guid>
-      <pubDate>Sun, 06 Dec 2026 05:00:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El año cierra con seis crímenes con arma de fuego en la ciudad de Barcelona — Fuente: La Vanguardia]]></description>
-      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/05/6b144fffd79e6.r_d.2278-1519-0.jpeg" medium="image" />
     </item>
   </channel>
 </rss>

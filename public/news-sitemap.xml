@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/7e5775a1ad8ce4</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:35:00.000Z</news:publication_date>
+      <news:title>Sierra de las Nieves cumple cinco años de Parque Nacional con el plan rector aún en borrador</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/fa74d241901e94</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:32:02.000Z</news:publication_date>
+      <news:title>Israel mata al máximo responsable del brazo armado de Hamás en un ataque contra el norte de la Franja de Gaza</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/1fbb89b6d1c512</loc>
     <news:news>
       <news:publication>
@@ -65,6 +87,50 @@
       </news:publication>
       <news:publication_date>2026-12-06T08:16:35.000Z</news:publication_date>
       <news:title>Brutal Benavidez takes WBC cruiserweight crown</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/c1627cac64e560</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:16:02.000Z</news:publication_date>
+      <news:title>How Republic of Ireland went from &apos;getting it wrong&apos; to World Cup</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/11d09c1c008634</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:14:56.000Z</news:publication_date>
+      <news:title>David Benavidez stops Michal Cieslak to win WBC cruiserweight belt</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/976ecf4451c6fc</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:08:36.000Z</news:publication_date>
+      <news:title>El Barça, a cortar su mala racha en el fortín de Fontajau</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/659d89934118d1</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-06T08:08:14.000Z</news:publication_date>
+      <news:title>Mike Waltz says he’ll be a ‘blocker, tackler, fighter’ as White House press</news:title>
     </news:news>
   </url>
   <url>
@@ -10834,50 +10900,6 @@
       </news:publication>
       <news:publication_date>2026-12-04T08:43:00.000Z</news:publication_date>
       <news:title>Pedro Porro reacciona a su golazo &apos;olvidado&apos; en el fútbol de bronce</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/0b41cbeabbbbc7</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T08:38:40.000Z</news:publication_date>
-      <news:title>Woolworths discloses data breach affecting up to 14 million Australians</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/e4d92709f76698</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T08:36:20.000Z</news:publication_date>
-      <news:title>Herido un niño de cuatro años en Azuqueca de Henares al caer desde un primero cuando intentaba bajar por una tubería</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/4eb345534de57a</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T08:35:27.000Z</news:publication_date>
-      <news:title>&quot;Güler eclipsa el recuerdo de Toni Kroos&quot;</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/dc7f8eeeee8ae7</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T08:32:51.000Z</news:publication_date>
-      <news:title>Qué determina el valor de un proyecto renovable más allá del CAPEX</news:title>
     </news:news>
   </url>
 </urlset>
