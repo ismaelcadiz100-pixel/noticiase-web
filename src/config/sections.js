@@ -5,7 +5,7 @@ export const SECTIONS = [
     subtitle: "Noticias en tiempo real de España y el mundo",
     accent: "#f0b44a",
     icon: "Zap",
-    seoTitle: "Última Hora — Noticias en Tiempo Real | NOTICIASE",
+    seoTitle: "Última Hora — Noticias en Tiempo Real | NOTICIASE 24 H",
     seoDesc: "Titulares de última hora actualizados automáticamente cada 30 minutos desde más de 100 fuentes.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -21,7 +21,7 @@ export const SECTIONS = [
     subtitle: "Selección editorial de las noticias más relevantes del día",
     accent: "#e11d48",
     icon: "Flame",
-    seoTitle: "Destacadas — Lo más relevante del día | NOTICIASE",
+    seoTitle: "Destacadas — Lo más relevante del día | NOTICIASE 24 H",
     seoDesc: "Selección actualizada de las noticias más relevantes en política, economía, deportes, ciencia y tecnología.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -38,7 +38,7 @@ export const SECTIONS = [
     disclaimer: "Sección informativa independiente sobre ciberseguridad. NOTICIASE no está afiliado al CCN-CERT ni al CNI.",
     accent: "#c8102e",
     icon: "Shield",
-    seoTitle: "Ciberseguridad y Alertas — Vulnerabilidades y Amenazas | NOTICIASE",
+    seoTitle: "Ciberseguridad y Alertas — Vulnerabilidades y Amenazas | NOTICIASE 24 H",
     seoDesc: "Noticias y avisos públicos de ciberseguridad: vulnerabilidades CVE, ransomware, INCIBE, CISA y análisis.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -55,7 +55,7 @@ export const SECTIONS = [
     disclaimer: "Sección divulgativa independiente. NOTICIASE no pertenece ni representa al Centro Nacional de Inteligencia (CNI).",
     accent: "#4a7ab5",
     icon: "Eye",
-    seoTitle: "Inteligencia y Defensa — Geopolítica y Seguridad | NOTICIASE",
+    seoTitle: "Inteligencia y Defensa — Geopolítica y Seguridad | NOTICIASE 24 H",
     seoDesc: "Actualidad sobre defensa, análisis estratégico, seguridad internacional e inteligencia.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -71,7 +71,7 @@ export const SECTIONS = [
     subtitle: "Gobierno, Parlamento y actualidad institucional",
     accent: "#dc2626",
     icon: "Landmark",
-    seoTitle: "Política — Actualidad de España y Europa | NOTICIASE",
+    seoTitle: "Política — Actualidad de España y Europa | NOTICIASE 24 H",
     seoDesc: "Últimas noticias de política española, Gobierno, Congreso y Unión Europea.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -87,7 +87,7 @@ export const SECTIONS = [
     subtitle: "Actualidad global desde Europa, América y Asia",
     accent: "#0ea5e9",
     icon: "Globe",
-    seoTitle: "Internacional — Noticias del Mundo | NOTICIASE",
+    seoTitle: "Internacional — Noticias del Mundo | NOTICIASE 24 H",
     seoDesc: "Noticias internacionales en tiempo real de Europa, América, Asia y Oriente Medio.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -103,7 +103,7 @@ export const SECTIONS = [
     subtitle: "Mercados, empresas, finanzas y macroeconomía",
     accent: "#10b981",
     icon: "TrendingUp",
-    seoTitle: "Economía — Bolsa, Empresas y Finanzas | NOTICIASE",
+    seoTitle: "Economía — Bolsa, Empresas y Finanzas | NOTICIASE 24 H",
     seoDesc: "Información económica y financiera: Ibex 35, mercados, bancos centrales y empresas.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -119,7 +119,7 @@ export const SECTIONS = [
     subtitle: "Inteligencia artificial, gadgets, software e innovación",
     accent: "#6366f1",
     icon: "Cpu",
-    seoTitle: "Tecnología — IA, Gadgets y Software | NOTICIASE",
+    seoTitle: "Tecnología — IA, Gadgets y Software | NOTICIASE 24 H",
     seoDesc: "Noticias de tecnología, inteligencia artificial, móviles, software e innovación.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -135,7 +135,7 @@ export const SECTIONS = [
     subtitle: "Fútbol, baloncesto, tenis y polideportivo",
     accent: "#f59e0b",
     icon: "Trophy",
-    seoTitle: "Deportes — Fútbol, Tenis y Baloncesto | NOTICIASE",
+    seoTitle: "Deportes — Fútbol, Tenis y Baloncesto | NOTICIASE 24 H",
     seoDesc: "Actualidad deportiva: LaLiga, Champions League, tenis, NBA y polideportivo.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -151,7 +151,7 @@ export const SECTIONS = [
     subtitle: "Investigación, física, biología y divulgación",
     accent: "#06b6d4",
     icon: "Atom",
-    seoTitle: "Ciencia — Investigación y Descubrimientos | NOTICIASE",
+    seoTitle: "Ciencia — Investigación y Descubrimientos | NOTICIASE 24 H",
     seoDesc: "Últimos avances en ciencia, física, biología, astronomía e investigación.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -167,7 +167,7 @@ export const SECTIONS = [
     subtitle: "Medicina, nutrición, bienestar y sanidad pública",
     accent: "#10b981",
     icon: "Heart",
-    seoTitle: "Salud — Medicina, Nutrición y Bienestar | NOTICIASE",
+    seoTitle: "Salud — Medicina, Nutrición y Bienestar | NOTICIASE 24 H",
     seoDesc: "Actualidad sobre salud, medicina, nutrición, sanidad y bienestar.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -183,7 +183,7 @@ export const SECTIONS = [
     subtitle: "Ensayos clínicos, genética y biotecnología",
     accent: "#60a5fa",
     icon: "Microscope",
-    seoTitle: "Biomedicina — Genética y Biotecnología | NOTICIASE",
+    seoTitle: "Biomedicina — Genética y Biotecnología | NOTICIASE 24 H",
     seoDesc: "Investigación biomédica, oncología, genética, neurociencia y ensayos clínicos.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -199,7 +199,7 @@ export const SECTIONS = [
     subtitle: "NASA, ESA, lanzamientos y exploración espacial",
     accent: "#818cf8",
     icon: "Rocket",
-    seoTitle: "Espacio — NASA, ESA y Exploración Espacial | NOTICIASE",
+    seoTitle: "Espacio — NASA, ESA y Exploración Espacial | NOTICIASE 24 H",
     seoDesc: "Noticias del espacio, misiones de NASA y ESA, cohetes y astronomía.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -215,7 +215,7 @@ export const SECTIONS = [
     subtitle: "Energía solar, eólica, hidrógeno y transición energética",
     accent: "#34d399",
     icon: "Sun",
-    seoTitle: "Energías Renovables — Solar, Eólica e Hidrógeno | NOTICIASE",
+    seoTitle: "Energías Renovables — Solar, Eólica e Hidrógeno | NOTICIASE 24 H",
     seoDesc: "Actualidad del sector energético renovable: fotovoltaica, eólica, almacenamiento y redes.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -231,7 +231,7 @@ export const SECTIONS = [
     subtitle: "Clima, biodiversidad y medio ambiente",
     accent: "#4ade80",
     icon: "Leaf",
-    seoTitle: "Ecosistema — Clima y Medio Ambiente | NOTICIASE",
+    seoTitle: "Ecosistema — Clima y Medio Ambiente | NOTICIASE 24 H",
     seoDesc: "Noticias sobre cambio climático, biodiversidad, océanos y conservación ambiental.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -247,7 +247,7 @@ export const SECTIONS = [
     subtitle: "Cine, series, música, arte, libros y videojuegos",
     accent: "#a855f7",
     icon: "Music",
-    seoTitle: "Cultura — Cine, Música, Arte y Libros | NOTICIASE",
+    seoTitle: "Cultura — Cine, Música, Arte y Libros | NOTICIASE 24 H",
     seoDesc: "Actualidad cultural: estrenos de cine y series, música, literatura, arte y videojuegos.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -263,7 +263,7 @@ export const SECTIONS = [
     subtitle: "Coches, eléctricos, Fórmula 1 y MotoGP",
     accent: "#ef4444",
     icon: "Car",
-    seoTitle: "Motor — Coches, Eléctricos, F1 y MotoGP | NOTICIASE",
+    seoTitle: "Motor — Coches, Eléctricos, F1 y MotoGP | NOTICIASE 24 H",
     seoDesc: "Novedades del motor, pruebas de coches, Fórmula 1, MotoGP y movilidad eléctrica.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -279,7 +279,7 @@ export const SECTIONS = [
     subtitle: "Tribunales, emergencias y seguridad ciudadana",
     accent: "#f97316",
     icon: "AlertTriangle",
-    seoTitle: "Sucesos — Tribunales y Seguridad Ciudadana | NOTICIASE",
+    seoTitle: "Sucesos — Tribunales y Seguridad Ciudadana | NOTICIASE 24 H",
     seoDesc: "Última hora de sucesos, tribunales, policía y emergencias en España.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -294,7 +294,7 @@ export const SECTIONS = [
     subtitle: "Destinos, escapadas, vuelos y turismo",
     accent: "#f59e0b",
     icon: "Plane",
-    seoTitle: "Viajes — Destinos, Escapadas y Turismo | NOTICIASE",
+    seoTitle: "Viajes — Destinos, Escapadas y Turismo | NOTICIASE 24 H",
     seoDesc: "Guías de viaje, destinos en España y Europa, vuelos y tendencias de turismo.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -309,7 +309,7 @@ export const SECTIONS = [
     subtitle: "Recetas, restaurantes, vinos y chefs",
     accent: "#f97316",
     icon: "Utensils",
-    seoTitle: "Gastronomía — Recetas, Restaurantes y Vinos | NOTICIASE",
+    seoTitle: "Gastronomía — Recetas, Restaurantes y Vinos | NOTICIASE 24 H",
     seoDesc: "Actualidad gastronómica, recetas paso a paso, restaurantes y mundo del vino.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -324,7 +324,7 @@ export const SECTIONS = [
     subtitle: "Universidad, colegios, becas y oposiciones",
     accent: "#3b82f6",
     icon: "BookOpen",
-    seoTitle: "Educación — Universidad, Becas y Oposiciones | NOTICIASE",
+    seoTitle: "Educación — Universidad, Becas y Oposiciones | NOTICIASE 24 H",
     seoDesc: "Noticias educativas en España: universidades, becas, FP, colegios y oposiciones.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -339,7 +339,7 @@ export const SECTIONS = [
     subtitle: "Bitcoin, Ethereum, Web3 y regulación cripto",
     accent: "#f59e0b",
     icon: "Bitcoin",
-    seoTitle: "Criptomonedas — Bitcoin, Ethereum y Blockchain | NOTICIASE",
+    seoTitle: "Criptomonedas — Bitcoin, Ethereum y Blockchain | NOTICIASE 24 H",
     seoDesc: "Noticias de criptomonedas, Bitcoin, Ethereum, blockchain y regulación MiCA.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -354,7 +354,7 @@ export const SECTIONS = [
     subtitle: "Tendencias, pasarelas, diseño y belleza",
     accent: "#ec4899",
     icon: "Shirt",
-    seoTitle: "Moda — Tendencias, Pasarelas y Estilo | NOTICIASE",
+    seoTitle: "Moda — Tendencias, Pasarelas y Estilo | NOTICIASE 24 H",
     seoDesc: "Últimas tendencias de moda, diseñadores, pasarelas internacionales y belleza.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -369,7 +369,7 @@ export const SECTIONS = [
     subtitle: "Mercado laboral, salarios, paro y teletrabajo",
     accent: "#14b8a6",
     icon: "Briefcase",
-    seoTitle: "Empleo — Trabajo, Salarios y Mercado Laboral | NOTICIASE",
+    seoTitle: "Empleo — Trabajo, Salarios y Mercado Laboral | NOTICIASE 24 H",
     seoDesc: "Actualidad laboral en España: ofertas de empleo, paro, salarios, convenios y teletrabajo.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -384,7 +384,7 @@ export const SECTIONS = [
     subtitle: "Vivienda, alquiler, hipotecas y Euríbor",
     accent: "#84cc16",
     icon: "Home",
-    seoTitle: "Inmobiliaria — Vivienda, Alquiler e Hipotecas | NOTICIASE",
+    seoTitle: "Inmobiliaria — Vivienda, Alquiler e Hipotecas | NOTICIASE 24 H",
     seoDesc: "Noticias del mercado inmobiliario en España: precios de vivienda, alquiler e hipotecas.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -399,7 +399,7 @@ export const SECTIONS = [
     subtitle: "Campo español, cultivos, ganadería y agua",
     accent: "#65a30d",
     icon: "Wheat",
-    seoTitle: "Agricultura — Campo, Ganadería y Alimentación | NOTICIASE",
+    seoTitle: "Agricultura — Campo, Ganadería y Alimentación | NOTICIASE 24 H",
     seoDesc: "Actualidad del sector agrario, cultivos, ganadería, agua y ayudas de la PAC.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },

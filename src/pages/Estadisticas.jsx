@@ -18,7 +18,7 @@ export default function Estadisticas() {
 
   useEffect(() => {
     applySectionSEO({
-      title: "Estadísticas y Salud del Motor Autónomo | NOTICIASE",
+      title: "Estadísticas y Salud del Motor Autónomo | NOTICIASE 24 H",
       description: "Transparencia, salud de fuentes RSS y métricas reales en tiempo real de NOTICIASE.",
       path: "/estadisticas",
       section: "Estadísticas",
@@ -53,11 +53,14 @@ export default function Estadisticas() {
       <Header meta={meta} />
 
       <main id="contenido-principal" className="flex-1 layout-shell py-8">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand mb-1 whitespace-nowrap">
+          NOTICIASE 24 H · MOTOR AUTÓNOMO EN TIEMPO REAL
+        </p>
         <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">
           PANEL DE TRANSPARENCIA Y SALUD AUTÓNOMA
         </h1>
         <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>
-          Métricas reales generadas de forma autónoma por el motor de NOTICIASE en cada ciclo de actualización.
+          Métricas reales generadas de forma autónoma por el motor de NOTICIASE 24 H en cada ciclo de actualización.
         </p>
 
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">

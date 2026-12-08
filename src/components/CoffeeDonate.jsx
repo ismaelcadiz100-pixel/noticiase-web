@@ -50,7 +50,7 @@ export function CoffeeDonateInline({ compact = false }) {
     try {
       if (navigator.share) {
         await navigator.share({
-          title: "NOTICIASE · La Corredera de Noticias 24H",
+          title: "NOTICIASE 24 H · La Corredera de Noticias",
           text: "Noticias en tiempo real de España y el mundo en 26 secciones sin muros de pago.",
           url: shareUrl,
         });
@@ -102,10 +102,10 @@ export function CoffeeDonateInline({ compact = false }) {
           </div>
           <div>
             <p className="font-mono text-[10px] uppercase tracking-widest font-bold text-[#0070ba] flex items-center gap-1">
-              <Heart className="w-3 h-3" aria-hidden="true" /> Lectura abierta 24H · App, Google y Café Voluntario
+              <Heart className="w-3 h-3" aria-hidden="true" /> NOTICIASE 24 H · Lectura abierta, App y Café Voluntario
             </p>
             <h3 className="font-display text-2xl sm:text-3xl tracking-wide leading-tight mt-0.5">
-              ¿Te resulta útil NOTICIASE? Apoya el proyecto o instala la App
+              ¿Te resulta útil NOTICIASE 24 H? Apoya el proyecto o instala la App
             </h3>
             <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
               Portal 100 % gratuito sin muros de pago. Puedes invitar a un café (1 €, <strong>3 € sugerido</strong> o 5 €),
@@ -211,7 +211,7 @@ export function CoffeeDonateInline({ compact = false }) {
         >
           <div className="space-y-1" style={{ color: "var(--text-secondary)" }}>
             <p className="font-mono font-bold" style={{ color: "var(--text-primary)" }}>
-              Cómo añadir NOTICIASE a la pantalla de inicio de tu móvil:
+              Cómo añadir NOTICIASE 24 H a la pantalla de inicio de tu móvil:
             </p>
             <p>
               • <strong>Android (Chrome / Brave / Edge):</strong> toca el menú <strong>⋮</strong> arriba a la derecha y

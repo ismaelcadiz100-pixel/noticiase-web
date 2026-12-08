@@ -130,7 +130,7 @@ export function AudioBriefingBar({ items = [] }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider flex-wrap">
-            <span className="font-bold text-brand">Boletín Audio Top 5</span>
+            <span className="font-bold text-brand whitespace-nowrap">NOTICIASE 24 H · Audio Top 5</span>
             <span className="truncate" style={{ color: "var(--text-muted)" }}>
               · {currentIdx + 1}/{top5.length} · {activeItem.fuente}
             </span>

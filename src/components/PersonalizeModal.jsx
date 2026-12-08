@@ -124,8 +124,9 @@ export function PersonalizeModal() {
             <div className="flex items-center gap-2 min-w-0">
               <SlidersHorizontal className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
               <div className="min-w-0">
-                <h2 className="font-display text-2xl tracking-wide leading-none truncate">
-                  ESTUDIO DE PERSONALIZACIÓN
+                <h2 className="font-display text-xl sm:text-2xl tracking-wide leading-none flex items-center gap-1.5 flex-wrap">
+                  <span className="whitespace-nowrap">NOTICIASE <span className="text-brand">24 H</span></span>
+                  <span className="text-sm sm:text-lg opacity-80">· PERSONALIZAR</span>
                 </h2>
                 <p className="font-mono text-[10px] truncate" style={{ color: "var(--text-muted)" }}>
                   Adaptado a todos tus dispositivos · Guardado local sin cuentas
@@ -542,7 +543,7 @@ export function PersonalizeModal() {
                   <div>
                     <p className="font-mono text-xs font-bold">Abrir periódicos externos en pestaña nueva</p>
                     <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-                      Conserva NOTICIASE abierto al visitar la fuente original.
+                      Conserva NOTICIASE 24 H abierto al visitar la fuente original.
                     </p>
                   </div>
                   <input

@@ -1,6 +1,7 @@
 import { SITE_CONFIG } from "../config/site.js";
 
 const SITE = SITE_CONFIG.name;
+const BRAND = SITE_CONFIG.displayName || "NOTICIASE 24 H";
 const BASE_URL = SITE_CONFIG.baseUrl;
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-default.png`;
 const DEFAULT_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
@@ -58,7 +59,7 @@ function safeIso(dateStr) {
 
 export function applyHomeSEO() {
   clearDynamicSEO(false);
-  const title = `${SITE} — La Corredera de Noticias en Tiempo Real`;
+  const title = `${BRAND} — La Corredera de Noticias en Tiempo Real`;
   const desc = "Corredera de noticias en tiempo real de España y el mundo en 26 secciones personalizables.";
   document.title = title;
   setMeta("description", desc);
@@ -111,12 +112,12 @@ export function applySectionSEO({ title, description, path, section, count, noin
 export function applyArticleSEO(article) {
   if (!article) {
     clearDynamicSEO(true);
-    document.title = `Noticia no disponible | ${SITE}`;
+    document.title = `Noticia no disponible | ${BRAND}`;
     return;
   }
   clearDynamicSEO(false);
   const url = `${BASE_URL}/noticia/${article.id}`;
-  const title = `${article.titulo} | ${SITE}`;
+  const title = `${article.titulo} | ${BRAND}`;
   const desc = (article.descripcion || article.titulo || "").slice(0, 155);
   const img = article.imagen && article.imagen.startsWith("https://") ? article.imagen : DEFAULT_OG_IMAGE;
   const iso = safeIso(article.fecha_publicacion);

@@ -132,6 +132,9 @@ export function QuickViewModal() {
           <div className="p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-2 flex-wrap font-mono text-[11px]">
               <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase whitespace-nowrap">
+                  NOTICIASE 24 H
+                </span>
                 {sec && (
                   <Link
                     to={`/${sec.slug}`}

@@ -31,7 +31,7 @@ export default function Actualidad() {
     if (article) {
       const url = `${SITE_CONFIG.baseUrl}/actualidad/${article.slug}`;
       applySectionSEO({
-        title: `${article.titulo} | NOTICIASE`,
+        title: `${article.titulo} | NOTICIASE 24 H`,
         description: article.resumen,
         path: `/actualidad/${article.slug}`,
         section: "Redacción Propia",
@@ -76,7 +76,7 @@ export default function Actualidad() {
     }
 
     applySectionSEO({
-      title: "Redacción Propia — Crónicas, Análisis y Guías | NOTICIASE",
+      title: "Redacción Propia — Crónicas, Análisis y Guías | NOTICIASE 24 H",
       description: "Artículos originales, guías prácticas y resúmenes verificados elaborados por la redacción de NOTICIASE en España.",
       path: "/actualidad",
       section: "Redacción Propia",
@@ -112,7 +112,7 @@ export default function Actualidad() {
         ) : article ? (
           <article className="space-y-6">
             <nav aria-label="Migas de pan" className="flex items-center gap-2 font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-              <Link to="/" className="hover:underline">Inicio</Link>
+              <Link to="/" className="font-bold text-brand hover:underline whitespace-nowrap">NOTICIASE 24 H</Link>
               <span>/</span>
               <Link to="/actualidad" className="hover:underline text-brand">Redacción Propia</Link>
             </nav>
@@ -216,7 +216,7 @@ export default function Actualidad() {
           <div className="space-y-6">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-brand flex items-center gap-1.5">
-                <Newspaper className="w-4 h-4" /> Capa Editorial Propia · España
+                <Newspaper className="w-4 h-4" /> NOTICIASE 24 H · Capa Editorial Propia
               </p>
               <h1 className="font-display text-4xl sm:text-5xl tracking-wide mt-1">
                 REDACCIÓN PROPIA — CRÓNICAS Y GUÍAS

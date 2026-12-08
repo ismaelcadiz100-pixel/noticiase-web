@@ -188,14 +188,14 @@ export default function Noticia() {
               to="/"
               className="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase"
             >
-              <ChevronLeft className="w-4 h-4" /> Volver a Portada
+              <ChevronLeft className="w-4 h-4" /> Volver a NOTICIASE 24 H
             </Link>
           </div>
         ) : (
           <article>
             {/* Migas de pan */}
             <nav aria-label="Migas de pan" className="flex items-center gap-2 font-mono text-xs mb-4 flex-wrap" style={{ color: "var(--text-muted)" }}>
-              <Link to="/" className="hover:underline">Inicio</Link>
+              <Link to="/" className="font-bold text-brand hover:underline whitespace-nowrap">NOTICIASE 24 H</Link>
               <span>/</span>
               {section && (
                 <>

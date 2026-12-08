@@ -8,31 +8,31 @@ import { applySectionSEO } from "../lib/seo.js";
 
 const PAGE_META = {
   "aviso-legal": {
-    title: "Aviso Legal (LSSI-CE) | NOTICIASE",
+    title: "Aviso Legal (LSSI-CE) | NOTICIASE 24 H",
     h1: "AVISO LEGAL Y CONDICIONES DE USO",
     desc: "Datos identificativos obligatorios (LSSI-CE), propiedad intelectual y condiciones de uso de NOTICIASE.",
     path: "/aviso-legal",
   },
   privacidad: {
-    title: "Política de Privacidad y RGPD | NOTICIASE",
+    title: "Política de Privacidad y RGPD | NOTICIASE 24 H",
     h1: "POLÍTICA DE PRIVACIDAD (RGPD / LOPDGDD)",
     desc: "Información sobre tratamiento de datos personales, derechos RGPD y transparencia en NOTICIASE.",
     path: "/privacidad",
   },
   cookies: {
-    title: "Política de Cookies (AEPD) | NOTICIASE",
+    title: "Política de Cookies (AEPD) | NOTICIASE 24 H",
     h1: "POLÍTICA DE COOKIES Y ALMACENAMIENTO LOCAL",
     desc: "Uso de almacenamiento técnico local, analítica anónima y publicidad sujeta a consentimiento previo AEPD.",
     path: "/cookies",
   },
   "quienes-somos": {
-    title: "Quiénes Somos y Equipo Editorial | NOTICIASE",
+    title: "Quiénes Somos y Equipo Editorial | NOTICIASE 24 H",
     h1: "QUIÉNES SOMOS · EQUIPO Y MISIÓN EDITORIAL",
     desc: "Dirección editorial, transparencia, modelo de financiación abierta y contacto oficial de NOTICIASE.",
     path: "/quienes-somos",
   },
   "politica-editorial": {
-    title: "Política Editorial, Verificación y Correcciones | NOTICIASE",
+    title: "Política Editorial, Verificación y Correcciones | NOTICIASE 24 H",
     h1: "POLÍTICA EDITORIAL, VERIFICACIÓN Y CORRECCIONES",
     desc: "Estándares periodísticos, fuentes verificables, transparencia en tecnología y correcciones en 48 horas.",
     path: "/politica-editorial",
@@ -77,6 +77,9 @@ export default function Legal({ mode = "aviso-legal" }) {
         </div>
 
         <div>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand mb-1 whitespace-nowrap">
+            NOTICIASE 24 H · TRANSPARENCIA Y MARCO LEGAL
+          </p>
           <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">{info.h1}</h1>
           <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
             Actualizado en diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (Art. 129 bis), LOPDGDD y RGPD (UE)
@@ -92,7 +95,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
-            <strong>NOTICIASE</strong> (La Corredera de Noticias) es una publicación digital independiente editada en España sin muros de pago. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.
+            <strong>NOTICIASE 24 H</strong> (La Corredera de Noticias) es una publicación digital independiente editada en España sin muros de pago. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.
           </p>
         </section>
 

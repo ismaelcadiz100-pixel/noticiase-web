@@ -12,7 +12,8 @@ try {
 
 export const SITE_CONFIG = {
   name: "NOTICIASE",
-  tagline: "LA CORREDERA DE NOTICIAS",
+  displayName: "NOTICIASE 24 H",
+  tagline: "LA CORREDERA DE NOTICIAS · 24 H",
   baseUrl: resolvedBaseUrl,
   host: resolvedHost,
   owner: "Ismael Recio Romero",

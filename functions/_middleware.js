@@ -179,7 +179,7 @@ export async function onRequest(context) {
 
     if (!article) {
       const html404 = injectHead(await indexRes.text(), {
-        title: "Noticia no disponible en el archivo activo | NOTICIASE",
+        title: "Noticia no disponible en el archivo activo | NOTICIASE 24 H",
         desc: "Esta noticia ya no se encuentra en el archivo reciente de NOTICIASE.",
         url: `${ORIGIN}/`,
         img: DEFAULT_IMG,
@@ -192,7 +192,7 @@ export async function onRequest(context) {
     }
 
     const pageUrl = `${ORIGIN}/noticia/${encodeURIComponent(article.id)}`;
-    const title = `${article.titulo} | NOTICIASE`;
+    const title = `${article.titulo} | NOTICIASE 24 H`;
     const desc = (article.descripcion || article.titulo || "").slice(0, 155);
     const img = article.imagen && article.imagen.startsWith("https://") ? article.imagen : DEFAULT_IMG;
     const pubIso = article.fecha_publicacion || new Date().toISOString();
@@ -248,7 +248,7 @@ export async function onRequest(context) {
     const slugB = pathname.replace("/actualidad/", "");
     const pageUrl = `${ORIGIN}/actualidad/${encodeURIComponent(slugB)}`;
     const htmlB = injectHead(await indexRes.text(), {
-      title: `Actualidad y Análisis | NOTICIASE`,
+      title: `Actualidad y Análisis | NOTICIASE 24 H`,
       desc: "Crónica y guía original elaborada por la redacción de NOTICIASE en España.",
       url: pageUrl,
       img: DEFAULT_IMG,
@@ -265,7 +265,7 @@ export async function onRequest(context) {
   if (STATIC_SECTIONS[slug]) {
     const [secTitle, secDesc] = STATIC_SECTIONS[slug];
     const pageUrl = `${ORIGIN}/${slug}`;
-    const fullTitle = `${secTitle} | NOTICIASE`;
+    const fullTitle = `${secTitle} | NOTICIASE 24 H`;
     const isGuardados = slug === "guardados";
 
     const jsonLd = {
@@ -310,7 +310,7 @@ export async function onRequest(context) {
   // 3. Ruta desconocida -> 404 real con noindex (evita Soft-404 en Google)
   const raw404 = (await indexRes.text()).replace(/<meta\s+name="robots"\s+content="index[^"]*"[^>]*>/i, "");
   const notFoundHtml = injectHead(raw404, {
-    title: "Página no encontrada (404) | NOTICIASE",
+    title: "Página no encontrada (404) | NOTICIASE 24 H",
     desc: "La ruta solicitada no existe en NOTICIASE.",
     url: `${ORIGIN}/`,
     img: DEFAULT_IMG,

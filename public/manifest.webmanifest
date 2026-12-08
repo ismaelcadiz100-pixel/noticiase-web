@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "NOTICIASE — La Corredera de Noticias 24H",
-  "short_name": "NOTICIASE",
+  "name": "NOTICIASE 24 H — La Corredera de Noticias",
+  "short_name": "NOTICIASE 24 H",
   "description": "Corredera de noticias en tiempo real de España y el mundo en 26 secciones personalizables y redacción propia.",
   "start_url": "/",
   "scope": "/",

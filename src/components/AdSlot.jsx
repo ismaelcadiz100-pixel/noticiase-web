@@ -119,7 +119,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
             color: "var(--text-secondary)",
           }}
         >
-          NOTICIASE 24H · Lee nuestras crónicas y guías de Redacción Propia sin muros de pago →
+          NOTICIASE 24 H · Lee nuestras crónicas y guías de Redacción Propia sin muros de pago →
         </Link>
       ) : (
         <div

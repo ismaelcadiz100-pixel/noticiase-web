@@ -200,7 +200,10 @@ export default function SectionPage({ slug }) {
                 <SectionIcon name={config.icon} className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: config.accent }} />
               </div>
               <div className="min-w-0">
-                <h1 className="font-display text-3xl sm:text-5xl leading-none tracking-wide truncate">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-widest mb-1 whitespace-nowrap" style={{ color: config.accent }}>
+                  NOTICIASE 24 H · SECCIÓN EN DIRECTO
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl leading-none tracking-wide break-words">
                   {config.label.toUpperCase()}
                 </h1>
                 <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>

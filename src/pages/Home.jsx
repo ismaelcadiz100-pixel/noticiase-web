@@ -677,8 +677,8 @@ export default function Home() {
                   />
                   <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
-                    <span className="px-3 py-1 rounded-xs bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-widest">
-                      PORTADA
+                    <span className="px-3 py-1 rounded-xs bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-widest whitespace-nowrap">
+                      PORTADA · NOTICIASE 24 H
                     </span>
                     {heroSection && (
                       <span
@@ -696,8 +696,8 @@ export default function Home() {
                 <div className="flex items-center justify-between gap-2 mb-2.5 font-mono text-xs">
                   <div className="flex items-center gap-2 flex-wrap">
                     {!showHeroVisual && (
-                      <span className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase text-[10px]">
-                        PORTADA
+                      <span className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase text-[10px] whitespace-nowrap">
+                        PORTADA · NOTICIASE 24 H
                       </span>
                     )}
                     <span className="px-2 py-0.5 rounded-xs bg-brand-soft text-brand font-bold uppercase text-[10px]">
@@ -907,7 +907,7 @@ export default function Home() {
             <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
               <div className="flex items-center gap-2">
                 <div className="w-1 h-6 bg-brand" aria-hidden="true" />
-                <h2 className="font-display text-2xl tracking-wide">REDACCIÓN PROPIA · CRÓNICAS Y GUÍAS</h2>
+                <h2 className="font-display text-2xl tracking-wide">NOTICIASE 24 H · REDACCIÓN PROPIA</h2>
               </div>
               <Link to="/actualidad" className="font-mono text-xs font-bold text-brand hover:underline">
                 Ver todas →

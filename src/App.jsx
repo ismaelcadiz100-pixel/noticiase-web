@@ -30,7 +30,7 @@ function Loader() {
 function NotFound() {
   useEffect(() => {
     applySectionSEO({
-      title: "Página no encontrada (404) | NOTICIASE",
+      title: "Página no encontrada (404) | NOTICIASE 24 H",
       description: "La ruta solicitada no existe en NOTICIASE.",
       path: "/",
       section: "404",
@@ -45,7 +45,7 @@ function NotFound() {
         <div>
           <p className="font-display text-8xl text-brand">404</p>
           <p className="mt-2 font-mono text-sm" style={{ color: "var(--text-secondary)" }}>
-            Página no encontrada en NOTICIASE
+            Página no encontrada en NOTICIASE 24 H
           </p>
           <Link
             to="/"

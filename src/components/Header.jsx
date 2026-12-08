@@ -164,18 +164,20 @@ export function Header({
         Saltar al contenido principal
       </a>
 
+      {/* Corredera superior en directo */}
       {tickerLoop.length > 0 && !prefs.tickerHidden && (
         <div
           className="overflow-hidden flex items-center h-8 border-b"
           style={{ backgroundColor: "#071020", borderColor: "#1b2e4d" }}
-          aria-label="Corredera de titulares en directo"
+          aria-label="Corredera de titulares en directo de NOTICIASE 24 H"
         >
-          <div className="shrink-0 h-full px-2 sm:px-2.5 bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+          <div className="shrink-0 h-full px-2 sm:px-2.5 bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap">
             <span
               className={`w-1.5 h-1.5 rounded-full bg-white ${prefs.tickerPaused ? "" : "animate-pulse"}`}
               aria-hidden="true"
             />
-            <span className="hidden min-[380px]:inline">CORREDERA ·</span>
+            <span className="hidden min-[420px]:inline">NOTICIASE 24 H ·</span>
+            <span className="min-[420px]:hidden">24 H ·</span>
             <span>{clock}</span>
             <button
               type="button"
@@ -228,14 +230,16 @@ export function Header({
         </div>
       )}
 
+      {/* Barra de edición y estado */}
       <div
         className="border-b text-[10px] font-mono"
         style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
       >
         <div className="layout-shell py-1.5 flex items-center justify-between gap-2 flex-wrap">
-          <span className="capitalize truncate">
+          <span className="whitespace-nowrap">
+            <strong className="text-brand">NOTICIASE 24 H</strong> ·{" "}
             <strong style={{ color: "var(--text-secondary)" }}>{getEditionLabel()}</strong>
-            <span className="hidden sm:inline"> · {today}</span>
+            <span className="hidden md:inline capitalize"> · {today}</span>
           </span>
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             {prefs.tickerHidden && tickerItems.length > 0 && (
@@ -248,21 +252,22 @@ export function Header({
               </button>
             )}
             {meta?.totalArticles > 0 && (
-              <span>
+              <span className="whitespace-nowrap">
                 <strong style={{ color: "var(--text-primary)" }}>
                   {meta.totalArticles.toLocaleString("es-ES")}
                 </strong>{" "}
                 <span className="hidden min-[400px]:inline">noticias</span>
               </span>
             )}
-            {meta?.updatedAt && <span className="hidden md:inline">Actualizado {timeAgo(meta.updatedAt)}</span>}
-            <Link to="/estadisticas" className="inline-flex items-center gap-1 hover:underline text-brand">
+            {meta?.updatedAt && <span className="hidden lg:inline">Actualizado {timeAgo(meta.updatedAt)}</span>}
+            <Link to="/estadisticas" className="inline-flex items-center gap-1 hover:underline text-brand whitespace-nowrap">
               <BarChart3 className="w-3 h-3" aria-hidden="true" /> RSS
             </Link>
           </div>
         </div>
       </div>
 
+      {/* Cabecera principal con espacio garantizado al 100% para NOTICIASE 24 H en todos los dispositivos */}
       <header
         className={`border-b transition-shadow ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""}`}
         style={{
@@ -272,28 +277,34 @@ export function Header({
           borderColor: "var(--border-subtle)",
         }}
       >
-        <div className="layout-shell py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3.5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
+        <div className="layout-shell py-2.5 sm:py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4">
+          {/* Fila 1 (Móvil / Tablet / Portátil < 1280px) o Columna Izquierda (Escritorio >= 1280px) */}
+          <div className="flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSectionsDrawerOpen(true)}
-                className="lg:hidden w-10 h-10 rounded-md border flex items-center justify-center shrink-0 cursor-pointer"
+                className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-md border flex items-center justify-center shrink-0 cursor-pointer"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label="Abrir menú de secciones"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <Link to="/" className="flex items-center gap-2 min-w-0">
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Shield className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0"
+                aria-label="NOTICIASE 24 H — Ir a Portada"
+              >
+                <div className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 sm:w-11 sm:h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Shield className="w-4 h-4 min-[380px]:w-5 min-[380px]:h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <div className="font-display text-2xl min-[380px]:text-3xl sm:text-4xl leading-none tracking-[0.05em] font-black truncate">
-                    NOTICIASE<span className="text-brand">·24H</span>
+                <div className="shrink-0">
+                  <div className="font-display text-[1.52rem] min-[360px]:text-[1.72rem] min-[420px]:text-3xl sm:text-4xl leading-none tracking-[0.04em] font-black whitespace-nowrap">
+                    NOTICIASE <span className="text-brand">24 H</span>
                   </div>
                   <p
-                    className="hidden min-[390px]:block font-mono text-[9px] uppercase tracking-[0.16em] truncate"
+                    className="font-mono text-[8.5px] sm:text-[9.5px] uppercase tracking-[0.14em] whitespace-nowrap mt-0.5"
                     style={{ color: "var(--text-muted)" }}
                   >
                     La Corredera de Noticias
@@ -302,35 +313,22 @@ export function Header({
               </Link>
             </div>
 
-            <div className="flex lg:hidden items-center gap-1 min-[380px]:gap-1.5 shrink-0">
-              {pwaPrompt && (
-                <button
-                  type="button"
-                  onClick={handleInstallHeader}
-                  className="inline-flex items-center justify-center gap-1 px-2 sm:px-3 min-w-[38px] min-h-[40px] rounded-md border font-mono text-[10px] font-bold uppercase cursor-pointer"
-                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
-                  aria-label="Instalar aplicación"
-                  title="Instalar App"
-                >
-                  <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="hidden min-[460px]:inline">App</span>
-                </button>
-              )}
+            {/* En móvil (< lg): solo 2 iconos compactos a la derecha para dejar todo el ancho libre a NOTICIASE 24 H */}
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setPersonalizeOpen(true)}
-                className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
+                className="hidden min-[345px]:flex w-9 h-9 sm:w-10 sm:h-10 rounded-md border items-center justify-center cursor-pointer shrink-0"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
-                aria-label="Personalizar portal"
-                title="Personalizar Mi Corredera"
+                aria-label="Personalizar NOTICIASE 24 H"
+                title="Personalizar NOTICIASE 24 H"
               >
                 <SlidersHorizontal className="w-4 h-4 text-brand" />
               </button>
-              <CoffeeDonateInline compact />
               <button
                 type="button"
                 onClick={cycleTheme}
-                className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label={themeLabel}
                 title={themeLabel}
@@ -338,58 +336,147 @@ export function Header({
                 <ThemeIcon className="w-4 h-4" />
               </button>
             </div>
-          </div>
 
-          <form onSubmit={handleSearchSubmit} className="relative flex-1 lg:max-w-xl" role="search">
-            <Search
-              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: "var(--text-muted)" }}
-              aria-hidden="true"
-            />
-            <label htmlFor="portal-search" className="sr-only">
-              Buscar noticias en todo el portal
-            </label>
-            <input
-              ref={searchInputRef}
-              id="portal-search"
-              type="search"
-              value={currentSearchValue}
-              onChange={(e) => handleInput(e.target.value)}
-              placeholder="Buscar titulares, temas, ciudades o medios…"
-              className="w-full pl-9 pr-11 py-2 min-h-[42px] rounded-md border font-mono text-sm outline-hidden"
-              style={{
-                backgroundColor: "var(--bg-elevated)",
-                borderColor: "var(--border-subtle)",
-                color: "var(--text-primary)",
-              }}
-            />
-            {currentSearchValue ? (
+            {/* En portátiles medianos / tablets horizontales (lg a xl: 1024px-1279px): botonera completa a la derecha con amplio margen */}
+            <div className="hidden lg:flex xl:hidden items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={handleClear}
-                aria-label="Borrar búsqueda"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 opacity-75 hover:opacity-100 cursor-pointer"
+                onClick={() => setPersonalizeOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
               >
-                <X className="w-4 h-4" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
+                <span>Personalizar</span>
               </button>
-            ) : (
-              <kbd
-                className="hidden sm:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-xs border font-mono text-[10px] pointer-events-none opacity-60"
-                style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
-                aria-hidden="true"
+              <Link
+                to="/guardados"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
               >
-                /
-              </kbd>
-            )}
-          </form>
+                <Bookmark className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
+                <span>Guardados</span>
+                {prefs.bookmarks.length > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10px]">
+                    {prefs.bookmarks.length}
+                  </span>
+                )}
+              </Link>
+              {pwaPrompt && (
+                <button
+                  type="button"
+                  onClick={handleInstallHeader}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
+                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Instalar App</span>
+                </button>
+              )}
+              <CoffeeDonateInline compact />
+              {onRefresh && (
+                <button
+                  type="button"
+                  onClick={onRefresh}
+                  disabled={refreshing}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-md bg-brand text-white font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-50 hover:opacity-90 cursor-pointer"
+                  aria-label="Actualizar noticias ahora"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={cycleTheme}
+                className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+                aria-label={themeLabel}
+              >
+                <ThemeIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
 
-          <div className="hidden lg:flex items-center gap-2 shrink-0">
+          {/* Fila 2 en móvil/tablet (< lg) con Buscador + App + Café; y columna central en escritorio (>= xl) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-1 xl:max-w-xl min-w-0">
+            <form onSubmit={handleSearchSubmit} className="relative flex-1 min-w-0" role="search">
+              <Search
+                className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                style={{ color: "var(--text-muted)" }}
+                aria-hidden="true"
+              />
+              <label htmlFor="portal-search" className="sr-only">
+                Buscar noticias en NOTICIASE 24 H
+              </label>
+              <input
+                ref={searchInputRef}
+                id="portal-search"
+                type="search"
+                value={currentSearchValue}
+                onChange={(e) => handleInput(e.target.value)}
+                placeholder="Buscar en NOTICIASE 24 H…"
+                className="w-full pl-9 pr-9 py-2 min-h-[40px] sm:min-h-[42px] rounded-md border font-mono text-sm outline-hidden"
+                style={{
+                  backgroundColor: "var(--bg-elevated)",
+                  borderColor: "var(--border-subtle)",
+                  color: "var(--text-primary)",
+                }}
+              />
+              {currentSearchValue ? (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  aria-label="Borrar búsqueda"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 opacity-75 hover:opacity-100 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              ) : (
+                <kbd
+                  className="hidden sm:inline-flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-xs border font-mono text-[10px] pointer-events-none opacity-60"
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+                  aria-hidden="true"
+                >
+                  /
+                </kbd>
+              )}
+            </form>
+
+            {/* Botones rápidos móviles junto al buscador para no restar ni un píxel al logotipo superior */}
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPersonalizeOpen(true)}
+                className="flex min-[345px]:hidden w-10 h-10 rounded-md border items-center justify-center cursor-pointer shrink-0"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+                aria-label="Personalizar NOTICIASE 24 H"
+              >
+                <SlidersHorizontal className="w-4 h-4 text-brand" />
+              </button>
+              {pwaPrompt && (
+                <button
+                  type="button"
+                  onClick={handleInstallHeader}
+                  className="inline-flex items-center justify-center gap-1 px-2.5 min-h-[40px] rounded-md border font-mono text-[10px] font-bold uppercase cursor-pointer shrink-0"
+                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
+                  aria-label="Instalar aplicación"
+                  title="Instalar App"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden min-[400px]:inline">App</span>
+                </button>
+              )}
+              <CoffeeDonateInline compact />
+            </div>
+          </div>
+
+          {/* Acciones escritorio panorámico (>= 1280px xl) */}
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setPersonalizeOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
-              title="Personalizar Mi Corredera (atajo: ,)"
+              title="Personalizar NOTICIASE 24 H (atajo: ,)"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
               <span>Personalizar</span>
@@ -504,16 +591,21 @@ export function Header({
               color: "var(--text-primary)",
             }}
             onClick={(e) => e.stopPropagation()}
-            aria-label="Menú lateral de secciones"
+            aria-label="Menú lateral de secciones de NOTICIASE 24 H"
           >
-            <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
-              <span className="font-display text-2xl tracking-wider">
-                NOTICIASE<span className="text-brand">·24H</span>
-              </span>
+            <div className="flex items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
+              <div className="flex items-center gap-2 shrink-0">
+                <div className="w-8 h-8 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
+                  <Shield className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <span className="font-display text-2xl tracking-wider whitespace-nowrap">
+                  NOTICIASE <span className="text-brand">24 H</span>
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setSectionsDrawerOpen(false)}
-                className="w-9 h-9 rounded-md border flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
                 style={{ borderColor: "var(--border-subtle)" }}
                 aria-label="Cerrar menú"
               >

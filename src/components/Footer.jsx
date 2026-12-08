@@ -8,12 +8,53 @@ import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 export function Footer() {
   const { openPreferences } = useConsent();
   const { setPersonalizeOpen } = useUserPrefs();
+  const brandLabel = SITE_CONFIG.displayName || "NOTICIASE 24 H";
 
   return (
     <footer
       className="border-t-4 border-brand pb-24 lg:pb-8 mt-10"
       style={{ backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)" }}
     >
+      {/* Cabecera de marca del pie de página con espacio amplio */}
+      <div
+        className="layout-shell py-6 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        style={{ borderColor: "var(--border-subtle)" }}
+      >
+        <Link to="/" className="inline-flex items-center gap-3 shrink-0">
+          <div className="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0 shadow-xs">
+            <Shield className="w-5 h-5" aria-hidden="true" />
+          </div>
+          <div>
+            <div className="font-display text-3xl sm:text-4xl leading-none tracking-[0.04em] font-black whitespace-nowrap" style={{ color: "var(--text-primary)" }}>
+              NOTICIASE <span className="text-brand">24 H</span>
+            </div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] mt-0.5" style={{ color: "var(--text-muted)" }}>
+              La Corredera de Noticias en Tiempo Real · Abierto 24 Horas
+            </p>
+          </div>
+        </Link>
+
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <a
+            href={SITE_CONFIG.googleFavoritesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border font-bold text-brand hover:opacity-85"
+            style={{ borderColor: "var(--brand-accent)" }}
+          >
+            <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" /> Favorito en Google
+          </a>
+          <button
+            type="button"
+            onClick={() => setPersonalizeOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border font-bold cursor-pointer hover:opacity-85"
+            style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-brand" aria-hidden="true" /> Personalizar
+          </button>
+        </div>
+      </div>
+
       <div
         className="layout-shell py-8 grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 border-b"
         style={{ borderColor: "var(--border-subtle)" }}
@@ -120,10 +161,10 @@ export function Footer() {
       </div>
 
       <div className="layout-shell pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
-        <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4 text-brand" aria-hidden="true" />
+        <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+          <Shield className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
           <span>
-            © {new Date().getFullYear()} <strong>{SITE_CONFIG.name}</strong> · Dirección editorial: {SITE_CONFIG.owner}
+            © {new Date().getFullYear()} <strong className="whitespace-nowrap">{brandLabel}</strong> · Dirección editorial: {SITE_CONFIG.owner}
           </span>
         </div>
         <span>

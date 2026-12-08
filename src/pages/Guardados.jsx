@@ -18,7 +18,7 @@ export default function Guardados() {
 
   useEffect(() => {
     applySectionSEO({
-      title: "Noticias Guardadas — Mi Lista de Lectura | NOTICIASE",
+      title: "Noticias Guardadas — Mi Lista de Lectura | NOTICIASE 24 H",
       description: "Tu archivo personal de noticias guardadas para leer después incluso sin conexión en NOTICIASE.",
       path: "/guardados",
       section: "Guardados",
@@ -78,6 +78,9 @@ export default function Guardados() {
               <Bookmark className="w-6 h-6" aria-hidden="true" />
             </div>
             <div className="min-w-0">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand mb-1 whitespace-nowrap">
+                NOTICIASE 24 H · ARCHIVO OFFLINE
+              </p>
               <h1 className="font-display text-3xl sm:text-4xl tracking-wide leading-none">NOTICIAS GUARDADAS</h1>
               <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
                 Almacenadas en tu dispositivo para consultar incluso sin conexión ({prefs.bookmarks.length}).
