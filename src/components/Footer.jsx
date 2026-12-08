@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Shield, Cookie, SlidersHorizontal, Bookmark } from "lucide-react";
+import { Shield, Cookie, SlidersHorizontal, Bookmark, Star, Newspaper } from "lucide-react";
 import { SECTIONS } from "../config/sections.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { useConsent } from "../context/ConsentContext.jsx";
@@ -23,6 +23,9 @@ export function Footer() {
             Actualidad
           </p>
           <div className="flex flex-col gap-1.5 text-xs font-mono">
+            <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-bold text-[#c8102e] hover:underline">
+              <Newspaper className="w-3.5 h-3.5" aria-hidden="true" /> Redacción Propia
+            </Link>
             {SECTIONS.slice(0, 6).map((s) => (
               <Link key={s.slug} to={`/${s.slug}`} className="hover:underline">
                 {s.label}
@@ -68,9 +71,27 @@ export function Footer() {
         </div>
         <div>
           <p className="font-mono text-[10px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--text-primary)" }}>
-            Portal y Legal
+            Transparencia y Legal
           </p>
           <div className="flex flex-col gap-2 text-xs font-mono">
+            <Link to="/quienes-somos" className="hover:underline">
+              Quiénes somos
+            </Link>
+            <Link to="/politica-editorial" className="hover:underline">
+              Política Editorial y Correcciones
+            </Link>
+            <Link to="/aviso-legal" className="hover:underline">
+              Aviso Legal (LSSI-CE)
+            </Link>
+            <Link to="/privacidad" className="hover:underline">
+              Política de Privacidad (RGPD)
+            </Link>
+            <Link to="/cookies" className="hover:underline">
+              Política de Cookies (AEPD)
+            </Link>
+            <Link to="/estadisticas" className="hover:underline">
+              Estadísticas y Salud RSS
+            </Link>
             <button
               type="button"
               onClick={() => setPersonalizeOpen(true)}
@@ -81,12 +102,9 @@ export function Footer() {
             <Link to="/guardados" className="inline-flex items-center gap-1.5 hover:underline">
               <Bookmark className="w-3.5 h-3.5" aria-hidden="true" /> Noticias guardadas
             </Link>
-            <Link to="/estadisticas" className="hover:underline">
-              Estadísticas y salud RSS
-            </Link>
-            <Link to="/aviso-legal" className="hover:underline">
-              Política Editorial y Aviso Legal
-            </Link>
+            <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#c8102e] hover:underline">
+              <Star className="w-3.5 h-3.5" aria-hidden="true" /> Favorito en Google
+            </a>
             <a href="/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:underline text-[#f97316]">
               Feed RSS
             </a>
@@ -101,17 +119,19 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div className="max-w-[1400px] mx-auto px-4 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
         <div className="flex items-center gap-2">
-          <Shield className="w-5 h-5 text-[#c8102e]" aria-hidden="true" />
-          <span className="font-display text-xl tracking-wider" style={{ color: "var(--text-primary)" }}>
-            NOTICIASE<span className="text-[#c8102e]">·24H</span>
+          <Shield className="w-4 h-4 text-[#c8102e]" aria-hidden="true" />
+          <span>
+            © {new Date().getFullYear()} <strong>{SITE_CONFIG.name}</strong> · Dirección editorial: {SITE_CONFIG.owner}
           </span>
         </div>
-        <p className="font-mono text-[10px]">
-          La Corredera de Noticias · Portal independiente no afiliado al CCN-CERT, CNI ni a ningún medio citado. ©{" "}
-          {new Date().getFullYear()} {SITE_CONFIG.owner} · {SITE_CONFIG.email}
-        </p>
+        <span>
+          Contacto:{" "}
+          <a href={`mailto:${SITE_CONFIG.email}`} className="underline">
+            {SITE_CONFIG.email}
+          </a>
+        </span>
       </div>
     </footer>
   );

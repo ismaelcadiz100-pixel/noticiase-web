@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useParams } from "react-router";
 import {
   ChevronLeft, ChevronRight, ExternalLink, Calendar, Clock, Copy, Check,
-  Share2, Play, Bookmark, Volume2, Square, VolumeX, Type, Globe,
+  Share2, Play, Bookmark, Volume2, Pause, Square, VolumeX, Type, Globe,
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -13,6 +13,7 @@ import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
 import { applyArticleSEO } from "../lib/seo.js";
+import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 import {
   extractHostname,
   extractYouTubeId,
@@ -73,12 +74,16 @@ export default function Noticia() {
   const [meta, setMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [ttsState, setTtsState] = useState("idle");
+  const speakerRef = useRef(null);
+  useEffect(() => {
+    speakerRef.current = createChunkedSpeaker({ onStateChange: ({ state }) => setTtsState(state) });
+    return () => speakerRef.current?.stop();
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setSpeaking(false);
+    speakerRef.current?.stop();
     const ctrl = new AbortController();
 
     async function load() {
@@ -112,38 +117,17 @@ export default function Noticia() {
     load();
     return () => {
       ctrl.abort();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      speakerRef.current?.stop();
     };
   }, [id, markRead]);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const el = document.documentElement;
-      const total = el.scrollHeight - el.clientHeight;
-      setProgress(total > 0 ? Math.min(100, Math.round((el.scrollTop / total) * 100)) : 0);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const toggleSpeech = useCallback(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window) || !article) return;
-    if (speaking) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(`${article.titulo}. ${article.descripcion || ""}`);
-    utter.lang = "es-ES";
-    utter.rate = 1.02;
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-    setSpeaking(true);
-    window.speechSynthesis.speak(utter);
-  }, [article, speaking]);
+    if (!isTtsSupported() || !article) return;
+    if (ttsState === "playing") speakerRef.current?.pause();
+    else if (ttsState === "paused") speakerRef.current?.resume();
+    else speakerRef.current?.start(`${article.titulo}. ${article.descripcion || ""}`, { lang: article.lang });
+  }, [article, ttsState]);
 
   const cycleFont = useCallback(() => {
     const order = ["sm", "md", "lg"];
@@ -177,15 +161,10 @@ export default function Noticia() {
   const sourceDomain = extractHostname(originalUrl);
   const saved = article ? isBookmarked(article.id) : false;
   const isMuted = article ? prefs.mutedSources.includes(article.fuente) : false;
-  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  const canSpeak = isTtsSupported();
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Barra de progreso de lectura */}
-      <div className="fixed top-0 left-0 right-0 z-[65] h-[3px] bg-transparent pointer-events-none" aria-hidden="true">
-        <div className="h-full transition-all duration-100" style={{ width: `${progress}%`, backgroundColor: accent }} />
-      </div>
-
       <Header meta={meta} />
 
       <main id="contenido-principal" className="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10">
@@ -227,8 +206,6 @@ export default function Noticia() {
               <span>{article.fuente}</span>
             </nav>
 
-            <AdSlot variant="horizontal" placementId={`noticia-top-${article.id}`} />
-
             <div
               className="rounded-xl border p-5 sm:p-8 mb-6"
               style={{
@@ -256,18 +233,37 @@ export default function Noticia() {
 
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {canSpeak && (
-                    <button
-                      type="button"
-                      onClick={toggleSpeech}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-[11px] font-bold cursor-pointer"
-                      style={{
-                        borderColor: speaking ? "#c8102e" : "var(--border-subtle)",
-                        color: speaking ? "#c8102e" : "var(--text-primary)",
-                      }}
-                    >
-                      {speaking ? <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" /> : <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />}
-                      <span>{speaking ? "Parar" : "Escuchar"}</span>
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={toggleSpeech}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-[11px] font-bold cursor-pointer"
+                        style={{
+                          borderColor: ttsState !== "idle" ? "#c8102e" : "var(--border-subtle)",
+                          color: ttsState !== "idle" ? "#c8102e" : "var(--text-primary)",
+                        }}
+                      >
+                        {ttsState === "playing" ? (
+                          <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : ttsState === "paused" ? (
+                          <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        <span>{ttsState === "playing" ? "Pausar" : ttsState === "paused" ? "Reanudar" : "Escuchar"}</span>
+                      </button>
+                      {ttsState !== "idle" && (
+                        <button
+                          type="button"
+                          onClick={() => speakerRef.current?.stop()}
+                          aria-label="Detener locución"
+                          className="p-1.5 rounded-md border cursor-pointer"
+                          style={{ borderColor: "var(--border-subtle)" }}
+                        >
+                          <Square className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                    </>
                   )}
                   <button
                     type="button"

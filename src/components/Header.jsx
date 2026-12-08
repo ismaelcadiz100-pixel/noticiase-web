@@ -33,6 +33,7 @@ export function Header({
     prefs,
     cycleTheme,
     toggleTickerPaused,
+    toggleTickerHidden,
     setPersonalizeOpen,
     sectionsDrawerOpen,
     setSectionsDrawerOpen,
@@ -157,7 +158,7 @@ export function Header({
       </a>
 
       {/* Corredera en directo con control Pausa / Reanudar */}
-      {tickerLoop.length > 0 && (
+      {tickerLoop.length > 0 && !prefs.tickerHidden && (
         <div
           className="overflow-hidden flex items-center h-8 border-b"
           style={{ backgroundColor: "#071020", borderColor: "#1b2e4d" }}
@@ -177,6 +178,15 @@ export function Header({
               title={prefs.tickerPaused ? "Reanudar corredera" : "Pausar corredera"}
             >
               {prefs.tickerPaused ? <Play className="w-3 h-3 fill-white" /> : <Pause className="w-3 h-3 fill-white" />}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTickerHidden}
+              className="p-0.5 rounded-xs hover:bg-black/20 cursor-pointer"
+              aria-label="Ocultar corredera de titulares"
+              title="Ocultar corredera"
+            >
+              <X className="w-3 h-3" />
             </button>
           </div>
 
@@ -244,7 +254,7 @@ export function Header({
       >
         <div className="max-w-[1400px] mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setSectionsDrawerOpen(true)}
@@ -254,12 +264,12 @@ export function Header({
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <Link to="/" className="flex items-center gap-2.5">
+              <Link to="/" className="flex items-center gap-2 min-w-0">
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-md bg-[#c8102e] text-white flex items-center justify-center shrink-0 shadow-xs">
                   <Shield className="w-6 h-6" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="font-display text-3xl sm:text-4xl leading-none tracking-[0.07em] font-black">
+                  <div className="font-display text-2xl sm:text-4xl leading-none tracking-[0.06em] font-black truncate">
                     NOTICIASE<span className="text-[#c8102e]">·24H</span>
                   </div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: "var(--text-muted)" }}>
@@ -270,7 +280,7 @@ export function Header({
             </div>
 
             {/* Acciones móviles superiores */}
-            <div className="flex lg:hidden items-center gap-1.5">
+            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
               {pwaPrompt && (
               <button
                 type="button"
@@ -407,6 +417,17 @@ export function Header({
           style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-elevated)" }}
         >
           <div className="max-w-[1400px] mx-auto px-4 flex items-center gap-1 overflow-x-auto scrollbar-none">
+            <Link
+              to="/actualidad"
+              aria-current={pathname.startsWith("/actualidad") ? "page" : undefined}
+              className="shrink-0 flex items-center gap-1.5 px-3 py-2.5 min-h-[42px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold"
+              style={{
+                borderBottomColor: pathname.startsWith("/actualidad") ? "#c8102e" : "transparent",
+                color: "#c8102e",
+              }}
+            >
+              <span>★ Propia</span>
+            </Link>
             {SECTIONS.map((sec) => {
               const active = pathname === `/${sec.slug}`;
               return (

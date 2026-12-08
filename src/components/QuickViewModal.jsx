@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router";
 import {
-  X, Clock, Bookmark, Copy, Check, Share2, ArrowRight, ExternalLink, Volume2, Square,
+  X, Clock, Bookmark, Copy, Check, Share2, ArrowRight, ExternalLink, Volume2, Pause, Play, Square,
 } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { extractYouTubeId, readingTime, safeUrl, timeAgo } from "../lib/textUtils.js";
+import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 
 export function QuickViewModal() {
   const {
@@ -18,14 +19,19 @@ export function QuickViewModal() {
     notify,
   } = useUserPrefs();
   const [copied, setCopied] = useState(false);
-  const [speaking, setSpeaking] = useState(false);
+  const [ttsState, setTtsState] = useState("idle");
+  const speakerRef = useRef(null);
+
+  useEffect(() => {
+    speakerRef.current = createChunkedSpeaker({
+      onStateChange: ({ state }) => setTtsState(state),
+    });
+    return () => speakerRef.current?.stop();
+  }, []);
 
   useEffect(() => {
     setCopied(false);
-    setSpeaking(false);
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {}
+    speakerRef.current?.stop();
     if (!quickViewArticle) return;
     markRead(quickViewArticle.id);
     const onKey = (e) => {
@@ -34,9 +40,7 @@ export function QuickViewModal() {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      try {
-        window.speechSynthesis?.cancel();
-      } catch {}
+      speakerRef.current?.stop();
     };
   }, [quickViewArticle, markRead, setQuickViewArticle]);
 
@@ -50,22 +54,11 @@ export function QuickViewModal() {
   const saved = isBookmarked(item.id);
   const articleUrl = `${SITE_CONFIG.baseUrl}/noticia/${item.id}`;
 
-  function handleSpeak() {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    if (speaking) {
-      window.speechSynthesis.cancel();
-      setSpeaking(false);
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utter = new window.SpeechSynthesisUtterance(
-      `${item.titulo}. ${item.descripcion || ""}`
-    );
-    utter.lang = "es-ES";
-    utter.onend = () => setSpeaking(false);
-    utter.onerror = () => setSpeaking(false);
-    setSpeaking(true);
-    window.speechSynthesis.speak(utter);
+  function handleSpeakToggle() {
+    if (!isTtsSupported()) return;
+    if (ttsState === "playing") speakerRef.current?.pause();
+    else if (ttsState === "paused") speakerRef.current?.resume();
+    else speakerRef.current?.start(`${item.titulo}. ${item.descripcion || ""}`, { lang: item.lang });
   }
 
   async function handleCopy() {
@@ -122,7 +115,7 @@ export function QuickViewModal() {
               type="button"
               onClick={() => setQuickViewArticle(null)}
               aria-label="Cerrar vista rápida"
-              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black cursor-pointer"
+              className="absolute top-3 right-3 w-10 h-10 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -148,6 +141,11 @@ export function QuickViewModal() {
               >
                 {item.fuente}
               </span>
+              {item.lang === "en" && (
+                <span className="px-1.5 py-0.5 rounded-xs border text-[9px] uppercase" style={{ borderColor: "var(--border-subtle)" }}>
+                  EN
+                </span>
+              )}
               <span className="inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
                 <Clock className="w-3 h-3" aria-hidden="true" /> {timeAgo(item.fecha_publicacion)} · {readingTime(item.descripcion)}
               </span>
@@ -158,7 +156,7 @@ export function QuickViewModal() {
                 type="button"
                 onClick={() => setQuickViewArticle(null)}
                 aria-label="Cerrar vista rápida"
-                className="p-1.5 rounded-md border cursor-pointer"
+                className="p-2 rounded-md border cursor-pointer"
                 style={{ borderColor: "var(--border-subtle)" }}
               >
                 <X className="w-4 h-4" />
@@ -181,18 +179,39 @@ export function QuickViewModal() {
             style={{ borderColor: "var(--border-subtle)" }}
           >
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleSpeak}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border font-mono text-xs font-bold cursor-pointer"
-                style={{
-                  borderColor: speaking ? "#c8102e" : "var(--border-subtle)",
-                  color: speaking ? "#c8102e" : "var(--text-primary)",
-                }}
-              >
-                {speaking ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>{speaking ? "Parar" : "Escuchar"}</span>
-              </button>
+              {isTtsSupported() && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleSpeakToggle}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border font-mono text-xs font-bold cursor-pointer"
+                    style={{
+                      borderColor: ttsState !== "idle" ? "#c8102e" : "var(--border-subtle)",
+                      color: ttsState !== "idle" ? "#c8102e" : "var(--text-primary)",
+                    }}
+                  >
+                    {ttsState === "playing" ? (
+                      <Pause className="w-3.5 h-3.5" />
+                    ) : ttsState === "paused" ? (
+                      <Play className="w-3.5 h-3.5" />
+                    ) : (
+                      <Volume2 className="w-3.5 h-3.5" />
+                    )}
+                    <span>{ttsState === "playing" ? "Pausar" : ttsState === "paused" ? "Reanudar" : "Escuchar"}</span>
+                  </button>
+                  {ttsState !== "idle" && (
+                    <button
+                      type="button"
+                      onClick={() => speakerRef.current?.stop()}
+                      aria-label="Detener voz"
+                      className="p-2 rounded-md border cursor-pointer"
+                      style={{ borderColor: "var(--border-subtle)" }}
+                    >
+                      <Square className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </>
+              )}
 
               <button
                 type="button"
@@ -213,7 +232,6 @@ export function QuickViewModal() {
                 className="p-2 rounded-md border cursor-pointer"
                 style={{ borderColor: "var(--border-subtle)" }}
                 aria-label="Copiar enlace"
-                title="Copiar enlace"
               >
                 {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -224,7 +242,6 @@ export function QuickViewModal() {
                 className="p-2 rounded-md border cursor-pointer"
                 style={{ borderColor: "var(--border-subtle)" }}
                 aria-label="Compartir noticia"
-                title="Compartir noticia"
               >
                 <Share2 className="w-4 h-4" />
               </button>

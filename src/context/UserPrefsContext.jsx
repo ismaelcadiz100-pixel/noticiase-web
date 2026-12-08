@@ -1,4 +1,10 @@
 import { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
+import {
+  idbGetAllBookmarks,
+  idbPutBookmark,
+  idbDeleteBookmark,
+  idbClearBookmarks,
+} from "../lib/offlineDb.js";
 
 const STORAGE_KEY = "noticiase-prefs-v4";
 const LEGACY_KEY = "noticiase-prefs-v3";
@@ -9,6 +15,7 @@ const DEFAULT_PREFS = {
   density: "editorial",
   autoRefresh: true,
   tickerPaused: false,
+  tickerHidden: false,
   favoriteSections: ["politica", "economia", "tecnologia", "deportes", "ccn-cert", "ciencia"],
   mutedSources: [],
   bookmarks: [],
@@ -34,6 +41,32 @@ export function UserPrefsProvider({ children }) {
   const [quickViewArticle, setQuickViewArticle] = useState(null);
   const [toasts, setToasts] = useState([]);
   const toastCounter = useRef(0);
+
+  // Sincronización y migración silenciosa hacia IndexedDB para lectura offline persistente
+  useEffect(() => {
+    let active = true;
+    idbGetAllBookmarks().then((idbList) => {
+      if (!active || !Array.isArray(idbList)) return;
+      setPrefs((prev) => {
+        if (idbList.length === 0 && prev.bookmarks.length > 0) {
+          prev.bookmarks.forEach((b) => idbPutBookmark(b));
+          return prev;
+        }
+        if (idbList.length > 0) {
+          const map = new Map();
+          for (const b of [...idbList, ...prev.bookmarks]) {
+            if (b?.id && !map.has(b.id)) map.set(b.id, b);
+          }
+          const merged = [...map.values()].slice(0, 200);
+          return { ...prev, bookmarks: merged };
+        }
+        return prev;
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const dismissToast = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -77,6 +110,10 @@ export function UserPrefsProvider({ children }) {
     () => setPrefs((p) => ({ ...p, tickerPaused: !p.tickerPaused })),
     []
   );
+  const toggleTickerHidden = useCallback(
+    () => setPrefs((p) => ({ ...p, tickerHidden: !p.tickerHidden })),
+    []
+  );
 
   const toggleFavoriteSection = useCallback((slug) => {
     setPrefs((p) => {
@@ -100,15 +137,20 @@ export function UserPrefsProvider({ children }) {
     if (!article?.id) return;
     setPrefs((p) => {
       const exists = p.bookmarks.some((b) => b.id === article.id);
-      const next = exists
-        ? p.bookmarks.filter((b) => b.id !== article.id)
-        : [{ ...article, savedAt: new Date().toISOString() }, ...p.bookmarks].slice(0, 150);
-      notify(exists ? "Quitada de noticias guardadas" : "Guardada en tu lista de lectura", exists ? "info" : "ok");
-      return { ...p, bookmarks: next };
+      if (exists) {
+        idbDeleteBookmark(article.id);
+        notify("Quitada de noticias guardadas", "info");
+        return { ...p, bookmarks: p.bookmarks.filter((b) => b.id !== article.id) };
+      }
+      const snapshot = { ...article, savedAt: new Date().toISOString() };
+      idbPutBookmark(snapshot);
+      notify("Guardada para lectura offline", "ok");
+      return { ...p, bookmarks: [snapshot, ...p.bookmarks].slice(0, 200) };
     });
   }, [notify]);
 
   const clearBookmarks = useCallback(() => {
+    idbClearBookmarks();
     setPrefs((p) => ({ ...p, bookmarks: [] }));
     notify("Lista de guardados vaciada");
   }, [notify]);
@@ -139,6 +181,7 @@ export function UserPrefsProvider({ children }) {
         setDensity,
         setAutoRefresh,
         toggleTickerPaused,
+        toggleTickerHidden,
         toggleFavoriteSection,
         toggleMuteSource,
         toggleBookmark,

@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import { Link } from "react-router";
 import { useConsent } from "../context/ConsentContext.jsx";
 
 const ADSTERRA_UNITS = {
@@ -28,6 +29,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
     typeof window !== "undefined" ? window.innerWidth >= 768 : true
   );
   const [inView, setInView] = useState(false);
+  const [blockedFallback, setBlockedFallback] = useState(false);
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -45,17 +47,16 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
           obs.disconnect();
         }
       },
-      { rootMargin: "450px" }
+      { rootMargin: "300px" }
     );
     obs.observe(containerRef.current);
     return () => obs.disconnect();
   }, [placementId, slotKey]);
 
-  // Si se usa slotKey heredado con par desktop/mobile, evitar duplicar hueco
   if (slotKey === "midFeedDesktop" && !isDesktop) return null;
   if (slotKey === "midFeedMobile" && isDesktop) return null;
 
-  // Respeto estricto si el lector rechazó explícitamente cookies publicitarias
+  // Respeto estricto AEPD: cero peticiones antes o en caso de rechazo
   if (consent?.ads === false) return null;
 
   const isRect =
@@ -107,6 +108,19 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
         >
           Aceptar cookies para activar espacios patrocinados
         </button>
+      ) : blockedFallback ? (
+        <Link
+          to="/actualidad"
+          className="flex items-center justify-center text-center px-3 font-mono text-[11px] hover:underline"
+          style={{
+            width: `${unit.width}px`,
+            maxWidth: "100%",
+            height: `${unit.height}px`,
+            color: "var(--text-secondary)",
+          }}
+        >
+          NOTICIASE 24H · Lee nuestras crónicas y guías de Redacción Propia sin muros de pago →
+        </Link>
       ) : (
         <div
           style={{
@@ -126,7 +140,9 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
               height={unit.height}
               scrolling="no"
               loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
               referrerPolicy="origin-when-cross-origin"
+              onError={() => setBlockedFallback(true)}
               style={{
                 border: 0,
                 width: "100%",

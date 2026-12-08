@@ -1,17 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router";
 import { Volume2, Play, Pause, Square, ChevronLeft, ChevronRight, Radio } from "lucide-react";
+import { isTtsSupported, detectTextLang, pickVoice } from "../lib/tts.js";
 
-/**
- * Boletin de Audio Top 5 sin servidor mediante Web Speech API.
- * Cada titular se pronuncia como un SpeechSynthesisUtterance breve encadenado con onend,
- * y la pausa usa cancel + indice guardado para compatibilidad total con Chrome Android.
- */
 export function AudioBriefingBar({ items = [] }) {
   const top5 = items.slice(0, 5);
-  const [supported] = useState(
-    () => typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance !== "undefined"
-  );
+  const [supported] = useState(isTtsSupported);
   const [playing, setPlaying] = useState(false);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [fastRate, setFastRate] = useState(false);
@@ -52,12 +46,18 @@ export function AudioBriefingBar({ items = [] }) {
     } catch {}
 
     const item = list[index];
+    const lang = detectTextLang(item.titulo, item.lang);
     const cleanHeadline = String(item.titulo || "").replace(/[«»"']/g, "");
-    const text = `Titular ${index + 1}, vía ${item.fuente || "NOTICIASE"}. ${cleanHeadline}.`;
+    const text =
+      lang === "en"
+        ? `Headline ${index + 1}, via ${item.fuente || "NOTICIASE"}. ${cleanHeadline}.`
+        : `Titular ${index + 1}, vía ${item.fuente || "NOTICIASE"}. ${cleanHeadline}.`;
 
     const utter = new window.SpeechSynthesisUtterance(text);
-    utter.lang = "es-ES";
+    utter.lang = lang === "en" ? "en-US" : "es-ES";
     utter.rate = rateRef.current;
+    const voice = pickVoice(lang);
+    if (voice) utter.voice = voice;
 
     utter.onend = () => {
       if (!playingRef.current) return;
@@ -152,7 +152,7 @@ export function AudioBriefingBar({ items = [] }) {
               type="button"
               onClick={() => speakAt(i)}
               aria-label={`Escuchar titular ${i + 1}`}
-              className="w-6 h-6 rounded-xs font-mono text-[10px] font-bold cursor-pointer transition-colors"
+              className="w-7 h-7 rounded-xs font-mono text-[10px] font-bold cursor-pointer transition-colors"
               style={{
                 backgroundColor: i === currentIdx ? "#c8102e" : "var(--bg-elevated)",
                 color: i === currentIdx ? "#ffffff" : "var(--text-secondary)",
@@ -168,7 +168,7 @@ export function AudioBriefingBar({ items = [] }) {
           onClick={() => speakAt(Math.max(0, currentIdx - 1))}
           disabled={currentIdx === 0 && !playing}
           aria-label="Titular anterior"
-          className="p-1.5 rounded-md border disabled:opacity-40 cursor-pointer"
+          className="p-2 rounded-md border disabled:opacity-40 cursor-pointer"
           style={{ borderColor: "var(--border-subtle)" }}
         >
           <ChevronLeft className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export function AudioBriefingBar({ items = [] }) {
         <button
           type="button"
           onClick={handleTogglePlay}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#c8102e] text-white font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-[#c8102e] text-white font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90 cursor-pointer"
         >
           {playing ? (
             <>
@@ -196,7 +196,7 @@ export function AudioBriefingBar({ items = [] }) {
           type="button"
           onClick={() => speakAt((currentIdx + 1) % top5.length)}
           aria-label="Siguiente titular"
-          className="p-1.5 rounded-md border cursor-pointer"
+          className="p-2 rounded-md border cursor-pointer"
           style={{ borderColor: "var(--border-subtle)" }}
         >
           <ChevronRight className="w-3.5 h-3.5" />
@@ -207,7 +207,7 @@ export function AudioBriefingBar({ items = [] }) {
             type="button"
             onClick={stopSpeech}
             aria-label="Detener boletín"
-            className="p-1.5 rounded-md border cursor-pointer"
+            className="p-2 rounded-md border cursor-pointer"
             style={{ borderColor: "var(--border-subtle)" }}
           >
             <Square className="w-3.5 h-3.5" />
@@ -217,7 +217,7 @@ export function AudioBriefingBar({ items = [] }) {
         <button
           type="button"
           onClick={() => setFastRate((v) => !v)}
-          className="px-2 py-1.5 rounded-md border font-mono text-[10px] font-bold cursor-pointer"
+          className="px-2 py-2 rounded-md border font-mono text-[10px] font-bold cursor-pointer"
           style={{
             borderColor: fastRate ? "#c8102e" : "var(--border-subtle)",
             color: fastRate ? "#c8102e" : "var(--text-secondary)",

@@ -1,10 +1,13 @@
 /**
- * NOTICIASE v16.0 — Service Worker con invalidacion inmediata de caches antiguas
+ * NOTICIASE v17.0 — Service Worker con versionado automatico por hash de compilacion
+ * - Excluye de raiz *.xml, *.txt, *.webmanifest, /ad-frame/ y origenes externos (fin del 404 SPA sobre sitemaps)
+ * - Purga automatica de caches obsoletas al activar
  */
-const SHELL_CACHE = "noticiase-shell-v9";
-const DATA_CACHE = "noticiase-data-v9";
-const FONT_CACHE = "noticiase-fonts-v9";
-const SHELL_URLS = ["/manifest.webmanifest", "/favicon.svg", "/apple-touch-icon.png"];
+const BUILD_HASH = "__SW_BUILD_HASH__";
+const SHELL_CACHE = `noticiase-shell-${BUILD_HASH}`;
+const DATA_CACHE = `noticiase-data-${BUILD_HASH}`;
+const FONT_CACHE = `noticiase-fonts-${BUILD_HASH}`;
+const SHELL_URLS = ["/manifest.webmanifest", "/favicon.svg", "/icons/icon-192.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -50,6 +53,8 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/ad-frame")) return;
+  if (/\.(xml|txt|ico|webmanifest)$/i.test(url.pathname)) return;
+  if (url.pathname.startsWith("/google") && url.pathname.endsWith(".html")) return;
 
   if (url.pathname.startsWith("/data/")) {
     const canonicalKey = new Request(url.origin + url.pathname);
@@ -82,7 +87,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/assets/")) {
+  if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/icons/")) {
     event.respondWith(
       caches.open(SHELL_CACHE).then((cache) =>
         cache.match(request).then(

@@ -37,7 +37,12 @@ const STATIC_SECTIONS = {
   "agricultura": ["Agricultura — Campo, Ganadería y Agua", "Sector agrario, cultivos, ganadería, sequía y ayudas de la PAC."],
   "estadisticas": ["Estadísticas en Tiempo Real", "Transparencia, salud de fuentes y métricas reales de NOTICIASE."],
   "guardados": ["Noticias Guardadas — Mi Lista de Lectura", "Tu archivo personal de noticias guardadas en NOTICIASE."],
-  "aviso-legal": ["Aviso Legal, Política Editorial y Cookies", "Información legal (LSSICE), política editorial, RGPD y cookies de NOTICIASE."],
+  "aviso-legal": ["Aviso Legal (LSSI-CE)", "Información legal obligatoria, titularidad y condiciones de uso de NOTICIASE."],
+  "privacidad": ["Política de Privacidad y RGPD", "Información sobre protección de datos personales y ejercicio de derechos RGPD en NOTICIASE."],
+  "cookies": ["Política de Cookies (AEPD)", "Detalle técnico del almacenamiento local, analítica y consentimiento AEPD en NOTICIASE."],
+  "quienes-somos": ["Quiénes Somos y Equipo Editorial", "Dirección editorial, misión informativa, transparencia y financiación de NOTICIASE."],
+  "politica-editorial": ["Política Editorial, Verificación y Correcciones", "Criterios periodísticos, transparencia sobre IA, citas de fuentes y correcciones en 48 horas."],
+  "actualidad": ["Redacción Propia — Crónicas y Guías", "Análisis, resúmenes verificados y guías originales redactadas por el equipo de NOTICIASE."],
 };
 
 function esc(s) {
@@ -233,6 +238,23 @@ export async function onRequest(context) {
     });
 
     return new Response(html, {
+      status: 200,
+      headers: applySecurityHeaders(indexRes.headers, "public, max-age=0, must-revalidate"),
+    });
+  }
+
+  // 1b. Redacción Propia Capa B: /actualidad/:slug
+  if (pathname.startsWith("/actualidad/")) {
+    const slugB = pathname.replace("/actualidad/", "");
+    const pageUrl = `${ORIGIN}/actualidad/${encodeURIComponent(slugB)}`;
+    const htmlB = injectHead(await indexRes.text(), {
+      title: `Actualidad y Análisis | NOTICIASE`,
+      desc: "Crónica y guía original elaborada por la redacción de NOTICIASE en España.",
+      url: pageUrl,
+      img: DEFAULT_IMG,
+      ogType: "article",
+    });
+    return new Response(htmlB, {
       status: 200,
       headers: applySecurityHeaders(indexRes.headers, "public, max-age=0, must-revalidate"),
     });

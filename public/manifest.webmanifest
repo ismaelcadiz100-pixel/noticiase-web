@@ -1,7 +1,8 @@
 {
-  "name": "NOTICIASE — La Corredera de Noticias",
+  "id": "/",
+  "name": "NOTICIASE — La Corredera de Noticias 24H",
   "short_name": "NOTICIASE",
-  "description": "Corredera de noticias en tiempo real de España y el mundo en 26 secciones personalizables.",
+  "description": "Corredera de noticias en tiempo real de España y el mundo en 26 secciones personalizables y redacción propia.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,19 +10,69 @@
   "background_color": "#0a1220",
   "theme_color": "#0a1220",
   "lang": "es-ES",
-  "categories": ["news", "magazines"],
+  "categories": [
+    "news",
+    "magazines"
+  ],
   "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Última Hora",
+      "short_name": "Directo",
+      "url": "/ultima-hora",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
+      "name": "Redacción Propia",
+      "short_name": "Actualidad",
+      "url": "/actualidad",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Noticias Guardadas",
+      "short_name": "Guardados",
+      "url": "/guardados",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

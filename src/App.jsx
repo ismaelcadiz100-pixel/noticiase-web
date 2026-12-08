@@ -17,6 +17,7 @@ const Noticia = lazy(() => import("./pages/Noticia.jsx"));
 const Guardados = lazy(() => import("./pages/Guardados.jsx"));
 const Estadisticas = lazy(() => import("./pages/Estadisticas.jsx"));
 const Legal = lazy(() => import("./pages/Legal.jsx"));
+const Actualidad = lazy(() => import("./pages/Actualidad.jsx"));
 
 function Loader() {
   return (
@@ -69,7 +70,13 @@ export default function App() {
           <Route path="/noticia/:id" element={<Noticia />} />
           <Route path="/guardados" element={<Guardados />} />
           <Route path="/estadisticas" element={<Estadisticas />} />
-          <Route path="/aviso-legal" element={<Legal />} />
+          <Route path="/actualidad" element={<Actualidad />} />
+          <Route path="/actualidad/:slug" element={<Actualidad />} />
+          <Route path="/aviso-legal" element={<Legal mode="aviso-legal" />} />
+          <Route path="/privacidad" element={<Legal mode="privacidad" />} />
+          <Route path="/cookies" element={<Legal mode="cookies" />} />
+          <Route path="/quienes-somos" element={<Legal mode="quienes-somos" />} />
+          <Route path="/politica-editorial" element={<Legal mode="politica-editorial" />} />
           {SECTIONS.map((sec) => (
             <Route key={sec.slug} path={`/${sec.slug}`} element={<SectionPage slug={sec.slug} />} />
           ))}

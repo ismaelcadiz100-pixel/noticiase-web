@@ -15,6 +15,23 @@ async function fetchJson(url, { force = false, signal } = {}) {
   return data;
 }
 
+export async function fetchHomeData(opts) {
+  try {
+    const data = await fetchJson("/data/home.json", opts);
+    if (data && Array.isArray(data.items) && data.items.length > 0) return data;
+  } catch {}
+  const items = await fetchLatestNews(opts);
+  return { items, updatedAt: null, totalArticles: items.length };
+}
+
+export async function fetchManifest(opts) {
+  try {
+    return await fetchJson("/data/manifest.json", opts);
+  } catch {
+    return fetchMeta(opts);
+  }
+}
+
 export async function fetchLatestNews(opts) {
   try {
     const data = await fetchJson("/data/latest.json", opts);
@@ -39,21 +56,38 @@ export async function fetchMeta(opts) {
 
 export async function fetchArticleById(id, opts) {
   const all = await fetchAllNews(opts);
-  const idx = all.findIndex((item) => item.id === id);
-  if (idx === -1) {
+  const article = all.find((item) => item.id === id) || null;
+  if (!article) {
     return { article: null, related: [], prevArticle: null, nextArticle: null };
   }
-  const article = all[idx];
-  const prevArticle = idx > 0 ? all[idx - 1] : null;
-  const nextArticle = idx < all.length - 1 ? all[idx + 1] : null;
-  const related = all
-    .filter(
-      (item) =>
-        item.id !== id &&
-        (item.categoria === article.categoria ||
-          item.fuente === article.fuente ||
-          (Array.isArray(item.categorias) && item.categorias.includes(article.categoria)))
-    )
-    .slice(0, 4);
+
+  const artLang = article.lang || "es";
+  // Anterior y siguiente estrictamente dentro de la misma sección y el mismo idioma
+  const sameScope = all.filter(
+    (item) => item.categoria === article.categoria && (item.lang || "es") === artLang
+  );
+  const scopeIdx = sameScope.findIndex((item) => item.id === id);
+  const prevArticle = scopeIdx > 0 ? sameScope[scopeIdx - 1] : null;
+  const nextArticle = scopeIdx >= 0 && scopeIdx < sameScope.length - 1 ? sameScope[scopeIdx + 1] : null;
+
+  // Relacionadas por coincidencia de palabras clave en la misma sección e idioma
+  const titleWords = new Set(
+    String(article.titulo || "")
+      .toLowerCase()
+      .split(/[^a-záéíóúñ0-9]+/i)
+      .filter((w) => w.length >= 4)
+  );
+  const related = sameScope
+    .filter((item) => item.id !== id)
+    .map((item) => {
+      const words = String(item.titulo || "").toLowerCase().split(/[^a-záéíóúñ0-9]+/i);
+      let overlap = 0;
+      for (const w of words) if (titleWords.has(w)) overlap++;
+      return { item, overlap };
+    })
+    .sort((a, b) => b.overlap - a.overlap)
+    .slice(0, 4)
+    .map((x) => x.item);
+
   return { article, related, prevArticle, nextArticle };
 }

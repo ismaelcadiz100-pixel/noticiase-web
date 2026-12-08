@@ -6,11 +6,20 @@ https://:version.:project.pages.dev/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Strict-Transport-Security: max-age=86400; includeSubDomains
-  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob: data:; style-src 'self' 'unsafe-inline' https: data:; font-src 'self' data: https:; img-src 'self' data: https: blob:; connect-src 'self' https: wss: blob:; frame-src 'self' https: blob: data: about:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https:; frame-ancestors 'self';
+  Strict-Transport-Security: max-age=604800; includeSubDomains
+  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://news.google.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://news.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https: wss: blob:; frame-src 'self' https://news.google.com https://accounts.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' https://www.paypal.com https://buy.stripe.com https://news.google.com; frame-ancestors 'self';
+
+/ad-frame/*
+  Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex, nofollow
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob: data:; style-src 'self' 'unsafe-inline' https: data:; img-src 'self' data: https: blob:; connect-src 'self' https: wss: blob:; frame-src 'self' https: blob: data: about:; object-src 'none'; base-uri 'self'; frame-ancestors 'self';
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=2592000, immutable
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
@@ -18,9 +27,9 @@ https://:version.:project.pages.dev/*
 /ads.config.json
   Cache-Control: public, max-age=60
 
-/ad-frame/*
-  Cache-Control: public, max-age=300
-  X-Robots-Tag: noindex, nofollow
+/data/manifest.json
+  Cache-Control: public, max-age=60, must-revalidate
+  X-Robots-Tag: noindex
 
 /data/*
   Cache-Control: public, max-age=120, stale-while-revalidate=600

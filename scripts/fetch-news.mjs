@@ -215,6 +215,12 @@ const FEEDS = [
   { url: "https://www.agrodigital.com/feed/", fuente: "AgroDigital", categoria: "agricultura" },
   { url: "https://www.agronewscastillayleon.com/feed/", fuente: "AgroNews CyL", categoria: "agricultura" },
   { url: "https://www.freshplaza.es/rss/", fuente: "FreshPlaza ES", categoria: "agricultura" },
+  // Respaldo extra para verticales de baja cadencia
+  { url: "https://www.eldiario.es/rss/economia/", fuente: "elDiario Economía", categoria: "economia" },
+  { url: "https://www.20minutos.es/rss/vivienda/", fuente: "20minutos Vivienda", categoria: "inmobiliaria" },
+  { url: "https://www.20minutos.es/rss/empleo/", fuente: "20minutos Empleo", categoria: "empleo" },
+  { url: "https://www.20minutos.es/rss/viajes/", fuente: "20minutos Viajes", categoria: "viajes" },
+  { url: "https://www.agenciasinc.es/rss/Noticias/Salud", fuente: "Agencia SINC Salud", categoria: "biomedicina" },
 ];
 
 const ALL_SECTION_SLUGS = [
@@ -233,15 +239,15 @@ const TOPIC_RULES = {
   deportes: ["champions league", "laliga", "real madrid", "fc barcelona", "atlético de madrid", "baloncesto", "nba", "wimbledon", "roland garros"],
   ciencia: ["investigación científica", "física cuántica", "csic", "descubrimiento científico", "telescopio", "arqueología"],
   salud: ["ministerio de sanidad", "vacuna", "hospital", "salud mental", "nutrición", "epidemia"],
-  biomedicina: ["ensayo clínico", "crispr", "terapia génica", "oncología", "inmunoterapia", "genoma"],
+  biomedicina: ["ensayo clínico", "crispr", "terapia génica", "oncología", "inmunoterapia", "genoma", "cáncer", "alzhéimer", "alzheimer", "biomédica", "células madre", "fármaco"],
   espacio: ["nasa", "spacex", "james webb", "artemis", "estación espacial", "exoplaneta", "cohete espacial"],
   renovables: ["energía solar", "fotovoltaica", "parque eólico", "hidrógeno verde", "aerogenerador", "autoconsumo"],
   ecosistema: ["cambio climático", "biodiversidad", "emisiones de co2", "sequía", "deforestación", "océanos"],
   motor: ["fórmula 1", "motogp", "coche eléctrico", "dgt", "ferrari", "verstappen", "fernando alonso"],
   criptomonedas: ["bitcoin", "ethereum", "blockchain", "stablecoin", "regulación mica", "criptomonedas"],
-  inmobiliaria: ["euríbor", "hipoteca", "alquiler de vivienda", "precio de la vivienda", "ley de vivienda"],
-  empleo: ["salario mínimo", "tasa de paro", "sepe", "teletrabajo", "convenio colectivo", "desempleo"],
-  agricultura: ["política agraria común", "cosecha", "aceite de oliva", "ganadería", "regadío", "agricultores"],
+  inmobiliaria: ["euríbor", "euribor", "hipoteca", "hipotecas", "alquiler", "vivienda", "viviendas", "inmobiliario", "inmobiliaria", "pisos", "arrendamiento", "compraventa de casas"],
+  empleo: ["salario mínimo", "smi", "tasa de paro", "paro", "sepe", "teletrabajo", "convenio colectivo", "desempleo", "mercado laboral", "contratos", "empleo", "trabajadores", "seguridad social", "pensiones"],
+  agricultura: ["política agraria común", "cosecha", "aceite de oliva", "ganadería", "regadío", "agricultores", "campo español", "sector agrario", "cultivos", "pesca", "agrícola"],
   educacion: ["universidad", "selectividad", "evau", "oposiciones", "becas erasmus", "formación profesional"],
   gastronomia: ["estrella michelin", "receta", "restaurante", "gastronomía", "bodega"],
   viajes: ["aerolínea", "turismo", "escapada", "crucero", "hotel"],
@@ -283,7 +289,7 @@ const STOPWORDS = new Set([
   "nuevo","nueva","nuevos","nuevas","gran","grande","grandes","mejor","peor","primer","primera","primero","último","última",
   "años","año","días","día","meses","horas","hora","semana","semanas","tiempo","vida","mundo","país","españa","español",
   "parte","caso","forma","manera","punto","momento","lugar","vez","veces","tipo","nivel","medio","medios","noticia","noticias",
-  "with","from","that","this","have","will","your","what","when","where","about","after","before","over","under","into",
+  "millones","millón","euros","euro","dólares","ciento","según","ahora","siempre","nunca","tras","bajo","hacia","frente","dhabi","lunes","martes","miércoles","jueves","viernes","sábado","domingo","enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre","española","españoles","gobierno","pasado","próximo","clave","claves","datos","muestra","asegura","anuncia","confirma","pide","vuelve","podría","deben","hacen","puede","fueron","estaba","tenía","cuenta","nueva","nuevo","grandes","primer","última","último","contra","entre","sobre","desde","hasta","para","como","todo","toda","todos","todas","with","from","that","this","have","will","your","what","when","where","about","after","before","over","under","into",
   "more","most","than","they","them","their","been","were","would","could","should","news","report","says","amid","first","just",
 ]);
 
@@ -448,6 +454,33 @@ function jaccardSimilarity(setA, setB) {
   return union > 0 ? intersection / union : 0;
 }
 
+const PROMO_URL_RE = /\/(cupones|descuentos|ofertas|shopping|bazares|deals|promo-code|chollos|afiliados|patrocinado)(\/|$|\?)/i;
+const PROMO_TITLE_RE = /(c[oó]digo promocional|cupones? de descuento|chollo|la ganga de hoy|el flechazo de hoy|mejor precio en amazon|patrocinado|oferta flash|descuento exclusivo|por menos de \d+ euros)/i;
+
+function isPromoOrCoupon(url, titulo) {
+  return PROMO_URL_RE.test(url || "") || PROMO_TITLE_RE.test(titulo || "");
+}
+
+const EN_SOURCES_GLOBAL = new Set([
+  "CISA", "BleepingComputer", "The Hacker News", "Krebs on Security", "Help Net Security",
+  "Kaspersky Securelist", "Dark Reading", "BBC News", "BBC Sport", "BBC Salud",
+  "Al Jazeera", "The Guardian", "Euronews", "The New York Times", "Politico Europe",
+  "The Verge", "TechCrunch", "Ars Technica", "Wired", "Phys.org", "Nature",
+  "ScienceDaily Medicine", "Nature Biomedicine", "Medical News Today",
+  "NASA", "ESA", "Space.com", "SpaceNews", "Universe Today", "Electrek", "EVWind",
+  "Motorsport F1", "Crash.net F1", "CoinDesk", "Decrypt"
+]);
+
+function detectArticleLang(fuente, titulo, descripcion = "") {
+  if (EN_SOURCES_GLOBAL.has(fuente)) return "en";
+  const text = `${titulo || ""} ${descripcion || ""}`;
+  if (/[áéíóúñ¿¡]/i.test(text)) return "es";
+  const enHits = (text.match(/\b(the|and|with|from|after|over|says|how|why|new|for|against|amid|that|this|will|have|what|where)\b/gi) || []).length;
+  const esHits = (text.match(/\b(el|la|los|las|del|con|por|para|una|uno|que|como|pero|sus|tras|entre|sobre)\b/gi) || []).length;
+  if (enHits >= 2 && enHits > esHits) return "en";
+  return "es";
+}
+
 function parseFeedXml(rawXml, feed) {
   const xml = String(rawXml || "").slice(0, 5_000_000).replace(/<!DOCTYPE[\s\S]*?>/gi, "").replace(/<!ENTITY[\s\S]*?>/gi, "");
   const items = [];
@@ -477,6 +510,7 @@ function parseFeedXml(rawXml, feed) {
 
     const enlace = normalizeUrl(decodeEntities(rawLink));
     if (!enlace) continue;
+    if (isPromoOrCoupon(enlace, titulo)) continue;
 
     const rawDesc = extractTag(block, "description") || extractTag(block, "summary") || "";
     const rawContent = extractTag(block, "content:encoded") || extractTag(block, "content") || "";
@@ -492,6 +526,7 @@ function parseFeedXml(rawXml, feed) {
     const imagen = extractImage(block, rawDesc, rawContent, enlace);
     const cls = classifyArticle(titulo, descripcion, feed.categoria);
 
+    const lang = detectArticleLang(feed.fuente, titulo, descripcion);
     items.push({
       id: makeId(enlace),
       titulo,
@@ -499,6 +534,7 @@ function parseFeedXml(rawXml, feed) {
       enlace,
       imagen,
       fuente: feed.fuente,
+      lang,
       categoria: cls.categoria,
       categorias: cls.categorias,
       tags: cls.tags,
@@ -559,38 +595,78 @@ async function runPool(tasks, concurrency) {
 
 function extractTrendingTopics(articles) {
   const cutoff24h = Date.now() - 24 * 60 * 60 * 1000;
-  const recent = articles.filter((a) => new Date(a.fecha_publicacion).getTime() >= cutoff24h);
-  const sample = recent.length >= 25 ? recent : articles.slice(0, 250);
+  const recent = articles.filter((a) => new Date(a.fecha_publicacion).getTime() >= cutoff24h && (a.lang || "es") === "es");
+  const sample = recent.length >= 25 ? recent : articles.filter((a) => (a.lang || "es") === "es").slice(0, 300);
 
-  const freq = new Map();
+  const entitySources = new Map();
+  const entityCount = new Map();
   const displayLabel = new Map();
 
-  for (const item of sample) {
-    const words = (item.titulo || "")
-      .replace(/[^\p{L}\p{N}\s-]/gu, " ")
-      .split(/\s+/)
-      .filter((w) => w.length >= 4);
+  const CONNECTORS = new Set(["de", "del", "la", "las", "los", "y", "e", "en"]);
+  const FORBIDDEN_TREND = new Set(["dhabi", "millones", "euros", "horas", "dias", "anos", "espana", "mundo", "hoy", "ayer", "nuevo", "nueva"]);
 
-    const seenInTitle = new Set();
-    for (const raw of words) {
-      const key = raw.toLowerCase();
-      if (STOPWORDS.has(key) || /^\d+$/.test(key) || seenInTitle.has(key)) continue;
-      seenInTitle.add(key);
-      freq.set(key, (freq.get(key) || 0) + 1);
-      if (!displayLabel.has(key) || /^[A-ZÁÉÍÓÚÑ]/.test(raw)) {
-        displayLabel.set(key, raw.charAt(0).toUpperCase() + raw.slice(1));
+  function normKey(s) {
+    return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+
+  for (const item of sample) {
+    const src = item.fuente || "unknown";
+    const titulo = String(item.titulo || "").replace(/[«»"'()\[\]]/g, " ");
+    const tokens = titulo.split(/\s+/).map((w) => w.replace(/^[.,;:!?¿¡—–-]+|[.,;:!?¿¡—–-]+$/g, "")).filter(Boolean);
+    const seenInItem = new Set();
+
+    for (let i = 0; i < tokens.length; i++) {
+      const w1 = tokens[i];
+      if (!/^[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ-]{2,}$/.test(w1)) continue;
+      if (i === 0 && STOPWORDS.has(normKey(w1))) continue;
+
+      let phrase = null;
+      if (i + 1 < tokens.length && /^[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ-]{2,}$/.test(tokens[i + 1])) {
+        phrase = `${w1} ${tokens[i + 1]}`;
+        if (i + 2 < tokens.length && /^[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ-]{2,}$/.test(tokens[i + 2])) {
+          phrase = `${phrase} ${tokens[i + 2]}`;
+        }
+      } else if (
+        i + 2 < tokens.length &&
+        CONNECTORS.has(tokens[i + 1].toLowerCase()) &&
+        /^[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ-]{2,}$/.test(tokens[i + 2])
+      ) {
+        phrase = `${w1} ${tokens[i + 1].toLowerCase()} ${tokens[i + 2]}`;
+      }
+
+      if (phrase) {
+        const key = normKey(phrase);
+        if (!seenInItem.has(key) && key.length >= 6) {
+          seenInItem.add(key);
+          entityCount.set(key, (entityCount.get(key) || 0) + 2);
+          if (!entitySources.has(key)) entitySources.set(key, new Set());
+          entitySources.get(key).add(src);
+          if (!displayLabel.has(key)) displayLabel.set(key, phrase);
+        }
+        for (const part of phrase.split(" ")) seenInItem.add(normKey(part));
+        continue;
+      }
+
+      const key = normKey(w1);
+      if (key.length >= 4 && !STOPWORDS.has(key) && !FORBIDDEN_TREND.has(key) && !/^\d+$/.test(key) && !seenInItem.has(key)) {
+        seenInItem.add(key);
+        entityCount.set(key, (entityCount.get(key) || 0) + 1);
+        if (!entitySources.has(key)) entitySources.set(key, new Set());
+        entitySources.get(key).add(src);
+        if (!displayLabel.has(key)) displayLabel.set(key, w1);
       }
     }
   }
 
-  return [...freq.entries()]
-    .filter(([, count]) => count >= 3)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 12)
+  return [...entityCount.entries()]
+    .filter(([key, count]) => count >= 3 && (entitySources.get(key)?.size || 0) >= 2 && !FORBIDDEN_TREND.has(key))
+    .sort((a, b) => (entitySources.get(b[0]).size - entitySources.get(a[0]).size) || (b[1] - a[1]))
+    .slice(0, 10)
     .map(([key, count]) => ({
       term: displayLabel.get(key) || key,
-      query: key,
+      query: displayLabel.get(key) || key,
       count,
+      sources: entitySources.get(key)?.size || 1,
     }));
 }
 
@@ -614,7 +690,8 @@ async function main() {
       const prev = JSON.parse(fs.readFileSync(newsPath, "utf8"));
       if (Array.isArray(prev)) {
         for (const item of prev) {
-          if (!item?.id || !item?.enlace || item.id.startsWith("demo")) continue;
+          if (!item?.id || !item?.enlace || item.id.startsWith("demo") || isPromoOrCoupon(item.enlace, item.titulo)) continue;
+          if (!item.lang) item.lang = detectArticleLang(item.fuente, item.titulo, item.descripcion);
           const ts = new Date(item.fecha_publicacion).getTime();
           if (Number.isNaN(ts) || ts < minAllowedTs) continue;
           existingMap.set(item.id, item);
@@ -691,8 +768,7 @@ async function main() {
   }
 
   fs.writeFileSync(newsPath, JSON.stringify(deduped));
-  const latestPath = path.join(DATA_DIR, "latest.json");
-  fs.writeFileSync(latestPath, JSON.stringify(deduped.slice(0, 180)));
+  fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(deduped.slice(0, 180)));
 
   const byCategory = {};
   const bySource = {};
@@ -732,8 +808,19 @@ async function main() {
     ? Math.round(feedHealth.filter((f) => f.ok).reduce((acc, f) => acc + f.latencyMs, 0) / okFeeds)
     : 0;
 
+  const categoryCounts = {
+    "ultima-hora": Math.min(150, deduped.length),
+    "mas-leidas": Math.min(120, deduped.length),
+    ...Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, v.length])),
+  };
+
+  const topSources = Object.entries(bySource)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 30)
+    .map(([fuente, count]) => ({ fuente, count }));
+
   const meta = {
-    version: "6.0.0",
+    version: "7.0.0",
     updatedAt: nowIso,
     totalArticles: deduped.length,
     newInLastRun: newCount,
@@ -742,18 +829,33 @@ async function main() {
     feedsTotal: FEEDS.length,
     avgLatencyMs,
     trendingTopics,
-    categoryCounts: {
-      "ultima-hora": Math.min(150, deduped.length),
-      "mas-leidas": Math.min(120, deduped.length),
-      ...Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, v.length])),
-    },
-    topSources: Object.entries(bySource)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 30)
-      .map(([fuente, count]) => ({ fuente, count })),
+    categoryCounts,
+    topSources,
     feedHealth: feedHealth.sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items),
   };
   fs.writeFileSync(path.join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
+
+  const esLeadPool = deduped.filter((i) => (i.lang || "es") === "es");
+  const homeItems = (esLeadPool.length >= 40 ? esLeadPool : deduped).slice(0, 48);
+  const homePayload = {
+    version: "7.0.0",
+    updatedAt: nowIso,
+    totalArticles: deduped.length,
+    trendingTopics,
+    categoryCounts,
+    topSources: topSources.slice(0, 20),
+    items: homeItems,
+  };
+  fs.writeFileSync(path.join(DATA_DIR, "home.json"), JSON.stringify(homePayload));
+
+  const manifestPayload = {
+    version: "7.0.0",
+    updatedAt: nowIso,
+    totalArticles: deduped.length,
+    latestIds: deduped.slice(0, 10).map((i) => i.id),
+    categoryCounts,
+  };
+  fs.writeFileSync(path.join(DATA_DIR, "manifest.json"), JSON.stringify(manifestPayload));
 
   function toW3cSec(iso) {
     const d = new Date(iso);
@@ -769,62 +871,52 @@ async function main() {
     return (sp > 90 ? cut.slice(0, sp) : cut) + "…";
   }
 
-  const EN_SOURCES = new Set([
-    "CISA", "BleepingComputer", "The Hacker News", "Krebs on Security", "Help Net Security",
-    "BBC", "Reuters", "The Guardian", "TechCrunch", "The Verge", "Ars Technica", "Wired",
-    "NASA", "ESA", "Nature", "Science", "CoinDesk", "Cointelegraph"
-  ]);
-
-  function detectLang(item) {
-    if (EN_SOURCES.has(item.fuente)) return "en";
-    if (/[áéíóúñ¿¡]/i.test(item.titulo || "")) return "es";
-    if (/\b(the|and|with|from|after|over|says|how|why|new|for|against|amid)\b/i.test(item.titulo || "")) return "en";
-    return "es";
-  }
-
   const cutoff48h = Date.now() - 48 * 60 * 60 * 1000;
-  let recent48h = deduped.filter((item) => new Date(item.fecha_publicacion).getTime() >= cutoff48h);
+  let recent48h = deduped.filter(
+    (item) => new Date(item.fecha_publicacion).getTime() >= cutoff48h && !isPromoOrCoupon(item.enlace, item.titulo)
+  );
   if (recent48h.length === 0) {
-    recent48h = deduped.slice(0, 25);
+    recent48h = deduped.filter((i) => !isPromoOrCoupon(i.enlace, i.titulo)).slice(0, 25);
   }
   const esFirst = [
-    ...recent48h.filter((i) => detectLang(i) === "es"),
-    ...recent48h.filter((i) => detectLang(i) !== "es"),
+    ...recent48h.filter((i) => (i.lang || "es") === "es"),
+    ...recent48h.filter((i) => (i.lang || "es") !== "es"),
   ].slice(0, 450);
 
   let newsSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n`;
   for (const item of esFirst) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
-    const lang = detectLang(item);
+    const lang = item.lang || detectArticleLang(item.fuente, item.titulo, item.descripcion);
     newsSitemap += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>NOTICIASE</news:name>\n        <news:language>${lang}</news:language>\n      </news:publication>\n      <news:publication_date>${escXml(toW3cSec(item.fecha_publicacion))}</news:publication_date>\n      <news:title>${escXml(cleanNewsTitle(item.titulo))}</news:title>\n    </news:news>\n  </url>\n`;
   }
   newsSitemap += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "news-sitemap.xml"), newsSitemap);
 
+  const CAPA_B_SLUGS = [
+    "guia-ciberseguridad-espana-2026",
+    "como-verificar-noticias-tiempo-real",
+    "resumen-semanal-actualidad-espana",
+  ];
   let articlesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
-  for (const item of deduped.slice(0, 600)) {
+  for (const slug of CAPA_B_SLUGS) {
+    articlesXml += `  <url>\n    <loc>${BASE_URL}/actualidad/${slug}</loc>\n    <lastmod>${todayStr}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>${BASE_URL}/og-default.png</image:loc>\n      <image:title>NOTICIASE Redacción Propia</image:title>\n    </image:image>\n  </url>\n`;
+  }
+  for (const item of esFirst.slice(0, 300)) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
     const lastmod = toW3cSec(item.fecha_publicacion);
-    const hasHttpsImg = typeof item.imagen === "string" && item.imagen.startsWith("https://");
-    const imgBlock = hasHttpsImg
-      ? `\n    <image:image>\n      <image:loc>${escXml(item.imagen)}</image:loc>\n      <image:title>${escXml(cleanNewsTitle(item.titulo))}</image:title>\n    </image:image>`
-      : "";
-    articlesXml += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <lastmod>${escXml(lastmod)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>${imgBlock}\n  </url>\n`;
+    articlesXml += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <lastmod>${escXml(lastmod)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
   }
   articlesXml += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-articles.xml"), articlesXml);
 
   let rssItems = "";
-  for (const item of deduped.slice(0, 100)) {
+  for (const item of deduped.filter((i) => !isPromoOrCoupon(i.enlace, i.titulo)).slice(0, 100)) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
     const rfcDate = new Date(item.fecha_publicacion).toUTCString();
     const safeCdata = `${item.descripcion || item.titulo} — Fuente: ${item.fuente}`.replace(/\]\]>/g, "]]]]><![CDATA[>");
-    const mediaTag = item.imagen
-      ? `\n      <media:content url="${escXml(item.imagen)}" medium="image" />`
-      : "";
-    rssItems += `    <item>\n      <title>${escXml(item.titulo)}</title>\n      <link>${escXml(loc)}</link>\n      <guid isPermaLink="true">${escXml(loc)}</guid>\n      <pubDate>${rfcDate}</pubDate>\n      <category>${escXml(item.categoria)}</category>\n      <description><![CDATA[${safeCdata}]]></description>${mediaTag}\n    </item>\n`;
+    rssItems += `    <item>\n      <title>${escXml(item.titulo)}</title>\n      <link>${escXml(loc)}</link>\n      <guid isPermaLink="true">${escXml(loc)}</guid>\n      <pubDate>${rfcDate}</pubDate>\n      <category>${escXml(item.categoria)}</category>\n      <description><![CDATA[${safeCdata}]]></description>\n    </item>\n`;
   }
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n  <channel>\n    <title>NOTICIASE — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Corredera de noticias en tiempo real de España y el mundo.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>30</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Corredera de noticias en tiempo real de España y el mundo.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rss);
 
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-articles.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
@@ -833,11 +925,17 @@ async function main() {
 
   let pagesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
   pagesXml += `  <url><loc>${BASE_URL}/</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>\n`;
+  pagesXml += `  <url><loc>${BASE_URL}/actualidad</loc><lastmod>${todayStr}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n`;
   for (const slug of ALL_SECTION_SLUGS) {
+    if ((categoryCounts[slug] || 0) < 3) continue;
     pagesXml += `  <url><loc>${BASE_URL}/${slug}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>\n`;
   }
+  pagesXml += `  <url><loc>${BASE_URL}/quienes-somos</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
+  pagesXml += `  <url><loc>${BASE_URL}/politica-editorial</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
   pagesXml += `  <url><loc>${BASE_URL}/estadisticas</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.5</priority></url>\n`;
   pagesXml += `  <url><loc>${BASE_URL}/aviso-legal</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
+  pagesXml += `  <url><loc>${BASE_URL}/privacidad</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
+  pagesXml += `  <url><loc>${BASE_URL}/cookies</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
   pagesXml += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-pages.xml"), pagesXml);
 
@@ -874,7 +972,7 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, "BingSiteAuth.xml"), `<?xml version="1.0"?>\n<users>\n\t<user>24AAC54D6C7E8C77DF222C738F3BD86A</user>\n</users>\n`);
 
   console.log(
-    `[OK v6.0] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Latencia media: ${avgLatencyMs}ms`
+    `[OK v7.0] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Latencia media: ${avgLatencyMs}ms`
   );
 }
 

@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import { SITE_CONFIG } from "../config/site.js";
 
 const STORAGE_KEY = "noticiase-consent-v3";
+const MAX_CONSENT_AGE_MS = 730 * 24 * 60 * 60 * 1000; // 24 meses maximo (Guia Cookies AEPD)
+
 const ConsentContext = createContext({
   consent: null,
   acceptAll: () => {},
@@ -33,7 +35,14 @@ export function ConsentProvider({ children }) {
   const [consent, setConsent] = useState(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("noticiase-consent-v2");
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.updatedAt) {
+          const age = Date.now() - new Date(parsed.updatedAt).getTime();
+          if (age > MAX_CONSENT_AGE_MS) return null;
+        }
+        return parsed;
+      }
     } catch {}
     return null;
   });
@@ -46,10 +55,11 @@ export function ConsentProvider({ children }) {
   }, [consent]);
 
   const persist = useCallback((next) => {
-    setConsent(next);
+    const payload = { ...next, updatedAt: new Date().toISOString() };
+    setConsent(payload);
     setShowModal(false);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...next, updatedAt: new Date().toISOString() }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {}
   }, []);
 

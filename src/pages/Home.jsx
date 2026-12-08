@@ -13,7 +13,9 @@ import { AdSlot } from "../components/AdSlot.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { fetchLatestNews, fetchAllNews, fetchMeta } from "../lib/newsApi.js";
+import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta } from "../lib/newsApi.js";
+import { searchNewsFuzzy } from "../lib/searchEngine.js";
+import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
 import { applyHomeSEO } from "../lib/seo.js";
 import {
   extractYouTubeId,
@@ -48,6 +50,7 @@ export default function Home() {
   const [onlyWithPhoto, setOnlyWithPhoto] = useState(false);
   const [timeWindow, setTimeWindow] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
+  const [langFilter, setLangFilter] = useState("all");
   const [queryInput, setQueryInput] = useState(urlQuery);
   const [query, setQuery] = useState(urlQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -73,16 +76,23 @@ export default function Home() {
   const loadData = useCallback(async ({ force = false, signal } = {}) => {
     try {
       if (force) setRefreshing(true);
-      const [fastItems, metaObj] = await Promise.all([
-        fetchLatestNews({ force, signal }),
-        fetchMeta({ force, signal }).catch(() => null),
-      ]);
+      // Fase 1: arranque instantáneo desde home.json (~38 KB frente a 1,26 MB)
+      const homeObj = await fetchHomeData({ force, signal });
       if (signal?.aborted) return;
+      const fastItems = Array.isArray(homeObj?.items) ? homeObj.items : [];
       setNews(fastItems);
-      if (metaObj) {
-        setMeta(metaObj);
-        knownUpdatedAt.current = metaObj.updatedAt;
+      if (homeObj?.updatedAt) {
+        setMeta((prev) => ({ ...(prev || {}), ...homeObj }));
+        knownUpdatedAt.current = homeObj.updatedAt;
       }
+      fetchMeta({ force, signal })
+        .then((metaObj) => {
+          if (!signal?.aborted && metaObj) {
+            setMeta(metaObj);
+            knownUpdatedAt.current = metaObj.updatedAt;
+          }
+        })
+        .catch(() => {});
       setLoading(false);
       setHasNewUpdate(false);
 
@@ -113,12 +123,12 @@ export default function Home() {
     const iv = setInterval(async () => {
       if (document.hidden) return;
       try {
-        const latestMeta = await fetchMeta({ force: true });
+        const latestMeta = await fetchManifest({ force: true });
         if (latestMeta?.updatedAt && knownUpdatedAt.current && latestMeta.updatedAt !== knownUpdatedAt.current) {
           setHasNewUpdate(true);
         }
       } catch {}
-    }, 5 * 60 * 1000);
+    }, 3 * 60 * 1000);
     return () => clearInterval(iv);
   }, [prefs.autoRefresh]);
 
@@ -199,6 +209,9 @@ export default function Home() {
       );
     }
 
+    if (langFilter !== "all") {
+      list = list.filter((i) => (i.lang || "es") === langFilter);
+    }
     if (sourceFilter !== "all") {
       list = list.filter((i) => i.fuente === sourceFilter);
     }
@@ -215,20 +228,13 @@ export default function Home() {
       list = list.filter((i) => Boolean(i.imagen || extractYouTubeId(i.enlace)));
     }
 
-    const folded = foldAccents(query.trim());
-    if (folded) {
-      list = list.filter(
-        (i) =>
-          includesNormalized(i.titulo, folded) ||
-          includesNormalized(i.descripcion, folded) ||
-          includesNormalized(i.fuente, folded) ||
-          includesNormalized(i.categoria, folded)
-      );
+    if (query.trim()) {
+      list = searchNewsFuzzy(list, query);
     }
     return list;
-  }, [activeNews, tab, prefs.favoriteSections, sourceFilter, timeWindow, onlyWithPhoto, query]);
+  }, [activeNews, tab, prefs.favoriteSections, langFilter, sourceFilter, timeWindow, onlyWithPhoto, query]);
 
-  const hasCustomFilter = Boolean(query.trim() || onlyWithPhoto || timeWindow !== "all" || sourceFilter !== "all");
+  const hasCustomFilter = Boolean(query.trim() || onlyWithPhoto || timeWindow !== "all" || sourceFilter !== "all" || langFilter !== "all");
   const showHero = !loading && tab === "portada" && !hasCustomFilter && filtered.length >= 6;
   const heroLead = showHero ? filtered.find((i) => i.imagen) || filtered[0] : null;
   const heroSide = useMemo(
@@ -456,6 +462,33 @@ export default function Home() {
               );
             })}
 
+            {[
+              { id: "all", label: "ES+EN" },
+              { id: "es", label: "Español" },
+              { id: "en", label: "English" },
+            ].map((lf) => {
+              const active = langFilter === lf.id;
+              return (
+                <button
+                  key={lf.id}
+                  type="button"
+                  onClick={() => {
+                    setLangFilter(lf.id);
+                    setVisibleCount(PAGE_SIZE);
+                  }}
+                  className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
+                  style={{
+                    borderColor: active ? "#c8102e" : "var(--border-subtle)",
+                    backgroundColor: active ? "rgba(200,16,46,0.12)" : "transparent",
+                    color: active ? "#c8102e" : "var(--text-muted)",
+                    fontWeight: active ? 700 : 500,
+                  }}
+                >
+                  {lf.label}
+                </button>
+              );
+            })}
+
             <button
               type="button"
               onClick={() => {
@@ -546,6 +579,7 @@ export default function Home() {
                 setOnlyWithPhoto(false);
                 setTimeWindow("all");
                 setSourceFilter("all");
+                setLangFilter("all");
                 handleClearSearch();
               }}
               className="text-[#c8102e] hover:underline cursor-pointer"
@@ -720,6 +754,7 @@ export default function Home() {
                 setOnlyWithPhoto(false);
                 setTimeWindow("all");
                 setSourceFilter("all");
+                setLangFilter("all");
                 handleClearSearch();
               }}
               className="px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase cursor-pointer"
@@ -790,6 +825,54 @@ export default function Home() {
 
         {feedItems.length <= 14 && <CoffeeDonateInline />}
         <AdSlot variant="horizontal" placementId="home-mid-sections" />
+
+                {/* Capa B: Redacción Propia (E-E-A-T & Google Discover) */}
+        {!query && (
+          <section className="mt-10" aria-label="Redacción Propia de NOTICIASE">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2">
+                <div className="w-1 h-6 bg-[#c8102e]" aria-hidden="true" />
+                <h2 className="font-display text-2xl tracking-wide">REDACCIÓN PROPIA · CRÓNICAS Y GUÍAS</h2>
+              </div>
+              <Link to="/actualidad" className="font-mono text-xs font-bold text-[#c8102e] hover:underline">
+                Ver todas →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {ACTUALIDAD_ARTICLES.map((art) => (
+                <Link
+                  key={art.slug}
+                  to={`/actualidad/${art.slug}`}
+                  className="rounded-xl border p-4 flex flex-col justify-between group hover:shadow-md transition-shadow"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    borderColor: "var(--border-subtle)",
+                    borderTop: "3px solid #c8102e",
+                  }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] mb-2">
+                      <span className="px-2 py-0.5 rounded-xs bg-[#c8102e] text-white font-bold uppercase">
+                        {art.etiqueta}
+                      </span>
+                      <span style={{ color: "var(--text-muted)" }}>{art.tiempoLectura}</span>
+                    </div>
+                    <h3 className="font-serif text-base font-bold leading-snug group-hover:text-[#c8102e] transition-colors mb-2">
+                      {art.titulo}
+                    </h3>
+                    <p className="text-xs leading-relaxed line-clamp-3" style={{ color: "var(--text-secondary)" }}>
+                      {art.resumen}
+                    </p>
+                  </div>
+                  <span className="mt-3 pt-2 border-t font-mono text-[10px] font-bold text-[#c8102e] flex items-center justify-between" style={{ borderColor: "var(--border-subtle)" }}>
+                    <span>Por {art.autor}</span>
+                    <span>Leer →</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {!query && spotlights.length > 0 && (
           <section className="mt-12" aria-label="Resumen por secciones">
