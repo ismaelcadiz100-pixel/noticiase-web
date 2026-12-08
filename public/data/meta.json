@@ -1,12 +1,12 @@
 {
   "version": "6.0.0",
-  "updatedAt": "2026-12-08T08:14:56.572Z",
+  "updatedAt": "2026-12-08T09:05:15.285Z",
   "totalArticles": 1800,
-  "newInLastRun": 797,
-  "feedsOk": 95,
-  "feedsFailed": 42,
+  "newInLastRun": 751,
+  "feedsOk": 94,
+  "feedsFailed": 43,
   "feedsTotal": 137,
-  "avgLatencyMs": 695,
+  "avgLatencyMs": 757,
   "trendingTopics": [
     {
       "term": "Bitcoin",
@@ -14,19 +14,9 @@
       "count": 42
     },
     {
-      "term": "Navidad",
-      "query": "navidad",
-      "count": 23
-    },
-    {
       "term": "Trump",
       "query": "trump",
-      "count": 23
-    },
-    {
-      "term": "Gobierno",
-      "query": "gobierno",
-      "count": 23
+      "count": 24
     },
     {
       "term": "Millones",
@@ -34,19 +24,19 @@
       "count": 23
     },
     {
+      "term": "Navidad",
+      "query": "navidad",
+      "count": 22
+    },
+    {
+      "term": "Gobierno",
+      "query": "gobierno",
+      "count": 22
+    },
+    {
       "term": "China",
       "query": "china",
       "count": 21
-    },
-    {
-      "term": "Tres",
-      "query": "tres",
-      "count": 20
-    },
-    {
-      "term": "Diciembre",
-      "query": "diciembre",
-      "count": 20
     },
     {
       "term": "NASA",
@@ -54,77 +44,87 @@
       "count": 20
     },
     {
+      "term": "Diciembre",
+      "query": "diciembre",
+      "count": 19
+    },
+    {
+      "term": "Tres",
+      "query": "tres",
+      "count": 19
+    },
+    {
       "term": "Eisenkot",
       "query": "eisenkot",
       "count": 19
     },
     {
-      "term": "Roman",
-      "query": "roman",
+      "term": "Córdoba",
+      "query": "córdoba",
       "count": 18
     },
     {
-      "term": "City",
-      "query": "city",
-      "count": 17
+      "term": "Roman",
+      "query": "roman",
+      "count": 18
     }
   ],
   "categoryCounts": {
     "ultima-hora": 150,
     "mas-leidas": 120,
-    "politica": 398,
-    "ecosistema": 41,
-    "internacional": 369,
-    "deportes": 184,
-    "moda": 49,
-    "tecnologia": 153,
+    "moda": 51,
+    "motor": 54,
     "gastronomia": 42,
+    "deportes": 176,
+    "politica": 400,
+    "internacional": 371,
+    "tecnologia": 153,
+    "ecosistema": 42,
+    "ccn-cert": 67,
+    "sucesos": 29,
+    "economia": 132,
     "educacion": 14,
     "salud": 21,
-    "sucesos": 28,
-    "ccn-cert": 65,
     "inmobiliaria": 2,
     "agricultura": 7,
-    "economia": 132,
-    "viajes": 11,
-    "criptomonedas": 85,
-    "ciencia": 158,
-    "motor": 53,
+    "viajes": 10,
+    "criptomonedas": 84,
+    "ciencia": 157,
     "renovables": 28,
-    "cultura": 41,
+    "cultura": 40,
     "espacio": 49,
     "cni": 19,
-    "biomedicina": 7,
+    "biomedicina": 6,
     "empleo": 1
   },
   "topSources": [
     {
       "fuente": "ABC",
-      "count": 157
+      "count": 159
     },
     {
       "fuente": "Al Jazeera",
-      "count": 136
+      "count": 137
     },
     {
       "fuente": "Phys.org",
-      "count": 124
+      "count": 123
     },
     {
       "fuente": "Expansión",
-      "count": 78
+      "count": 79
     },
     {
       "fuente": "BBC Sport",
-      "count": 77
-    },
-    {
-      "fuente": "Mundo Deportivo",
       "count": 76
     },
     {
+      "fuente": "Mundo Deportivo",
+      "count": 72
+    },
+    {
       "fuente": "El Español",
-      "count": 63
+      "count": 62
     },
     {
       "fuente": "La Vanguardia",
@@ -135,24 +135,24 @@
       "count": 54
     },
     {
-      "fuente": "Euronews",
-      "count": 39
-    },
-    {
       "fuente": "BBC News",
-      "count": 39
+      "count": 40
     },
     {
-      "fuente": "CriptoNoticias",
-      "count": 39
+      "fuente": "Euronews",
+      "count": 40
     },
     {
       "fuente": "The Guardian",
-      "count": 37
+      "count": 38
+    },
+    {
+      "fuente": "CriptoNoticias",
+      "count": 38
     },
     {
       "fuente": "Ecoticias",
-      "count": 35
+      "count": 36
     },
     {
       "fuente": "Xataka",
@@ -160,22 +160,22 @@
     },
     {
       "fuente": "The New York Times",
-      "count": 33
+      "count": 34
     },
     {
       "fuente": "Politico Europe",
-      "count": 32
+      "count": 33
     },
     {
       "fuente": "El Confidencial",
-      "count": 30
+      "count": 32
     },
     {
       "fuente": "CoinDesk",
       "count": 27
     },
     {
-      "fuente": "The Verge",
+      "fuente": "ELLE España",
       "count": 26
     },
     {
@@ -183,27 +183,23 @@
       "count": 26
     },
     {
-      "fuente": "ELLE España",
+      "fuente": "Wired",
       "count": 25
+    },
+    {
+      "fuente": "The Verge",
+      "count": 25
+    },
+    {
+      "fuente": "Trendencias",
+      "count": 24
     },
     {
       "fuente": "Help Net Security",
       "count": 24
     },
     {
-      "fuente": "Wired",
-      "count": 24
-    },
-    {
-      "fuente": "El País Deportes",
-      "count": 24
-    },
-    {
       "fuente": "El Mundo",
-      "count": 24
-    },
-    {
-      "fuente": "Trendencias",
       "count": 23
     },
     {
@@ -215,682 +211,679 @@
       "count": 22
     },
     {
-      "fuente": "El Mundo Internacional",
+      "fuente": "El País Deportes",
       "count": 22
+    },
+    {
+      "fuente": "TechCrunch",
+      "count": 20
     }
   ],
   "feedHealth": [
-    {
-      "fuente": "La Vanguardia",
-      "categoria": "politica",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 396
-    },
     {
       "fuente": "El Mundo",
       "categoria": "politica",
       "ok": true,
       "items": 22,
-      "latencyMs": 431
+      "latencyMs": 449
+    },
+    {
+      "fuente": "La Vanguardia",
+      "categoria": "politica",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 479
     },
     {
       "fuente": "El Español",
       "categoria": "politica",
       "ok": true,
       "items": 22,
-      "latencyMs": 447
-    },
-    {
-      "fuente": "CISA",
-      "categoria": "ccn-cert",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 513
-    },
-    {
-      "fuente": "The Hacker News",
-      "categoria": "ccn-cert",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 662
-    },
-    {
-      "fuente": "Dark Reading",
-      "categoria": "ccn-cert",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 512
+      "latencyMs": 674
     },
     {
       "fuente": "elDiario.es",
       "categoria": "politica",
       "ok": true,
       "items": 22,
-      "latencyMs": 1038
+      "latencyMs": 873
     },
     {
-      "fuente": "El Mundo Internacional",
-      "categoria": "internacional",
+      "fuente": "CISA",
+      "categoria": "ccn-cert",
       "ok": true,
       "items": 22,
-      "latencyMs": 184
+      "latencyMs": 1027
+    },
+    {
+      "fuente": "The Hacker News",
+      "categoria": "ccn-cert",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1150
     },
     {
       "fuente": "La Vanguardia Internacional",
       "categoria": "internacional",
       "ok": true,
       "items": 22,
-      "latencyMs": 53
+      "latencyMs": 78
+    },
+    {
+      "fuente": "El Mundo Internacional",
+      "categoria": "internacional",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 153
+    },
+    {
+      "fuente": "Dark Reading",
+      "categoria": "ccn-cert",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1168
     },
     {
       "fuente": "El País Internacional",
       "categoria": "internacional",
       "ok": true,
       "items": 22,
-      "latencyMs": 652
+      "latencyMs": 502
     },
     {
       "fuente": "BBC News",
       "categoria": "internacional",
       "ok": true,
       "items": 22,
-      "latencyMs": 792
+      "latencyMs": 1308
     },
     {
       "fuente": "Al Jazeera",
       "categoria": "internacional",
       "ok": true,
       "items": 22,
-      "latencyMs": 799
-    },
-    {
-      "fuente": "The Guardian",
-      "categoria": "internacional",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 796
+      "latencyMs": 1265
     },
     {
       "fuente": "El País Tecnología",
       "categoria": "tecnologia",
       "ok": true,
       "items": 22,
-      "latencyMs": 41
-    },
-    {
-      "fuente": "The New York Times",
-      "categoria": "internacional",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 597
-    },
-    {
-      "fuente": "La Vanguardia Tecnología",
-      "categoria": "tecnologia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 30
+      "latencyMs": 34
     },
     {
       "fuente": "Euronews",
       "categoria": "internacional",
       "ok": true,
       "items": 22,
-      "latencyMs": 948
+      "latencyMs": 1209
+    },
+    {
+      "fuente": "The Guardian",
+      "categoria": "internacional",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1274
     },
     {
       "fuente": "El Mundo Tecnología",
       "categoria": "tecnologia",
       "ok": true,
       "items": 22,
-      "latencyMs": 185
+      "latencyMs": 162
     },
     {
-      "fuente": "Xataka",
+      "fuente": "The New York Times",
+      "categoria": "internacional",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1288
+    },
+    {
+      "fuente": "La Vanguardia Tecnología",
       "categoria": "tecnologia",
       "ok": true,
       "items": 22,
-      "latencyMs": 447
-    },
-    {
-      "fuente": "Wired",
-      "categoria": "tecnologia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 321
-    },
-    {
-      "fuente": "El Mundo Economía",
-      "categoria": "economia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 155
-    },
-    {
-      "fuente": "BBC Sport",
-      "categoria": "deportes",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 190
-    },
-    {
-      "fuente": "Mundo Deportivo",
-      "categoria": "deportes",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 324
-    },
-    {
-      "fuente": "El País Deportes",
-      "categoria": "deportes",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 331
-    },
-    {
-      "fuente": "Marca",
-      "categoria": "deportes",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 497
-    },
-    {
-      "fuente": "El Mundo Ciencia",
-      "categoria": "ciencia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 178
+      "latencyMs": 151
     },
     {
       "fuente": "El País Economía",
       "categoria": "economia",
       "ok": true,
       "items": 22,
-      "latencyMs": 839
-    },
-    {
-      "fuente": "La Vanguardia Ciencia",
-      "categoria": "ciencia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 268
-    },
-    {
-      "fuente": "El País Ciencia",
-      "categoria": "ciencia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 462
-    },
-    {
-      "fuente": "Phys.org",
-      "categoria": "ciencia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 242
-    },
-    {
-      "fuente": "Nature",
-      "categoria": "ciencia",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 252
-    },
-    {
-      "fuente": "El Mundo Salud",
-      "categoria": "salud",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 183
-    },
-    {
-      "fuente": "BBC Salud",
-      "categoria": "salud",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 205
-    },
-    {
-      "fuente": "La Vanguardia Salud",
-      "categoria": "salud",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 301
-    },
-    {
-      "fuente": "ScienceDaily Medicine",
-      "categoria": "biomedicina",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 318
-    },
-    {
-      "fuente": "Space.com",
-      "categoria": "espacio",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 251
-    },
-    {
-      "fuente": "Electrek",
-      "categoria": "renovables",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 180
-    },
-    {
-      "fuente": "Nature Biomedicine",
-      "categoria": "biomedicina",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 455
-    },
-    {
-      "fuente": "La Vanguardia Natural",
-      "categoria": "ecosistema",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 120
-    },
-    {
-      "fuente": "El Mundo Cultura",
-      "categoria": "cultura",
-      "ok": true,
-      "items": 22,
-      "latencyMs": 183
-    },
-    {
-      "fuente": "La Vanguardia Cultura",
-      "categoria": "cultura",
-      "ok": true,
-      "items": 22,
       "latencyMs": 40
     },
     {
-      "fuente": "Motorsport F1",
-      "categoria": "motor",
+      "fuente": "Xataka",
+      "categoria": "tecnologia",
       "ok": true,
       "items": 22,
-      "latencyMs": 79
+      "latencyMs": 832
     },
     {
-      "fuente": "El Mundo Sucesos",
-      "categoria": "sucesos",
+      "fuente": "El Mundo Economía",
+      "categoria": "economia",
       "ok": true,
       "items": 22,
-      "latencyMs": 183
+      "latencyMs": 118
     },
     {
-      "fuente": "La Vanguardia Sucesos",
-      "categoria": "sucesos",
+      "fuente": "Wired",
+      "categoria": "tecnologia",
       "ok": true,
       "items": 22,
-      "latencyMs": 25
+      "latencyMs": 315
     },
     {
-      "fuente": "Crash.net F1",
-      "categoria": "motor",
+      "fuente": "BBC Sport",
+      "categoria": "deportes",
       "ok": true,
       "items": 22,
-      "latencyMs": 300
+      "latencyMs": 71
     },
     {
       "fuente": "Expansión",
       "categoria": "economia",
       "ok": true,
       "items": 22,
-      "latencyMs": 2374
+      "latencyMs": 457
     },
     {
-      "fuente": "El País Cultura",
+      "fuente": "El Mundo Ciencia",
+      "categoria": "ciencia",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 147
+    },
+    {
+      "fuente": "La Vanguardia Ciencia",
+      "categoria": "ciencia",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 207
+    },
+    {
+      "fuente": "El País Deportes",
+      "categoria": "deportes",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 438
+    },
+    {
+      "fuente": "La Vanguardia Salud",
+      "categoria": "salud",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 55
+    },
+    {
+      "fuente": "El Mundo Salud",
+      "categoria": "salud",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 170
+    },
+    {
+      "fuente": "BBC Salud",
+      "categoria": "salud",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 150
+    },
+    {
+      "fuente": "Mundo Deportivo",
+      "categoria": "deportes",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 966
+    },
+    {
+      "fuente": "Phys.org",
+      "categoria": "ciencia",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 843
+    },
+    {
+      "fuente": "Marca",
+      "categoria": "deportes",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1256
+    },
+    {
+      "fuente": "ScienceDaily Medicine",
+      "categoria": "biomedicina",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 525
+    },
+    {
+      "fuente": "El País Ciencia",
+      "categoria": "ciencia",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1245
+    },
+    {
+      "fuente": "Nature",
+      "categoria": "ciencia",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 1094
+    },
+    {
+      "fuente": "Space.com",
+      "categoria": "espacio",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 651
+    },
+    {
+      "fuente": "Electrek",
+      "categoria": "renovables",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 294
+    },
+    {
+      "fuente": "Nature Biomedicine",
+      "categoria": "biomedicina",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 984
+    },
+    {
+      "fuente": "La Vanguardia Natural",
+      "categoria": "ecosistema",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 152
+    },
+    {
+      "fuente": "El Mundo Cultura",
       "categoria": "cultura",
       "ok": true,
       "items": 22,
-      "latencyMs": 844
+      "latencyMs": 147
+    },
+    {
+      "fuente": "La Vanguardia Cultura",
+      "categoria": "cultura",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 171
+    },
+    {
+      "fuente": "Motorsport F1",
+      "categoria": "motor",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 159
     },
     {
       "fuente": "Ecoticias",
       "categoria": "ecosistema",
       "ok": true,
       "items": 22,
-      "latencyMs": 1029
+      "latencyMs": 695
+    },
+    {
+      "fuente": "El País Cultura",
+      "categoria": "cultura",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 537
+    },
+    {
+      "fuente": "El Mundo Sucesos",
+      "categoria": "sucesos",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 151
+    },
+    {
+      "fuente": "La Vanguardia Sucesos",
+      "categoria": "sucesos",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 99
     },
     {
       "fuente": "El Mundo Viajes",
       "categoria": "viajes",
       "ok": true,
       "items": 22,
-      "latencyMs": 186
+      "latencyMs": 149
+    },
+    {
+      "fuente": "Crash.net F1",
+      "categoria": "motor",
+      "ok": true,
+      "items": 22,
+      "latencyMs": 380
     },
     {
       "fuente": "La Vanguardia Comer",
       "categoria": "gastronomia",
       "ok": true,
       "items": 22,
-      "latencyMs": 163
+      "latencyMs": 256
     },
     {
       "fuente": "Decrypt",
       "categoria": "criptomonedas",
       "ok": true,
       "items": 22,
-      "latencyMs": 56
+      "latencyMs": 119
     },
     {
       "fuente": "CoinDesk",
       "categoria": "criptomonedas",
       "ok": true,
       "items": 22,
-      "latencyMs": 130
+      "latencyMs": 144
     },
     {
       "fuente": "ELLE España",
       "categoria": "moda",
       "ok": true,
       "items": 22,
-      "latencyMs": 113
+      "latencyMs": 140
     },
     {
       "fuente": "EVWind",
       "categoria": "renovables",
       "ok": true,
       "items": 22,
-      "latencyMs": 2259
+      "latencyMs": 2242
     },
     {
       "fuente": "Expansión Inmobiliario",
       "categoria": "inmobiliaria",
       "ok": true,
       "items": 22,
-      "latencyMs": 1064
+      "latencyMs": 145
     },
     {
       "fuente": "ABC",
       "categoria": "politica",
       "ok": true,
       "items": 20,
-      "latencyMs": 421
+      "latencyMs": 639
     },
     {
       "fuente": "TechCrunch",
       "categoria": "tecnologia",
       "ok": true,
       "items": 20,
-      "latencyMs": 314
+      "latencyMs": 312
     },
     {
       "fuente": "Ars Technica",
       "categoria": "tecnologia",
       "ok": true,
       "items": 20,
-      "latencyMs": 348
-    },
-    {
-      "fuente": "Universe Today",
-      "categoria": "espacio",
-      "ok": true,
-      "items": 20,
-      "latencyMs": 217
+      "latencyMs": 355
     },
     {
       "fuente": "Defensa.com",
       "categoria": "cni",
       "ok": true,
       "items": 20,
-      "latencyMs": 3044
+      "latencyMs": 3030
+    },
+    {
+      "fuente": "Universe Today",
+      "categoria": "espacio",
+      "ok": true,
+      "items": 20,
+      "latencyMs": 670
     },
     {
       "fuente": "Motorpasión",
       "categoria": "motor",
       "ok": true,
       "items": 20,
-      "latencyMs": 613
+      "latencyMs": 354
     },
     {
       "fuente": "ABC Sucesos",
       "categoria": "sucesos",
       "ok": true,
       "items": 20,
-      "latencyMs": 439
+      "latencyMs": 250
     },
     {
       "fuente": "Directo al Paladar",
       "categoria": "gastronomia",
       "ok": true,
       "items": 20,
-      "latencyMs": 227
+      "latencyMs": 278
     },
     {
       "fuente": "ABC Educación",
       "categoria": "educacion",
       "ok": true,
       "items": 20,
-      "latencyMs": 481
+      "latencyMs": 391
     },
     {
       "fuente": "El Confidencial Vivienda",
       "categoria": "inmobiliaria",
       "ok": true,
       "items": 20,
-      "latencyMs": 171
+      "latencyMs": 217
     },
     {
       "fuente": "AgroNews CyL",
       "categoria": "agricultura",
       "ok": true,
       "items": 20,
-      "latencyMs": 1271
+      "latencyMs": 1479
     },
     {
       "fuente": "El País",
       "categoria": "politica",
       "ok": true,
       "items": 19,
-      "latencyMs": 914
+      "latencyMs": 471
     },
     {
       "fuente": "Genbeta",
       "categoria": "tecnologia",
       "ok": true,
       "items": 16,
-      "latencyMs": 597
+      "latencyMs": 793
     },
     {
       "fuente": "Trendencias",
       "categoria": "moda",
       "ok": true,
       "items": 16,
-      "latencyMs": 603
+      "latencyMs": 506
     },
     {
       "fuente": "BleepingComputer",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 15,
-      "latencyMs": 583
+      "latencyMs": 995
     },
     {
       "fuente": "RedesZone",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 15,
-      "latencyMs": 811
+      "latencyMs": 1811
     },
     {
       "fuente": "El Confidencial",
       "categoria": "politica",
       "ok": true,
       "items": 15,
-      "latencyMs": 2370
+      "latencyMs": 2965
     },
     {
       "fuente": "El Confidencial Economía",
       "categoria": "economia",
       "ok": true,
       "items": 15,
-      "latencyMs": 152
+      "latencyMs": 101
     },
     {
       "fuente": "SpaceNews",
       "categoria": "espacio",
       "ok": true,
       "items": 11,
-      "latencyMs": 103
+      "latencyMs": 364
     },
     {
       "fuente": "Expansión Empleo",
       "categoria": "empleo",
       "ok": true,
       "items": 11,
-      "latencyMs": 259
+      "latencyMs": 222
     },
     {
       "fuente": "Help Net Security",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 10,
-      "latencyMs": 152
+      "latencyMs": 676
     },
     {
       "fuente": "Krebs on Security",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 10,
-      "latencyMs": 590
+      "latencyMs": 1128
     },
     {
       "fuente": "MuySeguridad",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 10,
-      "latencyMs": 1692
+      "latencyMs": 1468
     },
     {
       "fuente": "Kaspersky Securelist",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 10,
-      "latencyMs": 1824
+      "latencyMs": 1803
     },
     {
       "fuente": "Politico Europe",
       "categoria": "internacional",
       "ok": true,
       "items": 10,
-      "latencyMs": 395
+      "latencyMs": 740
     },
     {
       "fuente": "The Verge",
       "categoria": "tecnologia",
       "ok": true,
       "items": 10,
-      "latencyMs": 325
+      "latencyMs": 335
     },
     {
       "fuente": "NASA",
       "categoria": "espacio",
       "ok": true,
       "items": 10,
-      "latencyMs": 113
+      "latencyMs": 667
     },
     {
       "fuente": "PV Magazine España",
       "categoria": "renovables",
       "ok": true,
       "items": 10,
-      "latencyMs": 344
+      "latencyMs": 817
     },
     {
       "fuente": "Gastronomía & Cía",
       "categoria": "gastronomia",
       "ok": true,
       "items": 10,
-      "latencyMs": 566
+      "latencyMs": 496
     },
     {
       "fuente": "CriptoNoticias",
       "categoria": "criptomonedas",
       "ok": true,
       "items": 10,
-      "latencyMs": 110
+      "latencyMs": 135
     },
     {
       "fuente": "Educación 3.0",
       "categoria": "educacion",
       "ok": true,
       "items": 10,
-      "latencyMs": 1214
+      "latencyMs": 1073
     },
     {
       "fuente": "Recetas de Rechupete",
       "categoria": "gastronomia",
       "ok": true,
       "items": 10,
-      "latencyMs": 1337
+      "latencyMs": 1202
     },
     {
       "fuente": "Ambientum",
       "categoria": "ecosistema",
       "ok": true,
       "items": 10,
-      "latencyMs": 3020
+      "latencyMs": 2553
     },
     {
       "fuente": "RTVE",
       "categoria": "politica",
       "ok": true,
       "items": 0,
-      "latencyMs": 549
+      "latencyMs": 761
     },
     {
       "fuente": "IEEE España",
       "categoria": "cni",
       "ok": true,
       "items": 0,
-      "latencyMs": 2709
-    },
-    {
-      "fuente": "AS",
-      "categoria": "deportes",
-      "ok": true,
-      "items": 0,
-      "latencyMs": 1070
-    },
-    {
-      "fuente": "Energías Renovables",
-      "categoria": "renovables",
-      "ok": true,
-      "items": 0,
-      "latencyMs": 686
+      "latencyMs": 2495
     },
     {
       "fuente": "INCIBE",
       "categoria": "ccn-cert",
       "ok": true,
       "items": 0,
-      "latencyMs": 6573
+      "latencyMs": 4501
+    },
+    {
+      "fuente": "Energías Renovables",
+      "categoria": "renovables",
+      "ok": true,
+      "items": 0,
+      "latencyMs": 776
     },
     {
       "fuente": "Viajejet",
       "categoria": "viajes",
       "ok": true,
       "items": 0,
-      "latencyMs": 1847
+      "latencyMs": 1592
     },
     {
       "fuente": "AgroDigital",
       "categoria": "agricultura",
       "ok": true,
       "items": 0,
-      "latencyMs": 2326
+      "latencyMs": 1942
     },
     {
       "fuente": "Público",
       "categoria": "politica",
       "ok": false,
       "items": 0,
-      "latencyMs": 1328,
+      "latencyMs": 1387,
       "error": "HTTP 404"
     },
     {
@@ -898,7 +891,7 @@
       "categoria": "politica",
       "ok": false,
       "items": 0,
-      "latencyMs": 1396,
+      "latencyMs": 1409,
       "error": "HTTP 404"
     },
     {
@@ -906,31 +899,31 @@
       "categoria": "politica",
       "ok": false,
       "items": 0,
-      "latencyMs": 1665,
+      "latencyMs": 1681,
       "error": "HTTP 400"
-    },
-    {
-      "fuente": "El Periódico",
-      "categoria": "politica",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 2026,
-      "error": "HTTP 406"
     },
     {
       "fuente": "Cadena SER",
       "categoria": "politica",
       "ok": false,
       "items": 0,
-      "latencyMs": 2204,
+      "latencyMs": 2329,
       "error": "HTTP 404"
+    },
+    {
+      "fuente": "El Periódico",
+      "categoria": "politica",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 2858,
+      "error": "HTTP 406"
     },
     {
       "fuente": "LISA Institute",
       "categoria": "cni",
       "ok": false,
       "items": 0,
-      "latencyMs": 1923,
+      "latencyMs": 2246,
       "error": "HTTP 404"
     },
     {
@@ -938,23 +931,31 @@
       "categoria": "cni",
       "ok": false,
       "items": 0,
-      "latencyMs": 2348,
+      "latencyMs": 2414,
       "error": "HTTP 403"
-    },
-    {
-      "fuente": "Infobae",
-      "categoria": "internacional",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 1511,
-      "error": "HTTP 404"
     },
     {
       "fuente": "Infodefensa",
       "categoria": "cni",
       "ok": false,
       "items": 0,
-      "latencyMs": 2560,
+      "latencyMs": 2565,
+      "error": "HTTP 404"
+    },
+    {
+      "fuente": "Infobae",
+      "categoria": "internacional",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 1572,
+      "error": "HTTP 404"
+    },
+    {
+      "fuente": "Ministerio de Defensa",
+      "categoria": "cni",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 3404,
       "error": "HTTP 404"
     },
     {
@@ -962,15 +963,23 @@
       "categoria": "economia",
       "ok": false,
       "items": 0,
-      "latencyMs": 1071,
+      "latencyMs": 1483,
       "error": "HTTP 403"
     },
     {
-      "fuente": "Ministerio de Defensa",
-      "categoria": "cni",
+      "fuente": "Bolsamanía",
+      "categoria": "economia",
       "ok": false,
       "items": 0,
-      "latencyMs": 2918,
+      "latencyMs": 1666,
+      "error": "HTTP 400"
+    },
+    {
+      "fuente": "Cinco Días",
+      "categoria": "economia",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 1914,
       "error": "HTTP 404"
     },
     {
@@ -978,39 +987,23 @@
       "categoria": "deportes",
       "ok": false,
       "items": 0,
-      "latencyMs": 1003,
+      "latencyMs": 1751,
       "error": "HTTP 406"
-    },
-    {
-      "fuente": "Bolsamanía",
-      "categoria": "economia",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 1365,
-      "error": "HTTP 400"
-    },
-    {
-      "fuente": "Medical News Today",
-      "categoria": "biomedicina",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 773,
-      "error": "HTTP 404"
     },
     {
       "fuente": "National Geographic",
       "categoria": "ciencia",
       "ok": false,
       "items": 0,
-      "latencyMs": 1178,
+      "latencyMs": 1602,
       "error": "HTTP 403"
     },
     {
-      "fuente": "Cinco Días",
-      "categoria": "economia",
+      "fuente": "Medical News Today",
+      "categoria": "biomedicina",
       "ok": false,
       "items": 0,
-      "latencyMs": 1925,
+      "latencyMs": 1134,
       "error": "HTTP 404"
     },
     {
@@ -1018,23 +1011,31 @@
       "categoria": "salud",
       "ok": false,
       "items": 0,
-      "latencyMs": 1039,
+      "latencyMs": 1699,
       "error": "HTTP 404"
+    },
+    {
+      "fuente": "AS",
+      "categoria": "deportes",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 2430,
+      "error": "HTTP 403"
+    },
+    {
+      "fuente": "El País Salud",
+      "categoria": "salud",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 2183,
+      "error": "HTTP 370"
     },
     {
       "fuente": "Agencia SINC",
       "categoria": "ciencia",
       "ok": false,
       "items": 0,
-      "latencyMs": 1738,
-      "error": "HTTP 404"
-    },
-    {
-      "fuente": "elDiario Medio Ambiente",
-      "categoria": "ecosistema",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 767,
+      "latencyMs": 2701,
       "error": "HTTP 404"
     },
     {
@@ -1042,23 +1043,15 @@
       "categoria": "ecosistema",
       "ok": false,
       "items": 0,
-      "latencyMs": 1105,
+      "latencyMs": 1133,
       "error": "HTTP 404"
-    },
-    {
-      "fuente": "El País Salud",
-      "categoria": "salud",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 1980,
-      "error": "HTTP 370"
     },
     {
       "fuente": "Nat Geo Viajes",
       "categoria": "viajes",
       "ok": false,
       "items": 0,
-      "latencyMs": 642,
+      "latencyMs": 663,
       "error": "HTTP 403"
     },
     {
@@ -1066,7 +1059,7 @@
       "categoria": "sucesos",
       "ok": false,
       "items": 0,
-      "latencyMs": 747,
+      "latencyMs": 752,
       "error": "HTTP 404"
     },
     {
@@ -1074,39 +1067,15 @@
       "categoria": "cultura",
       "ok": false,
       "items": 0,
-      "latencyMs": 1228,
+      "latencyMs": 1135,
       "error": "HTTP 403"
     },
     {
-      "fuente": "Autopista",
-      "categoria": "motor",
+      "fuente": "elDiario Medio Ambiente",
+      "categoria": "ecosistema",
       "ok": false,
       "items": 0,
-      "latencyMs": 1342,
-      "error": "HTTP 404"
-    },
-    {
-      "fuente": "elDiario Educación",
-      "categoria": "educacion",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 768,
-      "error": "HTTP 404"
-    },
-    {
-      "fuente": "Cointelegraph ES",
-      "categoria": "criptomonedas",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 736,
-      "error": "HTTP 410"
-    },
-    {
-      "fuente": "ESA",
-      "categoria": "espacio",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 2489,
+      "latencyMs": 1506,
       "error": "HTTP 404"
     },
     {
@@ -1114,39 +1083,63 @@
       "categoria": "viajes",
       "ok": false,
       "items": 0,
-      "latencyMs": 1495,
+      "latencyMs": 1210,
       "error": "HTTP 403"
     },
     {
-      "fuente": "BeInCrypto ES",
+      "fuente": "ESA",
+      "categoria": "espacio",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 2549,
+      "error": "HTTP 404"
+    },
+    {
+      "fuente": "Cointelegraph ES",
       "categoria": "criptomonedas",
       "ok": false,
       "items": 0,
-      "latencyMs": 684,
-      "error": "fetch failed"
+      "latencyMs": 685,
+      "error": "HTTP 410"
     },
     {
-      "fuente": "La Vanguardia Educación",
+      "fuente": "elDiario Educación",
       "categoria": "educacion",
       "ok": false,
       "items": 0,
-      "latencyMs": 1250,
-      "error": "HTTP 403"
+      "latencyMs": 905,
+      "error": "HTTP 404"
     },
     {
       "fuente": "Vandal",
       "categoria": "cultura",
       "ok": false,
       "items": 0,
-      "latencyMs": 2155,
+      "latencyMs": 1842,
       "error": "HTTP 404"
     },
     {
-      "fuente": "FashionUnited ES",
+      "fuente": "BeInCrypto ES",
+      "categoria": "criptomonedas",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 721,
+      "error": "fetch failed"
+    },
+    {
+      "fuente": "Vogue España",
       "categoria": "moda",
       "ok": false,
       "items": 0,
-      "latencyMs": 752,
+      "latencyMs": 861,
+      "error": "HTTP 404"
+    },
+    {
+      "fuente": "Autopista",
+      "categoria": "motor",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 2042,
       "error": "HTTP 404"
     },
     {
@@ -1154,15 +1147,23 @@
       "categoria": "empleo",
       "ok": false,
       "items": 0,
-      "latencyMs": 636,
+      "latencyMs": 691,
       "error": "HTTP 403"
     },
     {
-      "fuente": "Vogue España",
+      "fuente": "FashionUnited ES",
       "categoria": "moda",
       "ok": false,
       "items": 0,
-      "latencyMs": 1108,
+      "latencyMs": 1037,
+      "error": "HTTP 404"
+    },
+    {
+      "fuente": "El Confidencial Laboral",
+      "categoria": "empleo",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 751,
       "error": "HTTP 404"
     },
     {
@@ -1170,31 +1171,23 @@
       "categoria": "empleo",
       "ok": false,
       "items": 0,
-      "latencyMs": 700,
+      "latencyMs": 679,
       "error": "fetch failed"
-    },
-    {
-      "fuente": "El Confidencial Laboral",
-      "categoria": "empleo",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 748,
-      "error": "HTTP 404"
-    },
-    {
-      "fuente": "idealista/news",
-      "categoria": "inmobiliaria",
-      "ok": false,
-      "items": 0,
-      "latencyMs": 708,
-      "error": "HTTP 403"
     },
     {
       "fuente": "elEconomista Inmobiliario",
       "categoria": "inmobiliaria",
       "ok": false,
       "items": 0,
-      "latencyMs": 638,
+      "latencyMs": 701,
+      "error": "HTTP 403"
+    },
+    {
+      "fuente": "idealista/news",
+      "categoria": "inmobiliaria",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 776,
       "error": "HTTP 403"
     },
     {
@@ -1202,7 +1195,15 @@
       "categoria": "agricultura",
       "ok": false,
       "items": 0,
-      "latencyMs": 682,
+      "latencyMs": 714,
+      "error": "HTTP 403"
+    },
+    {
+      "fuente": "La Vanguardia Educación",
+      "categoria": "educacion",
+      "ok": false,
+      "items": 0,
+      "latencyMs": 2436,
       "error": "HTTP 403"
     },
     {
@@ -1210,7 +1211,7 @@
       "categoria": "agricultura",
       "ok": false,
       "items": 0,
-      "latencyMs": 2790,
+      "latencyMs": 2608,
       "error": "HTTP 404"
     },
     {
