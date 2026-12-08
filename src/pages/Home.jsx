@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef, Fragment } from "rea
 import { Link, useSearchParams } from "react-router";
 import {
   AlertTriangle, ArrowUp, TrendingUp, Sparkles, SlidersHorizontal,
-  LayoutGrid, List, RefreshCw, Clock, ArrowRight, Bookmark, Image as ImageIcon, Newspaper,
+  LayoutGrid, List, RefreshCw, Clock, ArrowRight, Bookmark, Image as ImageIcon, Newspaper, Eye,
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -12,7 +12,7 @@ import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { AdSlot } from "../components/AdSlot.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
-import { useUserPrefs } from "../context/UserPrefsContext.jsx";
+import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
 import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta } from "../lib/newsApi.js";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
@@ -20,14 +20,12 @@ import { applyHomeSEO } from "../lib/seo.js";
 import {
   extractYouTubeId,
   foldAccents,
-  includesNormalized,
   isBreakingNews,
   readingTime,
   timeAgo,
 } from "../lib/textUtils.js";
 
 const PAGE_SIZE = 24;
-const SPOTLIGHT_SLUGS = ["politica", "economia", "tecnologia", "deportes", "ciencia", "ccn-cert"];
 const TIME_WINDOWS = [
   { id: "all", label: "Todas" },
   { id: "1h", label: "1 h", ms: 60 * 60 * 1000 },
@@ -39,7 +37,15 @@ export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get("q") || "";
 
-  const { prefs, setDensity, setPersonalizeOpen, isBookmarked, toggleBookmark } = useUserPrefs();
+  const {
+    prefs,
+    setDensity,
+    setHideRead,
+    setPersonalizeOpen,
+    setQuickViewArticle,
+    isBookmarked,
+    toggleBookmark,
+  } = useUserPrefs();
 
   const [news, setNews] = useState([]);
   const [meta, setMeta] = useState(null);
@@ -50,11 +56,12 @@ export default function Home() {
   const [onlyWithPhoto, setOnlyWithPhoto] = useState(false);
   const [timeWindow, setTimeWindow] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
-  const [langFilter, setLangFilter] = useState("all");
+  const [langFilter, setLangFilter] = useState(prefs.defaultLang || "all");
   const [queryInput, setQueryInput] = useState(urlQuery);
   const [query, setQuery] = useState(urlQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showTop, setShowTop] = useState(false);
+  const [heroImgBroken, setHeroImgBroken] = useState(false);
 
   const searchTimer = useRef(null);
   const knownUpdatedAt = useRef(null);
@@ -62,6 +69,10 @@ export default function Home() {
   useEffect(() => {
     applyHomeSEO();
   }, []);
+
+  useEffect(() => {
+    setLangFilter(prefs.defaultLang || "all");
+  }, [prefs.defaultLang]);
 
   useEffect(() => {
     setQueryInput(urlQuery);
@@ -76,7 +87,6 @@ export default function Home() {
   const loadData = useCallback(async ({ force = false, signal } = {}) => {
     try {
       if (force) setRefreshing(true);
-      // Fase 1: arranque instantáneo desde home.json (~38 KB frente a 1,26 MB)
       const homeObj = await fetchHomeData({ force, signal });
       if (signal?.aborted) return;
       const fastItems = Array.isArray(homeObj?.items) ? homeObj.items : [];
@@ -172,6 +182,24 @@ export default function Home() {
     [setSearchParams]
   );
 
+  const personalizedSlugs = useMemo(
+    () => (prefs.favoriteSections.length > 0 ? prefs.favoriteSections : RECOMMENDED_FAVORITES),
+    [prefs.favoriteSections]
+  );
+
+  const quickTabs = useMemo(() => {
+    const dynamicTabs = personalizedSlugs
+      .slice(0, 8)
+      .map((slug) => SECTION_MAP[slug])
+      .filter(Boolean)
+      .map((sec) => ({ id: sec.slug, label: sec.label }));
+    return [
+      { id: "portada", label: "Portada" },
+      { id: "parati", label: "Para ti", special: true },
+      ...dynamicTabs,
+    ];
+  }, [personalizedSlugs]);
+
   const activeNews = useMemo(() => {
     if (!prefs.mutedSources.length) return news;
     const muted = new Set(prefs.mutedSources);
@@ -199,7 +227,7 @@ export default function Home() {
   const filtered = useMemo(() => {
     let list = activeNews;
     if (tab === "parati") {
-      const favs = new Set(prefs.favoriteSections);
+      const favs = new Set(personalizedSlugs);
       list = list.filter(
         (i) => favs.has(i.categoria) || (Array.isArray(i.categorias) && i.categorias.some((c) => favs.has(c)))
       );
@@ -207,6 +235,11 @@ export default function Home() {
       list = list.filter(
         (i) => i.categoria === tab || (Array.isArray(i.categorias) && i.categorias.includes(tab))
       );
+    }
+
+    if (prefs.hideRead && prefs.readIds.length > 0) {
+      const readSet = new Set(prefs.readIds);
+      list = list.filter((i) => !readSet.has(i.id));
     }
 
     if (langFilter !== "all") {
@@ -232,11 +265,33 @@ export default function Home() {
       list = searchNewsFuzzy(list, query);
     }
     return list;
-  }, [activeNews, tab, prefs.favoriteSections, langFilter, sourceFilter, timeWindow, onlyWithPhoto, query]);
+  }, [
+    activeNews,
+    tab,
+    personalizedSlugs,
+    prefs.hideRead,
+    prefs.readIds,
+    langFilter,
+    sourceFilter,
+    timeWindow,
+    onlyWithPhoto,
+    query,
+  ]);
 
-  const hasCustomFilter = Boolean(query.trim() || onlyWithPhoto || timeWindow !== "all" || sourceFilter !== "all" || langFilter !== "all");
+  const hasCustomFilter = Boolean(
+    query.trim() ||
+    onlyWithPhoto ||
+    timeWindow !== "all" ||
+    sourceFilter !== "all" ||
+    langFilter !== (prefs.defaultLang || "all")
+  );
   const showHero = !loading && tab === "portada" && !hasCustomFilter && filtered.length >= 6;
-  const heroLead = showHero ? filtered.find((i) => i.imagen) || filtered[0] : null;
+  const heroLead = showHero ? (prefs.showImages ? filtered.find((i) => i.imagen) || filtered[0] : filtered[0]) : null;
+
+  useEffect(() => {
+    setHeroImgBroken(false);
+  }, [heroLead?.id]);
+
   const heroSide = useMemo(
     () => (showHero && heroLead ? filtered.filter((i) => i.id !== heroLead.id).slice(0, 5) : []),
     [showHero, heroLead, filtered]
@@ -254,18 +309,25 @@ export default function Home() {
 
   const spotlights = useMemo(() => {
     if (activeNews.length === 0) return [];
-    return SPOTLIGHT_SLUGS.map((slug) => {
-      const sec = SECTION_MAP[slug];
-      const items = activeNews
-        .filter((i) => i.categoria === slug || (Array.isArray(i.categorias) && i.categorias.includes(slug)))
-        .slice(0, 4);
-      return sec && items.length > 0 ? { section: sec, items } : null;
-    }).filter(Boolean);
-  }, [activeNews]);
+    const targetSlugs = personalizedSlugs.slice(0, 6);
+    return targetSlugs
+      .map((slug) => {
+        const sec = SECTION_MAP[slug];
+        const items = activeNews
+          .filter((i) => i.categoria === slug || (Array.isArray(i.categorias) && i.categorias.includes(slug)))
+          .slice(0, 4);
+        return sec && items.length > 0 ? { section: sec, items } : null;
+      })
+      .filter(Boolean);
+  }, [activeNews, personalizedSlugs]);
 
   const heroYt = heroLead ? extractYouTubeId(heroLead.enlace) : null;
   const heroThumb = heroLead ? heroLead.imagen || (heroYt ? `https://img.youtube.com/vi/${heroYt}/hqdefault.jpg` : "") : "";
+  const showHeroVisual = Boolean(prefs.showImages && heroThumb && !heroImgBroken);
   const heroSection = heroLead ? SECTION_MAP[heroLead.categoria] : null;
+  const gridColsClass = prefs.wideLayout
+    ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4"
+    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -280,7 +342,7 @@ export default function Home() {
       />
 
       {hasNewUpdate && (
-        <div className="bg-[#c8102e] text-white font-mono text-xs py-2 px-4 text-center flex items-center justify-center gap-3">
+        <div className="bg-brand text-white font-mono text-xs py-2 px-4 text-center flex items-center justify-center gap-3 flex-wrap">
           <span>Hay nuevas noticias disponibles en la corredera</span>
           <button
             type="button"
@@ -296,20 +358,20 @@ export default function Home() {
         <div
           className="border-b"
           style={{
-            backgroundColor: "color-mix(in srgb, #c8102e 11%, var(--bg-surface))",
+            backgroundColor: "color-mix(in srgb, var(--brand-accent) 11%, var(--bg-surface))",
             borderColor: "var(--border-subtle)",
           }}
         >
-          <div className="max-w-[1400px] mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c8102e] shrink-0">
+          <div className="layout-shell py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-brand shrink-0">
               <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" /> Alertas activas
             </span>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 overflow-x-auto scrollbar-none">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 overflow-x-auto scrollbar-none">
               {breakingItems.map((item) => (
                 <Link
                   key={item.id}
                   to={`/noticia/${item.id}`}
-                  className="text-xs font-medium hover:underline truncate max-w-md"
+                  className="text-xs font-medium hover:underline truncate max-w-full sm:max-w-md"
                 >
                   • {item.titulo}
                 </Link>
@@ -324,8 +386,8 @@ export default function Home() {
           className="border-b"
           style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
         >
-          <div className="max-w-[1400px] mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c8102e] shrink-0">
+          <div className="layout-shell py-2 flex items-center gap-2 overflow-x-auto scrollbar-none">
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-widest text-brand shrink-0">
               <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" /> Tendencias:
             </span>
             {meta.trendingTopics.map((t) => {
@@ -337,8 +399,8 @@ export default function Home() {
                   onClick={() => (active ? handleClearSearch() : applyTrending(t.term))}
                   className="shrink-0 px-2.5 py-1 rounded-full border font-mono text-[11px] cursor-pointer transition-colors"
                   style={{
-                    borderColor: active ? "#c8102e" : "var(--border-subtle)",
-                    backgroundColor: active ? "#c8102e" : "var(--bg-surface)",
+                    borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
+                    backgroundColor: active ? "var(--brand-accent)" : "var(--bg-surface)",
                     color: active ? "#ffffff" : "var(--text-secondary)",
                   }}
                 >
@@ -354,20 +416,10 @@ export default function Home() {
         className="border-b"
         style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
       >
-        <div className="max-w-[1400px] mx-auto px-4 py-2 space-y-2">
-          <div className="flex items-center justify-between gap-3">
+        <div className="layout-shell py-2 space-y-2">
+          <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-              {[
-                { id: "portada", label: "Portada" },
-                { id: "parati", label: "Para ti", special: true },
-                { id: "politica", label: "Política" },
-                { id: "internacional", label: "Internacional" },
-                { id: "economia", label: "Economía" },
-                { id: "tecnologia", label: "Tecnología" },
-                { id: "deportes", label: "Deportes" },
-                { id: "ccn-cert", label: "Ciberseguridad" },
-                { id: "ciencia", label: "Ciencia" },
-              ].map((t) => {
+              {quickTabs.map((t) => {
                 const active = tab === t.id;
                 return (
                   <button
@@ -378,9 +430,9 @@ export default function Home() {
                       setVisibleCount(PAGE_SIZE);
                     }}
                     aria-pressed={active}
-                    className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-md font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[38px] rounded-md font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                     style={{
-                      backgroundColor: active ? "#c8102e" : "var(--bg-elevated)",
+                      backgroundColor: active ? "var(--brand-accent)" : "var(--bg-elevated)",
                       color: active ? "#ffffff" : "var(--text-secondary)",
                       fontWeight: active ? 700 : 500,
                     }}
@@ -390,51 +442,42 @@ export default function Home() {
                   </button>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => setPersonalizeOpen(true)}
+                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 min-h-[38px] rounded-md border font-mono text-[10px] uppercase cursor-pointer hover:opacity-85"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+                title="Editar mis pestañas y secciones favoritas"
+              >
+                <SlidersHorizontal className="w-3 h-3 text-brand" /> +
+              </button>
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              <button
-                type="button"
-                onClick={() => setDensity("editorial")}
-                aria-pressed={prefs.density === "editorial"}
-                className="p-2 rounded-md border cursor-pointer"
-                style={{
-                  borderColor: prefs.density === "editorial" ? "#c8102e" : "var(--border-subtle)",
-                  color: prefs.density === "editorial" ? "#c8102e" : "var(--text-muted)",
-                }}
-                aria-label="Vista Editorial"
-                title="Vista Editorial"
-              >
-                <LayoutGrid className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setDensity("magazine")}
-                aria-pressed={prefs.density === "magazine"}
-                className="p-2 rounded-md border cursor-pointer"
-                style={{
-                  borderColor: prefs.density === "magazine" ? "#c8102e" : "var(--border-subtle)",
-                  color: prefs.density === "magazine" ? "#c8102e" : "var(--text-muted)",
-                }}
-                aria-label="Vista Revista"
-                title="Vista Revista"
-              >
-                <Newspaper className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setDensity("compact")}
-                aria-pressed={prefs.density === "compact"}
-                className="p-2 rounded-md border cursor-pointer"
-                style={{
-                  borderColor: prefs.density === "compact" ? "#c8102e" : "var(--border-subtle)",
-                  color: prefs.density === "compact" ? "#c8102e" : "var(--text-muted)",
-                }}
-                aria-label="Vista Corredera Rápida"
-                title="Vista Corredera Rápida"
-              >
-                <List className="w-4 h-4" />
-              </button>
+              {[
+                { id: "editorial", label: "Vista Editorial", icon: LayoutGrid },
+                { id: "magazine", label: "Vista Revista", icon: Newspaper },
+                { id: "compact", label: "Vista Corredera Rápida", icon: List },
+              ].map(({ id, label, icon: Icon }) => {
+                const active = prefs.density === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setDensity(id)}
+                    aria-pressed={active}
+                    className="p-2 min-w-[36px] min-h-[36px] rounded-md border flex items-center justify-center cursor-pointer"
+                    style={{
+                      borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
+                      color: active ? "var(--brand-accent)" : "var(--text-muted)",
+                    }}
+                    aria-label={label}
+                    title={label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -451,9 +494,9 @@ export default function Home() {
                   }}
                   className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
                   style={{
-                    borderColor: active ? "#c8102e" : "var(--border-subtle)",
-                    backgroundColor: active ? "rgba(200,16,46,0.12)" : "transparent",
-                    color: active ? "#c8102e" : "var(--text-muted)",
+                    borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
+                    backgroundColor: active ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
+                    color: active ? "var(--brand-accent)" : "var(--text-muted)",
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -478,9 +521,9 @@ export default function Home() {
                   }}
                   className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
                   style={{
-                    borderColor: active ? "#c8102e" : "var(--border-subtle)",
-                    backgroundColor: active ? "rgba(200,16,46,0.12)" : "transparent",
-                    color: active ? "#c8102e" : "var(--text-muted)",
+                    borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
+                    backgroundColor: active ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
+                    color: active ? "var(--brand-accent)" : "var(--text-muted)",
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -498,13 +541,28 @@ export default function Home() {
               aria-pressed={onlyWithPhoto}
               className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
               style={{
-                borderColor: onlyWithPhoto ? "#c8102e" : "var(--border-subtle)",
-                backgroundColor: onlyWithPhoto ? "rgba(200,16,46,0.12)" : "transparent",
-                color: onlyWithPhoto ? "#c8102e" : "var(--text-muted)",
+                borderColor: onlyWithPhoto ? "var(--brand-accent)" : "var(--border-subtle)",
+                backgroundColor: onlyWithPhoto ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
+                color: onlyWithPhoto ? "var(--brand-accent)" : "var(--text-muted)",
                 fontWeight: onlyWithPhoto ? 700 : 500,
               }}
             >
               <ImageIcon className="w-3 h-3" aria-hidden="true" /> Con foto
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setHideRead(!prefs.hideRead)}
+              aria-pressed={prefs.hideRead}
+              className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
+              style={{
+                borderColor: prefs.hideRead ? "var(--brand-accent)" : "var(--border-subtle)",
+                backgroundColor: prefs.hideRead ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
+                color: prefs.hideRead ? "var(--brand-accent)" : "var(--text-muted)",
+                fontWeight: prefs.hideRead ? 700 : 500,
+              }}
+            >
+              No leídas
             </button>
 
             {availableSources.length > 0 && (
@@ -515,10 +573,10 @@ export default function Home() {
                   setSourceFilter(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] outline-hidden cursor-pointer"
+                className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] outline-hidden cursor-pointer max-w-[165px]"
                 style={{
                   backgroundColor: "var(--bg-elevated)",
-                  borderColor: sourceFilter !== "all" ? "#c8102e" : "var(--border-subtle)",
+                  borderColor: sourceFilter !== "all" ? "var(--brand-accent)" : "var(--border-subtle)",
                   color: "var(--text-primary)",
                 }}
               >
@@ -534,7 +592,7 @@ export default function Home() {
         </div>
       </div>
 
-      <main id="contenido-principal" className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-6">
+      <main id="contenido-principal" className="flex-1 layout-shell py-5 sm:py-6">
         {!loading && activeNews.length >= 5 && (
           <AudioBriefingBar items={activeNews.slice(0, 5)} />
         )}
@@ -545,12 +603,12 @@ export default function Home() {
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
-              borderLeft: "4px solid #c8102e",
+              borderLeft: "4px solid var(--brand-accent)",
             }}
           >
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#c8102e] flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" aria-hidden="true" /> Tu Corredera Personalizada ({prefs.favoriteSections.length} secciones)
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-brand flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4" aria-hidden="true" /> Tu Corredera Personalizada ({personalizedSlugs.length} secciones)
               </p>
               <p className="text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
                 Mostrando solo noticias de tus temas elegidos y sin tus medios silenciados.
@@ -567,11 +625,12 @@ export default function Home() {
           </div>
         )}
 
-        {hasCustomFilter && (
+        {(hasCustomFilter || prefs.hideRead) && (
           <div className="mb-4 flex items-center justify-between gap-2 flex-wrap font-mono text-xs">
             <span>
-              Mostrando <strong>{filtered.length}</strong> noticias filtradas
+              Mostrando <strong>{filtered.length}</strong> noticias
               {query ? <> para <strong>“{query}”</strong></> : null}
+              {prefs.hideRead ? <> (ocultando leídas)</> : null}
             </span>
             <button
               type="button"
@@ -579,10 +638,11 @@ export default function Home() {
                 setOnlyWithPhoto(false);
                 setTimeWindow("all");
                 setSourceFilter("all");
-                setLangFilter("all");
+                setLangFilter(prefs.defaultLang || "all");
+                if (prefs.hideRead) setHideRead(false);
                 handleClearSearch();
               }}
-              className="text-[#c8102e] hover:underline cursor-pointer"
+              className="text-brand hover:underline cursor-pointer"
             >
               Restablecer filtros
             </button>
@@ -598,81 +658,93 @@ export default function Home() {
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-subtle)",
-                borderBottom: "4px solid #c8102e",
+                borderBottom: "4px solid var(--brand-accent)",
               }}
             >
-              <Link
-                to={`/noticia/${heroLead.id}`}
-                className="relative block h-64 sm:h-80 overflow-hidden"
-                style={{ backgroundColor: "var(--bg-elevated)" }}
-              >
-                {heroThumb ? (
+              {showHeroVisual && (
+                <Link
+                  to={`/noticia/${heroLead.id}`}
+                  className="relative block aspect-video sm:aspect-auto sm:h-80 overflow-hidden"
+                  style={{ backgroundColor: "var(--bg-elevated)" }}
+                >
                   <img
                     src={heroThumb}
                     alt={heroLead.titulo}
                     fetchPriority="high"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
+                    onError={() => setHeroImgBroken(true)}
                   />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center p-6">
-                    <span className="font-display text-6xl sm:text-7xl opacity-15 text-center">{heroLead.fuente}</span>
-                  </div>
-                )}
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
-                <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                  <span className="px-3 py-1 rounded-xs bg-[#c8102e] text-white font-mono text-[10px] font-bold uppercase tracking-widest">
-                    PORTADA
-                  </span>
-                  {heroSection && (
-                    <span
-                      className="px-2.5 py-1 rounded-xs text-white font-mono text-[10px] font-bold uppercase tracking-wider"
-                      style={{ backgroundColor: heroSection.accent }}
-                    >
-                      {heroSection.label}
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
+                    <span className="px-3 py-1 rounded-xs bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-widest">
+                      PORTADA
                     </span>
-                  )}
-                </div>
-              </Link>
-              <div className="p-5 sm:p-6">
+                    {heroSection && (
+                      <span
+                        className="px-2.5 py-1 rounded-xs text-white font-mono text-[10px] font-bold uppercase tracking-wider"
+                        style={{ backgroundColor: heroSection.accent }}
+                      >
+                        {heroSection.label}
+                      </span>
+                    )}
+                  </div>
+                </Link>
+              )}
+
+              <div className="p-4 sm:p-6">
                 <div className="flex items-center justify-between gap-2 mb-2.5 font-mono text-xs">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2 py-0.5 rounded-xs bg-[#c8102e]/15 text-[#c8102e] font-bold uppercase text-[10px]">
+                    {!showHeroVisual && (
+                      <span className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase text-[10px]">
+                        PORTADA
+                      </span>
+                    )}
+                    <span className="px-2 py-0.5 rounded-xs bg-brand-soft text-brand font-bold uppercase text-[10px]">
                       {heroLead.fuente}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: "var(--text-muted)" }}>
                       <Clock className="w-3 h-3" aria-hidden="true" /> {timeAgo(heroLead.fecha_publicacion)} · {readingTime(heroLead.descripcion)}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleBookmark(heroLead)}
-                    className="p-1.5 rounded-md border cursor-pointer"
-                    style={{
-                      borderColor: isBookmarked(heroLead.id) ? "#c8102e" : "var(--border-subtle)",
-                      color: isBookmarked(heroLead.id) ? "#c8102e" : "var(--text-muted)",
-                    }}
-                    aria-label={isBookmarked(heroLead.id) ? "Quitar de guardados" : "Guardar portada"}
-                  >
-                    <Bookmark className={`w-4 h-4 ${isBookmarked(heroLead.id) ? "fill-[#c8102e]" : ""}`} />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setQuickViewArticle(heroLead)}
+                      className="p-1.5 rounded-md border cursor-pointer hover:opacity-80"
+                      style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+                      aria-label="Vista rápida"
+                      title="Vista rápida"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleBookmark(heroLead)}
+                      className="p-1.5 rounded-md border cursor-pointer"
+                      style={{
+                        borderColor: isBookmarked(heroLead.id) ? "var(--brand-accent)" : "var(--border-subtle)",
+                        color: isBookmarked(heroLead.id) ? "var(--brand-accent)" : "var(--text-muted)",
+                      }}
+                      aria-label={isBookmarked(heroLead.id) ? "Quitar de guardados" : "Guardar portada"}
+                    >
+                      <Bookmark className={`w-4 h-4 ${isBookmarked(heroLead.id) ? "fill-current" : ""}`} />
+                    </button>
+                  </div>
                 </div>
                 <Link to={`/noticia/${heroLead.id}`}>
-                  <h1 className="font-display text-3xl sm:text-5xl leading-[1.04] tracking-wide group-hover:text-[#c8102e] transition-colors mb-3">
+                  <h1 className="font-display text-3xl sm:text-5xl leading-[1.04] tracking-wide group-hover-text-brand transition-colors mb-3">
                     {heroLead.titulo}
                   </h1>
                 </Link>
                 {heroLead.descripcion && (
-                  <p className="text-sm sm:text-base leading-relaxed line-clamp-3 mb-4" style={{ color: "var(--text-secondary)" }}>
+                  <p className="card-desc-scale sm:text-base leading-relaxed line-clamp-3 mb-4" style={{ color: "var(--text-secondary)" }}>
                     {heroLead.descripcion}
                   </p>
                 )}
                 <Link
                   to={`/noticia/${heroLead.id}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#c8102e] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-brand hover:underline"
                 >
                   Leer noticia completa <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
@@ -688,14 +760,17 @@ export default function Home() {
                 className="px-4 py-3 border-b flex items-center justify-between"
                 style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
               >
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#c8102e] animate-pulse" aria-hidden="true" /> TOP 5 ÚLTIMO MINUTO
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-brand flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-brand animate-pulse" aria-hidden="true" /> TOP 5 ÚLTIMO MINUTO
                 </span>
                 <Link to="/ultima-hora" className="font-mono text-[10px] hover:underline" style={{ color: "var(--text-muted)" }}>
                   Ver todo →
                 </Link>
               </div>
-              <div className="flex-1 divide-y" style={{ borderColor: "var(--border-subtle)" }}>
+              <div
+                className="flex-1 divide-y md:divide-y-0 md:grid md:grid-cols-2 md:gap-px lg:block lg:divide-y"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
                 {heroSide.map((item, idx) => {
                   const sec = SECTION_MAP[item.categoria];
                   return (
@@ -703,22 +778,22 @@ export default function Home() {
                       key={item.id}
                       to={`/noticia/${item.id}`}
                       className="flex items-start gap-3 p-3.5 hover:opacity-85 transition-opacity"
-                      style={{ borderColor: "var(--border-subtle)" }}
+                      style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}
                     >
                       <span
                         className="font-display text-2xl leading-none pt-0.5 shrink-0 w-6 text-center"
-                        style={{ color: idx === 0 ? "#c8102e" : "var(--text-muted)" }}
+                        style={{ color: idx === 0 ? "var(--brand-accent)" : "var(--text-muted)" }}
                       >
                         0{idx + 1}
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2 mb-1 font-mono text-[10px]">
-                          <span className="font-bold uppercase truncate" style={{ color: sec?.accent || "#c8102e" }}>
+                          <span className="font-bold uppercase truncate" style={{ color: sec?.accent || "var(--brand-accent)" }}>
                             {item.fuente}
                           </span>
                           <span className="shrink-0" style={{ color: "var(--text-muted)" }}>{timeAgo(item.fecha_publicacion)}</span>
                         </div>
-                        <h2 className="font-serif text-sm font-bold leading-snug line-clamp-2">{item.titulo}</h2>
+                        <h2 className="font-editorial text-sm font-bold leading-snug line-clamp-2">{item.titulo}</h2>
                       </div>
                     </Link>
                   );
@@ -730,7 +805,7 @@ export default function Home() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className={gridColsClass}>
             {Array.from({ length: 9 }).map((_, i) => (
               <div
                 key={i}
@@ -754,10 +829,11 @@ export default function Home() {
                 setOnlyWithPhoto(false);
                 setTimeWindow("all");
                 setSourceFilter("all");
-                setLangFilter("all");
+                setLangFilter(prefs.defaultLang || "all");
+                if (prefs.hideRead) setHideRead(false);
                 handleClearSearch();
               }}
-              className="px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase cursor-pointer"
+              className="px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
             >
               Ver toda la portada
             </button>
@@ -794,7 +870,7 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className={gridColsClass}>
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
@@ -816,7 +892,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
-              className="px-7 py-3 min-h-[44px] rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 cursor-pointer"
+              className="px-7 py-3 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 cursor-pointer"
             >
               Cargar más noticias ({remainingCount} restantes)
             </button>
@@ -826,15 +902,14 @@ export default function Home() {
         {feedItems.length <= 14 && <CoffeeDonateInline />}
         <AdSlot variant="horizontal" placementId="home-mid-sections" />
 
-                {/* Capa B: Redacción Propia (E-E-A-T & Google Discover) */}
         {!query && (
           <section className="mt-10" aria-label="Redacción Propia de NOTICIASE">
-            <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
               <div className="flex items-center gap-2">
-                <div className="w-1 h-6 bg-[#c8102e]" aria-hidden="true" />
+                <div className="w-1 h-6 bg-brand" aria-hidden="true" />
                 <h2 className="font-display text-2xl tracking-wide">REDACCIÓN PROPIA · CRÓNICAS Y GUÍAS</h2>
               </div>
-              <Link to="/actualidad" className="font-mono text-xs font-bold text-[#c8102e] hover:underline">
+              <Link to="/actualidad" className="font-mono text-xs font-bold text-brand hover:underline">
                 Ver todas →
               </Link>
             </div>
@@ -847,24 +922,24 @@ export default function Home() {
                   style={{
                     backgroundColor: "var(--bg-surface)",
                     borderColor: "var(--border-subtle)",
-                    borderTop: "3px solid #c8102e",
+                    borderTop: "3px solid var(--brand-accent)",
                   }}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 font-mono text-[10px] mb-2">
-                      <span className="px-2 py-0.5 rounded-xs bg-[#c8102e] text-white font-bold uppercase">
+                      <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
                         {art.etiqueta}
                       </span>
                       <span style={{ color: "var(--text-muted)" }}>{art.tiempoLectura}</span>
                     </div>
-                    <h3 className="font-serif text-base font-bold leading-snug group-hover:text-[#c8102e] transition-colors mb-2">
+                    <h3 className="card-title-scale font-bold leading-snug group-hover-text-brand transition-colors mb-2">
                       {art.titulo}
                     </h3>
-                    <p className="text-xs leading-relaxed line-clamp-3" style={{ color: "var(--text-secondary)" }}>
+                    <p className="card-desc-scale line-clamp-3" style={{ color: "var(--text-secondary)" }}>
                       {art.resumen}
                     </p>
                   </div>
-                  <span className="mt-3 pt-2 border-t font-mono text-[10px] font-bold text-[#c8102e] flex items-center justify-between" style={{ borderColor: "var(--border-subtle)" }}>
+                  <span className="mt-3 pt-2 border-t font-mono text-[10px] font-bold text-brand flex items-center justify-between" style={{ borderColor: "var(--border-subtle)" }}>
                     <span>Por {art.autor}</span>
                     <span>Leer →</span>
                   </span>
@@ -876,50 +951,59 @@ export default function Home() {
 
         {!query && spotlights.length > 0 && (
           <section className="mt-12" aria-label="Resumen por secciones">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-1 h-6 bg-[#c8102e]" aria-hidden="true" />
-              <h2 className="font-display text-2xl tracking-wide">RESUMEN POR SECCIONES</h2>
+            <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <div className="flex items-center gap-2">
+                <div className="w-1 h-6 bg-brand" aria-hidden="true" />
+                <h2 className="font-display text-2xl tracking-wide">RESUMEN DE TUS SECCIONES</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPersonalizeOpen(true)}
+                className="font-mono text-xs text-brand hover:underline cursor-pointer"
+              >
+                Personalizar bloques →
+              </button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {spotlights.map(({ section, items }, sIdx) => (
                 <Fragment key={section.slug}>
-                <div
-                  className="rounded-xl border p-4 flex flex-col"
-                  style={{
-                    backgroundColor: "var(--bg-surface)",
-                    borderColor: "var(--border-subtle)",
-                    borderTop: `3px solid ${section.accent}`,
-                  }}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <Link
-                      to={`/${section.slug}`}
-                      className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider hover:underline"
-                      style={{ color: section.accent }}
-                    >
-                      <SectionIcon name={section.icon} className="w-4 h-4" style={{ color: section.accent }} />
-                      {section.label}
-                    </Link>
-                    <Link to={`/${section.slug}`} className="font-mono text-[10px] hover:underline" style={{ color: "var(--text-muted)" }}>
-                      Más →
-                    </Link>
-                  </div>
-                  <div className="space-y-3 flex-1">
-                    {items.map((it) => (
-                      <Link key={it.id} to={`/noticia/${it.id}`} className="block group">
-                        <p className="font-serif text-sm font-semibold leading-snug group-hover:text-[#c8102e] line-clamp-2">
-                          {it.titulo}
-                        </p>
-                        <span className="font-mono text-[10px]" style={{ color: "var(--text-muted)" }}>
-                          {it.fuente} · {timeAgo(it.fecha_publicacion)}
-                        </span>
+                  <div
+                    className="rounded-xl border p-4 flex flex-col"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--border-subtle)",
+                      borderTop: `3px solid ${section.accent}`,
+                    }}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <Link
+                        to={`/${section.slug}`}
+                        className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider hover:underline"
+                        style={{ color: section.accent }}
+                      >
+                        <SectionIcon name={section.icon} className="w-4 h-4" style={{ color: section.accent }} />
+                        {section.label}
                       </Link>
-                    ))}
+                      <Link to={`/${section.slug}`} className="font-mono text-[10px] hover:underline" style={{ color: "var(--text-muted)" }}>
+                        Más →
+                      </Link>
+                    </div>
+                    <div className="space-y-3 flex-1">
+                      {items.map((it) => (
+                        <Link key={it.id} to={`/noticia/${it.id}`} className="block group">
+                          <p className="font-editorial text-sm font-semibold leading-snug group-hover-text-brand line-clamp-2">
+                            {it.titulo}
+                          </p>
+                          <span className="font-mono text-[10px]" style={{ color: "var(--text-muted)" }}>
+                            {it.fuente} · {timeAgo(it.fecha_publicacion)}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
-                </div>
-                {(sIdx + 1) % 6 === 0 && (
-                  <AdSlot variant="infeedCard" placementId={`home-spotlight-${sIdx + 1}`} />
-                )}
+                  {(sIdx + 1) % 6 === 0 && (
+                    <AdSlot variant="infeedCard" placementId={`home-spotlight-${sIdx + 1}`} />
+                  )}
                 </Fragment>
               ))}
             </div>
@@ -928,10 +1012,10 @@ export default function Home() {
 
         <section className="mt-10" aria-label="Directorio de secciones">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-1 h-6 bg-[#c8102e]" aria-hidden="true" />
+            <div className="w-1 h-6 bg-brand" aria-hidden="true" />
             <h2 className="font-display text-2xl tracking-wide">TODAS LAS SECCIONES ({SECTIONS.length})</h2>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
             {SECTIONS.map((sec) => {
               const cnt = meta?.categoryCounts?.[sec.slug];
               return (
@@ -968,7 +1052,7 @@ export default function Home() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Volver arriba"
-          className="fixed bottom-20 lg:bottom-6 right-4 z-30 w-11 h-11 rounded-full bg-[#c8102e] text-white shadow-lg flex items-center justify-center hover:opacity-90 cursor-pointer"
+          className="fixed bottom-20 lg:bottom-6 right-4 z-30 w-11 h-11 rounded-full bg-brand text-white shadow-lg flex items-center justify-center hover:opacity-90 cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

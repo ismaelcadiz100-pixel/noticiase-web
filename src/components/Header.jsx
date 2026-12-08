@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import {
-  Shield, Sun, Moon, BookOpen, RefreshCw, Search, X, Radio,
-  BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play, Download,
+  Shield, Sun, Moon, BookOpen, Cpu, Zap, RefreshCw, Search, X, Radio,
+  BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play, Download, Newspaper,
 } from "lucide-react";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -42,7 +42,10 @@ export function Header({
   const navigate = useNavigate();
   const searchInputRef = useRef(null);
   const [fallbackQuery, setFallbackQuery] = useState("");
-  const [pwaPrompt, setPwaPrompt] = useState(() => (typeof window !== "undefined" ? window.__noticiasePwaPrompt || null : null));
+  const [pwaPrompt, setPwaPrompt] = useState(() =>
+    typeof window !== "undefined" ? window.__noticiasePwaPrompt || null : null
+  );
+
   useEffect(() => {
     const onReady = () => setPwaPrompt(window.__noticiasePwaPrompt || null);
     const onDone = () => setPwaPrompt(null);
@@ -53,6 +56,7 @@ export function Header({
       window.removeEventListener("noticiase-pwa-installed", onDone);
     };
   }, []);
+
   async function handleInstallHeader() {
     if (!pwaPrompt) return;
     try {
@@ -62,8 +66,8 @@ export function Header({
       setPwaPrompt(null);
     } catch {}
   }
-  const clock = useLiveClock();
 
+  const clock = useLiveClock();
   const isControlledSearch = typeof onSearchChange === "function";
   const currentSearchValue = isControlledSearch ? (queryInput ?? "") : fallbackQuery;
 
@@ -71,28 +75,28 @@ export function Header({
     setSectionsDrawerOpen(false);
   }, [pathname, setSectionsDrawerOpen]);
 
-  // Cerrar cajón con Escape y enfocar buscador con "/"
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape" && sectionsDrawerOpen) {
         setSectionsDrawerOpen(false);
         return;
       }
-      if (
-        e.key === "/" &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        !e.altKey &&
+      const inField =
         document.activeElement &&
-        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
-      ) {
+        ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+      if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === "/") {
         e.preventDefault();
         searchInputRef.current?.focus();
+      } else if (e.key === ",") {
+        e.preventDefault();
+        setPersonalizeOpen(true);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [sectionsDrawerOpen, setSectionsDrawerOpen]);
+  }, [sectionsDrawerOpen, setSectionsDrawerOpen, setPersonalizeOpen]);
 
   const today = new Date().toLocaleDateString("es-ES", {
     weekday: "long",
@@ -101,15 +105,19 @@ export function Header({
     year: "numeric",
   });
 
-  const ThemeIcon = prefs.theme === "dark" ? Sun : prefs.theme === "light" ? BookOpen : Moon;
-  const themeLabel =
+  const ThemeIcon =
     prefs.theme === "dark"
-      ? "Cambiar a tema claro"
-      : prefs.theme === "light"
-        ? "Cambiar a tema sepia"
-        : "Cambiar a tema oscuro";
+      ? Moon
+      : prefs.theme === "amoled"
+        ? Zap
+        : prefs.theme === "light"
+          ? Sun
+          : prefs.theme === "sepia"
+            ? BookOpen
+            : Cpu;
 
-  // Repetir elementos de la corredera si hay pocos para evitar huecos en pantallas anchas
+  const themeLabel = `Tema actual: ${prefs.theme} (pulsar para cambiar)`;
+
   let tickerLoop = [];
   if (tickerItems.length > 0) {
     const minTrack = [];
@@ -148,33 +156,32 @@ export function Header({
   }
 
   return (
-    <header>
-      {/* Enlace accesible para saltar directamente al contenido */}
+    <>
       <a
         href="#contenido-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#c8102e] focus:text-white focus:font-mono focus:text-xs focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:px-4 focus:py-2 focus:rounded-md focus:bg-brand focus:text-white focus:font-mono focus:text-xs focus:font-bold"
       >
         Saltar al contenido principal
       </a>
 
-      {/* Corredera en directo con control Pausa / Reanudar */}
       {tickerLoop.length > 0 && !prefs.tickerHidden && (
         <div
           className="overflow-hidden flex items-center h-8 border-b"
           style={{ backgroundColor: "#071020", borderColor: "#1b2e4d" }}
           aria-label="Corredera de titulares en directo"
         >
-          <div className="shrink-0 h-full px-2.5 bg-[#c8102e] text-white font-mono text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5">
+          <div className="shrink-0 h-full px-2 sm:px-2.5 bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
             <span
               className={`w-1.5 h-1.5 rounded-full bg-white ${prefs.tickerPaused ? "" : "animate-pulse"}`}
               aria-hidden="true"
             />
-            <span>CORREDERA · {clock}</span>
+            <span className="hidden min-[380px]:inline">CORREDERA ·</span>
+            <span>{clock}</span>
             <button
               type="button"
               onClick={toggleTickerPaused}
-              className="ml-1 p-0.5 rounded-xs hover:bg-black/20 cursor-pointer"
-              aria-label={prefs.tickerPaused ? "Reanudar corredera de titulares" : "Pausar corredera de titulares"}
+              className="ml-0.5 p-1 rounded-xs hover:bg-black/20 cursor-pointer"
+              aria-label={prefs.tickerPaused ? "Reanudar corredera" : "Pausar corredera"}
               title={prefs.tickerPaused ? "Reanudar corredera" : "Pausar corredera"}
             >
               {prefs.tickerPaused ? <Play className="w-3 h-3 fill-white" /> : <Pause className="w-3 h-3 fill-white" />}
@@ -182,8 +189,8 @@ export function Header({
             <button
               type="button"
               onClick={toggleTickerHidden}
-              className="p-0.5 rounded-xs hover:bg-black/20 cursor-pointer"
-              aria-label="Ocultar corredera de titulares"
+              className="p-1 rounded-xs hover:bg-black/20 cursor-pointer"
+              aria-label="Ocultar corredera"
               title="Ocultar corredera"
             >
               <X className="w-3 h-3" />
@@ -199,15 +206,15 @@ export function Header({
                   <Link
                     key={`${item.id}-${idx}`}
                     to={`/noticia/${item.id}`}
-                    className="font-mono text-[11px] text-[#cfe0f8] hover:text-white px-5 inline-flex items-center gap-2"
+                    className="font-mono text-[11px] text-[#cfe0f8] hover:text-white px-4 sm:px-5 inline-flex items-center gap-2"
                   >
                     <span
                       className="w-1.5 h-1.5 rounded-full shrink-0"
-                      style={{ backgroundColor: urgent ? "#ef4444" : sec?.accent || "#c8102e" }}
+                      style={{ backgroundColor: urgent ? "#ef4444" : sec?.accent || "var(--brand-accent)" }}
                       aria-hidden="true"
                     />
                     {urgent && (
-                      <span className="px-1 py-0.2 rounded-xs bg-[#c8102e] text-white text-[9px] font-bold">
+                      <span className="px-1 py-0.2 rounded-xs bg-brand text-white text-[9px] font-bold">
                         URGENTE
                       </span>
                     )}
@@ -221,92 +228,119 @@ export function Header({
         </div>
       )}
 
-      {/* Barra de edición y estado autónomo */}
       <div
         className="border-b text-[10px] font-mono"
         style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
       >
-        <div className="max-w-[1400px] mx-auto px-4 py-1.5 flex items-center justify-between gap-3 flex-wrap">
-          <span className="capitalize">
-            <strong style={{ color: "var(--text-secondary)" }}>{getEditionLabel()}</strong> · {today}
+        <div className="layout-shell py-1.5 flex items-center justify-between gap-2 flex-wrap">
+          <span className="capitalize truncate">
+            <strong style={{ color: "var(--text-secondary)" }}>{getEditionLabel()}</strong>
+            <span className="hidden sm:inline"> · {today}</span>
           </span>
-          <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+            {prefs.tickerHidden && tickerItems.length > 0 && (
+              <button
+                type="button"
+                onClick={toggleTickerHidden}
+                className="inline-flex items-center gap-1 text-brand font-bold hover:underline cursor-pointer"
+              >
+                <Play className="w-2.5 h-2.5 fill-current" /> Mostrar corredera
+              </button>
+            )}
             {meta?.totalArticles > 0 && (
               <span>
                 <strong style={{ color: "var(--text-primary)" }}>
                   {meta.totalArticles.toLocaleString("es-ES")}
                 </strong>{" "}
-                noticias activas
+                <span className="hidden min-[400px]:inline">noticias</span>
               </span>
             )}
-            {meta?.updatedAt && <span>Actualizado {timeAgo(meta.updatedAt)}</span>}
-            <Link to="/estadisticas" className="inline-flex items-center gap-1 hover:underline text-[#c8102e]">
-              <BarChart3 className="w-3 h-3" aria-hidden="true" /> Estado RSS
+            {meta?.updatedAt && <span className="hidden md:inline">Actualizado {timeAgo(meta.updatedAt)}</span>}
+            <Link to="/estadisticas" className="inline-flex items-center gap-1 hover:underline text-brand">
+              <BarChart3 className="w-3 h-3" aria-hidden="true" /> RSS
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Cabecera principal */}
-      <div
-        className="border-b"
-        style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+      <header
+        className={`border-b transition-shadow ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""}`}
+        style={{
+          backgroundColor: prefs.stickyHeader
+            ? "color-mix(in srgb, var(--bg-surface) 95%, transparent)"
+            : "var(--bg-surface)",
+          borderColor: "var(--border-subtle)",
+        }}
       >
-        <div className="max-w-[1400px] mx-auto px-4 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
-          <div className="flex items-center justify-between gap-3">
+        <div className="layout-shell py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3.5">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setSectionsDrawerOpen(true)}
-                className="lg:hidden w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer"
+                className="lg:hidden w-10 h-10 rounded-md border flex items-center justify-center shrink-0 cursor-pointer"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label="Abrir menú de secciones"
               >
                 <Menu className="w-5 h-5" />
               </button>
               <Link to="/" className="flex items-center gap-2 min-w-0">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-md bg-[#c8102e] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Shield className="w-6 h-6" aria-hidden="true" />
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Shield className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                 </div>
-                <div>
-                  <div className="font-display text-2xl sm:text-4xl leading-none tracking-[0.06em] font-black truncate">
-                    NOTICIASE<span className="text-[#c8102e]">·24H</span>
+                <div className="min-w-0">
+                  <div className="font-display text-2xl min-[380px]:text-3xl sm:text-4xl leading-none tracking-[0.05em] font-black truncate">
+                    NOTICIASE<span className="text-brand">·24H</span>
                   </div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em]" style={{ color: "var(--text-muted)" }}>
-                    La Corredera de Noticias · 24H
+                  <p
+                    className="hidden min-[390px]:block font-mono text-[9px] uppercase tracking-[0.16em] truncate"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    La Corredera de Noticias
                   </p>
                 </div>
               </Link>
             </div>
 
-            {/* Acciones móviles superiores */}
-            <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            <div className="flex lg:hidden items-center gap-1 min-[380px]:gap-1.5 shrink-0">
               {pwaPrompt && (
+                <button
+                  type="button"
+                  onClick={handleInstallHeader}
+                  className="inline-flex items-center justify-center gap-1 px-2 sm:px-3 min-w-[38px] min-h-[40px] rounded-md border font-mono text-[10px] font-bold uppercase cursor-pointer"
+                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
+                  aria-label="Instalar aplicación"
+                  title="Instalar App"
+                >
+                  <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="hidden min-[460px]:inline">App</span>
+                </button>
+              )}
               <button
                 type="button"
-                onClick={handleInstallHeader}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
-                style={{ borderColor: "#c8102e", color: "#c8102e" }}
+                onClick={() => setPersonalizeOpen(true)}
+                className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+                aria-label="Personalizar portal"
+                title="Personalizar Mi Corredera"
               >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Instalar App</span>
+                <SlidersHorizontal className="w-4 h-4 text-brand" />
               </button>
-            )}
-            <CoffeeDonateInline compact />
+              <CoffeeDonateInline compact />
               <button
                 type="button"
                 onClick={cycleTheme}
-                className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label={themeLabel}
+                title={themeLabel}
               >
                 <ThemeIcon className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Buscador universal siempre visible en todas las páginas */}
-          <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-xl" role="search">
+          <form onSubmit={handleSearchSubmit} className="relative flex-1 lg:max-w-xl" role="search">
             <Search
               className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               style={{ color: "var(--text-muted)" }}
@@ -322,7 +356,7 @@ export function Header({
               value={currentSearchValue}
               onChange={(e) => handleInput(e.target.value)}
               placeholder="Buscar titulares, temas, ciudades o medios…"
-              className="w-full pl-10 pr-14 py-2.5 min-h-[42px] rounded-md border font-mono text-xs sm:text-sm outline-hidden"
+              className="w-full pl-9 pr-11 py-2 min-h-[42px] rounded-md border font-mono text-sm outline-hidden"
               style={{
                 backgroundColor: "var(--bg-elevated)",
                 borderColor: "var(--border-subtle)",
@@ -334,7 +368,7 @@ export function Header({
                 type="button"
                 onClick={handleClear}
                 aria-label="Borrar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 opacity-70 hover:opacity-100 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 opacity-75 hover:opacity-100 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -349,26 +383,26 @@ export function Header({
             )}
           </form>
 
-          {/* Acciones escritorio */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setPersonalizeOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+              title="Personalizar Mi Corredera (atajo: ,)"
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#c8102e]" aria-hidden="true" />
-              <span>Mi Corredera</span>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
+              <span>Personalizar</span>
             </button>
             <Link
               to="/guardados"
               className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
             >
-              <Bookmark className="w-3.5 h-3.5 text-[#c8102e]" aria-hidden="true" />
+              <Bookmark className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
               <span>Guardados</span>
               {prefs.bookmarks.length > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[#c8102e] text-white text-[10px]">
+                <span className="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10px]">
                   {prefs.bookmarks.length}
                 </span>
               )}
@@ -378,7 +412,7 @@ export function Header({
                 type="button"
                 onClick={handleInstallHeader}
                 className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
-                style={{ borderColor: "#c8102e", color: "#c8102e" }}
+                style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Instalar App</span>
@@ -390,7 +424,7 @@ export function Header({
                 type="button"
                 onClick={onRefresh}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-md bg-[#c8102e] text-white font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-50 hover:opacity-90 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-md bg-brand text-white font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-50 hover:opacity-90 cursor-pointer"
                 aria-label="Actualizar noticias ahora"
                 title="Actualizar noticias ahora"
               >
@@ -410,20 +444,18 @@ export function Header({
           </div>
         </div>
 
-        {/* Barra horizontal de las 26 secciones */}
         <nav
           aria-label="Secciones del portal"
           className="border-t"
           style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-elevated)" }}
         >
-          <div className="max-w-[1400px] mx-auto px-4 flex items-center gap-1 overflow-x-auto scrollbar-none">
+          <div className="layout-shell flex items-center gap-1 overflow-x-auto scrollbar-none">
             <Link
               to="/actualidad"
               aria-current={pathname.startsWith("/actualidad") ? "page" : undefined}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-2.5 min-h-[42px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold"
+              className="shrink-0 flex items-center gap-1.5 px-3 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
               style={{
-                borderBottomColor: pathname.startsWith("/actualidad") ? "#c8102e" : "transparent",
-                color: "#c8102e",
+                borderBottomColor: pathname.startsWith("/actualidad") ? "var(--brand-accent)" : "transparent",
               }}
             >
               <span>★ Propia</span>
@@ -435,7 +467,7 @@ export function Header({
                   key={sec.slug}
                   to={`/${sec.slug}`}
                   aria-current={active ? "page" : undefined}
-                  className="shrink-0 flex items-center gap-1.5 px-3 py-2.5 min-h-[42px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors"
+                  className="shrink-0 flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors"
                   style={{
                     borderBottomColor: active ? sec.accent : "transparent",
                     color: active ? sec.accent : "var(--text-secondary)",
@@ -451,22 +483,21 @@ export function Header({
               href="/feed.xml"
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 flex items-center gap-1 px-3 py-2.5 min-h-[42px] font-mono text-[11px] text-[#f97316] uppercase tracking-wider whitespace-nowrap"
+              className="shrink-0 flex items-center gap-1 px-3 py-2 min-h-[40px] font-mono text-[11px] text-[#f97316] uppercase tracking-wider whitespace-nowrap"
             >
               <Radio className="w-3.5 h-3.5" aria-hidden="true" /> RSS
             </a>
           </div>
         </nav>
-      </div>
+      </header>
 
-      {/* Cajón deslizable de secciones (móvil/tablet) */}
       {sectionsDrawerOpen && (
         <div
-          className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs lg:hidden flex"
+          className="fixed inset-0 z-[70] bg-black/65 backdrop-blur-xs lg:hidden flex"
           onClick={() => setSectionsDrawerOpen(false)}
         >
           <aside
-            className="w-[86%] max-w-xs h-full overflow-y-auto p-4 border-r flex flex-col gap-4"
+            className="w-[88%] max-w-xs h-[100dvh] overflow-y-auto p-4 pb-safe border-r flex flex-col gap-4"
             style={{
               backgroundColor: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
@@ -477,12 +508,13 @@ export function Header({
           >
             <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
               <span className="font-display text-2xl tracking-wider">
-                NOTICIASE<span className="text-[#c8102e]">·24H</span>
+                NOTICIASE<span className="text-brand">·24H</span>
               </span>
               <button
                 type="button"
                 onClick={() => setSectionsDrawerOpen(false)}
-                className="p-2 cursor-pointer"
+                className="w-9 h-9 rounded-md border flex items-center justify-center cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)" }}
                 aria-label="Cerrar menú"
               >
                 <X className="w-5 h-5" />
@@ -491,59 +523,66 @@ export function Header({
 
             <div className="flex flex-col gap-2">
               {pwaPrompt && (
-              <button
-                type="button"
-                onClick={handleInstallHeader}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
-                style={{ borderColor: "#c8102e", color: "#c8102e" }}
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Instalar App</span>
-              </button>
-            )}
-            <CoffeeDonateInline compact />
+                <button
+                  type="button"
+                  onClick={handleInstallHeader}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Instalar Aplicación</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
                   setSectionsDrawerOpen(false);
                   setPersonalizeOpen(true);
                 }}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-md border font-mono text-xs font-bold cursor-pointer"
-                style={{ borderColor: "var(--border-subtle)" }}
+                className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold cursor-pointer"
+                style={{ borderColor: "var(--brand-accent)", backgroundColor: "color-mix(in srgb, var(--brand-accent) 12%, transparent)" }}
               >
-                <SlidersHorizontal className="w-4 h-4 text-[#c8102e]" aria-hidden="true" /> Personalizar Mi Corredera
+                <SlidersHorizontal className="w-4 h-4 text-brand" aria-hidden="true" /> Estudio de Personalización
               </button>
               <Link
+                to="/actualidad"
+                className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                <Newspaper className="w-4 h-4 text-brand" aria-hidden="true" /> Redacción Propia
+              </Link>
+              <Link
                 to="/guardados"
-                className="flex items-center justify-between px-3 py-2.5 rounded-md border font-mono text-xs font-bold"
+                className="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold"
                 style={{ borderColor: "var(--border-subtle)" }}
               >
                 <span className="inline-flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-[#c8102e]" aria-hidden="true" /> Guardados
+                  <Bookmark className="w-4 h-4 text-brand" aria-hidden="true" /> Guardados Offline
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[#c8102e] text-white text-[10px]">
+                <span className="px-2 py-0.5 rounded-full bg-brand text-white text-[10px]">
                   {prefs.bookmarks.length}
                 </span>
               </Link>
               <Link
                 to="/estadisticas"
-                className="flex items-center gap-2 px-3 py-2.5 rounded-md border font-mono text-xs font-bold"
+                className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold"
                 style={{ borderColor: "var(--border-subtle)" }}
               >
-                <BarChart3 className="w-4 h-4 text-[#c8102e]" aria-hidden="true" /> Estadísticas y Salud RSS
+                <BarChart3 className="w-4 h-4 text-brand" aria-hidden="true" /> Estadísticas y Salud RSS
               </Link>
+              <CoffeeDonateInline compact />
             </div>
 
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest mb-2" style={{ color: "var(--text-muted)" }}>
                 Todas las secciones ({SECTIONS.length})
               </p>
-              <div className="grid grid-cols-1 gap-1 pb-6">
+              <div className="grid grid-cols-1 gap-1 pb-8">
                 {SECTIONS.map((sec) => (
                   <Link
                     key={sec.slug}
                     to={`/${sec.slug}`}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-md font-mono text-xs hover:opacity-85"
+                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-md font-mono text-xs hover:opacity-85"
                     style={{
                       backgroundColor: pathname === `/${sec.slug}` ? `${sec.accent}20` : "transparent",
                       color: pathname === `/${sec.slug}` ? sec.accent : "var(--text-primary)",
@@ -563,6 +602,6 @@ export function Header({
           </aside>
         </div>
       )}
-    </header>
+    </>
   );
 }

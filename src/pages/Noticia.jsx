@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useParams } from "react-router";
 import {
   ChevronLeft, ChevronRight, ExternalLink, Calendar, Clock, Copy, Check,
-  Share2, Play, Bookmark, Volume2, Pause, Square, VolumeX, Type, Globe,
+  Share2, Play, Bookmark, Volume2, Pause, Square, VolumeX, Type, Globe, SlidersHorizontal,
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -51,7 +51,7 @@ function YouTubeEmbed({ videoId, title }) {
             className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
           />
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="w-16 h-16 rounded-full bg-[#c8102e] text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+            <span className="w-16 h-16 rounded-full bg-brand text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
               <Play className="w-8 h-8 ml-1 fill-white" />
             </span>
           </span>
@@ -63,7 +63,7 @@ function YouTubeEmbed({ videoId, title }) {
 
 export default function Noticia() {
   const { id } = useParams();
-  const { prefs, isBookmarked, toggleBookmark, toggleMuteSource, markRead, setFontSize } = useUserPrefs();
+  const { prefs, isBookmarked, toggleBookmark, toggleMuteSource, markRead, setFontSize, setPersonalizeOpen } = useUserPrefs();
   const bookmarksRef = useRef(prefs.bookmarks);
   bookmarksRef.current = prefs.bookmarks;
 
@@ -74,6 +74,7 @@ export default function Noticia() {
   const [meta, setMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [imgBroken, setImgBroken] = useState(false);
   const [ttsState, setTtsState] = useState("idle");
   const speakerRef = useRef(null);
   useEffect(() => {
@@ -83,6 +84,7 @@ export default function Noticia() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setImgBroken(false);
     speakerRef.current?.stop();
     const ctrl = new AbortController();
 
@@ -130,7 +132,7 @@ export default function Noticia() {
   }, [article, ttsState]);
 
   const cycleFont = useCallback(() => {
-    const order = ["sm", "md", "lg"];
+    const order = ["sm", "md", "lg", "xl"];
     setFontSize(order[(order.indexOf(prefs.fontSize) + 1) % order.length]);
   }, [prefs.fontSize, setFontSize]);
 
@@ -155,7 +157,7 @@ export default function Noticia() {
   }
 
   const section = article ? SECTION_MAP[article.categoria] : null;
-  const accent = section?.accent || "#c8102e";
+  const accent = section?.accent || "var(--brand-accent)";
   const ytId = article ? extractYouTubeId(article.enlace) : null;
   const originalUrl = article ? safeUrl(article.enlace) : "#";
   const sourceDomain = extractHostname(originalUrl);
@@ -178,13 +180,13 @@ export default function Noticia() {
             className="text-center py-16 px-6 rounded-xl border"
             style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
           >
-            <p className="font-display text-6xl text-[#c8102e]">404</p>
+            <p className="font-display text-6xl text-brand">404</p>
             <p className="mt-2 font-mono text-sm" style={{ color: "var(--text-secondary)" }}>
               Esta noticia ya no se encuentra en el archivo reciente o la dirección es incorrecta.
             </p>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase"
+              className="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase"
             >
               <ChevronLeft className="w-4 h-4" /> Volver a Portada
             </Link>
@@ -239,8 +241,8 @@ export default function Noticia() {
                         onClick={toggleSpeech}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-[11px] font-bold cursor-pointer"
                         style={{
-                          borderColor: ttsState !== "idle" ? "#c8102e" : "var(--border-subtle)",
-                          color: ttsState !== "idle" ? "#c8102e" : "var(--text-primary)",
+                          borderColor: ttsState !== "idle" ? "var(--brand-accent)" : "var(--border-subtle)",
+                          color: ttsState !== "idle" ? "var(--brand-accent)" : "var(--text-primary)",
                         }}
                       >
                         {ttsState === "playing" ? (
@@ -267,6 +269,16 @@ export default function Noticia() {
                   )}
                   <button
                     type="button"
+                    onClick={() => setPersonalizeOpen(true)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border font-mono text-[11px] cursor-pointer"
+                    style={{ borderColor: "var(--border-subtle)" }}
+                    title="Personalizar tipografía y tema"
+                    aria-label="Personalizar tipografía y tema"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
                     onClick={cycleFont}
                     className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border font-mono text-[11px] cursor-pointer"
                     style={{ borderColor: "var(--border-subtle)" }}
@@ -274,18 +286,18 @@ export default function Noticia() {
                     aria-label="Cambiar tamaño de letra"
                   >
                     <Type className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{prefs.fontSize === "sm" ? "A-" : prefs.fontSize === "lg" ? "A+" : "A"}</span>
+                    <span>{prefs.fontSize === "sm" ? "A-" : prefs.fontSize === "lg" ? "A+" : prefs.fontSize === "xl" ? "A++" : "A"}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => toggleBookmark(article)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-[11px] font-bold cursor-pointer"
                     style={{
-                      borderColor: saved ? "#c8102e" : "var(--border-subtle)",
-                      color: saved ? "#c8102e" : "var(--text-primary)",
+                      borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
+                      color: saved ? "var(--brand-accent)" : "var(--text-primary)",
                     }}
                   >
-                    <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-[#c8102e]" : ""}`} aria-hidden="true" />
+                    <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-current" : ""}`} aria-hidden="true" />
                     <span>{saved ? "Guardada" : "Guardar"}</span>
                   </button>
                 </div>
@@ -297,15 +309,13 @@ export default function Noticia() {
 
               {ytId ? (
                 <YouTubeEmbed videoId={ytId} title={article.titulo} />
-              ) : article.imagen ? (
+              ) : prefs.showImages && article.imagen && !imgBroken ? (
                 <div className="rounded-lg overflow-hidden mb-6 border" style={{ borderColor: "var(--border-subtle)" }}>
                   <img
                     src={article.imagen}
                     alt={article.titulo}
                     className="w-full max-h-[460px] object-cover"
-                    onError={(e) => {
-                      e.currentTarget.parentElement.style.display = "none";
-                    }}
+                    onError={() => setImgBroken(true)}
                   />
                 </div>
               ) : null}
@@ -346,9 +356,9 @@ export default function Noticia() {
                 </div>
                 <a
                   href={originalUrl}
-                  target="_blank"
+                  target={prefs.openExternalNewTab ? "_blank" : "_self"}
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90"
+                  className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90"
                 >
                   Leer en {article.fuente} <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
@@ -411,7 +421,7 @@ export default function Noticia() {
                   type="button"
                   onClick={() => toggleMuteSource(article.fuente)}
                   className="inline-flex items-center gap-1 font-mono text-[11px] hover:underline cursor-pointer"
-                  style={{ color: isMuted ? "#c8102e" : "var(--text-muted)" }}
+                  style={{ color: isMuted ? "var(--brand-accent)" : "var(--text-muted)" }}
                 >
                   <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
                   {isMuted ? `Reactivar ${article.fuente}` : `Silenciar ${article.fuente}`}
@@ -428,7 +438,7 @@ export default function Noticia() {
                 {prevArticle ? (
                   <Link
                     to={`/noticia/${prevArticle.id}`}
-                    className="p-4 rounded-xl border flex flex-col justify-between hover:border-[#c8102e] transition-colors"
+                    className="p-4 rounded-xl border flex flex-col justify-between hover:opacity-85 transition-colors"
                     style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
                   >
                     <span className="font-mono text-[10px] uppercase tracking-widest inline-flex items-center gap-1 mb-1" style={{ color: "var(--text-muted)" }}>
@@ -442,7 +452,7 @@ export default function Noticia() {
                 {nextArticle && (
                   <Link
                     to={`/noticia/${nextArticle.id}`}
-                    className="p-4 rounded-xl border flex flex-col justify-between text-left sm:text-right hover:border-[#c8102e] transition-colors"
+                    className="p-4 rounded-xl border flex flex-col justify-between text-left sm:text-right hover:opacity-85 transition-colors"
                     style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
                   >
                     <span className="font-mono text-[10px] uppercase tracking-widest inline-flex items-center sm:justify-end gap-1 mb-1" style={{ color: "var(--text-muted)" }}>
@@ -461,7 +471,7 @@ export default function Noticia() {
             {related.length > 0 && (
               <section className="mt-8" aria-label="Noticias relacionadas">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-1 h-6 bg-[#c8102e]" aria-hidden="true" />
+                  <div className="w-1 h-6 bg-brand" aria-hidden="true" />
                   <h2 className="font-display text-2xl tracking-wide">NOTICIAS RELACIONADAS</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

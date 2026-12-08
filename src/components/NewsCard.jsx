@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useState, useEffect } from "react";
 import { Link } from "react-router";
 import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
@@ -12,14 +12,21 @@ export const NewsCard = memo(function NewsCard({
   magazine = false,
   accentOverride,
 }) {
-  const { isBookmarked, toggleBookmark, isRead, setQuickViewArticle } = useUserPrefs();
+  const { prefs, isBookmarked, toggleBookmark, isRead, setQuickViewArticle } = useUserPrefs();
   const section = SECTION_MAP[item.categoria];
-  const accent = accentOverride || section?.accent || "#c8102e";
+  const accent = accentOverride || section?.accent || "var(--brand-accent)";
   const breaking = isBreakingNews(item);
   const saved = isBookmarked(item.id);
   const visited = isRead(item.id);
   const ytId = extractYouTubeId(item.enlace);
   const thumb = item.imagen || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+  const [imgBroken, setImgBroken] = useState(false);
+
+  useEffect(() => {
+    setImgBroken(false);
+  }, [thumb]);
+
+  const hasVisual = Boolean(prefs.showImages && thumb && !imgBroken);
   const ago = timeAgo(item.fecha_publicacion);
   const rt = readingTime(item.descripcion);
 
@@ -30,47 +37,47 @@ export const NewsCard = memo(function NewsCard({
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
-          borderBottom: `4px solid ${breaking ? "#c8102e" : accent}`,
+          borderBottom: `4px solid ${breaking ? "var(--brand-accent)" : accent}`,
         }}
       >
-        <Link
-          to={`/noticia/${item.id}`}
-          className="md:col-span-7 relative min-h-[220px] md:min-h-[320px] overflow-hidden block"
-          style={{ backgroundColor: "var(--bg-elevated)" }}
-        >
-          {thumb ? (
+        {hasVisual && (
+          <Link
+            to={`/noticia/${item.id}`}
+            className="md:col-span-7 relative aspect-video md:aspect-auto md:min-h-[300px] overflow-hidden block"
+            style={{ backgroundColor: "var(--bg-elevated)" }}
+          >
             <img
               src={thumb}
               alt={item.titulo}
               fetchPriority="high"
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
+              onError={() => setImgBroken(true)}
             />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center p-8">
-              <span className="font-display text-6xl opacity-15 text-center" style={{ color: accent }}>
-                {item.fuente}
-              </span>
-            </div>
-          )}
-          <span
-            className="absolute top-3 left-3 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white rounded-xs"
-            style={{ backgroundColor: breaking ? "#c8102e" : accent }}
-          >
-            {breaking ? "URGENTE" : "DESTACADO"}
-          </span>
-        </Link>
+            <span
+              className="absolute top-3 left-3 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white rounded-xs"
+              style={{ backgroundColor: breaking ? "var(--brand-accent)" : accent }}
+            >
+              {breaking ? "URGENTE" : "DESTACADO"}
+            </span>
+          </Link>
+        )}
 
-        <div className="md:col-span-5 p-5 sm:p-7 flex flex-col justify-between">
+        <div className={`${hasVisual ? "md:col-span-5" : "md:col-span-12"} p-4 sm:p-6 md:p-7 flex flex-col justify-between`}>
           <div>
             <div className="flex items-center justify-between gap-2 mb-3 font-mono text-[10px]">
               <div className="flex items-center gap-2 flex-wrap">
+                {!hasVisual && (
+                  <span
+                    className="px-2 py-0.5 font-bold uppercase tracking-widest text-white rounded-xs"
+                    style={{ backgroundColor: breaking ? "var(--brand-accent)" : accent }}
+                  >
+                    {breaking ? "URGENTE" : "DESTACADO"}
+                  </span>
+                )}
                 <span
                   className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs"
-                  style={{ backgroundColor: `${accent}20`, color: accent }}
+                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
                 >
                   {item.fuente}
                 </span>
@@ -80,13 +87,13 @@ export const NewsCard = memo(function NewsCard({
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setQuickViewArticle(item)}
                   aria-label="Vista rápida"
                   title="Vista rápida"
-                  className="p-1.5 rounded-md border cursor-pointer hover:opacity-80"
+                  className="p-2 rounded-md border cursor-pointer hover:opacity-80"
                   style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
                 >
                   <Eye className="w-4 h-4" />
@@ -95,24 +102,24 @@ export const NewsCard = memo(function NewsCard({
                   type="button"
                   onClick={() => toggleBookmark(item)}
                   aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
-                  className="p-1.5 rounded-md border cursor-pointer"
+                  className="p-2 rounded-md border cursor-pointer"
                   style={{
-                    borderColor: saved ? "#c8102e" : "var(--border-subtle)",
-                    color: saved ? "#c8102e" : "var(--text-muted)",
+                    borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
+                    color: saved ? "var(--brand-accent)" : "var(--text-muted)",
                   }}
                 >
-                  <Bookmark className={`w-4 h-4 ${saved ? "fill-[#c8102e]" : ""}`} />
+                  <Bookmark className={`w-4 h-4 ${saved ? "fill-current" : ""}`} />
                 </button>
               </div>
             </div>
 
             <Link to={`/noticia/${item.id}`}>
-              <h2 className="font-display text-3xl sm:text-4xl leading-[1.06] tracking-wide group-hover:text-[#c8102e] transition-colors mb-3">
+              <h2 className="font-display text-2xl sm:text-4xl leading-[1.06] tracking-wide group-hover-text-brand transition-colors mb-3">
                 {item.titulo}
               </h2>
             </Link>
             {item.descripcion && (
-              <p className="text-sm leading-relaxed line-clamp-4" style={{ color: "var(--text-secondary)" }}>
+              <p className="card-desc-scale line-clamp-4" style={{ color: "var(--text-secondary)" }}>
                 {item.descripcion}
               </p>
             )}
@@ -143,13 +150,13 @@ export const NewsCard = memo(function NewsCard({
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
-          borderLeft: `4px solid ${breaking ? "#c8102e" : accent}`,
+          borderLeft: `4px solid ${breaking ? "var(--brand-accent)" : accent}`,
         }}
       >
-        {thumb && (
+        {hasVisual && (
           <Link
             to={`/noticia/${item.id}`}
-            className="sm:w-56 md:w-64 aspect-video sm:aspect-auto shrink-0 overflow-hidden relative block"
+            className="sm:w-48 md:w-60 lg:w-72 aspect-video sm:aspect-auto shrink-0 overflow-hidden relative block"
             style={{ backgroundColor: "var(--bg-elevated)" }}
           >
             <img
@@ -158,9 +165,7 @@ export const NewsCard = memo(function NewsCard({
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-              onError={(e) => {
-                e.currentTarget.parentElement.style.display = "none";
-              }}
+              onError={() => setImgBroken(true)}
             />
             {section && (
               <span
@@ -175,21 +180,26 @@ export const NewsCard = memo(function NewsCard({
         <div className="p-4 flex-1 flex flex-col justify-between min-w-0">
           <div>
             <div className="flex items-center justify-between gap-2 mb-1.5 font-mono text-[10px]">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <span
-                  className="px-2 py-0.5 font-bold uppercase rounded-xs"
-                  style={{ backgroundColor: `${accent}20`, color: accent }}
+                  className="px-2 py-0.5 font-bold uppercase rounded-xs truncate"
+                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
                 >
                   {item.fuente}
                 </span>
                 {breaking && (
-                  <span className="px-1.5 py-0.5 rounded-xs bg-[#c8102e] text-white font-bold uppercase text-[9px]">
+                  <span className="px-1.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase text-[9px]">
                     URGENTE
+                  </span>
+                )}
+                {item.lang === "en" && (
+                  <span className="px-1.5 py-0.5 rounded-xs border text-[9px]" style={{ borderColor: "var(--border-subtle)" }}>
+                    EN
                   </span>
                 )}
                 <span style={{ color: "var(--text-muted)" }}>{ago}</span>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={() => setQuickViewArticle(item)}
@@ -206,22 +216,22 @@ export const NewsCard = memo(function NewsCard({
                   aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
                   className="p-1.5 rounded-md border cursor-pointer"
                   style={{
-                    borderColor: saved ? "#c8102e" : "var(--border-subtle)",
-                    color: saved ? "#c8102e" : "var(--text-muted)",
+                    borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
+                    color: saved ? "var(--brand-accent)" : "var(--text-muted)",
                   }}
                 >
-                  <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-[#c8102e]" : ""}`} />
+                  <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-current" : ""}`} />
                 </button>
               </div>
             </div>
             <Link to={`/noticia/${item.id}`}>
               <h3
-                className={`font-serif text-base sm:text-lg font-bold leading-snug group-hover:text-[#c8102e] transition-colors mb-1.5 ${visited ? "opacity-75" : ""}`}
+                className={`card-title-scale font-bold leading-snug group-hover-text-brand transition-colors mb-1.5 ${visited ? "opacity-75" : ""}`}
               >
                 {item.titulo}
               </h3>
               {item.descripcion && (
-                <p className="text-xs sm:text-sm leading-relaxed line-clamp-2" style={{ color: "var(--text-secondary)" }}>
+                <p className="card-desc-scale line-clamp-2" style={{ color: "var(--text-secondary)" }}>
                   {item.descripcion}
                 </p>
               )}
@@ -241,26 +251,26 @@ export const NewsCard = memo(function NewsCard({
   if (compact) {
     return (
       <article
-        className="flex items-start justify-between gap-3 px-4 py-3 border-b transition-colors hover:opacity-95"
+        className="flex items-start justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-3 border-b transition-colors hover:opacity-95"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
-          borderLeft: `3px solid ${breaking ? "#c8102e" : accent}`,
+          borderLeft: `3px solid ${breaking ? "var(--brand-accent)" : accent}`,
         }}
       >
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 flex-wrap mb-1 font-mono text-[10px]">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap mb-1 font-mono text-[10px]">
             <span className="font-bold" style={{ color: "var(--text-muted)" }}>
               {formatTimeShort(item.fecha_publicacion)}
             </span>
             <span
-              className="px-1.5 py-0.5 rounded-xs font-bold uppercase"
-              style={{ backgroundColor: `${accent}20`, color: accent }}
+              className="px-1.5 py-0.5 rounded-xs font-bold uppercase truncate max-w-[160px] sm:max-w-none"
+              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
             >
               {item.fuente}
             </span>
             {breaking && (
-              <span className="px-1.5 py-0.5 rounded-xs bg-[#c8102e] text-white font-bold uppercase text-[9px]">
+              <span className="px-1.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase text-[9px]">
                 URGENTE
               </span>
             )}
@@ -272,7 +282,7 @@ export const NewsCard = memo(function NewsCard({
           </div>
           <Link to={`/noticia/${item.id}`}>
             <h3
-              className={`font-serif card-title-scale font-semibold leading-snug hover:text-[#c8102e] transition-colors ${visited ? "opacity-75" : ""}`}
+              className={`card-title-scale font-semibold leading-snug hover-text-brand transition-colors ${visited ? "opacity-75" : ""}`}
             >
               {item.titulo}
             </h3>
@@ -296,11 +306,11 @@ export const NewsCard = memo(function NewsCard({
             aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
             className="p-2 rounded-md border cursor-pointer"
             style={{
-              borderColor: saved ? "#c8102e" : "var(--border-subtle)",
-              color: saved ? "#c8102e" : "var(--text-muted)",
+              borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
+              color: saved ? "var(--brand-accent)" : "var(--text-muted)",
             }}
           >
-            <Bookmark className={`w-4 h-4 ${saved ? "fill-[#c8102e]" : ""}`} />
+            <Bookmark className={`w-4 h-4 ${saved ? "fill-current" : ""}`} />
           </button>
         </div>
       </article>
@@ -313,16 +323,16 @@ export const NewsCard = memo(function NewsCard({
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-subtle)",
-        borderLeft: `3px solid ${breaking ? "#c8102e" : accent}`,
+        borderLeft: `3px solid ${breaking ? "var(--brand-accent)" : accent}`,
       }}
     >
       {breaking && (
-        <div className="px-3 py-1 bg-[#c8102e]/15 text-[#c8102e] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+        <div className="px-3 py-1 bg-brand-soft text-brand font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
           <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Alerta destacada
         </div>
       )}
 
-      {thumb && (
+      {hasVisual && (
         <Link
           to={`/noticia/${item.id}`}
           className="relative aspect-video overflow-hidden block shrink-0"
@@ -334,9 +344,7 @@ export const NewsCard = memo(function NewsCard({
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-            onError={(e) => {
-              e.currentTarget.parentElement.style.display = "none";
-            }}
+            onError={() => setImgBroken(true)}
           />
           {section && (
             <span
@@ -353,7 +361,7 @@ export const NewsCard = memo(function NewsCard({
         <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[10px]">
           <span
             className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs truncate max-w-[65%]"
-            style={{ backgroundColor: `${accent}20`, color: accent }}
+            style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
           >
             {item.fuente}
           </span>
@@ -365,12 +373,12 @@ export const NewsCard = memo(function NewsCard({
 
         <Link to={`/noticia/${item.id}`} className="flex-1">
           <h3
-            className={`font-serif card-title-scale font-bold leading-snug group-hover:text-[#c8102e] transition-colors mb-2 line-clamp-3 ${visited ? "opacity-75" : ""}`}
+            className={`card-title-scale font-bold leading-snug group-hover-text-brand transition-colors mb-2 line-clamp-3 ${visited ? "opacity-75" : ""}`}
           >
             {item.titulo}
           </h3>
           {item.descripcion && (
-            <p className="text-xs leading-relaxed line-clamp-3" style={{ color: "var(--text-secondary)" }}>
+            <p className="card-desc-scale line-clamp-3" style={{ color: "var(--text-secondary)" }}>
               {item.descripcion}
             </p>
           )}
@@ -401,7 +409,7 @@ export const NewsCard = memo(function NewsCard({
               onClick={() => setQuickViewArticle(item)}
               aria-label="Vista rápida"
               title="Vista rápida"
-              className="p-1 rounded-sm cursor-pointer hover:opacity-80"
+              className="p-1.5 rounded-sm cursor-pointer hover:opacity-80"
               style={{ color: "var(--text-muted)" }}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -410,10 +418,10 @@ export const NewsCard = memo(function NewsCard({
               type="button"
               onClick={() => toggleBookmark(item)}
               aria-label={saved ? "Quitar de guardados" : "Guardar para leer luego"}
-              className="p-1 rounded-sm cursor-pointer hover:opacity-80"
-              style={{ color: saved ? "#c8102e" : "var(--text-muted)" }}
+              className="p-1.5 rounded-sm cursor-pointer hover:opacity-80"
+              style={{ color: saved ? "var(--brand-accent)" : "var(--text-muted)" }}
             >
-              <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-[#c8102e]" : ""}`} />
+              <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-current" : ""}`} />
             </button>
           </div>
         </div>

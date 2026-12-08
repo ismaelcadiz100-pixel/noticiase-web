@@ -1,24 +1,25 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { Link } from "react-router";
-import { Bookmark, Trash2, Download } from "lucide-react";
+import { Bookmark, Trash2, Download, LayoutGrid, Newspaper, List } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { AdSlot } from "../components/AdSlot.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
+import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
-import { foldAccents, includesNormalized } from "../lib/textUtils.js";
 
 export default function Guardados() {
-  const { prefs, clearBookmarks } = useUserPrefs();
+  const { prefs, setDensity, clearBookmarks, importPrefsJson } = useUserPrefs();
   const [query, setQuery] = useState("");
   const [confirmClear, setConfirmClear] = useState(false);
+  const importRef = useRef(null);
 
   useEffect(() => {
     applySectionSEO({
       title: "Noticias Guardadas — Mi Lista de Lectura | NOTICIASE",
-      description: "Tu archivo personal de noticias guardadas para leer después en NOTICIASE.",
+      description: "Tu archivo personal de noticias guardadas para leer después incluso sin conexión en NOTICIASE.",
       path: "/guardados",
       section: "Guardados",
       count: prefs.bookmarks.length,
@@ -27,14 +28,8 @@ export default function Guardados() {
   }, [prefs.bookmarks.length]);
 
   const filtered = useMemo(() => {
-    const folded = foldAccents(query.trim());
-    if (!folded) return prefs.bookmarks;
-    return prefs.bookmarks.filter(
-      (b) =>
-        includesNormalized(b.titulo, folded) ||
-        includesNormalized(b.descripcion, folded) ||
-        includesNormalized(b.fuente, folded)
-    );
+    if (!query.trim()) return prefs.bookmarks;
+    return searchNewsFuzzy(prefs.bookmarks, query);
   }, [prefs.bookmarks, query]);
 
   function handleExportJson() {
@@ -53,6 +48,21 @@ export default function Guardados() {
     } catch {}
   }
 
+  function handleImportFile(e) {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") importPrefsJson(reader.result);
+    };
+    reader.readAsText(f);
+    e.target.value = "";
+  }
+
+  const gridColsClass = prefs.wideLayout
+    ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4"
+    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header
@@ -61,63 +71,109 @@ export default function Guardados() {
         onClearSearch={() => setQuery("")}
       />
 
-      <main id="contenido-principal" className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-8">
+      <main id="contenido-principal" className="flex-1 layout-shell py-8">
         <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-lg bg-[#c8102e]/15 text-[#c8102e] flex items-center justify-center">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
               <Bookmark className="w-6 h-6" aria-hidden="true" />
             </div>
-            <div>
-              <h1 className="font-display text-4xl tracking-wide leading-none">NOTICIAS GUARDADAS</h1>
+            <div className="min-w-0">
+              <h1 className="font-display text-3xl sm:text-4xl tracking-wide leading-none">NOTICIAS GUARDADAS</h1>
               <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
-                Guardadas en tu dispositivo para consultar incluso sin conexión ({prefs.bookmarks.length}).
+                Almacenadas en tu dispositivo para consultar incluso sin conexión ({prefs.bookmarks.length}).
               </p>
             </div>
           </div>
 
-          {prefs.bookmarks.length > 0 && (
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={handleExportJson}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border font-mono text-xs cursor-pointer hover:opacity-85"
-                style={{ borderColor: "var(--border-subtle)" }}
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" /> Exportar JSON
-              </button>
-
-              {confirmClear ? (
-                <div className="inline-flex items-center gap-1.5">
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1 mr-1">
+              {[
+                { id: "editorial", label: "Vista Editorial", icon: LayoutGrid },
+                { id: "magazine", label: "Vista Revista", icon: Newspaper },
+                { id: "compact", label: "Vista Corredera", icon: List },
+              ].map(({ id, label, icon: Icon }) => {
+                const active = prefs.density === id;
+                return (
                   <button
+                    key={id}
                     type="button"
-                    onClick={() => {
-                      clearBookmarks();
-                      setConfirmClear(false);
+                    onClick={() => setDensity(id)}
+                    aria-pressed={active}
+                    className="p-2 min-w-[36px] min-h-[36px] rounded-md border flex items-center justify-center cursor-pointer"
+                    style={{
+                      borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
+                      color: active ? "var(--brand-accent)" : "var(--text-muted)",
                     }}
-                    className="px-3.5 py-2 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold cursor-pointer"
+                    aria-label={label}
+                    title={label}
                   >
-                    Confirmar vaciado
+                    <Icon className="w-4 h-4" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmClear(false)}
-                    className="px-3 py-2 rounded-md border font-mono text-xs cursor-pointer"
-                    style={{ borderColor: "var(--border-subtle)" }}
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              ) : (
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => importRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-md border font-mono text-xs cursor-pointer hover:opacity-85"
+              style={{ borderColor: "var(--border-subtle)" }}
+            >
+              Importar JSON
+            </button>
+            <input
+              ref={importRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportFile}
+              className="hidden"
+            />
+
+            {prefs.bookmarks.length > 0 && (
+              <>
                 <button
                   type="button"
-                  onClick={() => setConfirmClear(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border font-mono text-xs text-[#c8102e] border-[#c8102e]/40 cursor-pointer hover:bg-[#c8102e]/10"
+                  onClick={handleExportJson}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-md border font-mono text-xs cursor-pointer hover:opacity-85"
+                  style={{ borderColor: "var(--border-subtle)" }}
                 >
-                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" /> Vaciar lista
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" /> Exportar JSON
                 </button>
-              )}
-            </div>
-          )}
+
+                {confirmClear ? (
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clearBookmarks();
+                        setConfirmClear(false);
+                      }}
+                      className="px-3.5 py-2 min-h-[38px] rounded-md bg-brand text-white font-mono text-xs font-bold cursor-pointer"
+                    >
+                      Confirmar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmClear(false)}
+                      className="px-3 py-2 min-h-[38px] rounded-md border font-mono text-xs cursor-pointer"
+                      style={{ borderColor: "var(--border-subtle)" }}
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClear(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-md border font-mono text-xs text-brand cursor-pointer hover:opacity-85"
+                    style={{ borderColor: "color-mix(in srgb, var(--brand-accent) 45%, transparent)" }}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" /> Vaciar
+                  </button>
+                )}
+              </>
+            )}
+          </div>
         </div>
 
         {prefs.bookmarks.length === 0 ? (
@@ -131,7 +187,7 @@ export default function Guardados() {
             </p>
             <Link
               to="/"
-              className="inline-block px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase"
+              className="inline-block px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase"
             >
               Explorar Portada
             </Link>
@@ -147,19 +203,25 @@ export default function Guardados() {
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="px-4 py-2 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase cursor-pointer"
+              className="px-4 py-2 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
             >
               Ver todas las guardadas
             </button>
           </div>
         ) : prefs.density === "compact" ? (
-          <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}>
             {filtered.map((item) => (
               <NewsCard key={item.id} item={item} compact />
             ))}
           </div>
+        ) : prefs.density === "magazine" ? (
+          <div className="space-y-4">
+            {filtered.map((item) => (
+              <NewsCard key={item.id} item={item} magazine />
+            ))}
+          </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className={gridColsClass}>
             {filtered.map((item) => (
               <NewsCard key={item.id} item={item} />
             ))}

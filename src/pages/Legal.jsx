@@ -65,8 +65,8 @@ export default function Legal({ mode = "aviso-legal" }) {
               to={item.path}
               className="px-3 py-1.5 rounded-md border transition-colors"
               style={{
-                borderColor: mode === key ? "#c8102e" : "var(--border-subtle)",
-                backgroundColor: mode === key ? "#c8102e" : "var(--bg-surface)",
+                borderColor: mode === key ? "var(--brand-accent)" : "var(--border-subtle)",
+                backgroundColor: mode === key ? "var(--brand-accent)" : "var(--bg-surface)",
                 color: mode === key ? "#ffffff" : "var(--text-secondary)",
                 fontWeight: mode === key ? 700 : 500,
               }}
@@ -84,12 +84,12 @@ export default function Legal({ mode = "aviso-legal" }) {
         </div>
 
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e]">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
             1. Titularidad, dirección editorial y contacto (Art. 10 LSSI-CE)
           </h2>
           <p>
             Titular y dirección editorial: <strong>{SITE_CONFIG.owner}</strong> ({SITE_CONFIG.location}) · Correo electrónico de contacto y rectificaciones:{" "}
-            <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-[#c8102e]">{SITE_CONFIG.email}</a>.
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             <strong>NOTICIASE</strong> (La Corredera de Noticias) es una publicación digital independiente editada en España sin muros de pago. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.
@@ -97,7 +97,7 @@ export default function Legal({ mode = "aviso-legal" }) {
         </section>
 
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e]">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
             2. Política editorial, transparencia tecnológica y correcciones (48 h)
           </h2>
           <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
@@ -114,7 +114,7 @@ export default function Legal({ mode = "aviso-legal" }) {
         </section>
 
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e]">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
             3. Propiedad intelectual y derechos de editores (Art. 129 bis LPI)
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
@@ -124,7 +124,7 @@ export default function Legal({ mode = "aviso-legal" }) {
         </section>
 
         <section id="privacidad" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e]">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
             4. Privacidad, suscripción voluntaria y derechos RGPD
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
@@ -137,7 +137,7 @@ export default function Legal({ mode = "aviso-legal" }) {
         </section>
 
         <section id="cookies" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e]">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
             5. Política de cookies y consentimiento previo (Guía AEPD)
           </h2>
           <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
@@ -151,7 +151,7 @@ export default function Legal({ mode = "aviso-legal" }) {
           <button
             type="button"
             onClick={openPreferences}
-            className="mt-2 px-4 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase cursor-pointer"
+            className="mt-2 px-4 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
           >
             Configurar o revocar cookies ahora
           </button>

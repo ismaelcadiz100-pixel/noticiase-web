@@ -24,7 +24,7 @@ export function ToastContainer() {
             {t.tone === "ok" ? (
               <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" aria-hidden="true" />
             ) : (
-              <Info className="w-4 h-4 text-[#c8102e] shrink-0" aria-hidden="true" />
+              <Info className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
             )}
             <span className="truncate">{t.message}</span>
           </span>

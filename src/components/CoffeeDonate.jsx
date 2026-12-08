@@ -120,7 +120,7 @@ export function CoffeeDonateInline({ compact = false }) {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Instalar App</span>
@@ -133,12 +133,12 @@ export function CoffeeDonateInline({ compact = false }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold hover:opacity-90 transition-all"
               style={{
-                borderColor: "#c8102e",
-                color: "#c8102e",
-                backgroundColor: "rgba(200,16,46,0.08)",
+                borderColor: "var(--brand-accent)",
+                color: "var(--brand-accent)",
+                backgroundColor: "color-mix(in srgb, var(--brand-accent) 10%, transparent)",
               }}
             >
-              <Star className="w-3.5 h-3.5 fill-[#c8102e] shrink-0" aria-hidden="true" />
+              <Star className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
               <span>Favorito en Google</span>
             </a>
 

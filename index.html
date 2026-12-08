@@ -4,19 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- Anti-flash síncrono: restaura tema y tamaño de letra antes del primer pintado -->
+    <!-- Anti-flash síncrono: restaura tema (incl. Auto Sistema y OLED), acento, tipografía y diseño antes del primer pintado -->
     <script>
       (function () {
         try {
-          var raw = localStorage.getItem("noticiase-prefs-v4") || localStorage.getItem("noticiase-prefs-v3");
-          if (!raw) return;
-          var p = JSON.parse(raw);
-          var t = p && (p.theme === "light" || p.theme === "sepia" || p.theme === "dark") ? p.theme : "dark";
-          var f = p && (p.fontSize === "sm" || p.fontSize === "md" || p.fontSize === "lg") ? p.fontSize : "md";
+          var raw = localStorage.getItem("noticiase-prefs-v5") || localStorage.getItem("noticiase-prefs-v4") || localStorage.getItem("noticiase-prefs-v3");
+          var p = raw ? JSON.parse(raw) : {};
+          var prefTheme = p && ["light", "sepia", "dark", "amoled", "system"].indexOf(p.theme) !== -1 ? p.theme : "dark";
+          var resolved = prefTheme;
+          if (prefTheme === "system") {
+            resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          var f = p && ["sm", "md", "lg", "xl"].indexOf(p.fontSize) !== -1 ? p.fontSize : "md";
+          var ff = p && ["serif", "sans", "mono"].indexOf(p.fontFamily) !== -1 ? p.fontFamily : "serif";
+          var acc = p && ["crimson", "blue", "emerald", "amber", "violet"].indexOf(p.accentColor) !== -1 ? p.accentColor : "crimson";
           var root = document.documentElement;
-          root.dataset.theme = t;
+          root.dataset.theme = resolved;
+          root.dataset.themePref = prefTheme;
           root.dataset.font = f;
-          if (t === "dark") root.classList.add("dark");
+          root.dataset.fontFamily = ff;
+          root.dataset.accent = acc;
+          root.dataset.wide = p && p.wideLayout ? "true" : "false";
+          root.dataset.motion = p && p.reducedMotion ? "reduce" : "auto";
+          if (resolved === "dark" || resolved === "amoled") root.classList.add("dark");
           else root.classList.remove("dark");
         } catch (e) {}
       })();

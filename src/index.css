@@ -7,31 +7,43 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
-/* Tema Claro Papel */
+/* Base variables & Tema Claro Papel */
 :root,
 html[data-theme="light"] {
   --bg-page: #f4f6f9;
   --bg-surface: #ffffff;
   --bg-elevated: #eaeff5;
-  --border-subtle: #d3dce8;
+  --border-subtle: #cbd5e1;
   --text-primary: #0f172a;
-  --text-secondary: #3f4e63;
-  --text-muted: #64748b;
-  --brand-red: #c8102e;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --brand-accent: #c8102e;
+  --brand-red: var(--brand-accent);
   --reader-scale: 1;
+  --font-editorial: var(--font-serif);
+  --layout-max-w: 1400px;
 }
 
 /* Tema Oscuro Editorial */
-html[data-theme="dark"],
-html.dark {
+html[data-theme="dark"] {
   --bg-page: #0a1220;
   --bg-surface: #0f1b30;
   --bg-elevated: #152540;
-  --border-subtle: #21385c;
-  --text-primary: #eef4ff;
-  --text-secondary: #a5bddc;
-  --text-muted: #728fb4;
-  --brand-red: #c8102e;
+  --border-subtle: #233b61;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+/* Tema Negro Puro OLED / AMOLED */
+html[data-theme="amoled"] {
+  --bg-page: #000000;
+  --bg-surface: #090d16;
+  --bg-elevated: #111827;
+  --border-subtle: #222f42;
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
 }
 
 /* Tema Sepia Lectura */
@@ -39,47 +51,128 @@ html[data-theme="sepia"] {
   --bg-page: #f4ecd8;
   --bg-surface: #fbf6e9;
   --bg-elevated: #ece2c9;
-  --border-subtle: #d5c59f;
-  --text-primary: #2b2216;
-  --text-secondary: #564733;
-  --text-muted: #78674f;
-  --brand-red: #b5122b;
+  --border-subtle: #cbb994;
+  --text-primary: #261d11;
+  --text-secondary: #4a3c2a;
+  --text-muted: #66553e;
 }
 
-html[data-font="sm"] { --reader-scale: 0.93; }
+/* Colores de Acento Personalizables */
+html[data-accent="crimson"] { --brand-accent: #c8102e; }
+html[data-accent="blue"]    { --brand-accent: #0284c7; }
+html[data-accent="emerald"] { --brand-accent: #059669; }
+html[data-accent="amber"]   { --brand-accent: #d97706; }
+html[data-accent="violet"]  { --brand-accent: #7c3aed; }
+
+/* Escalas tipográficas (4 niveles) */
+html[data-font="sm"] { --reader-scale: 0.92; }
 html[data-font="md"] { --reader-scale: 1; }
-html[data-font="lg"] { --reader-scale: 1.12; }
+html[data-font="lg"] { --reader-scale: 1.13; }
+html[data-font="xl"] { --reader-scale: 1.26; }
+
+/* Familias tipográficas personalizables */
+html[data-font-family="serif"] { --font-editorial: var(--font-serif); }
+html[data-font-family="sans"]  { --font-editorial: var(--font-sans); }
+html[data-font-family="mono"]  { --font-editorial: var(--font-mono); }
+
+/* Modo Pantalla Ancha (Tablets horizontales, 2K/4K, Ultrawide) */
+html[data-wide="true"] {
+  --layout-max-w: 1720px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
 
 html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  max-width: 100vw;
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Contenedor fluido universal (320px a 4K con safe-area) */
+.layout-shell {
+  width: 100%;
+  max-width: var(--layout-max-w, 1400px);
+  margin-inline: auto;
+  padding-left: max(clamp(0.75rem, 2vw, 1.75rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(0.75rem, 2vw, 1.75rem), env(safe-area-inset-right, 0px));
+}
+
+/* Utilidades dinámicas de color de acento */
+.bg-brand {
+  background-color: var(--brand-accent);
+}
+.text-brand {
+  color: var(--brand-accent);
+}
+.border-brand {
+  border-color: var(--brand-accent);
+}
+.bg-brand-soft {
+  background-color: color-mix(in srgb, var(--brand-accent) 14%, transparent);
+}
+.hover-text-brand:hover {
+  color: var(--brand-accent);
+}
+.group:hover .group-hover-text-brand {
+  color: var(--brand-accent);
+}
+
+/* Tipografía fluida y adaptable */
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
 .reader-prose {
-  font-size: calc(1.08rem * var(--reader-scale));
+  font-family: var(--font-editorial);
+  font-size: calc(1.06rem * var(--reader-scale));
   line-height: 1.78;
+  overflow-wrap: anywhere;
 }
 
 .card-title-scale {
+  font-family: var(--font-editorial);
   font-size: calc(1.02rem * var(--reader-scale));
+  overflow-wrap: break-word;
+}
+
+.card-desc-scale {
+  font-size: calc(0.79rem * var(--reader-scale));
+  line-height: 1.55;
+}
+
+/* Evita el auto-zoom forzado de iOS Safari al tocar inputs o selects */
+@supports (-webkit-touch-callout: none) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }
 
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
 
 @keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 .animate-ticker {
@@ -93,21 +186,55 @@ html, body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker {
-    animation: none;
+  html { scroll-behavior: auto; }
+  .animate-ticker { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
+}
+
+html[data-motion="reduce"] {
+  scroll-behavior: auto;
+}
+html[data-motion="reduce"] .animate-ticker {
+  animation: none !important;
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
 }
 
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
 
 ::selection {
-  background: rgba(200, 16, 46, 0.35);
+  background: color-mix(in srgb, var(--brand-accent) 35%, transparent);
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid #c8102e;
+  outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
+}
+
+/* Hoja de impresión limpia */
+@media print {
+  header, footer, nav[aria-label="Navegación rápida móvil"], aside[aria-label="Espacio publicitario"], #donate-button-container {
+    display: none !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
 }

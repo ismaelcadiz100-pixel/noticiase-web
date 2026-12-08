@@ -101,11 +101,11 @@ export default function Actualidad() {
       <main id="contenido-principal" className="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
         {slug && !article ? (
           <div className="text-center py-16 rounded-xl border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-            <p className="font-display text-5xl text-[#c8102e]">404</p>
+            <p className="font-display text-5xl text-brand">404</p>
             <p className="font-mono text-sm mt-2" style={{ color: "var(--text-secondary)" }}>
               No hemos encontrado esa crónica de Redacción Propia.
             </p>
-            <Link to="/actualidad" className="inline-block mt-5 px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase">
+            <Link to="/actualidad" className="inline-block mt-5 px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase">
               Ver todas las crónicas
             </Link>
           </div>
@@ -114,12 +114,12 @@ export default function Actualidad() {
             <nav aria-label="Migas de pan" className="flex items-center gap-2 font-mono text-xs" style={{ color: "var(--text-muted)" }}>
               <Link to="/" className="hover:underline">Inicio</Link>
               <span>/</span>
-              <Link to="/actualidad" className="hover:underline text-[#c8102e]">Redacción Propia</Link>
+              <Link to="/actualidad" className="hover:underline text-brand">Redacción Propia</Link>
             </nav>
 
-            <div className="rounded-xl border p-6 sm:p-8 space-y-5" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderTop: "4px solid #c8102e" }}>
+            <div className="rounded-xl border p-6 sm:p-8 space-y-5" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderTop: "4px solid var(--brand-accent)" }}>
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                <span className="px-2.5 py-0.5 rounded-xs bg-[#c8102e] text-white font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
                   {article.etiqueta}
                 </span>
                 <div className="flex items-center gap-2 flex-wrap" style={{ color: "var(--text-muted)" }}>
@@ -138,7 +138,7 @@ export default function Actualidad() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-y font-mono text-xs" style={{ borderColor: "var(--border-subtle)" }}>
                 <div>
-                  Por <Link to="/quienes-somos" className="font-bold underline text-[#c8102e]">{article.autor}</Link> ·{" "}
+                  Por <Link to="/quienes-somos" className="font-bold underline text-brand">{article.autor}</Link> ·{" "}
                   <span style={{ color: "var(--text-muted)" }}>{article.cargoAutor}</span>
                 </div>
                 {isTtsSupported() && (
@@ -147,7 +147,7 @@ export default function Actualidad() {
                       type="button"
                       onClick={handleSpeak}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-bold cursor-pointer"
-                      style={{ borderColor: ttsState !== "idle" ? "#c8102e" : "var(--border-subtle)", color: ttsState !== "idle" ? "#c8102e" : "var(--text-primary)" }}
+                      style={{ borderColor: ttsState !== "idle" ? "var(--brand-accent)" : "var(--border-subtle)", color: ttsState !== "idle" ? "var(--brand-accent)" : "var(--text-primary)" }}
                     >
                       {ttsState === "playing" ? <Pause className="w-3.5 h-3.5" /> : ttsState === "paused" ? <Play className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                       <span>{ttsState === "playing" ? "Pausar" : ttsState === "paused" ? "Reanudar" : "Escuchar crónica"}</span>
@@ -162,13 +162,13 @@ export default function Actualidad() {
               </div>
 
               <div className="rounded-lg border p-4 space-y-2" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
-                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#c8102e]">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand">
                   Claves en 30 segundos
                 </p>
                 <ul className="space-y-1.5 text-sm">
                   {article.claves.map((c, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#c8102e] shrink-0 mt-0.5" aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{c}</span>
                     </li>
                   ))}
@@ -208,14 +208,14 @@ export default function Actualidad() {
             <AdSlot variant="horizontal" placementId={`actualidad-mid-${article.slug}`} />
             <CoffeeDonateInline />
 
-            <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-[#c8102e] hover:underline">
+            <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline">
               <ChevronLeft className="w-4 h-4" /> Volver a Redacción Propia
             </Link>
           </article>
         ) : (
           <div className="space-y-6">
             <div>
-              <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e] flex items-center gap-1.5">
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-brand flex items-center gap-1.5">
                 <Newspaper className="w-4 h-4" /> Capa Editorial Propia · España
               </p>
               <h1 className="font-display text-4xl sm:text-5xl tracking-wide mt-1">
@@ -231,14 +231,14 @@ export default function Actualidad() {
                 <article
                   key={art.slug}
                   className="rounded-xl border p-5 sm:p-6 transition-shadow hover:shadow-md"
-                  style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderLeft: "4px solid #c8102e" }}
+                  style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderLeft: "4px solid var(--brand-accent)" }}
                 >
                   <div className="flex items-center gap-2 flex-wrap font-mono text-[11px] mb-2">
-                    <span className="px-2 py-0.5 rounded-xs bg-[#c8102e]/15 text-[#c8102e] font-bold uppercase">{art.etiqueta}</span>
+                    <span className="px-2 py-0.5 rounded-xs bg-brand-soft text-brand font-bold uppercase">{art.etiqueta}</span>
                     <span style={{ color: "var(--text-muted)" }}>{art.autor} · {art.tiempoLectura}</span>
                   </div>
                   <Link to={`/actualidad/${art.slug}`}>
-                    <h2 className="font-display text-2xl sm:text-3xl leading-tight tracking-wide hover:text-[#c8102e] transition-colors mb-2">
+                    <h2 className="font-display text-2xl sm:text-3xl leading-tight tracking-wide hover:text-brand transition-colors mb-2">
                       {art.titulo}
                     </h2>
                   </Link>
@@ -247,7 +247,7 @@ export default function Actualidad() {
                   </p>
                   <Link
                     to={`/actualidad/${art.slug}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-[#c8102e] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline"
                   >
                     Leer crónica completa <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

@@ -52,15 +52,15 @@ export default function Estadisticas() {
     <div className="min-h-screen flex flex-col">
       <Header meta={meta} />
 
-      <main id="contenido-principal" className="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+      <main id="contenido-principal" className="flex-1 layout-shell py-8">
         <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">
           PANEL DE TRANSPARENCIA Y SALUD AUTÓNOMA
         </h1>
         <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>
-          Métricas reales generadas por el motor autónomo de GitHub Actions en cada ciclo de 30 minutos.
+          Métricas reales generadas de forma autónoma por el motor de NOTICIASE en cada ciclo de actualización.
         </p>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
           {[
             ["Artículos activos", loading ? "…" : (meta?.totalArticles ?? 0).toLocaleString("es-ES")],
             ["Secciones", String(SECTIONS.length)],
@@ -80,7 +80,7 @@ export default function Estadisticas() {
               <p className="font-mono text-[10px] uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
                 {label}
               </p>
-              <p className="font-mono text-base sm:text-lg font-bold">{val}</p>
+              <p className="font-mono text-sm sm:text-base font-bold break-words">{val}</p>
             </div>
           ))}
         </div>
@@ -95,8 +95,9 @@ export default function Estadisticas() {
           </span>
           <div className="flex flex-wrap gap-2 font-mono text-xs">
             {[
-              ["Sitemap Índice", "/sitemap.xml"],
+              ["Sitemap Índice Principal", "/sitemap-index.xml"],
               ["Google News Sitemap", "/news-sitemap.xml"],
+              ["Sitemap Artículos", "/sitemap-articles.xml"],
               ["Sitemap Secciones", "/sitemap-pages.xml"],
               ["Feed RSS 2.0", "/feed.xml"],
               ["Robots.txt", "/robots.txt"],
@@ -106,7 +107,7 @@ export default function Estadisticas() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border hover:border-[#c8102e]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border hover:opacity-85"
                 style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-elevated)" }}
               >
                 <span>{label}</span>
@@ -122,7 +123,7 @@ export default function Estadisticas() {
             className="rounded-xl border p-6 mb-8"
             style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
           >
-            <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e] mb-4 flex items-center gap-1.5">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand mb-4 flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4" aria-hidden="true" /> Tendencias detectadas automáticamente (24 h)
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -130,7 +131,7 @@ export default function Estadisticas() {
                 <Link
                   key={t.query}
                   to={`/?q=${encodeURIComponent(t.term)}`}
-                  className="px-3 py-1.5 rounded-full border font-mono text-xs hover:border-[#c8102e]"
+                  className="px-3 py-1.5 rounded-full border font-mono text-xs hover:opacity-85"
                   style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-elevated)" }}
                 >
                   #{t.term} <span style={{ color: "var(--text-muted)" }}>({t.count})</span>
@@ -145,7 +146,7 @@ export default function Estadisticas() {
           className="rounded-xl border p-6 mb-8"
           style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
         >
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e] mb-4">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand mb-4">
             Principales medios indexados
           </h2>
           {loading ? (
@@ -156,10 +157,10 @@ export default function Estadisticas() {
             <div className="space-y-2.5">
               {meta.topSources.map((s) => (
                 <div key={s.fuente} className="flex items-center gap-3 font-mono text-xs">
-                  <span className="w-44 shrink-0 truncate">{s.fuente}</span>
+                  <span className="w-28 sm:w-44 shrink-0 truncate">{s.fuente}</span>
                   <div className="flex-1 h-4 rounded-xs overflow-hidden" style={{ backgroundColor: "var(--bg-elevated)" }}>
                     <div
-                      className="h-full bg-[#c8102e]"
+                      className="h-full bg-brand"
                       style={{ width: `${Math.max(4, Math.round((s.count / maxSource) * 100))}%` }}
                     />
                   </div>
@@ -175,10 +176,10 @@ export default function Estadisticas() {
           className="rounded-xl border p-6 mb-8"
           style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
         >
-          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e] mb-4">
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand mb-4">
             Distribución por sección
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
             {SECTIONS.map((sec) => (
               <Link
                 key={sec.slug}
@@ -206,7 +207,7 @@ export default function Estadisticas() {
             style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e]">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
                 Monitorización de fuentes RSS/Atom ({filteredFeeds.length} / {meta.feedHealth.length})
               </h2>
               <div className="flex items-center gap-2 flex-wrap">
@@ -233,8 +234,8 @@ export default function Estadisticas() {
                     onClick={() => setHealthFilter(id)}
                     className="px-2.5 py-1.5 rounded-md border font-mono text-[11px] cursor-pointer"
                     style={{
-                      borderColor: healthFilter === id ? "#c8102e" : "var(--border-subtle)",
-                      color: healthFilter === id ? "#c8102e" : "var(--text-secondary)",
+                      borderColor: healthFilter === id ? "var(--brand-accent)" : "var(--border-subtle)",
+                      color: healthFilter === id ? "var(--brand-accent)" : "var(--text-secondary)",
                     }}
                   >
                     {label}

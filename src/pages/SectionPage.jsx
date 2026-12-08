@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, Fragment } from "react";
 import { Link } from "react-router";
-import { Info, LayoutGrid, List, Star, ArrowUp } from "lucide-react";
+import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
@@ -10,8 +10,9 @@ import { SectionIcon } from "../components/Icons.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchSectionNews, fetchMeta } from "../lib/newsApi.js";
+import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
-import { foldAccents, includesNormalized, matchesKeyword } from "../lib/textUtils.js";
+import { matchesKeyword } from "../lib/textUtils.js";
 
 const PAGE_SIZE = 24;
 const DATE_FILTERS = [
@@ -23,7 +24,7 @@ const DATE_FILTERS = [
 
 export default function SectionPage({ slug }) {
   const config = SECTION_MAP[slug];
-  const { prefs, setDensity, toggleFavoriteSection } = useUserPrefs();
+  const { prefs, setDensity, setHideRead, toggleFavoriteSection } = useUserPrefs();
 
   const [items, setItems] = useState([]);
   const [meta, setMeta] = useState(null);
@@ -32,6 +33,7 @@ export default function SectionPage({ slug }) {
   const [subcat, setSubcat] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
   const [dateFilter, setDateFilter] = useState("all");
+  const [langFilter, setLangFilter] = useState(prefs.defaultLang || "all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showTop, setShowTop] = useState(false);
@@ -40,10 +42,11 @@ export default function SectionPage({ slug }) {
     setSubcat("all");
     setSourceFilter("all");
     setDateFilter("all");
+    setLangFilter(prefs.defaultLang || "all");
     setQuery("");
     setVisibleCount(PAGE_SIZE);
     window.scrollTo(0, 0);
-  }, [slug]);
+  }, [slug, prefs.defaultLang]);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 520);
@@ -100,15 +103,17 @@ export default function SectionPage({ slug }) {
     }
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 10);
+      .slice(0, 12);
   }, [items, prefs.mutedSources]);
 
   const filtered = useMemo(() => {
     const now = Date.now();
-    const foldedQ = foldAccents(query.trim());
+    const readSet = prefs.hideRead && prefs.readIds.length ? new Set(prefs.readIds) : null;
 
-    return items.filter((item) => {
+    let list = items.filter((item) => {
       if (prefs.mutedSources.includes(item.fuente)) return false;
+      if (readSet && readSet.has(item.id)) return false;
+      if (langFilter !== "all" && (item.lang || "es") !== langFilter) return false;
       if (sourceFilter !== "all" && item.fuente !== sourceFilter) return false;
       if (dateFilter !== "all") {
         const ts = new Date(item.fecha_publicacion).getTime();
@@ -127,24 +132,40 @@ export default function SectionPage({ slug }) {
           if (!sc.keys.some((kw) => matchesKeyword(text, kw))) return false;
         }
       }
-      if (foldedQ) {
-        if (
-          !includesNormalized(item.titulo, foldedQ) &&
-          !includesNormalized(item.descripcion, foldedQ) &&
-          !includesNormalized(item.fuente, foldedQ)
-        ) {
-          return false;
-        }
-      }
       return true;
     });
-  }, [items, prefs.mutedSources, sourceFilter, dateFilter, subcat, query, config]);
+
+    if (query.trim()) {
+      list = searchNewsFuzzy(list, query);
+    }
+    return list;
+  }, [
+    items,
+    prefs.mutedSources,
+    prefs.hideRead,
+    prefs.readIds,
+    langFilter,
+    sourceFilter,
+    dateFilter,
+    subcat,
+    query,
+    config,
+  ]);
 
   if (!config) return null;
 
   const isFav = prefs.favoriteSections.includes(slug);
   const visibleItems = filtered.slice(0, visibleCount);
-  const hasActiveFilter = subcat !== "all" || sourceFilter !== "all" || dateFilter !== "all" || Boolean(query.trim());
+  const hasActiveFilter =
+    subcat !== "all" ||
+    sourceFilter !== "all" ||
+    dateFilter !== "all" ||
+    langFilter !== (prefs.defaultLang || "all") ||
+    Boolean(query.trim());
+
+  const gridColsClass = prefs.wideLayout
+    ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4"
+    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -161,7 +182,6 @@ export default function SectionPage({ slug }) {
         tickerItems={items.slice(0, 10)}
       />
 
-      {/* Cabecera de sección */}
       <section
         className="border-b"
         style={{
@@ -170,17 +190,17 @@ export default function SectionPage({ slug }) {
           borderTop: `4px solid ${config.accent}`,
         }}
       >
-        <div className="max-w-[1400px] mx-auto px-4 py-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="flex items-center gap-4">
+        <div className="layout-shell py-5 sm:py-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex items-center gap-3.5 min-w-0">
               <div
-                className="w-14 h-14 rounded-lg flex items-center justify-center shrink-0 border-2"
+                className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg flex items-center justify-center shrink-0 border-2"
                 style={{ borderColor: config.accent, backgroundColor: `${config.accent}18` }}
               >
-                <SectionIcon name={config.icon} className="w-7 h-7" style={{ color: config.accent }} />
+                <SectionIcon name={config.icon} className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: config.accent }} />
               </div>
-              <div>
-                <h1 className="font-display text-4xl sm:text-5xl leading-none tracking-wide">
+              <div className="min-w-0">
+                <h1 className="font-display text-3xl sm:text-5xl leading-none tracking-wide truncate">
                   {config.label.toUpperCase()}
                 </h1>
                 <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
@@ -189,7 +209,7 @@ export default function SectionPage({ slug }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1.5 flex-wrap">
               {slug !== "ultima-hora" && slug !== "mas-leidas" && (
                 <button
                   type="button"
@@ -216,7 +236,7 @@ export default function SectionPage({ slug }) {
                     setVisibleCount(PAGE_SIZE);
                   }}
                   aria-pressed={dateFilter === df.id}
-                  className="px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] uppercase cursor-pointer"
+                  className="px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] uppercase cursor-pointer"
                   style={{
                     borderColor: dateFilter === df.id ? config.accent : "var(--border-subtle)",
                     backgroundColor: dateFilter === df.id ? `${config.accent}20` : "transparent",
@@ -244,52 +264,63 @@ export default function SectionPage({ slug }) {
             </div>
           )}
 
-          {/* Subcategorías + selector densidad */}
-          {config.subcats?.length > 0 && (
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-                {config.subcats.map((sc) => {
-                  const active = subcat === sc.id;
-                  return (
-                    <button
-                      key={sc.id}
-                      type="button"
-                      onClick={() => {
-                        setSubcat(sc.id);
-                        setVisibleCount(PAGE_SIZE);
-                      }}
-                      aria-pressed={active}
-                      className="shrink-0 px-3.5 py-2 min-h-[38px] rounded-md font-mono text-[11px] uppercase tracking-wider cursor-pointer"
-                      style={{
-                        backgroundColor: active ? config.accent : "var(--bg-elevated)",
-                        color: active ? "#ffffff" : "var(--text-secondary)",
-                        fontWeight: active ? 700 : 500,
-                      }}
-                    >
-                      {sc.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="hidden sm:flex items-center gap-2 shrink-0">
-                <span className="font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
-                  {filtered.length} noticias
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setDensity(prefs.density === "editorial" ? "compact" : "editorial")}
-                  className="p-2 rounded-md border cursor-pointer"
-                  style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
-                  aria-label="Cambiar vista"
-                >
-                  {prefs.density === "editorial" ? <List className="w-4 h-4" /> : <LayoutGrid className="w-4 h-4" />}
-                </button>
-              </div>
+          <div className="mt-4 flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+              {config.subcats?.map((sc) => {
+                const active = subcat === sc.id;
+                return (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    onClick={() => {
+                      setSubcat(sc.id);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    aria-pressed={active}
+                    className="shrink-0 px-3 py-2 min-h-[36px] rounded-md font-mono text-[11px] uppercase tracking-wider cursor-pointer"
+                    style={{
+                      backgroundColor: active ? config.accent : "var(--bg-elevated)",
+                      color: active ? "#ffffff" : "var(--text-secondary)",
+                      fontWeight: active ? 700 : 500,
+                    }}
+                  >
+                    {sc.label}
+                  </button>
+                );
+              })}
             </div>
-          )}
 
-          {/* Filtro rápido por medio dentro de la sección */}
+            <div className="flex items-center gap-1 shrink-0">
+              <span className="hidden md:inline font-mono text-[11px] mr-1.5" style={{ color: "var(--text-muted)" }}>
+                {filtered.length} noticias
+              </span>
+              {[
+                { id: "editorial", label: "Vista Editorial", icon: LayoutGrid },
+                { id: "magazine", label: "Vista Revista", icon: Newspaper },
+                { id: "compact", label: "Vista Corredera", icon: List },
+              ].map(({ id, label, icon: Icon }) => {
+                const active = prefs.density === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setDensity(id)}
+                    aria-pressed={active}
+                    className="p-2 min-w-[36px] min-h-[36px] rounded-md border flex items-center justify-center cursor-pointer"
+                    style={{
+                      borderColor: active ? config.accent : "var(--border-subtle)",
+                      color: active ? config.accent : "var(--text-muted)",
+                    }}
+                    aria-label={label}
+                    title={label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {availableSources.length > 1 && (
             <div className="mt-3 pt-3 border-t flex items-center gap-1.5 overflow-x-auto scrollbar-none" style={{ borderColor: "var(--border-subtle)" }}>
               <span className="font-mono text-[10px] uppercase tracking-widest shrink-0 mr-1" style={{ color: "var(--text-muted)" }}>
@@ -336,10 +367,10 @@ export default function SectionPage({ slug }) {
         </div>
       </section>
 
-      <main id="contenido-principal" className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-6">
+      <main id="contenido-principal" className="flex-1 layout-shell py-6">
         <AdSlot variant="horizontal" placementId={`sec-${slug}-top`} />
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className={gridColsClass}>
             {Array.from({ length: 6 }).map((_, i) => (
               <div
                 key={i}
@@ -357,13 +388,15 @@ export default function SectionPage({ slug }) {
               No hay noticias en {config.label} para los filtros seleccionados.
             </p>
             <div className="flex justify-center gap-2 flex-wrap">
-              {hasActiveFilter && (
+              {(hasActiveFilter || prefs.hideRead) && (
                 <button
                   type="button"
                   onClick={() => {
                     setSubcat("all");
                     setSourceFilter("all");
                     setDateFilter("all");
+                    setLangFilter(prefs.defaultLang || "all");
+                    if (prefs.hideRead) setHideRead(false);
                     setQuery("");
                   }}
                   className="px-4 py-2 rounded-md font-mono text-xs font-bold text-white uppercase cursor-pointer"
@@ -382,7 +415,7 @@ export default function SectionPage({ slug }) {
             </div>
           </div>
         ) : prefs.density === "compact" ? (
-          <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="rounded-xl border overflow-hidden" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)" }}>
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
@@ -392,8 +425,19 @@ export default function SectionPage({ slug }) {
               </Fragment>
             ))}
           </div>
+        ) : prefs.density === "magazine" ? (
+          <div className="space-y-4">
+            {visibleItems.map((item, idx) => (
+              <Fragment key={item.id}>
+                <NewsCard item={item} magazine accentOverride={config.accent} />
+                {(idx + 1) % 6 === 0 && (
+                  <AdSlot variant="horizontal" placementId={`sec-${slug}-mag-${idx + 1}`} />
+                )}
+              </Fragment>
+            ))}
+          </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className={gridColsClass}>
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard
@@ -431,7 +475,7 @@ export default function SectionPage({ slug }) {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Volver arriba"
-          className="fixed bottom-20 lg:bottom-6 right-4 z-30 w-11 h-11 rounded-full bg-[#c8102e] text-white shadow-lg flex items-center justify-center hover:opacity-90 cursor-pointer"
+          className="fixed bottom-20 lg:bottom-6 right-4 z-30 w-11 h-11 rounded-full bg-brand text-white shadow-lg flex items-center justify-center hover:opacity-90 cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

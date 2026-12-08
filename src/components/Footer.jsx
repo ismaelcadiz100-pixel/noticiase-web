@@ -11,19 +11,19 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t-4 border-[#c8102e] pb-24 lg:pb-8 mt-10"
+      className="border-t-4 border-brand pb-24 lg:pb-8 mt-10"
       style={{ backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)" }}
     >
       <div
-        className="max-w-[1400px] mx-auto px-4 py-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 border-b"
+        className="layout-shell py-8 grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 border-b"
         style={{ borderColor: "var(--border-subtle)" }}
       >
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#c8102e] mb-3">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand mb-3">
             Actualidad
           </p>
           <div className="flex flex-col gap-1.5 text-xs font-mono">
-            <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-bold text-[#c8102e] hover:underline">
+            <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">
               <Newspaper className="w-3.5 h-3.5" aria-hidden="true" /> Redacción Propia
             </Link>
             {SECTIONS.slice(0, 6).map((s) => (
@@ -102,7 +102,7 @@ export function Footer() {
             <Link to="/guardados" className="inline-flex items-center gap-1.5 hover:underline">
               <Bookmark className="w-3.5 h-3.5" aria-hidden="true" /> Noticias guardadas
             </Link>
-            <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[#c8102e] hover:underline">
+            <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
               <Star className="w-3.5 h-3.5" aria-hidden="true" /> Favorito en Google
             </a>
             <a href="/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:underline text-[#f97316]">
@@ -119,9 +119,9 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
+      <div className="layout-shell pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
         <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4 text-[#c8102e]" aria-hidden="true" />
+          <Shield className="w-4 h-4 text-brand" aria-hidden="true" />
           <span>
             © {new Date().getFullYear()} <strong>{SITE_CONFIG.name}</strong> · Dirección editorial: {SITE_CONFIG.owner}
           </span>

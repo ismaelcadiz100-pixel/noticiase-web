@@ -13,7 +13,7 @@ function swBuildHashPlugin() {
       const sha = (process.env.GITHUB_SHA || "").slice(0, 8);
       const stamp = sha || Date.now().toString(36);
       const raw = fs.readFileSync(swPath, "utf8");
-      fs.writeFileSync(swPath, raw.replace(/__SW_BUILD_HASH__/g, `v17-${stamp}`));
+      fs.writeFileSync(swPath, raw.replace(/__SW_BUILD_HASH__/g, `v19-${stamp}`));
     },
   };
 }

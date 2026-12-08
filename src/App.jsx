@@ -22,7 +22,7 @@ const Actualidad = lazy(() => import("./pages/Actualidad.jsx"));
 function Loader() {
   return (
     <div className="min-h-screen flex items-center justify-center" aria-busy="true" aria-label="Cargando">
-      <div className="w-8 h-8 border-2 border-[#c8102e] border-t-transparent rounded-full animate-spin" />
+      <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
@@ -43,13 +43,13 @@ function NotFound() {
       <Header />
       <main id="contenido-principal" className="flex-1 flex items-center justify-center p-6 text-center">
         <div>
-          <p className="font-display text-8xl text-[#c8102e]">404</p>
+          <p className="font-display text-8xl text-brand">404</p>
           <p className="mt-2 font-mono text-sm" style={{ color: "var(--text-secondary)" }}>
             Página no encontrada en NOTICIASE
           </p>
           <Link
             to="/"
-            className="inline-block mt-5 px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase"
+            className="inline-block mt-5 px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase"
           >
             ← Volver a Portada
           </Link>

@@ -32,10 +32,10 @@ export function CookieConsent() {
       role="dialog"
       aria-modal="true"
       aria-label="Configuración de privacidad y cookies"
-      className="fixed inset-x-0 bottom-0 z-[80] p-3 sm:p-5 bg-black/50 backdrop-blur-xs"
+      className="fixed inset-x-0 bottom-0 z-[80] p-3 sm:p-5 pb-safe bg-black/55 backdrop-blur-xs"
     >
       <div
-        className="max-w-3xl mx-auto rounded-xl border shadow-2xl p-5"
+        className="max-w-3xl max-h-[88dvh] overflow-y-auto mx-auto rounded-xl border shadow-2xl p-4 sm:p-5"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
@@ -44,7 +44,7 @@ export function CookieConsent() {
       >
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#c8102e] shrink-0" aria-hidden="true" />
+            <ShieldCheck className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
             <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
               Privacidad y Cookies (RGPD / AEPD)
             </h2>
@@ -65,7 +65,7 @@ export function CookieConsent() {
           Usamos almacenamiento local técnico necesario para guardar tus preferencias de lectura. Con tu permiso,
           activamos <strong>medición analítica anónima</strong> y, en su caso, espacios de patrocinio limpios sin
           ventanas emergentes. Puedes aceptar, rechazar al mismo nivel o configurar tus preferencias cuando quieras.{" "}
-          <Link to="/aviso-legal#cookies" className="underline text-[#c8102e]">
+          <Link to="/cookies" className="underline text-brand">
             Ver política de cookies
           </Link>
           .
@@ -80,7 +80,7 @@ export function CookieConsent() {
               <span>
                 <strong>Técnicas esenciales</strong> — Siempre activas (tema, Mi Corredera, noticias guardadas).
               </span>
-              <input type="checkbox" checked disabled className="accent-[#c8102e]" />
+              <input type="checkbox" checked disabled className="accent-[var(--brand-accent)]" />
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span>
@@ -90,7 +90,7 @@ export function CookieConsent() {
                 type="checkbox"
                 checked={analytics}
                 onChange={(e) => setAnalytics(e.target.checked)}
-                className="accent-[#c8102e] w-4 h-4"
+                className="accent-[var(--brand-accent)] w-4 h-4"
               />
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
@@ -101,7 +101,7 @@ export function CookieConsent() {
                 type="checkbox"
                 checked={ads}
                 onChange={(e) => setAds(e.target.checked)}
-                className="accent-[#c8102e] w-4 h-4"
+                className="accent-[var(--brand-accent)] w-4 h-4"
               />
             </label>
           </div>
@@ -121,7 +121,7 @@ export function CookieConsent() {
               type="button"
               onClick={() => saveCustom(analytics, ads)}
               className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
-              style={{ borderColor: "#c8102e", color: "#c8102e" }}
+              style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
             >
               Guardar selección
             </button>
@@ -139,7 +139,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={acceptAll}
-            className="px-5 py-2.5 min-h-[44px] rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
+            className="px-5 py-2.5 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
           >
             Aceptar todo
           </button>
