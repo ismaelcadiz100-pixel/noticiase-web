@@ -10,14 +10,20 @@ const KEY = (process.env.INDEXNOW_KEY || "7d02f7c13e130cab99154639c3b36bb0").tri
 
 async function main() {
   if (!KEY || !HOST) return;
+  const latestPath = path.join(ROOT, "public/data/latest.json");
   const newsPath = path.join(ROOT, "public/data/news.json");
-  if (!fs.existsSync(newsPath)) return;
+  const targetPath = fs.existsSync(latestPath) ? latestPath : newsPath;
+  if (!fs.existsSync(targetPath)) return;
 
-  const items = JSON.parse(fs.readFileSync(newsPath, "utf8"));
+  const items = JSON.parse(fs.readFileSync(targetPath, "utf8"));
+  const cutoff = Date.now() - 90 * 60 * 1000;
+  const fresh = items.filter((i) => new Date(i.fecha_publicacion).getTime() >= cutoff).slice(0, 45);
+  const picked = fresh.length > 0 ? fresh : items.slice(0, 20);
+
   const urls = [
     `${SITE_URL}/`,
     `${SITE_URL}/ultima-hora`,
-    ...items.slice(0, 60).map((i) => `${SITE_URL}/noticia/${i.id}`),
+    ...picked.map((i) => `${SITE_URL}/noticia/${i.id}`),
   ];
 
   const payload = {

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import {
   Shield, Sun, Moon, BookOpen, RefreshCw, Search, X, Radio,
-  BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play,
+  BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play, Download,
 } from "lucide-react";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -41,6 +41,26 @@ export function Header({
   const navigate = useNavigate();
   const searchInputRef = useRef(null);
   const [fallbackQuery, setFallbackQuery] = useState("");
+  const [pwaPrompt, setPwaPrompt] = useState(() => (typeof window !== "undefined" ? window.__noticiasePwaPrompt || null : null));
+  useEffect(() => {
+    const onReady = () => setPwaPrompt(window.__noticiasePwaPrompt || null);
+    const onDone = () => setPwaPrompt(null);
+    window.addEventListener("noticiase-pwa-ready", onReady);
+    window.addEventListener("noticiase-pwa-installed", onDone);
+    return () => {
+      window.removeEventListener("noticiase-pwa-ready", onReady);
+      window.removeEventListener("noticiase-pwa-installed", onDone);
+    };
+  }, []);
+  async function handleInstallHeader() {
+    if (!pwaPrompt) return;
+    try {
+      await pwaPrompt.prompt();
+      await pwaPrompt.userChoice;
+      window.__noticiasePwaPrompt = null;
+      setPwaPrompt(null);
+    } catch {}
+  }
   const clock = useLiveClock();
 
   const isControlledSearch = typeof onSearchChange === "function";
@@ -251,7 +271,18 @@ export function Header({
 
             {/* Acciones móviles superiores */}
             <div className="flex lg:hidden items-center gap-1.5">
-              <CoffeeDonateInline compact />
+              {pwaPrompt && (
+              <button
+                type="button"
+                onClick={handleInstallHeader}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
+                style={{ borderColor: "#c8102e", color: "#c8102e" }}
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Instalar App</span>
+              </button>
+            )}
+            <CoffeeDonateInline compact />
               <button
                 type="button"
                 onClick={cycleTheme}
@@ -332,6 +363,17 @@ export function Header({
                 </span>
               )}
             </Link>
+            {pwaPrompt && (
+              <button
+                type="button"
+                onClick={handleInstallHeader}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
+                style={{ borderColor: "#c8102e", color: "#c8102e" }}
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Instalar App</span>
+              </button>
+            )}
             <CoffeeDonateInline compact />
             {onRefresh && (
               <button
@@ -427,7 +469,18 @@ export function Header({
             </div>
 
             <div className="flex flex-col gap-2">
-              <CoffeeDonateInline compact />
+              {pwaPrompt && (
+              <button
+                type="button"
+                onClick={handleInstallHeader}
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
+                style={{ borderColor: "#c8102e", color: "#c8102e" }}
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Instalar App</span>
+              </button>
+            )}
+            <CoffeeDonateInline compact />
               <button
                 type="button"
                 onClick={() => {

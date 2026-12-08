@@ -1,12 +1,12 @@
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
 
 const STORAGE_KEY = "noticiase-prefs-v4";
 const LEGACY_KEY = "noticiase-prefs-v3";
 
 const DEFAULT_PREFS = {
-  theme: "dark", // "dark" | "light" | "sepia"
-  fontSize: "md", // "sm" | "md" | "lg"
-  density: "editorial", // "editorial" | "compact"
+  theme: "dark",
+  fontSize: "md",
+  density: "editorial",
   autoRefresh: true,
   tickerPaused: false,
   favoriteSections: ["politica", "economia", "tecnologia", "deportes", "ccn-cert", "ciencia"],
@@ -31,6 +31,21 @@ export function UserPrefsProvider({ children }) {
 
   const [personalizeOpen, setPersonalizeOpen] = useState(false);
   const [sectionsDrawerOpen, setSectionsDrawerOpen] = useState(false);
+  const [quickViewArticle, setQuickViewArticle] = useState(null);
+  const [toasts, setToasts] = useState([]);
+  const toastCounter = useRef(0);
+
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const notify = useCallback((message, tone = "info") => {
+    const id = ++toastCounter.current;
+    setToasts((prev) => [...prev.slice(-2), { id, message, tone }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 2800);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -76,9 +91,10 @@ export function UserPrefsProvider({ children }) {
     setPrefs((p) => {
       const exists = p.mutedSources.includes(fuente);
       const next = exists ? p.mutedSources.filter((s) => s !== fuente) : [...p.mutedSources, fuente];
+      notify(exists ? `Medio reactivado: ${fuente}` : `Medio silenciado: ${fuente}`);
       return { ...p, mutedSources: next };
     });
-  }, []);
+  }, [notify]);
 
   const toggleBookmark = useCallback((article) => {
     if (!article?.id) return;
@@ -87,13 +103,15 @@ export function UserPrefsProvider({ children }) {
       const next = exists
         ? p.bookmarks.filter((b) => b.id !== article.id)
         : [{ ...article, savedAt: new Date().toISOString() }, ...p.bookmarks].slice(0, 150);
+      notify(exists ? "Quitada de noticias guardadas" : "Guardada en tu lista de lectura", exists ? "info" : "ok");
       return { ...p, bookmarks: next };
     });
-  }, []);
+  }, [notify]);
 
   const clearBookmarks = useCallback(() => {
     setPrefs((p) => ({ ...p, bookmarks: [] }));
-  }, []);
+    notify("Lista de guardados vaciada");
+  }, [notify]);
 
   const isBookmarked = useCallback((id) => prefs.bookmarks.some((b) => b.id === id), [prefs.bookmarks]);
 
@@ -106,7 +124,10 @@ export function UserPrefsProvider({ children }) {
   }, []);
 
   const isRead = useCallback((id) => prefs.readIds.includes(id), [prefs.readIds]);
-  const resetPrefs = useCallback(() => setPrefs(DEFAULT_PREFS), []);
+  const resetPrefs = useCallback(() => {
+    setPrefs(DEFAULT_PREFS);
+    notify("Preferencias restablecidas");
+  }, [notify]);
 
   return (
     <UserPrefsContext.Provider
@@ -130,6 +151,11 @@ export function UserPrefsProvider({ children }) {
         setPersonalizeOpen,
         sectionsDrawerOpen,
         setSectionsDrawerOpen,
+        quickViewArticle,
+        setQuickViewArticle,
+        toasts,
+        notify,
+        dismissToast,
       }}
     >
       {children}

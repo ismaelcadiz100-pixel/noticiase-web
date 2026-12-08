@@ -2,28 +2,36 @@ import { useState, useEffect, useCallback, useMemo, useRef, Fragment } from "rea
 import { Link, useSearchParams } from "react-router";
 import {
   AlertTriangle, ArrowUp, TrendingUp, Sparkles, SlidersHorizontal,
-  LayoutGrid, List, RefreshCw, Clock, ArrowRight, Bookmark, Image as ImageIcon,
+  LayoutGrid, List, RefreshCw, Clock, ArrowRight, Bookmark, Image as ImageIcon, Newspaper,
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
+import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { AdSlot } from "../components/AdSlot.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { fetchAllNews, fetchMeta } from "../lib/newsApi.js";
+import { fetchLatestNews, fetchAllNews, fetchMeta } from "../lib/newsApi.js";
 import { applyHomeSEO } from "../lib/seo.js";
 import {
   extractYouTubeId,
   foldAccents,
   includesNormalized,
   isBreakingNews,
+  readingTime,
   timeAgo,
 } from "../lib/textUtils.js";
 
 const PAGE_SIZE = 24;
 const SPOTLIGHT_SLUGS = ["politica", "economia", "tecnologia", "deportes", "ciencia", "ccn-cert"];
+const TIME_WINDOWS = [
+  { id: "all", label: "Todas" },
+  { id: "1h", label: "1 h", ms: 60 * 60 * 1000 },
+  { id: "6h", label: "6 h", ms: 6 * 60 * 60 * 1000 },
+  { id: "24h", label: "24 h", ms: 24 * 60 * 60 * 1000 },
+];
 
 export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -36,8 +44,10 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [hasNewUpdate, setHasNewUpdate] = useState(false);
-  const [tab, setTab] = useState("portada"); // "portada" | "parati" | slug
+  const [tab, setTab] = useState("portada");
   const [onlyWithPhoto, setOnlyWithPhoto] = useState(false);
+  const [timeWindow, setTimeWindow] = useState("all");
+  const [sourceFilter, setSourceFilter] = useState("all");
   const [queryInput, setQueryInput] = useState(urlQuery);
   const [query, setQuery] = useState(urlQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -50,7 +60,6 @@ export default function Home() {
     applyHomeSEO();
   }, []);
 
-  // Sincronizar cuando se navega desde otra página con /?q=...
   useEffect(() => {
     setQueryInput(urlQuery);
     setQuery(urlQuery);
@@ -64,19 +73,27 @@ export default function Home() {
   const loadData = useCallback(async ({ force = false, signal } = {}) => {
     try {
       if (force) setRefreshing(true);
-      const [items, metaObj] = await Promise.all([
-        fetchAllNews({ force, signal }),
+      const [fastItems, metaObj] = await Promise.all([
+        fetchLatestNews({ force, signal }),
         fetchMeta({ force, signal }).catch(() => null),
       ]);
       if (signal?.aborted) return;
-      setNews(items);
+      setNews(fastItems);
       if (metaObj) {
         setMeta(metaObj);
         knownUpdatedAt.current = metaObj.updatedAt;
       }
+      setLoading(false);
       setHasNewUpdate(false);
+
+      fetchAllNews({ force, signal })
+        .then((fullItems) => {
+          if (!signal?.aborted && Array.isArray(fullItems) && fullItems.length >= fastItems.length) {
+            setNews(fullItems);
+          }
+        })
+        .catch(() => {});
     } catch {
-      // silencioso en abort
     } finally {
       if (!signal?.aborted) {
         setLoading(false);
@@ -91,7 +108,6 @@ export default function Home() {
     return () => ctrl.abort();
   }, [loadData]);
 
-  // Comprobación ligera cada 5 minutos solo de meta.json
   useEffect(() => {
     if (!prefs.autoRefresh) return;
     const iv = setInterval(async () => {
@@ -119,9 +135,10 @@ export default function Home() {
       searchTimer.current = setTimeout(() => {
         setQuery(val);
         setVisibleCount(PAGE_SIZE);
-        if (val.trim()) setSearchParams({ q: val.trim() }, { replace: true });
+        const trimmed = val.trim();
+        if (trimmed) setSearchParams({ q: trimmed }, { replace: true });
         else setSearchParams({}, { replace: true });
-      }, 220);
+      }, 150);
     },
     [setSearchParams]
   );
@@ -139,77 +156,110 @@ export default function Home() {
       clearTimeout(searchTimer.current);
       setQueryInput(term);
       setQuery(term);
-      setTab("portada");
       setVisibleCount(PAGE_SIZE);
       setSearchParams({ q: term }, { replace: true });
     },
     [setSearchParams]
   );
 
-  const unmutedNews = useMemo(() => {
+  const activeNews = useMemo(() => {
     if (!prefs.mutedSources.length) return news;
-    return news.filter((n) => !prefs.mutedSources.includes(n.fuente));
+    const muted = new Set(prefs.mutedSources);
+    return news.filter((item) => !muted.has(item.fuente));
   }, [news, prefs.mutedSources]);
 
-  const breakingItems = useMemo(() => unmutedNews.filter(isBreakingNews).slice(0, 3), [unmutedNews]);
+  const availableSources = useMemo(() => {
+    const counts = new Map();
+    for (const item of activeNews) {
+      if (item.fuente) counts.set(item.fuente, (counts.get(item.fuente) || 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 35)
+      .map(([name]) => name);
+  }, [activeNews]);
+
+  const breakingItems = useMemo(
+    () => activeNews.filter(isBreakingNews).slice(0, 3),
+    [activeNews]
+  );
+
+  const tickerItems = useMemo(() => activeNews.slice(0, 14), [activeNews]);
 
   const filtered = useMemo(() => {
-    let list = unmutedNews;
-    if (tab === "parati" && prefs.favoriteSections.length > 0) {
-      const favSet = new Set(prefs.favoriteSections);
+    let list = activeNews;
+    if (tab === "parati") {
+      const favs = new Set(prefs.favoriteSections);
       list = list.filter(
-        (n) =>
-          favSet.has(n.categoria) ||
-          (Array.isArray(n.categorias) && n.categorias.some((c) => favSet.has(c)))
+        (i) => favs.has(i.categoria) || (Array.isArray(i.categorias) && i.categorias.some((c) => favs.has(c)))
       );
-    } else if (tab !== "portada" && tab !== "parati") {
+    } else if (tab !== "portada") {
       list = list.filter(
-        (n) =>
-          n.categoria === tab ||
-          (Array.isArray(n.categorias) && n.categorias.includes(tab))
+        (i) => i.categoria === tab || (Array.isArray(i.categorias) && i.categorias.includes(tab))
       );
+    }
+
+    if (sourceFilter !== "all") {
+      list = list.filter((i) => i.fuente === sourceFilter);
+    }
+
+    if (timeWindow !== "all") {
+      const win = TIME_WINDOWS.find((w) => w.id === timeWindow);
+      if (win?.ms) {
+        const cutoff = Date.now() - win.ms;
+        list = list.filter((i) => new Date(i.fecha_publicacion).getTime() >= cutoff);
+      }
     }
 
     if (onlyWithPhoto) {
-      list = list.filter((n) => Boolean(n.imagen || extractYouTubeId(n.enlace)));
+      list = list.filter((i) => Boolean(i.imagen || extractYouTubeId(i.enlace)));
     }
 
-    if (query.trim()) {
-      const foldedQ = foldAccents(query.trim());
+    const folded = foldAccents(query.trim());
+    if (folded) {
       list = list.filter(
-        (n) =>
-          includesNormalized(n.titulo, foldedQ) ||
-          includesNormalized(n.descripcion, foldedQ) ||
-          includesNormalized(n.fuente, foldedQ) ||
-          (Array.isArray(n.tags) && n.tags.some((t) => includesNormalized(t, foldedQ)))
+        (i) =>
+          includesNormalized(i.titulo, folded) ||
+          includesNormalized(i.descripcion, folded) ||
+          includesNormalized(i.fuente, folded) ||
+          includesNormalized(i.categoria, folded)
       );
     }
     return list;
-  }, [unmutedNews, tab, prefs.favoriteSections, onlyWithPhoto, query]);
+  }, [activeNews, tab, prefs.favoriteSections, sourceFilter, timeWindow, onlyWithPhoto, query]);
 
-  const showHero = !loading && !query && !onlyWithPhoto && tab === "portada" && filtered.length >= 5;
-  const heroLead = showHero ? filtered[0] : null;
-  const heroSide = showHero ? filtered.slice(1, 5) : [];
-  const feedItems = showHero ? filtered.slice(5, 5 + visibleCount) : filtered.slice(0, visibleCount);
-  const remainingCount = showHero
-    ? Math.max(0, filtered.length - (5 + visibleCount))
-    : Math.max(0, filtered.length - visibleCount);
+  const hasCustomFilter = Boolean(query.trim() || onlyWithPhoto || timeWindow !== "all" || sourceFilter !== "all");
+  const showHero = !loading && tab === "portada" && !hasCustomFilter && filtered.length >= 6;
+  const heroLead = showHero ? filtered.find((i) => i.imagen) || filtered[0] : null;
+  const heroSide = useMemo(
+    () => (showHero && heroLead ? filtered.filter((i) => i.id !== heroLead.id).slice(0, 5) : []),
+    [showHero, heroLead, filtered]
+  );
 
-  const heroThumb = heroLead
-    ? heroLead.imagen ||
-      (extractYouTubeId(heroLead.enlace)
-        ? `https://img.youtube.com/vi/${extractYouTubeId(heroLead.enlace)}/hqdefault.jpg`
-        : "")
-    : "";
+  const feedItems = useMemo(() => {
+    if (showHero && heroLead) {
+      const skip = new Set([heroLead.id, ...heroSide.map((i) => i.id)]);
+      return filtered.filter((i) => !skip.has(i.id)).slice(0, visibleCount);
+    }
+    return filtered.slice(0, visibleCount);
+  }, [showHero, heroLead, heroSide, filtered, visibleCount]);
+
+  const remainingCount = Math.max(0, filtered.length - (showHero ? 6 : 0) - feedItems.length);
 
   const spotlights = useMemo(() => {
-    return SPOTLIGHT_SLUGS.map((slug) => ({
-      section: SECTION_MAP[slug],
-      items: unmutedNews
-        .filter((n) => n.categoria === slug || (Array.isArray(n.categorias) && n.categorias.includes(slug)))
-        .slice(0, 3),
-    })).filter((g) => g.section && g.items.length > 0);
-  }, [unmutedNews]);
+    if (activeNews.length === 0) return [];
+    return SPOTLIGHT_SLUGS.map((slug) => {
+      const sec = SECTION_MAP[slug];
+      const items = activeNews
+        .filter((i) => i.categoria === slug || (Array.isArray(i.categorias) && i.categorias.includes(slug)))
+        .slice(0, 4);
+      return sec && items.length > 0 ? { section: sec, items } : null;
+    }).filter(Boolean);
+  }, [activeNews]);
+
+  const heroYt = heroLead ? extractYouTubeId(heroLead.enlace) : null;
+  const heroThumb = heroLead ? heroLead.imagen || (heroYt ? `https://img.youtube.com/vi/${heroYt}/hqdefault.jpg` : "") : "";
+  const heroSection = heroLead ? SECTION_MAP[heroLead.categoria] : null;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -220,24 +270,30 @@ export default function Home() {
         onRefresh={() => loadData({ force: true })}
         refreshing={refreshing}
         meta={meta}
-        tickerItems={unmutedNews.slice(0, 14)}
+        tickerItems={tickerItems}
       />
 
       {hasNewUpdate && (
-        <div className="bg-[#c8102e] text-white py-2 px-4 text-center">
+        <div className="bg-[#c8102e] text-white font-mono text-xs py-2 px-4 text-center flex items-center justify-center gap-3">
+          <span>Hay nuevas noticias disponibles en la corredera</span>
           <button
             type="button"
             onClick={() => loadData({ force: true })}
-            className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider cursor-pointer hover:underline"
+            className="underline font-bold inline-flex items-center gap-1 cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Nuevas noticias disponibles — Pulsa para actualizar
+            <RefreshCw className="w-3.5 h-3.5" /> Actualizar ahora
           </button>
         </div>
       )}
 
-      {/* Banda de alertas reales */}
-      {breakingItems.length > 0 && !query && (
-        <div className="bg-[#c8102e]/12 border-b border-[#c8102e]/35">
+      {breakingItems.length > 0 && (
+        <div
+          className="border-b"
+          style={{
+            backgroundColor: "color-mix(in srgb, #c8102e 11%, var(--bg-surface))",
+            borderColor: "var(--border-subtle)",
+          }}
+        >
           <div className="max-w-[1400px] mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#c8102e] shrink-0">
               <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" /> Alertas activas
@@ -257,7 +313,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* Barra de Tendencias Automáticas (24 h) */}
       {meta?.trendingTopics?.length > 0 && (
         <div
           className="border-b"
@@ -289,49 +344,118 @@ export default function Home() {
         </div>
       )}
 
-      {/* Barra de pestañas rápidas + filtros de visualización */}
       <div
         className="border-b"
         style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
       >
-        <div className="max-w-[1400px] mx-auto px-4 py-2 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-            {[
-              { id: "portada", label: "Portada" },
-              { id: "parati", label: "Para ti", special: true },
-              { id: "politica", label: "Política" },
-              { id: "internacional", label: "Internacional" },
-              { id: "economia", label: "Economía" },
-              { id: "tecnologia", label: "Tecnología" },
-              { id: "deportes", label: "Deportes" },
-              { id: "ccn-cert", label: "Ciberseguridad" },
-              { id: "ciencia", label: "Ciencia" },
-            ].map((t) => {
-              const active = tab === t.id;
+        <div className="max-w-[1400px] mx-auto px-4 py-2 space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+              {[
+                { id: "portada", label: "Portada" },
+                { id: "parati", label: "Para ti", special: true },
+                { id: "politica", label: "Política" },
+                { id: "internacional", label: "Internacional" },
+                { id: "economia", label: "Economía" },
+                { id: "tecnologia", label: "Tecnología" },
+                { id: "deportes", label: "Deportes" },
+                { id: "ccn-cert", label: "Ciberseguridad" },
+                { id: "ciencia", label: "Ciencia" },
+              ].map((t) => {
+                const active = tab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => {
+                      setTab(t.id);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    aria-pressed={active}
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-md font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                    style={{
+                      backgroundColor: active ? "#c8102e" : "var(--bg-elevated)",
+                      color: active ? "#ffffff" : "var(--text-secondary)",
+                      fontWeight: active ? 700 : 500,
+                    }}
+                  >
+                    {t.special && <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />}
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setDensity("editorial")}
+                aria-pressed={prefs.density === "editorial"}
+                className="p-2 rounded-md border cursor-pointer"
+                style={{
+                  borderColor: prefs.density === "editorial" ? "#c8102e" : "var(--border-subtle)",
+                  color: prefs.density === "editorial" ? "#c8102e" : "var(--text-muted)",
+                }}
+                aria-label="Vista Editorial"
+                title="Vista Editorial"
+              >
+                <LayoutGrid className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDensity("magazine")}
+                aria-pressed={prefs.density === "magazine"}
+                className="p-2 rounded-md border cursor-pointer"
+                style={{
+                  borderColor: prefs.density === "magazine" ? "#c8102e" : "var(--border-subtle)",
+                  color: prefs.density === "magazine" ? "#c8102e" : "var(--text-muted)",
+                }}
+                aria-label="Vista Revista"
+                title="Vista Revista"
+              >
+                <Newspaper className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setDensity("compact")}
+                aria-pressed={prefs.density === "compact"}
+                className="p-2 rounded-md border cursor-pointer"
+                style={{
+                  borderColor: prefs.density === "compact" ? "#c8102e" : "var(--border-subtle)",
+                  color: prefs.density === "compact" ? "#c8102e" : "var(--text-muted)",
+                }}
+                aria-label="Vista Corredera Rápida"
+                title="Vista Corredera Rápida"
+              >
+                <List className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+            {TIME_WINDOWS.map((tw) => {
+              const active = timeWindow === tw.id;
               return (
                 <button
-                  key={t.id}
+                  key={tw.id}
                   type="button"
                   onClick={() => {
-                    setTab(t.id);
+                    setTimeWindow(tw.id);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  aria-pressed={active}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-md font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                  className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
                   style={{
-                    backgroundColor: active ? "#c8102e" : "var(--bg-elevated)",
-                    color: active ? "#ffffff" : "var(--text-secondary)",
+                    borderColor: active ? "#c8102e" : "var(--border-subtle)",
+                    backgroundColor: active ? "rgba(200,16,46,0.12)" : "transparent",
+                    color: active ? "#c8102e" : "var(--text-muted)",
                     fontWeight: active ? 700 : 500,
                   }}
                 >
-                  {t.special && <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />}
-                  {t.label}
+                  {tw.label}
                 </button>
               );
             })}
-          </div>
 
-          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -339,49 +463,49 @@ export default function Home() {
                 setVisibleCount(PAGE_SIZE);
               }}
               aria-pressed={onlyWithPhoto}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
               style={{
                 borderColor: onlyWithPhoto ? "#c8102e" : "var(--border-subtle)",
+                backgroundColor: onlyWithPhoto ? "rgba(200,16,46,0.12)" : "transparent",
                 color: onlyWithPhoto ? "#c8102e" : "var(--text-muted)",
+                fontWeight: onlyWithPhoto ? 700 : 500,
               }}
-              title="Mostrar solo noticias con imagen"
             >
-              <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" /> Con foto
+              <ImageIcon className="w-3 h-3" aria-hidden="true" /> Con foto
             </button>
-            <button
-              type="button"
-              onClick={() => setDensity("editorial")}
-              aria-pressed={prefs.density === "editorial"}
-              className="p-2 rounded-md border cursor-pointer"
-              style={{
-                borderColor: prefs.density === "editorial" ? "#c8102e" : "var(--border-subtle)",
-                color: prefs.density === "editorial" ? "#c8102e" : "var(--text-muted)",
-              }}
-              aria-label="Vista Editorial"
-              title="Vista Editorial"
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setDensity("compact")}
-              aria-pressed={prefs.density === "compact"}
-              className="p-2 rounded-md border cursor-pointer"
-              style={{
-                borderColor: prefs.density === "compact" ? "#c8102e" : "var(--border-subtle)",
-                color: prefs.density === "compact" ? "#c8102e" : "var(--text-muted)",
-              }}
-              aria-label="Vista Corredera Rápida"
-              title="Vista Corredera Rápida"
-            >
-              <List className="w-4 h-4" />
-            </button>
+
+            {availableSources.length > 0 && (
+              <select
+                aria-label="Filtrar por medio"
+                value={sourceFilter}
+                onChange={(e) => {
+                  setSourceFilter(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] outline-hidden cursor-pointer"
+                style={{
+                  backgroundColor: "var(--bg-elevated)",
+                  borderColor: sourceFilter !== "all" ? "#c8102e" : "var(--border-subtle)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <option value="all">Todos los medios</option>
+                {availableSources.map((src) => (
+                  <option key={src} value={src}>
+                    {src}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Contenido principal */}
       <main id="contenido-principal" className="flex-1 max-w-[1400px] w-full mx-auto px-4 py-6">
+        {!loading && activeNews.length >= 5 && (
+          <AudioBriefingBar items={activeNews.slice(0, 5)} />
+        )}
+
         {tab === "parati" && (
           <div
             className="mb-5 p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -410,21 +534,18 @@ export default function Home() {
           </div>
         )}
 
-        {(query || onlyWithPhoto) && (
+        {hasCustomFilter && (
           <div className="mb-4 flex items-center justify-between gap-2 flex-wrap font-mono text-xs">
             <span>
-              {query ? (
-                <>
-                  Resultados para <strong>“{query}”</strong> ({filtered.length})
-                </>
-              ) : (
-                <>Noticias con fotografía ({filtered.length})</>
-              )}
+              Mostrando <strong>{filtered.length}</strong> noticias filtradas
+              {query ? <> para <strong>“{query}”</strong></> : null}
             </span>
             <button
               type="button"
               onClick={() => {
                 setOnlyWithPhoto(false);
+                setTimeWindow("all");
+                setSourceFilter("all");
                 handleClearSearch();
               }}
               className="text-[#c8102e] hover:underline cursor-pointer"
@@ -436,7 +557,6 @@ export default function Home() {
 
         <AdSlot variant="horizontal" placementId="home-top" />
 
-        {/* Portada Editorial Asimétrica 1 + 4 */}
         {showHero && heroLead && (
           <section className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-4" aria-label="Portada editorial">
             <article
@@ -468,9 +588,20 @@ export default function Home() {
                     <span className="font-display text-6xl sm:text-7xl opacity-15 text-center">{heroLead.fuente}</span>
                   </div>
                 )}
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-xs bg-[#c8102e] text-white font-mono text-[10px] font-bold uppercase tracking-widest">
-                  PORTADA
-                </span>
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
+                <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span className="px-3 py-1 rounded-xs bg-[#c8102e] text-white font-mono text-[10px] font-bold uppercase tracking-widest">
+                    PORTADA
+                  </span>
+                  {heroSection && (
+                    <span
+                      className="px-2.5 py-1 rounded-xs text-white font-mono text-[10px] font-bold uppercase tracking-wider"
+                      style={{ backgroundColor: heroSection.accent }}
+                    >
+                      {heroSection.label}
+                    </span>
+                  )}
+                </div>
               </Link>
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 mb-2.5 font-mono text-xs">
@@ -479,7 +610,7 @@ export default function Home() {
                       {heroLead.fuente}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: "var(--text-muted)" }}>
-                      <Clock className="w-3 h-3" aria-hidden="true" /> {timeAgo(heroLead.fecha_publicacion)}
+                      <Clock className="w-3 h-3" aria-hidden="true" /> {timeAgo(heroLead.fecha_publicacion)} · {readingTime(heroLead.descripcion)}
                     </span>
                   </div>
                   <button
@@ -514,40 +645,47 @@ export default function Home() {
               </div>
             </article>
 
-            {/* Columna lateral: Último Minuto */}
             <aside
               className="lg:col-span-4 rounded-xl border flex flex-col overflow-hidden"
               style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-              aria-label="Último minuto"
+              aria-label="Top 5 Último minuto"
             >
               <div
                 className="px-4 py-3 border-b flex items-center justify-between"
                 style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
               >
                 <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#c8102e] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#c8102e] animate-pulse" aria-hidden="true" /> ÚLTIMO MINUTO
+                  <span className="w-2 h-2 rounded-full bg-[#c8102e] animate-pulse" aria-hidden="true" /> TOP 5 ÚLTIMO MINUTO
                 </span>
                 <Link to="/ultima-hora" className="font-mono text-[10px] hover:underline" style={{ color: "var(--text-muted)" }}>
                   Ver todo →
                 </Link>
               </div>
               <div className="flex-1 divide-y" style={{ borderColor: "var(--border-subtle)" }}>
-                {heroSide.map((item) => {
+                {heroSide.map((item, idx) => {
                   const sec = SECTION_MAP[item.categoria];
                   return (
                     <Link
                       key={item.id}
                       to={`/noticia/${item.id}`}
-                      className="block p-4 hover:opacity-85 transition-opacity"
+                      className="flex items-start gap-3 p-3.5 hover:opacity-85 transition-opacity"
                       style={{ borderColor: "var(--border-subtle)" }}
                     >
-                      <div className="flex items-center justify-between gap-2 mb-1 font-mono text-[10px]">
-                        <span className="font-bold uppercase" style={{ color: sec?.accent || "#c8102e" }}>
-                          {item.fuente}
-                        </span>
-                        <span style={{ color: "var(--text-muted)" }}>{timeAgo(item.fecha_publicacion)}</span>
+                      <span
+                        className="font-display text-2xl leading-none pt-0.5 shrink-0 w-6 text-center"
+                        style={{ color: idx === 0 ? "#c8102e" : "var(--text-muted)" }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2 mb-1 font-mono text-[10px]">
+                          <span className="font-bold uppercase truncate" style={{ color: sec?.accent || "#c8102e" }}>
+                            {item.fuente}
+                          </span>
+                          <span className="shrink-0" style={{ color: "var(--text-muted)" }}>{timeAgo(item.fecha_publicacion)}</span>
+                        </div>
+                        <h2 className="font-serif text-sm font-bold leading-snug line-clamp-2">{item.titulo}</h2>
                       </div>
-                      <h2 className="font-serif text-sm font-bold leading-snug line-clamp-2">{item.titulo}</h2>
                     </Link>
                   );
                 })}
@@ -557,7 +695,6 @@ export default function Home() {
           </section>
         )}
 
-        {/* Feed principal */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Array.from({ length: 9 }).map((_, i) => (
@@ -581,6 +718,8 @@ export default function Home() {
               onClick={() => {
                 setTab("portada");
                 setOnlyWithPhoto(false);
+                setTimeWindow("all");
+                setSourceFilter("all");
                 handleClearSearch();
               }}
               className="px-5 py-2.5 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase cursor-pointer"
@@ -604,6 +743,18 @@ export default function Home() {
                     <CoffeeDonateInline />
                   </div>
                 )}
+              </Fragment>
+            ))}
+          </div>
+        ) : prefs.density === "magazine" ? (
+          <div className="space-y-4">
+            {feedItems.map((item, idx) => (
+              <Fragment key={item.id}>
+                <NewsCard item={item} magazine />
+                {(idx + 1) % 6 === 0 && (
+                  <AdSlot variant="horizontal" placementId={`home-mag-${idx + 1}`} />
+                )}
+                {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
           </div>
@@ -640,7 +791,6 @@ export default function Home() {
         {feedItems.length <= 14 && <CoffeeDonateInline />}
         <AdSlot variant="horizontal" placementId="home-mid-sections" />
 
-        {/* Bloques Editoriales por Sección */}
         {!query && spotlights.length > 0 && (
           <section className="mt-12" aria-label="Resumen por secciones">
             <div className="flex items-center gap-2 mb-4">
@@ -693,7 +843,6 @@ export default function Home() {
           </section>
         )}
 
-        {/* Directorio de las 26 secciones con contador real */}
         <section className="mt-10" aria-label="Directorio de secciones">
           <div className="flex items-center gap-2 mb-4">
             <div className="w-1 h-6 bg-[#c8102e]" aria-hidden="true" />

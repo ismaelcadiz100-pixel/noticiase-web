@@ -107,6 +107,7 @@ export function PersonalizeModal() {
             <div className="grid grid-cols-2 gap-2">
               {[
                 { id: "editorial", label: "Editorial" },
+              { id: "magazine", label: "Revista" },
                 { id: "compact", label: "Corredera rápida" },
               ].map((opt) => {
                 const active = prefs.density === opt.id;

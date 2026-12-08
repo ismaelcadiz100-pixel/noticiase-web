@@ -27,8 +27,8 @@ const BASE_URL = (process.env.SITE_URL || "https://noticiase.pages.dev").replace
 const MAX_TOTAL_ARTICLES = 1800;
 const MAX_AGE_DAYS = 14;
 const MAX_PER_FEED = 22;
-const CONCURRENCY = 14;
-const FETCH_TIMEOUT_MS = 11000;
+const CONCURRENCY = 18;
+const FETCH_TIMEOUT_MS = 8000;
 
 const FEEDS = [
   // ── Política / España / Portada ──────────────────────────────────────────
@@ -691,6 +691,8 @@ async function main() {
   }
 
   fs.writeFileSync(newsPath, JSON.stringify(deduped));
+  const latestPath = path.join(DATA_DIR, "latest.json");
+  fs.writeFileSync(latestPath, JSON.stringify(deduped.slice(0, 180)));
 
   const byCategory = {};
   const bySource = {};
@@ -731,7 +733,7 @@ async function main() {
     : 0;
 
   const meta = {
-    version: "4.0.0",
+    version: "6.0.0",
     updatedAt: nowIso,
     totalArticles: deduped.length,
     newInLastRun: newCount,
@@ -753,24 +755,65 @@ async function main() {
   };
   fs.writeFileSync(path.join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
 
-  // ── news-sitemap.xml (Google News: últimas 48h, con fallback mínimo para nunca quedar vacío) ──
-  const cutoff48h = Date.now() - 48 * 60 * 60 * 1000;
-  let recent48h = deduped
-    .filter((item) => new Date(item.fecha_publicacion).getTime() >= cutoff48h)
-    .slice(0, 1000);
-  if (recent48h.length === 0) {
-    recent48h = deduped.slice(0, 20);
+  function toW3cSec(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    return d.toISOString().replace(/\.\d{3}Z$/, "Z");
   }
 
+  function cleanNewsTitle(t) {
+    const clean = String(t || "").replace(/[\x00-\x1F\x7F]/g, " ").replace(/\s+/g, " ").trim();
+    if (clean.length <= 135) return clean;
+    const cut = clean.slice(0, 132);
+    const sp = cut.lastIndexOf(" ");
+    return (sp > 90 ? cut.slice(0, sp) : cut) + "…";
+  }
+
+  const EN_SOURCES = new Set([
+    "CISA", "BleepingComputer", "The Hacker News", "Krebs on Security", "Help Net Security",
+    "BBC", "Reuters", "The Guardian", "TechCrunch", "The Verge", "Ars Technica", "Wired",
+    "NASA", "ESA", "Nature", "Science", "CoinDesk", "Cointelegraph"
+  ]);
+
+  function detectLang(item) {
+    if (EN_SOURCES.has(item.fuente)) return "en";
+    if (/[áéíóúñ¿¡]/i.test(item.titulo || "")) return "es";
+    if (/\b(the|and|with|from|after|over|says|how|why|new|for|against|amid)\b/i.test(item.titulo || "")) return "en";
+    return "es";
+  }
+
+  const cutoff48h = Date.now() - 48 * 60 * 60 * 1000;
+  let recent48h = deduped.filter((item) => new Date(item.fecha_publicacion).getTime() >= cutoff48h);
+  if (recent48h.length === 0) {
+    recent48h = deduped.slice(0, 25);
+  }
+  const esFirst = [
+    ...recent48h.filter((i) => detectLang(i) === "es"),
+    ...recent48h.filter((i) => detectLang(i) !== "es"),
+  ].slice(0, 450);
+
   let newsSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n`;
-  for (const item of recent48h) {
+  for (const item of esFirst) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
-    newsSitemap += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>NOTICIASE</news:name>\n        <news:language>es</news:language>\n      </news:publication>\n      <news:publication_date>${escXml(item.fecha_publicacion)}</news:publication_date>\n      <news:title>${escXml(item.titulo)}</news:title>\n    </news:news>\n  </url>\n`;
+    const lang = detectLang(item);
+    newsSitemap += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>NOTICIASE</news:name>\n        <news:language>${lang}</news:language>\n      </news:publication>\n      <news:publication_date>${escXml(toW3cSec(item.fecha_publicacion))}</news:publication_date>\n      <news:title>${escXml(cleanNewsTitle(item.titulo))}</news:title>\n    </news:news>\n  </url>\n`;
   }
   newsSitemap += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "news-sitemap.xml"), newsSitemap);
 
-  // ── feed.xml (RSS 2.0 enriquecido y seguro ante "]]>" en CDATA) ──
+  let articlesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+  for (const item of deduped.slice(0, 600)) {
+    const loc = `${BASE_URL}/noticia/${item.id}`;
+    const lastmod = toW3cSec(item.fecha_publicacion);
+    const hasHttpsImg = typeof item.imagen === "string" && item.imagen.startsWith("https://");
+    const imgBlock = hasHttpsImg
+      ? `\n    <image:image>\n      <image:loc>${escXml(item.imagen)}</image:loc>\n      <image:title>${escXml(cleanNewsTitle(item.titulo))}</image:title>\n    </image:image>`
+      : "";
+    articlesXml += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <lastmod>${escXml(lastmod)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>${imgBlock}\n  </url>\n`;
+  }
+  articlesXml += `</urlset>\n`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-articles.xml"), articlesXml);
+
   let rssItems = "";
   for (const item of deduped.slice(0, 100)) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
@@ -784,8 +827,8 @@ async function main() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n  <channel>\n    <title>NOTICIASE — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Corredera de noticias en tiempo real de España y el mundo.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>30</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rss);
 
-  // ── sitemap.xml & sitemap-pages.xml ──
-  const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
+  const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-articles.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-index.xml"), sitemapIndex);
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), sitemapIndex);
 
   let pagesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
@@ -798,9 +841,7 @@ async function main() {
   pagesXml += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-pages.xml"), pagesXml);
 
-
-  // ── Sincronizar URL HTTPS real (.pages.dev o dominio propio) en archivos estáticos ──
-  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\nSitemap: ${BASE_URL}/sitemap-pages.xml\nSitemap: ${BASE_URL}/news-sitemap.xml\n`;
+  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap-index.xml\nSitemap: ${BASE_URL}/sitemap.xml\nSitemap: ${BASE_URL}/sitemap-pages.xml\nSitemap: ${BASE_URL}/sitemap-articles.xml\nSitemap: ${BASE_URL}/news-sitemap.xml\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robotsTxt);
 
   const openSearchXml = `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>NOTICIASE</ShortName>\n  <Description>Buscar noticias en tiempo real en NOTICIASE — La Corredera de Noticias</Description>\n  <Tags>noticias españa actualidad ciberseguridad deportes economia ciencia tecnologia</Tags>\n  <Contact>soporte@desarrollo-i-a.com</Contact>\n  <Url type="text/html" template="${BASE_URL}/?q={searchTerms}"/>\n  <Url type="application/opensearchdescription+xml" rel="self" template="${BASE_URL}/opensearch.xml"/>\n  <Image height="32" width="32" type="image/svg+xml">${BASE_URL}/favicon.svg</Image>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Language>es-ES</Language>\n  <OutputEncoding>UTF-8</OutputEncoding>\n  <AdultContent>false</AdultContent>\n</OpenSearchDescription>\n`;
@@ -833,7 +874,7 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, "BingSiteAuth.xml"), `<?xml version="1.0"?>\n<users>\n\t<user>24AAC54D6C7E8C77DF222C738F3BD86A</user>\n</users>\n`);
 
   console.log(
-    `[OK v5.0 Gratis] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Latencia media: ${avgLatencyMs}ms`
+    `[OK v6.0] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Latencia media: ${avgLatencyMs}ms`
   );
 }
 

@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://noticiase.pages.dev/sitemap-index.xml
 Sitemap: https://noticiase.pages.dev/sitemap.xml
 Sitemap: https://noticiase.pages.dev/sitemap-pages.xml
+Sitemap: https://noticiase.pages.dev/sitemap-articles.xml
 Sitemap: https://noticiase.pages.dev/news-sitemap.xml

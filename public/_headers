@@ -23,24 +23,44 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 /data/*
-  Cache-Control: public, max-age=180, stale-while-revalidate=600
+  Cache-Control: public, max-age=120, stale-while-revalidate=600
   X-Robots-Tag: noindex
 
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
 
 /news-sitemap.xml
   Content-Type: application/xml; charset=utf-8
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
+
+/sitemap-index.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
-  Cache-Control: public, max-age=1800
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
 
 /sitemap-pages.xml
   Content-Type: application/xml; charset=utf-8
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=600, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
+
+/sitemap-articles.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
 
 /
   Cache-Control: public, max-age=0, must-revalidate

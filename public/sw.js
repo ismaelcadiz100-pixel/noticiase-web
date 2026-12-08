@@ -1,7 +1,5 @@
 /**
- * NOTICIASE v14.0 — Service Worker con invalidación inmediata de cachés antiguas (v4-v8)
- * - Purga automáticamente cualquier shell antiguo que mostrara botones obsoletos
- * - Navegación HTML siempre fresca desde red (cache: "no-store") con respaldo offline
+ * NOTICIASE v16.0 — Service Worker con invalidacion inmediata de caches antiguas
  */
 const SHELL_CACHE = "noticiase-shell-v9";
 const DATA_CACHE = "noticiase-data-v9";
@@ -69,7 +67,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navegación HTML: siempre fresca desde red sin caché intermedia
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request, { cache: "no-store" })

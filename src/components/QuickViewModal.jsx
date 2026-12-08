@@ -1,0 +1,258 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import {
+  X, Clock, Bookmark, Copy, Check, Share2, ArrowRight, ExternalLink, Volume2, Square,
+} from "lucide-react";
+import { SECTION_MAP } from "../config/sections.js";
+import { SITE_CONFIG } from "../config/site.js";
+import { useUserPrefs } from "../context/UserPrefsContext.jsx";
+import { extractYouTubeId, readingTime, safeUrl, timeAgo } from "../lib/textUtils.js";
+
+export function QuickViewModal() {
+  const {
+    quickViewArticle,
+    setQuickViewArticle,
+    isBookmarked,
+    toggleBookmark,
+    markRead,
+    notify,
+  } = useUserPrefs();
+  const [copied, setCopied] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+
+  useEffect(() => {
+    setCopied(false);
+    setSpeaking(false);
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {}
+    if (!quickViewArticle) return;
+    markRead(quickViewArticle.id);
+    const onKey = (e) => {
+      if (e.key === "Escape") setQuickViewArticle(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      try {
+        window.speechSynthesis?.cancel();
+      } catch {}
+    };
+  }, [quickViewArticle, markRead, setQuickViewArticle]);
+
+  if (!quickViewArticle) return null;
+
+  const item = quickViewArticle;
+  const sec = SECTION_MAP[item.categoria];
+  const accent = sec?.accent || "#c8102e";
+  const ytId = extractYouTubeId(item.enlace);
+  const thumb = item.imagen || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+  const saved = isBookmarked(item.id);
+  const articleUrl = `${SITE_CONFIG.baseUrl}/noticia/${item.id}`;
+
+  function handleSpeak() {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (speaking) {
+      window.speechSynthesis.cancel();
+      setSpeaking(false);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new window.SpeechSynthesisUtterance(
+      `${item.titulo}. ${item.descripcion || ""}`
+    );
+    utter.lang = "es-ES";
+    utter.onend = () => setSpeaking(false);
+    utter.onerror = () => setSpeaking(false);
+    setSpeaking(true);
+    window.speechSynthesis.speak(utter);
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(articleUrl);
+      setCopied(true);
+      notify("Enlace copiado al portapapeles", "ok");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  }
+
+  async function handleShare() {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: item.titulo,
+          text: item.descripcion || item.titulo,
+          url: articleUrl,
+        });
+        return;
+      }
+      await handleCopy();
+    } catch {}
+  }
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Vista rápida de noticia"
+      className="fixed inset-0 z-[82] bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      onClick={() => setQuickViewArticle(null)}
+    >
+      <article
+        className="w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-xl border shadow-2xl"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-subtle)",
+          color: "var(--text-primary)",
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {thumb && (
+          <div className="relative aspect-video w-full overflow-hidden bg-black">
+            <img
+              src={thumb}
+              alt={item.titulo}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.parentElement.style.display = "none";
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => setQuickViewArticle(null)}
+              aria-label="Cerrar vista rápida"
+              className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        <div className="p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between gap-2 flex-wrap font-mono text-[11px]">
+            <div className="flex items-center gap-2 flex-wrap">
+              {sec && (
+                <Link
+                  to={`/${sec.slug}`}
+                  onClick={() => setQuickViewArticle(null)}
+                  className="px-2 py-0.5 rounded-xs font-bold uppercase text-white"
+                  style={{ backgroundColor: accent }}
+                >
+                  {sec.label}
+                </Link>
+              )}
+              <span
+                className="px-2 py-0.5 rounded-xs font-bold uppercase"
+                style={{ backgroundColor: `${accent}20`, color: accent }}
+              >
+                {item.fuente}
+              </span>
+              <span className="inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
+                <Clock className="w-3 h-3" aria-hidden="true" /> {timeAgo(item.fecha_publicacion)} · {readingTime(item.descripcion)}
+              </span>
+            </div>
+
+            {!thumb && (
+              <button
+                type="button"
+                onClick={() => setQuickViewArticle(null)}
+                aria-label="Cerrar vista rápida"
+                className="p-1.5 rounded-md border cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <h2 className="font-display text-2xl sm:text-4xl leading-[1.08] tracking-wide">
+            {item.titulo}
+          </h2>
+
+          {item.descripcion && (
+            <p className="reader-prose leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+              {item.descripcion}
+            </p>
+          )}
+
+          <div
+            className="pt-4 border-t flex flex-wrap items-center justify-between gap-2"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleSpeak}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border font-mono text-xs font-bold cursor-pointer"
+                style={{
+                  borderColor: speaking ? "#c8102e" : "var(--border-subtle)",
+                  color: speaking ? "#c8102e" : "var(--text-primary)",
+                }}
+              >
+                {speaking ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                <span>{speaking ? "Parar" : "Escuchar"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => toggleBookmark(item)}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border font-mono text-xs font-bold cursor-pointer"
+                style={{
+                  borderColor: saved ? "#c8102e" : "var(--border-subtle)",
+                  color: saved ? "#c8102e" : "var(--text-primary)",
+                }}
+              >
+                <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-[#c8102e]" : ""}`} />
+                <span>{saved ? "Guardada" : "Guardar"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="p-2 rounded-md border cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)" }}
+                aria-label="Copiar enlace"
+                title="Copiar enlace"
+              >
+                {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                className="p-2 rounded-md border cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)" }}
+                aria-label="Compartir noticia"
+                title="Compartir noticia"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Link
+                to={`/noticia/${item.id}`}
+                onClick={() => setQuickViewArticle(null)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#c8102e] text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90"
+              >
+                <span>Abrir ficha</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <a
+                href={safeUrl(item.enlace)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-md border font-mono text-xs font-bold hover:opacity-85"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
+                <span>Original</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  );
+}

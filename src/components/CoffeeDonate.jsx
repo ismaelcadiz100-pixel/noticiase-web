@@ -189,7 +189,7 @@ export function CoffeeDonateInline({ compact = false }) {
               aria-label="Botón Donar con PayPal para un café"
             >
               <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Donar con PayPal · Café</span>
+              <span>Donar con PayPal · Café (3 € sugerido)</span>
             </a>
           </div>
         </div>

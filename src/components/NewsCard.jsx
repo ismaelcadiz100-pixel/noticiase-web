@@ -1,12 +1,18 @@
 import { memo } from "react";
 import { Link } from "react-router";
-import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2 } from "lucide-react";
+import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { extractYouTubeId, formatTimeShort, isBreakingNews, readingTime, timeAgo } from "../lib/textUtils.js";
 
-export const NewsCard = memo(function NewsCard({ item, lead = false, compact = false, accentOverride }) {
-  const { isBookmarked, toggleBookmark, isRead } = useUserPrefs();
+export const NewsCard = memo(function NewsCard({
+  item,
+  lead = false,
+  compact = false,
+  magazine = false,
+  accentOverride,
+}) {
+  const { isBookmarked, toggleBookmark, isRead, setQuickViewArticle } = useUserPrefs();
   const section = SECTION_MAP[item.categoria];
   const accent = accentOverride || section?.accent || "#c8102e";
   const breaking = isBreakingNews(item);
@@ -17,7 +23,6 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
   const ago = timeAgo(item.fecha_publicacion);
   const rt = readingTime(item.descripcion);
 
-  // 1. Modo Destacado Horizontal (Lead Card de sección)
   if (lead) {
     return (
       <article
@@ -75,18 +80,30 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
                   </span>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={() => toggleBookmark(item)}
-                aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
-                className="p-1.5 rounded-md border cursor-pointer"
-                style={{
-                  borderColor: saved ? "#c8102e" : "var(--border-subtle)",
-                  color: saved ? "#c8102e" : "var(--text-muted)",
-                }}
-              >
-                <Bookmark className={`w-4 h-4 ${saved ? "fill-[#c8102e]" : ""}`} />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setQuickViewArticle(item)}
+                  aria-label="Vista rápida"
+                  title="Vista rápida"
+                  className="p-1.5 rounded-md border cursor-pointer hover:opacity-80"
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+                >
+                  <Eye className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleBookmark(item)}
+                  aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
+                  className="p-1.5 rounded-md border cursor-pointer"
+                  style={{
+                    borderColor: saved ? "#c8102e" : "var(--border-subtle)",
+                    color: saved ? "#c8102e" : "var(--text-muted)",
+                  }}
+                >
+                  <Bookmark className={`w-4 h-4 ${saved ? "fill-[#c8102e]" : ""}`} />
+                </button>
+              </div>
             </div>
 
             <Link to={`/noticia/${item.id}`}>
@@ -119,7 +136,108 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
     );
   }
 
-  // 2. Modo Corredera Rápida (teletipo compacto)
+  if (magazine) {
+    return (
+      <article
+        className="rounded-xl overflow-hidden border flex flex-col sm:flex-row group transition-shadow hover:shadow-md"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--border-subtle)",
+          borderLeft: `4px solid ${breaking ? "#c8102e" : accent}`,
+        }}
+      >
+        {thumb && (
+          <Link
+            to={`/noticia/${item.id}`}
+            className="sm:w-56 md:w-64 aspect-video sm:aspect-auto shrink-0 overflow-hidden relative block"
+            style={{ backgroundColor: "var(--bg-elevated)" }}
+          >
+            <img
+              src={thumb}
+              alt={item.titulo}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+              onError={(e) => {
+                e.currentTarget.parentElement.style.display = "none";
+              }}
+            />
+            {section && (
+              <span
+                className="absolute bottom-2 left-2 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase text-white"
+                style={{ backgroundColor: accent }}
+              >
+                {section.label}
+              </span>
+            )}
+          </Link>
+        )}
+        <div className="p-4 flex-1 flex flex-col justify-between min-w-0">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5 font-mono text-[10px]">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span
+                  className="px-2 py-0.5 font-bold uppercase rounded-xs"
+                  style={{ backgroundColor: `${accent}20`, color: accent }}
+                >
+                  {item.fuente}
+                </span>
+                {breaking && (
+                  <span className="px-1.5 py-0.5 rounded-xs bg-[#c8102e] text-white font-bold uppercase text-[9px]">
+                    URGENTE
+                  </span>
+                )}
+                <span style={{ color: "var(--text-muted)" }}>{ago}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setQuickViewArticle(item)}
+                  aria-label="Vista rápida"
+                  title="Vista rápida"
+                  className="p-1.5 rounded-md border cursor-pointer hover:opacity-80"
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleBookmark(item)}
+                  aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
+                  className="p-1.5 rounded-md border cursor-pointer"
+                  style={{
+                    borderColor: saved ? "#c8102e" : "var(--border-subtle)",
+                    color: saved ? "#c8102e" : "var(--text-muted)",
+                  }}
+                >
+                  <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-[#c8102e]" : ""}`} />
+                </button>
+              </div>
+            </div>
+            <Link to={`/noticia/${item.id}`}>
+              <h3
+                className={`font-serif text-base sm:text-lg font-bold leading-snug group-hover:text-[#c8102e] transition-colors mb-1.5 ${visited ? "opacity-75" : ""}`}
+              >
+                {item.titulo}
+              </h3>
+              {item.descripcion && (
+                <p className="text-xs sm:text-sm leading-relaxed line-clamp-2" style={{ color: "var(--text-secondary)" }}>
+                  {item.descripcion}
+                </p>
+              )}
+            </Link>
+          </div>
+          <div className="mt-3 pt-2 border-t flex items-center justify-between font-mono text-[11px]" style={{ borderColor: "var(--border-subtle)" }}>
+            <Link to={`/noticia/${item.id}`} className="inline-flex items-center gap-1 font-bold hover:underline" style={{ color: accent }}>
+              Leer ficha <ArrowRight className="w-3 h-3" />
+            </Link>
+            <span style={{ color: "var(--text-muted)" }}>{rt}</span>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   if (compact) {
     return (
       <article
@@ -161,23 +279,34 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
           </Link>
         </div>
 
-        <button
-          type="button"
-          onClick={() => toggleBookmark(item)}
-          aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
-          className="shrink-0 p-2 rounded-md border cursor-pointer"
-          style={{
-            borderColor: saved ? "#c8102e" : "var(--border-subtle)",
-            color: saved ? "#c8102e" : "var(--text-muted)",
-          }}
-        >
-          <Bookmark className={`w-4 h-4 ${saved ? "fill-[#c8102e]" : ""}`} />
-        </button>
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => setQuickViewArticle(item)}
+            aria-label="Vista rápida"
+            title="Vista rápida"
+            className="p-2 rounded-md border cursor-pointer hover:opacity-80"
+            style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+          >
+            <Eye className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => toggleBookmark(item)}
+            aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
+            className="p-2 rounded-md border cursor-pointer"
+            style={{
+              borderColor: saved ? "#c8102e" : "var(--border-subtle)",
+              color: saved ? "#c8102e" : "var(--text-muted)",
+            }}
+          >
+            <Bookmark className={`w-4 h-4 ${saved ? "fill-[#c8102e]" : ""}`} />
+          </button>
+        </div>
       </article>
     );
   }
 
-  // 3. Modo Editorial estándar (tarjeta de 3 columnas)
   return (
     <article
       className="rounded-lg overflow-hidden border flex flex-col group transition-shadow hover:shadow-md"
@@ -196,7 +325,7 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
       {thumb && (
         <Link
           to={`/noticia/${item.id}`}
-          className="relative h-44 overflow-hidden block shrink-0"
+          className="relative aspect-video overflow-hidden block shrink-0"
           style={{ backgroundColor: "var(--bg-elevated)" }}
         >
           <img
@@ -258,7 +387,7 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
           >
             Leer ficha <ArrowRight className="w-3 h-3" aria-hidden="true" />
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {visited && (
               <span className="text-[10px]" style={{ color: "var(--text-muted)" }}>
                 Leída
@@ -267,6 +396,16 @@ export const NewsCard = memo(function NewsCard({ item, lead = false, compact = f
             <span className="text-[10px]" style={{ color: "var(--text-muted)" }}>
               {rt}
             </span>
+            <button
+              type="button"
+              onClick={() => setQuickViewArticle(item)}
+              aria-label="Vista rápida"
+              title="Vista rápida"
+              className="p-1 rounded-sm cursor-pointer hover:opacity-80"
+              style={{ color: "var(--text-muted)" }}
+            >
+              <Eye className="w-3.5 h-3.5" />
+            </button>
             <button
               type="button"
               onClick={() => toggleBookmark(item)}

@@ -15,6 +15,14 @@ async function fetchJson(url, { force = false, signal } = {}) {
   return data;
 }
 
+export async function fetchLatestNews(opts) {
+  try {
+    const data = await fetchJson("/data/latest.json", opts);
+    if (Array.isArray(data) && data.length > 0) return data;
+  } catch {}
+  return fetchAllNews(opts);
+}
+
 export async function fetchAllNews(opts) {
   const data = await fetchJson("/data/news.json", opts);
   return Array.isArray(data) ? data : [];

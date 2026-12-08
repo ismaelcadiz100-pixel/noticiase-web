@@ -5,6 +5,9 @@ import { SECTIONS } from "./config/sections.js";
 import { CookieConsent } from "./components/CookieConsent.jsx";
 import { PersonalizeModal } from "./components/PersonalizeModal.jsx";
 import { MobileBottomNav } from "./components/MobileBottomNav.jsx";
+import { ReadingProgressBar } from "./components/ReadingProgressBar.jsx";
+import { QuickViewModal } from "./components/QuickViewModal.jsx";
+import { ToastContainer } from "./components/ToastContainer.jsx";
 import { Header } from "./components/Header.jsx";
 import { Footer } from "./components/Footer.jsx";
 import { applySectionSEO } from "./lib/seo.js";
@@ -59,6 +62,7 @@ function NotFound() {
 export default function App() {
   return (
     <>
+      <ReadingProgressBar />
       <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -74,6 +78,8 @@ export default function App() {
       </Suspense>
       <MobileBottomNav />
       <PersonalizeModal />
+      <QuickViewModal />
+      <ToastContainer />
       <CookieConsent />
     </>
   );
