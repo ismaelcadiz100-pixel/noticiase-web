@@ -2,6 +2,127 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://noticiase.pages.dev/noticia/b5e983ab98341f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:51:46Z</news:publication_date>
+      <news:title>La invención del otro</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/c50099baf2e94b</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:51:25Z</news:publication_date>
+      <news:title>Deutsche Bank se alía con Deutsche Börse para la custodia cripto</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/afe9b5793864fa</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:50:09Z</news:publication_date>
+      <news:title>Detenido tras apuñalar a su mujer y a su hijo de nueve años en Leganés</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/782ffe6412896f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:50:06Z</news:publication_date>
+      <news:title>Inditex, en el podio de las compañías de moda mejor preparadas de cara al futuro</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/e2ab31442e0731</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:48:06Z</news:publication_date>
+      <news:title>Messi, 39 años, sobre su futuro: &quot;Pienso año a año, vengo de pasar seis meses muy difíciles dentro y fuera del campo. La verdad que…</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/62bd8c6572471c</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:46:17Z</news:publication_date>
+      <news:title>Ya en Lidl esta cafetera espresso para preparar hasta dos tazas por 44,99 euros</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/1e7e7a6548fb7d</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:45:35Z</news:publication_date>
+      <news:title>Gonzalo Miró vincula en TVE a Feijóo con Sito Miñanco entre risas: &quot;De este narco sabe mucho el que va a ser presidente&quot;</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/9133454ae08bbe</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:43:43Z</news:publication_date>
+      <news:title>Muere una mujer de 68 años en el incendio de su vivienda en Sant Joan Despí (Barcelona)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/c4774ace5307f5</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:37:26Z</news:publication_date>
+      <news:title>Desaparecida una joven de 20 años en Madrid</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/8059e567c28e48</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:36:44Z</news:publication_date>
+      <news:title>La trufa de Soria tendrá una cosecha moderada y precios más altos</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/fbed9ff5a86b1c</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:35:08Z</news:publication_date>
+      <news:title>La ultraderecha alemana consigue en Sajonia-Anhalt su primer gobierno regional desde la Segunda Guerra Mundial</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/d0fe8ce7b3689f</loc>
     <news:news>
       <news:publication>
@@ -68,6 +189,28 @@
     </news:news>
   </url>
   <url>
+    <loc>https://noticiase.pages.dev/noticia/b717bbc8b297b1</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:19:39Z</news:publication_date>
+      <news:title>Sito Miñanco pasa a disposición judicial</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/43368ff00f094f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:18:00Z</news:publication_date>
+      <news:title>Detenido un hombre por atacar con un cuchillo a su mujer y su hijo de 9 años en Leganés (Madrid)</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://noticiase.pages.dev/noticia/7826be32e01e10</loc>
     <news:news>
       <news:publication>
@@ -109,6 +252,17 @@
       </news:publication>
       <news:publication_date>2026-12-08T11:15:43Z</news:publication_date>
       <news:title>Florentino Pérez, operado con éxito de un percance físico</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/5506bdd5e9192f</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T11:14:39Z</news:publication_date>
+      <news:title>Cantabria exhibe en Mónaco piezas originales de sus cuevas prehistóricas</news:title>
     </news:news>
   </url>
   <url>
@@ -2254,6 +2408,17 @@
       </news:publication>
       <news:publication_date>2026-12-08T04:00:00Z</news:publication_date>
       <news:title>El órdago de Eisenkot: pide el voto de confianza para gobernar en Israel sin tener garantizados aún los apoyos en el Parlamento</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://noticiase.pages.dev/noticia/882a4d21fdca98</loc>
+    <news:news>
+      <news:publication>
+        <news:name>NOTICIASE</news:name>
+        <news:language>es</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T04:00:00Z</news:publication_date>
+      <news:title>Estos son los destinos de España que más turistas han recibido en 2026</news:title>
     </news:news>
   </url>
   <url>
@@ -4784,171 +4949,6 @@
       </news:publication>
       <news:publication_date>2026-12-07T16:34:27Z</news:publication_date>
       <news:title>Sito Miñanco, el narcotraficante que ni quiso dejarlo ni el sistema pudo acabar con él</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/185b8cd5a86745</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:31:39Z</news:publication_date>
-      <news:title>Cataluña adquiere tres parques solares con un total de 14 MW para abastecer servicios públicos</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/96804c1ad283d5</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:30:22Z</news:publication_date>
-      <news:title>La Segunda Guerra Mundial dejó a Renault en Ruinas. Su salvación fue un hombre al que no le interesaban los coches (y murió antes…</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/3716e0ad9d11c6</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:22:26Z</news:publication_date>
-      <news:title>Meta trae Muse a España y calienta la batalla de los agentes personales de IA</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/163dc139026acc</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:21:06Z</news:publication_date>
-      <news:title>Córdoba CF - Las Palmas en directo: resumen, goles y minuto a minuto del partido de Segunda División 2026-2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/275c33e79e7da7</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:20:51Z</news:publication_date>
-      <news:title>Ofensiva chavista: detención de sindicalistas y pintadas contra el obispo de Guanaré</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/047ad04777604f</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:20:24Z</news:publication_date>
-      <news:title>El empresario francés Vincent Bolloré, agredido en su juicio por presunta corrupción en Togo</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/0feecb7569d28b</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:16:07Z</news:publication_date>
-      <news:title>Qué sabe de ti una página web aunque entres con una VPN</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/da8515e79ffa18</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:15:59Z</news:publication_date>
-      <news:title>El Ayuntamiento de Ciudad Real informa de que el turismo ha caído un 68% por la suspensión del AVE</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/c1d568116e92ca</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:15:48Z</news:publication_date>
-      <news:title>Air Europa amplía su pedido en firme a 40 aviones Airbus para competir con Iberia</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/6db66dd1970118</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:08:32Z</news:publication_date>
-      <news:title>Canarias rompe una «barrera histórica» al resolver la dependencia en menos de los seis meses</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/05972c4e74e154</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:07:10Z</news:publication_date>
-      <news:title>Ian Gibson celebra el éxito internacional de ‘La bola negra’: “Si gracias a ella alguien se adentra en Lorca, le puede cambiar la vida”</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/58fbd18218b0f1</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:05:04Z</news:publication_date>
-      <news:title>La Oreja de Van Gogh anuncia su regreso a Estados Unidos, Puerto Rico y Canadá en septiembre de 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/8a4227e03d7a9d</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:04:29Z</news:publication_date>
-      <news:title>BOE: seis proyectos renovables con 7 MW FV, 310 MW BESS y 309 MW desestimados durante la primera semana de diciembre</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/920dbf2b6d3aa2</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:02:59Z</news:publication_date>
-      <news:title>Andalucía supera en diez meses el gasto turístico internacional</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://noticiase.pages.dev/noticia/2bc9d4e27a769f</loc>
-    <news:news>
-      <news:publication>
-        <news:name>NOTICIASE</news:name>
-        <news:language>es</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T16:00:22Z</news:publication_date>
-      <news:title>César Millán, adiestrador canino: “Humanizar a los perros es un error, necesitan ejercicio, disciplina y afecto, en ese orden”</news:title>
     </news:news>
   </url>
 </urlset>
