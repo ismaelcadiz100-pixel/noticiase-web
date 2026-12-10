@@ -1,0 +1,185 @@
+name: Noticiase - importar ZIP automáticamente
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.zip'
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: 'Ruta del ZIP ya subido al repositorio (por ejemplo: noticiase-v22.1-listo-para-github.zip)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticiase-import-zip-main
+  cancel-in-progress: false
+
+jobs:
+  import-project:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Elegir el ZIP que se va a procesar
+        id: zip
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_ZIP_PATH: ${{ inputs.zip_path }}
+          EVENT_PATH: ${{ github.event_path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            selected="$MANUAL_ZIP_PATH"
+          else
+            selected="$(python3 - <<'PY'
+          import json, os
+          event = json.load(open(os.environ["EVENT_PATH"], encoding="utf-8"))
+          commit = event.get("head_commit") or {}
+          candidates = []
+          for key in ("added", "modified"):
+              candidates.extend(p for p in commit.get(key, []) if p.lower().endswith(".zip"))
+          candidates = sorted(set(candidates))
+          if len(candidates) == 0:
+              print("")
+          elif len(candidates) == 1:
+              print(candidates[0])
+          else:
+              raise SystemExit("El commit debe añadir o modificar exactamente un ZIP. ZIP detectados: " + repr(candidates))
+          PY
+          )"
+            if [ -z "$selected" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "El commit solo ha eliminado ZIP antiguos; no hay nada que importar."
+              exit 0
+            fi
+          fi
+          case "$selected" in
+            ""|/*|../*|*/../* ) echo "Ruta ZIP no válida: $selected" >&2; exit 1 ;;
+          esac
+          [ -f "$selected" ] || { echo "No existe el ZIP: $selected" >&2; exit 1; }
+          case "$selected" in
+            *.zip|*.ZIP) ;;
+            *) echo "El archivo indicado no termina en .zip" >&2; exit 1 ;;
+          esac
+          echo "file=$selected" >> "$GITHUB_OUTPUT"
+          echo "Se procesará: $selected"
+
+      - name: Extraer en zona temporal y comprobar el ZIP
+        if: steps.zip.outputs.skip != 'true'
+        env:
+          ZIP_FILE: ${{ steps.zip.outputs.file }}
+        run: |
+          python3 - <<'PY'
+          import os, stat, zipfile, shutil
+          from pathlib import Path, PurePosixPath
+          src = Path(os.environ["ZIP_FILE"])
+          staging = Path(os.environ["RUNNER_TEMP"]) / "noticiase-staging"
+          if staging.exists():
+              shutil.rmtree(staging)
+          staging.mkdir(parents=True)
+          total = 0
+          with zipfile.ZipFile(src) as archive:
+              members = archive.infolist()
+              if not members:
+                  raise SystemExit("El ZIP está vacío.")
+              for item in members:
+                  name = item.filename.replace("\\", "/")
+                  path = PurePosixPath(name)
+                  mode = item.external_attr >> 16
+                  if path.is_absolute() or ".." in path.parts:
+                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name}")
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Enlace simbólico no permitido: {name}")
+                  total += item.file_size
+                  if total > 500 * 1024 * 1024:
+                      raise SystemExit("El contenido descomprimido supera 500 MB.")
+              archive.extractall(staging)
+          entries = list(staging.iterdir())
+          root = entries[0] if len(entries) == 1 and entries[0].is_dir() else staging
+          if not (root / "package.json").is_file() or not (root / "index.html").is_file():
+              raise SystemExit("El ZIP debe contener package.json e index.html en la raíz del proyecto.")
+          ready = Path(os.environ["RUNNER_TEMP"]) / "noticiase-ready"
+          if ready.exists():
+              shutil.rmtree(ready)
+          shutil.copytree(root, ready)
+          print("ZIP extraído y estructura básica validada.")
+          PY
+
+      - name: Configurar Node.js 22
+        if: steps.zip.outputs.skip != 'true'
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af
+        with:
+          node-version: '22'
+
+      - name: Instalar desde cero y validar compilación
+        if: steps.zip.outputs.skip != 'true'
+        working-directory: ${{ runner.temp }}/noticiase-ready
+        run: |
+          set -euo pipefail
+          rm -rf node_modules .vite dist .turbo
+          npm cache clean --force
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Sustituir el proyecto sin borrar el importador ni secretos
+        if: steps.zip.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/incoming/' \
+            --exclude='/node_modules/' \
+            --exclude='/dist/' \
+            --exclude='/.env' \
+            --exclude='/.env.*' \
+            --exclude='/.dev.vars' \
+            "$RUNNER_TEMP/noticiase-ready/" ./
+
+      - name: Actualizar workflows del ZIP sin sobrescribir este importador
+        if: steps.zip.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          if [ -d "$RUNNER_TEMP/noticiase-ready/.github/workflows" ]; then
+            mkdir -p .github/workflows
+            rsync -a --exclude='import-zip.yml' \
+              "$RUNNER_TEMP/noticiase-ready/.github/workflows/" \
+              .github/workflows/
+          fi
+
+      - name: Eliminar ZIP procesado y ZIP antiguos del repositorio
+        if: steps.zip.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          find . -path './.git' -prune -o -type f -iname '*.zip' -print -delete
+          mkdir -p incoming
+          touch incoming/.gitkeep
+
+      - name: Guardar actualización en main
+        if: steps.zip.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No hay cambios que guardar."
+          else
+            git commit -m "chore(site): importar y validar nueva versión Noticiase"
+            git push origin HEAD:main
+          fi
+
+      - name: Limpiar archivos temporales del runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/noticiase-staging" "$RUNNER_TEMP/noticiase-ready"
