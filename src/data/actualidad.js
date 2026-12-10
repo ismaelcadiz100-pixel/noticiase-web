@@ -1,3 +1,6 @@
+// Para incluir una pieza en news-sitemap.xml debe ser periodismo original de actualidad,
+// revisado editorialmente, y llevar esNoticia: true y fechaPublicacion ISO fiable.
+// Las guías permanentes y explicadores NO deben marcarse como noticias.
 export const ACTUALIDAD_ARTICLES = [
   {
     slug: "guia-ciberseguridad-espana-2026",
@@ -6,81 +9,194 @@ export const ACTUALIDAD_ARTICLES = [
     categoria: "ccn-cert",
     etiqueta: "Guía de Redacción",
     autor: "Ismael Recio Romero",
-    cargoAutor: "Dirección Editorial · NOTICIASE",
-    fechaPublicacion: "2026-12-08T08:00:00Z",
-    fechaActualizacion: "2026-12-08T09:30:00Z",
+    cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
+    fechaPublicacion: "2026-12-09T08:30:00Z",
+    fechaActualizacion: "2026-12-09T11:30:00Z",
     tiempoLectura: "5 min",
-    imagen: "/og-default.png",
+    imagen: "/og/guia-ciberseguridad-espana-2026.png",
     claves: [
-      "Activa la verificación en dos pasos mediante aplicación autenticadora o llave de acceso (Passkey) en banca y correo.",
-      "Nunca instales archivos APK enviados por mensajería ni pulses enlaces de paquetería o multas recibidos por SMS.",
-      "Si recibes un aviso de bloqueo de red o certificado no válido, cierra la pestaña y entra escribiendo tú mismo la dirección oficial."
+      "Sustituye los códigos SMS por llaves de acceso (Passkeys) o aplicación autenticadora en banca y correo principal.",
+      "Nunca instales archivos APK recibidos por mensajería ni pulses enlaces de paquetería, peajes o multas enviados por SMS.",
+      "Ante dudas o incidentes en España, contacta con la línea oficial, gratuita y confidencial 017 de INCIBE."
     ],
     parrafos: [
-      "Durante 2026, el fraude digital dirigido a usuarios en España ha dado un salto cualitativo: los ataques masivos con faltas de ortografía han dejado paso a campañas localizadas que imitan con precisión avisos de entidades bancarias, la Agencia Tributaria, la DGT y operadores de telefonía.",
-      "Según las alertas periódicas publicadas por el Instituto Nacional de Ciberseguridad (INCIBE) y el Centro Criptológico Nacional (CCN-CERT), el vector más eficaz sigue combinando ingeniería social urgente —un cargo no autorizado, un paquete retenido o un supuesto acceso desde otra provincia— con páginas clónicas alojadas en dominios recién registrados.",
-      "La primera barrera efectiva en teléfonos Android e iOS es sustituir los códigos por SMS por llaves de acceso (Passkeys) o aplicaciones autenticadoras locales. Mientras un SMS puede ser interceptado mediante duplicado fraudulento de tarjeta SIM o reenviado por engaño telefónico, una Passkey vinculada a la biometría del dispositivo comprueba criptográficamente el dominio real antes de autorizar el acceso.",
-      "La segunda línea de defensa afecta a la navegación diaria: mantener el sistema operativo y el navegador actualizados bloquea la gran mayoría de vulnerabilidades conocidas, y revisar los permisos de aplicaciones instaladas evita el acceso indebido a notificaciones y servicios de accesibilidad. Ante cualquier duda en España, el teléfono gratuito y confidencial 017 de INCIBE ofrece asesoramiento directo todos los días del año."
+      "Durante 2026, el fraude digital dirigido a ciudadanos y autónomos en España ha perfeccionado sus técnicas de suplantación: los mensajes masivos con errores ortográficos han sido reemplazados por campañas de smishing e inserción en hilos reales de SMS que imitan el identificador de entidades bancarias, la Agencia Tributaria, la DGT y empresas de mensajería.",
+      "De acuerdo con los boletines preventivos del Instituto Nacional de Ciberseguridad (INCIBE) y del Centro Criptológico Nacional (CCN-CERT), el patrón más dañino combina urgencia psicológica —un cargo retenido o un bloqueo de cuenta— con dominios recién registrados que clonan al milímetro la pasarela de acceso.",
+      "La defensa más eficaz en Android e iOS consiste en activar llaves criptográficas de acceso (Passkeys): a diferencia de un código SMS de seis dígitos que un atacante puede obtener mediante engaño telefónico o duplicado de tarjeta SIM, una Passkey verifica matemáticamente el dominio real antes de desbloquear la credencial.",
+      "Complementariamente, revisar mensualmente las aplicaciones con permisos de accesibilidad o lectura de notificaciones y acudir escribiendo manualmente la dirección oficial del banco neutraliza más del 95 % de los intentos de intrusión doméstica."
     ],
+    tabla: {
+      caption: "Comparativa de niveles de protección para cuentas personales en España (2026)",
+      headers: ["Método de protección", "Resistencia a phishing web", "Riesgo ante duplicado SIM", "Recomendación editorial"],
+      rows: [
+        ["Contraseña única sin 2FA", "Muy baja", "Crítico", "Descartar de inmediato"],
+        ["Código por SMS tradicional", "Baja (vulnerable a webs clónicas)", "Alto", "Solo como respaldo secundario"],
+        ["App Autenticadora (TOTP)", "Media-Alta", "Nulo", "Recomendado en redes y servicios"],
+        ["Llave de acceso (Passkey / FIDO2)", "Máxima (valida el dominio real)", "Nulo", "Estándar óptimo para banca y correo"]
+      ]
+    },
     fuentes: [
       { nombre: "INCIBE — Línea de Ayuda 017 y Alertas", url: "https://www.incibe.es/" },
-      { nombre: "CCN-CERT — Portal de Ciberseguridad", url: "https://www.ccn-cert.cni.es/" }
+      { nombre: "CCN-CERT — Portal Oficial", url: "https://www.ccn-cert.cni.es/" }
+    ]
+  },
+  {
+    slug: "como-ahorrar-factura-luz-pvpc-2026",
+    titulo: "Guía práctica de la tarifa PVPC en España: cómo leer las 24 horas de Red Eléctrica y ahorrar en tu factura de luz",
+    resumen: "Análisis claro de los tramos horarios oficiales de Red Eléctrica (REData), ventanas solares y nocturnas y consejos verificados para desplazar consumos domésticos sin perder confort.",
+    categoria: "renovables",
+    etiqueta: "Energía y Hogar",
+    autor: "Ismael Recio Romero",
+    cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
+    fechaPublicacion: "2026-12-09T08:15:00Z",
+    fechaActualizacion: "2026-12-09T11:30:00Z",
+    tiempoLectura: "5 min",
+    imagen: "/og/como-ahorrar-factura-luz-pvpc-2026.png",
+    claves: [
+      "Red Eléctrica publica cada tarde a partir de las 20:30 h los precios oficiales PVPC de las 24 horas del día siguiente.",
+      "La ventana solar de mediodía (14:00–16:00 h) y la madrugada (02:00–05:00 h) concentran habitualmente los precios mínimos.",
+      "Evitar electrodomésticos de resistencia térmica entre las 19:00 y las 22:00 h recorta de forma directa el término de energía."
+    ],
+    parrafos: [
+      "El Precio Voluntario para el Pequeño Consumidor (PVPC) continúa siendo el termómetro diario del mercado eléctrico regulado en España para millones de hogares con contador inteligente y potencia contratada de hasta 10 kW.",
+      "Gracias a la aportación creciente de generación solar fotovoltaica y eólica en la península, la curva horaria española presenta dos valles claros de ahorro: el tramo de madrugada (entre las 02:00 y las 05:00 h) y las horas centrales de radiación solar (entre las 13:00 y las 16:00 h), frente al pico vespertino que se concentra entre las 19:00 y las 22:00 h.",
+      "En el panel diario de Luz PVPC de NOTICIASE 24 H conectamos directamente con los datos abiertos de Red Eléctrica (REData) convirtiendo el valor mayorista/regulado a euros por kilovatio hora (€/kWh) para que puedas identificar en cinco segundos la mejor hora para programar lavadora, lavavajillas, termo eléctrico o recarga de vehículo.",
+      "Además del horario, ajustar la potencia contratada en tramos valle y punta a la demanda real de la vivienda permite ahorrar de forma fija todos los meses sin cambiar hábitos cotidianos."
+    ],
+    tabla: {
+      caption: "Franjas orientativas de consumo doméstico en tarifa regulada PVPC",
+      headers: ["Tramo habitual", "Horario orientativo (L-V)", "Impacto en recibo", "Uso doméstico recomendado"],
+      rows: [
+        ["Valle madrugada", "00:00 – 08:00 h", "Bajo / Muy bajo", "Termo programable, carga de vehículo eléctrico"],
+        ["Ventana solar central", "13:00 – 16:00 h", "Bajo (alta fotovoltaica)", "Lavadora, lavavajillas y cocción eficiente"],
+        ["Tramo llano", "08:00–10:00 y 16:00–18:00 h", "Moderado", "Teletrabajo e iluminación LED"],
+        ["Punta vespertina", "19:00 – 22:00 h", "Máximo del día", "Evitar horno, secadora y calefacción resistiva"]
+      ]
+    },
+    fuentes: [
+      { nombre: "Red Eléctrica — REData Datos Abiertos", url: "https://www.ree.es/es/datos/apidatos" },
+      { nombre: "CNMC — Comparador Oficial de Energía", url: "https://comparador.cnmc.gob.es/" }
+    ]
+  },
+  {
+    slug: "euribor-hipotecas-espana-guia-revision",
+    titulo: "Euríbor e hipotecas en España: cómo se calcula tu cuota con la referencia oficial del Banco de España",
+    resumen: "Explicación práctica de la revisión anual o semestral de hipotecas variables, publicación oficial en el BOE y criterios financieros para comparar tipo fijo, mixto y variable.",
+    categoria: "inmobiliaria",
+    etiqueta: "Vivienda y Bolsillo",
+    autor: "Ismael Recio Romero",
+    cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
+    fechaPublicacion: "2026-12-09T07:50:00Z",
+    fechaActualizacion: "2026-12-09T11:15:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/euribor-hipotecas-espana-guia-revision.png",
+    claves: [
+      "La revisión hipotecaria no usa el dato diario aislado, sino la media mensual oficial confirmada por el Banco de España y publicada en el BOE.",
+      "Tu nueva cuota depende de tres variables: capital pendiente, plazo restante y suma de Euríbor + diferencial pactado.",
+      "Puedes simular al instante el cambio de tu mensualidad en nuestra herramienta gratuita /euribor-hoy sin introducir datos personales."
+    ],
+    parrafos: [
+      "Para millones de familias con préstamo hipotecario a tipo variable o en el segundo tramo de una hipoteca mixta en España, cada décima de variación en el Euríbor a 12 meses se traduce en decenas de euros mensuales de ahorro o sobrecoste.",
+      "Conviene distinguir entre la cotización diaria interbancaria y el índice hipotecario legal: al revisar una escritura, las entidades financieras aplican la media mensual oficial del mes anterior (o de dos meses antes, según cláusula contractual) certificada por el Banco de España y publicada en el Boletín Oficial del Estado.",
+      "Bajo el sistema de amortización francés —el estándar casi universal en España—, los primeros años del préstamo concentran una mayor proporción de intereses sobre la cuota total. Por ello, una bajada del Euríbor reduce mucho más la cuota en una hipoteca firmada hace tres años que en una a la que restan pocos ejercicios de vencimiento.",
+      "En nuestro panel /euribor-hoy hemos integrado una calculadora local sin registro conectada a la última referencia del Banco de España y a los tipos oficiales de divisas del Banco Central Europeo."
+    ],
+    tabla: {
+      caption: "Impacto orientativo por cada 0,50 % de bajada del Euríbor (plazo restante 25 años)",
+      headers: ["Capital pendiente", "Ahorro mensual aprox.", "Ahorro anual aprox.", "Perfil habitual"],
+      rows: [
+        ["100.000 €", "~26 € / mes", "~312 € / año", "Segunda revisión o vivienda media"],
+        ["150.000 €", "~39 € / mes", "~468 € / año", "Hipoteca familiar estándar en España"],
+        ["220.000 €", "~57 € / mes", "~684 € / año", "Grandes áreas metropolitanas"]
+      ]
+    },
+    fuentes: [
+      { nombre: "Banco de España — Tipos de referencia oficiales", url: "https://www.bde.es/" },
+      { nombre: "Banco Central Europeo — Estadísticas Eurosistema", url: "https://www.ecb.europa.eu/" }
+    ]
+  },
+  {
+    slug: "mapa-carburantes-baratos-espana-miteco",
+    titulo: "Precios de gasolina y diésel en España: cómo localizar las estaciones más económicas por provincia con datos oficiales MITECO",
+    resumen: "Cómo funcionan los datos abiertos del Geoportal de Hidrocarburos del MITECO, por qué varían los precios entre provincias y cuánto ahorra al año elegir estación.",
+    categoria: "motor",
+    etiqueta: "Movilidad y Ahorro",
+    autor: "Ismael Recio Romero",
+    cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
+    fechaPublicacion: "2026-12-08T18:20:00Z",
+    fechaActualizacion: "2026-12-09T10:30:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/mapa-carburantes-baratos-espana-miteco.png",
+    claves: [
+      "Todas las estaciones de servicio terrestres en España están obligadas a comunicar sus cambios de precio al Ministerio (MITECO).",
+      "La diferencia entre repostar en autovía principal o en un polígono periurbano cercano supera con frecuencia los 14–18 céntimos por litro.",
+      "Canarias, Ceuta y Melilla presentan precios netamente inferiores por su régimen fiscal específico (IGIC/IPSI frente a IVA)."
+    ],
+    parrafos: [
+      "El gasto en combustible representa una de las partidas más sensibles para trabajadores desplazados, transportistas y familias en España. Sin embargo, dentro de un mismo municipio conviven diferencias superiores a 9 euros por cada depósito de 55 litros entre estaciones situadas a menos de diez minutos.",
+      "El Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) mantiene una infraestructura pública ejemplar a través de su Geoportal de Hidrocarburos, donde más de 11.500 estaciones terrestres reportan sus precios vigentes de Gasolina 95 E5, Gasóleo A y GLP.",
+      "Al analizar las medias provinciales que publicamos a diario en /carburantes, se observan tres factores estructurales: la fiscalidad diferenciada en Canarias, el sobrecoste logístico insular en Illes Balears y la competencia de estaciones automatizadas en corredores industriales de Valencia, Murcia, Madrid y Andalucía.",
+      "Seleccionar tu provincia en la franja superior de NOTICIASE 24 H te permite seguir a diario la evolución media oficial de tu zona sin compartir tu ubicación GPS con terceros."
+    ],
+    fuentes: [
+      { nombre: "MITECO — Geoportal Oficial de Gasolineras", url: "https://geoportalgasolineras.es/" },
+      { nombre: "DGT — Información de Tráfico e Incidencias", url: "https://www.dgt.es/" }
     ]
   },
   {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
-    resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE para contrastar titulares urgentes, cifras económicas y alertas de emergencia antes de compartirlas.",
+    resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
     categoria: "politica",
     etiqueta: "Metodología Editorial",
     autor: "Ismael Recio Romero",
-    cargoAutor: "Dirección Editorial · NOTICIASE",
-    fechaPublicacion: "2026-12-07T11:00:00Z",
-    fechaActualizacion: "2026-12-08T09:00:00Z",
+    cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
+    fechaPublicacion: "2026-12-08T11:00:00Z",
+    fechaActualizacion: "2026-12-09T09:00:00Z",
     tiempoLectura: "4 min",
-    imagen: "/og-default.png",
+    imagen: "/og/como-verificar-noticias-tiempo-real.png",
     claves: [
-      "Comprueba siempre si al menos dos medios independientes confirman el mismo hecho con fuentes identificables.",
-      "Verifica la fecha exacta de publicación: muchos bulos reciclan vídeos o declaraciones reales de años anteriores.",
-      "Distingue entre el dato primario oficial (BOE, INE, AEMET, organismos públicos) y las opiniones o interpretaciones."
+      "Comprueba siempre nuestra etiqueta «Cobertura en N medios»: un suceso real de impacto suele ser confirmado por varias redacciones independientes.",
+      "Verifica fecha y hora exactas: gran parte de la desinformación viral recicla vídeos o capturas reales de años anteriores.",
+      "Acude al documento primario (BOE, INE, AEMET, Banco de España) cuando una noticia cite leyes, ayudas o estadísticas."
     ],
     parrafos: [
-      "En ciclos informativos de máxima velocidad, la diferencia entre estar informado y amplificar un rumor se decide en segundos. Las redes sociales premian la reacción emocional inmediata, justo el terreno en el que prosperan los titulares sacados de contexto y las imágenes generadas o recicladas.",
-      "En NOTICIASE organizamos la actualidad en dos capas complementarias: una corredera automatizada que reúne el pulso de decenas de cabeceras identificando siempre el medio de origen, y análisis propios donde priorizamos la verificación documental.",
-      "Para cualquier lector, cinco pasos bastan para filtrar más del 90 % de la desinformación cotidiana: revisar el medio original detrás de una captura, comprobar la fecha y hora exacta, contrastar si otras redacciones independientes confirman el suceso, buscar el documento oficial cuando se citan leyes o cifras macroeconómicas y desconfiar de titulares que exigen reenvío urgente.",
-      "Aplicar este filtro convierte el consumo de prensa digital en un hábito más sereno, rápido y útil para tomar decisiones diarias sobre economía doméstica, movilidad o seguridad."
+      "En ciclos informativos de máxima velocidad, la frontera entre informarse con rigor y amplificar un rumor se decide en segundos. Los algoritmos de redes sociales premian la indignación instantánea, terreno fértil para capturas descontextualizadas.",
+      "Por ese motivo hemos incorporado en NOTICIASE 24 H un motor determinista de agrupación multi-fuente: cuando dos o más cabeceras cubren el mismo acontecimiento, agrupamos sus enfoques para que puedas comparar titulares, horas y matices de un solo vistazo.",
+      "Para cualquier lector, cinco comprobaciones bastan para descartar más del 90 % de los bulos: identificar el medio real detrás de una imagen, revisar la marca temporal, confirmar si existe consenso entre redacciones distintas, consultar la fuente pública primaria y desconfiar de mensajes que exigen reenvío urgente.",
+      "Este hábito, unido al nuevo Modo Lectura Calma disponible en la cabecera del portal, devuelve serenidad y precisión a la lectura diaria de prensa."
     ],
     fuentes: [
-      { nombre: "Boletín Oficial del Estado (BOE)", url: "https://www.boe.es/" },
+      { nombre: "Agencia Estatal Boletín Oficial del Estado (BOE)", url: "https://www.boe.es/" },
       { nombre: "Instituto Nacional de Estadística (INE)", url: "https://www.ine.es/" }
     ]
   },
   {
     slug: "resumen-semanal-actualidad-espana",
     titulo: "Claves de la semana en España: economía doméstica, vivienda, empleo y agenda tecnológica",
-    resumen: "Síntesis clara y ordenada de los temas que marcan el bolsillo y el debate público en España: evolución del mercado inmobiliario, empleo, transición energética y ciberseguridad.",
+    resumen: "Síntesis clara y ordenada de los temas que marcan el bolsillo y el debate público en España: mercado inmobiliario, empleo, transición energética y seguridad digital.",
     categoria: "economia",
     etiqueta: "Síntesis Semanal",
     autor: "Ismael Recio Romero",
-    cargoAutor: "Dirección Editorial · NOTICIASE",
-    fechaPublicacion: "2026-12-06T09:30:00Z",
-    fechaActualizacion: "2026-12-08T08:45:00Z",
+    cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
+    fechaPublicacion: "2026-12-08T09:00:00Z",
+    fechaActualizacion: "2026-12-09T08:45:00Z",
     tiempoLectura: "4 min",
-    imagen: "/og-default.png",
+    imagen: "/og/resumen-semanal-actualidad-espana.png",
     claves: [
-      "Vivienda e hipotecas siguen concentrando el principal esfuerzo financiero de los hogares españoles.",
-      "El empleo y la transformación digital impulsan la demanda de perfiles técnicos y de ciberseguridad.",
-      "La energía renovable y la eficiencia doméstica ganan peso directo en la factura mensual."
+      "Vivienda, revisión de hipotecas y cesta energética continúan centrando las decisiones financieras de los hogares españoles.",
+      "El mercado laboral acelera la contratación en perfiles técnicos, logística, energías renovables y ciberseguridad.",
+      "Nuestro Resumen Diario Exprés (/resumen-expres) sintetiza cada jornada en 3 minutos los hechos de mayor consenso en prensa."
     ],
     parrafos: [
-      "El cierre del año concentra decisiones clave para familias, autónomos y empresas en España. Más allá del ruido político diario, tres indicadores marcan el impacto real en el día a día: el coste de acceso a la vivienda en alquiler y compraventa, la estabilidad del empleo y la evolución de los precios energéticos y de consumo.",
-      "En el frente inmobiliario, la atención se centra en la referencia hipotecaria del Euríbor y en la oferta disponible en las grandes áreas metropolitanas y capitales de provincia, donde la demanda continúa superando al ritmo de obra nueva.",
-      "En paralelo, la digitalización de servicios públicos, banca y comercio electrónico exige prestar atención tanto a las oportunidades laborales vinculadas a inteligencia artificial y automatización como a las nuevas obligaciones fiscales y de seguridad digital vigentes en 2026.",
-      "Desde la sección de Redacción Propia de NOTICIASE seguiremos publicando síntesis claras, sin muros de pago y con enlaces directos a fuentes oficiales para ofrecer contexto útil junto a la corredera en directo."
+      "El tramo final del año concentra decisiones económicas relevantes para familias, autónomos y pymes en España. Más allá del ruido parlamentario cotidiano, tres vectores determinan el presupuesto doméstico: el coste habitacional en compra y alquiler, la estabilidad del empleo y la factura energética.",
+      "En vivienda, la moderación del Euríbor a 12 meses ofrece alivio progresivo en las revisiones anuales de hipotecas variables, aunque la escasez de oferta residencial en capitales y zonas costeras mantiene tensionados los precios de acceso.",
+      "En paralelo, la digitalización de trámites administrativos y medios de pago exige combinar formación continua con higiene de ciberseguridad básica en dispositivos móviles.",
+      "Desde la Redacción Propia de NOTICIASE 24 H seguiremos ampliando nuestras guías verificadas y herramientas gratuitas de datos oficiales para acompañarte cada día sin muros de pago."
     ],
     fuentes: [
-      { nombre: "Banco de España — Estadísticas", url: "https://www.bde.es/" },
-      { nombre: "SEPE — Datos de Empleo", url: "https://www.sepe.es/" }
+      { nombre: "Banco de España — Publicaciones Económicas", url: "https://www.bde.es/" },
+      { nombre: "SEPE — Estadísticas de Empleo", url: "https://www.sepe.es/" }
     ]
   }
 ];

@@ -3,7 +3,7 @@ import { SITE_CONFIG } from "../config/site.js";
 const SITE = SITE_CONFIG.name;
 const BRAND = SITE_CONFIG.displayName || "NOTICIASE 24 H";
 const BASE_URL = SITE_CONFIG.baseUrl;
-const DEFAULT_OG_IMAGE = `${BASE_URL}/og-default.png`;
+const DEFAULT_OG_IMAGE = `${BASE_URL}/og/portada.png`;
 const DEFAULT_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
 function setMeta(name, content, attr = "name") {
@@ -44,7 +44,7 @@ function setJsonLd(id, data) {
 }
 
 function clearDynamicSEO(noindex = false) {
-  ["seo-section-ld", "seo-article-ld", "seo-edge-ld"].forEach((id) => setJsonLd(id, null));
+  ["seo-section-ld", "seo-article-ld", "seo-edge-ld", "seo-prerender-ld"].forEach((id) => setJsonLd(id, null));
   setMeta("article:published_time", null, "property");
   setMeta("article:author", null, "property");
   setMeta("article:section", null, "property");
@@ -59,8 +59,8 @@ function safeIso(dateStr) {
 
 export function applyHomeSEO() {
   clearDynamicSEO(false);
-  const title = `${BRAND} — La Corredera de Noticias en Tiempo Real`;
-  const desc = "Corredera de noticias en tiempo real de España y el mundo en 26 secciones personalizables.";
+  const title = `${BRAND} — Noticias de España, Consenso de Prensa y Datos Oficiales al Minuto`;
+  const desc = "Diario digital abierto 24 H en España: consenso multi-fuente en tiempo real, crónicas propias y paneles oficiales de luz PVPC, carburantes, Euríbor, AEMET y BOE.";
   document.title = title;
   setMeta("description", desc);
   setCanonical(`${BASE_URL}/`);
@@ -74,9 +74,15 @@ export function applyHomeSEO() {
   setMeta("twitter:image", DEFAULT_OG_IMAGE);
 }
 
-export function applySectionSEO({ title, description, path, section, count, noindex = false }) {
+export function applySectionSEO({ title, description, path, section, count, noindex = false, ogImage = "" }) {
   clearDynamicSEO(noindex);
   const url = `${BASE_URL}${path}`;
+  const img = ogImage
+    ? ogImage.startsWith("http")
+      ? ogImage
+      : `${BASE_URL}${ogImage}`
+    : DEFAULT_OG_IMAGE;
+
   document.title = title;
   setMeta("description", description);
   setCanonical(url);
@@ -84,10 +90,10 @@ export function applySectionSEO({ title, description, path, section, count, noin
   setMeta("og:title", title, "property");
   setMeta("og:description", description, "property");
   setMeta("og:url", url, "property");
-  setMeta("og:image", DEFAULT_OG_IMAGE, "property");
+  setMeta("og:image", img, "property");
   setMeta("twitter:title", title);
   setMeta("twitter:description", description);
-  setMeta("twitter:image", DEFAULT_OG_IMAGE);
+  setMeta("twitter:image", img);
 
   setJsonLd("seo-section-ld", {
     "@context": "https://schema.org",
@@ -102,24 +108,24 @@ export function applySectionSEO({ title, description, path, section, count, noin
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Inicio", item: `${BASE_URL}/` },
+        { "@type": "ListItem", position: 1, name: BRAND, item: `${BASE_URL}/` },
         { "@type": "ListItem", position: 2, name: section, item: url },
       ],
     },
   });
 }
 
+// Capa A (/noticia/:id): extractos RSS externos marcados siempre con noindex, follow (cumplimiento antispam 2026 y Art. 129 bis LPI)
 export function applyArticleSEO(article) {
   if (!article) {
     clearDynamicSEO(true);
     document.title = `Noticia no disponible | ${BRAND}`;
     return;
   }
-  clearDynamicSEO(false);
+  clearDynamicSEO(true);
   const url = `${BASE_URL}/noticia/${article.id}`;
   const title = `${article.titulo} | ${BRAND}`;
   const desc = (article.descripcion || article.titulo || "").slice(0, 155);
-  const img = article.imagen && article.imagen.startsWith("https://") ? article.imagen : DEFAULT_OG_IMAGE;
   const iso = safeIso(article.fecha_publicacion);
 
   document.title = title;
@@ -129,35 +135,11 @@ export function applyArticleSEO(article) {
   setMeta("og:title", title, "property");
   setMeta("og:description", desc, "property");
   setMeta("og:url", url, "property");
-  setMeta("og:image", img, "property");
+  setMeta("og:image", DEFAULT_OG_IMAGE, "property");
   setMeta("article:published_time", iso, "property");
   setMeta("article:author", article.fuente || SITE, "property");
   setMeta("article:section", article.categoria || "Noticias", "property");
   setMeta("twitter:title", title);
   setMeta("twitter:description", desc);
-  setMeta("twitter:image", img);
-
-  setJsonLd("seo-article-ld", {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    "@id": `${url}#article`,
-    headline: (article.titulo || "").slice(0, 110),
-    description: desc,
-    url,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    datePublished: iso,
-    dateModified: iso,
-    inLanguage: "es-ES",
-    isAccessibleForFree: true,
-    author: { "@type": "Organization", name: article.fuente || SITE, url: article.enlace || BASE_URL },
-    publisher: {
-      "@type": "NewsMediaOrganization",
-      "@id": `${BASE_URL}/#organization`,
-      name: SITE,
-      url: BASE_URL,
-      logo: { "@type": "ImageObject", url: DEFAULT_OG_IMAGE, width: 1200, height: 630 },
-    },
-    image: [img],
-    sameAs: article.enlace ? [article.enlace] : [],
-  });
+  setMeta("twitter:image", DEFAULT_OG_IMAGE);
 }

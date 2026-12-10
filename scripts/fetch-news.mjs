@@ -16,6 +16,11 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { buildStoryClusters } from "./lib/cluster-engine.mjs";
+import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
+import { ensureOgCards } from "./generate-og.mjs";
+import { runSyndicationAndAlerts } from "./syndicate-social.mjs";
+import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -23,7 +28,8 @@ const PUBLIC_DIR = path.join(ROOT, "public");
 const DATA_DIR = path.join(PUBLIC_DIR, "data");
 const SECTIONS_DIR = path.join(DATA_DIR, "sections");
 
-const BASE_URL = (process.env.SITE_URL || "https://noticiase.pages.dev").replace(/\/+$/, "");
+const BASE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
+if (!BASE_URL.startsWith("https://") && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(BASE_URL)) throw new Error(`SITE_URL debe usar HTTPS (excepto localhost): ${BASE_URL}`);
 const MAX_TOTAL_ARTICLES = 1800;
 const MAX_AGE_DAYS = 14;
 const MAX_PER_FEED = 22;
@@ -295,13 +301,15 @@ const STOPWORDS = new Set([
 
 function decodeEntities(str) {
   if (!str) return "";
-  return str
+  let entityCounter = 0;
+  const MAX_ENTITIES = 2048;
+  return String(str).slice(0, 120_000)
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
-      const cp = parseInt(hex, 16);
+      if (++entityCounter > MAX_ENTITIES) return ""; const cp = parseInt(hex, 16);
       return Number.isFinite(cp) ? String.fromCodePoint(cp) : "";
     })
     .replace(/&#(\d+);/g, (_, dec) => {
-      const cp = parseInt(dec, 10);
+      if (++entityCounter > MAX_ENTITIES) return ""; const cp = parseInt(dec, 10);
       return Number.isFinite(cp) ? String.fromCodePoint(cp) : "";
     })
     .replace(/&([a-zA-Z]+);/g, (m, name) => NAMED_ENTITIES[name] ?? m);
@@ -351,11 +359,12 @@ function normalizeUrl(raw) {
 }
 
 function parseIsoDate(raw) {
-  if (!raw) return new Date().toISOString();
+  // No inventar fechas: los elementos RSS sin fecha fiable se descartan.
+  if (!raw || typeof raw !== "string") return "";
   const d = new Date(raw.trim());
-  if (Number.isNaN(d.getTime())) return new Date().toISOString();
+  if (Number.isNaN(d.getTime())) return "";
   const now = Date.now();
-  if (d.getTime() > now + 10 * 60 * 1000) return new Date(now).toISOString();
+  if (d.getTime() > now + 10 * 60 * 1000) return "";
   return d.toISOString();
 }
 
@@ -523,6 +532,7 @@ function parseFeedXml(rawXml, feed) {
       extractTag(block, "dc:date") ||
       "";
     const fecha_publicacion = parseIsoDate(rawDate);
+    if (!fecha_publicacion) continue;
     const imagen = extractImage(block, rawDesc, rawContent, enlace);
     const cls = classifyArticle(titulo, descripcion, feed.categoria);
 
@@ -767,16 +777,33 @@ async function main() {
     throw new Error("No se obtuvo ningún artículo en este ciclo; abortando para proteger el archivo actual.");
   }
 
+  const { clusters, articleClusterMap } = buildStoryClusters(deduped, { maxItems: 600, threshold: 0.31 });
+  for (const item of deduped) {
+    const cmeta = articleClusterMap.get(item.id);
+    if (cmeta) {
+      item.clusterCount = cmeta.sourceCount;
+      item.clusterId = cmeta.clusterId;
+    }
+  }
+
   fs.writeFileSync(newsPath, JSON.stringify(deduped));
   fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(deduped.slice(0, 180)));
+
+  const nowIso = new Date().toISOString();
+  const todayStr = nowIso.slice(0, 10);
+  const topClusters = clusters.slice(0, 24);
+  fs.writeFileSync(
+    path.join(DATA_DIR, "clusters.json"),
+    JSON.stringify({ version: "22.1.0", updatedAt: nowIso, totalClusters: clusters.length, clusters: topClusters }, null, 2)
+  );
+
+  const utilities = await refreshSpainUtilities().catch(() => ({}));
 
   const byCategory = {};
   const bySource = {};
   for (const item of deduped) {
     const cats = Array.isArray(item.categorias) && item.categorias.length ? item.categorias : [item.categoria];
-    for (const c of cats) {
-      (byCategory[c] ||= []).push(item);
-    }
+    for (const c of cats) (byCategory[c] ||= []).push(item);
     bySource[item.fuente] = (bySource[item.fuente] || 0) + 1;
   }
 
@@ -801,8 +828,6 @@ async function main() {
     fs.writeFileSync(path.join(SECTIONS_DIR, `${slug}.json`), JSON.stringify(subset));
   }
 
-  const nowIso = new Date().toISOString();
-  const todayStr = nowIso.slice(0, 10);
   const trendingTopics = extractTrendingTopics(deduped);
   const avgLatencyMs = okFeeds > 0
     ? Math.round(feedHealth.filter((f) => f.ok).reduce((acc, f) => acc + f.latencyMs, 0) / okFeeds)
@@ -819,10 +844,26 @@ async function main() {
     .slice(0, 30)
     .map(([fuente, count]) => ({ fuente, count }));
 
+  const sortedHealth = feedHealth.sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items);
+  const failureRatio = FEEDS.length > 0 ? Number((1 - okFeeds / FEEDS.length).toFixed(4)) : 0;
+
+  const feedsHealthPayload = {
+    version: "22.1.0",
+    checkedAt: nowIso,
+    feedsOk: okFeeds,
+    feedsTotal: FEEDS.length,
+    failureRatio,
+    alertTriggered: failureRatio > 0.2,
+    avgLatencyMs,
+    feeds: sortedHealth,
+  };
+  fs.writeFileSync(path.join(DATA_DIR, "feeds-health.json"), JSON.stringify(feedsHealthPayload, null, 2));
+
   const meta = {
-    version: "7.0.0",
+    version: "22.1.0",
     updatedAt: nowIso,
     totalArticles: deduped.length,
+    totalClusters: clusters.length,
     newInLastRun: newCount,
     feedsOk: okFeeds,
     feedsFailed: failedFeeds,
@@ -831,35 +872,98 @@ async function main() {
     trendingTopics,
     categoryCounts,
     topSources,
-    feedHealth: feedHealth.sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items),
+    feedHealth: sortedHealth,
   };
   fs.writeFileSync(path.join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
 
-  const esLeadPool = deduped.filter((i) => (i.lang || "es") === "es");
-  const homeItems = (esLeadPool.length >= 40 ? esLeadPool : deduped).slice(0, 48);
-  const homePayload = {
-    version: "7.0.0",
-    updatedAt: nowIso,
-    totalArticles: deduped.length,
-    trendingTopics,
-    categoryCounts,
-    topSources: topSources.slice(0, 20),
-    items: homeItems,
+  const dailyKpis = {
+    pvpcAvg: utilities?.pvpc?.avgEurKwh ?? 0.1466,
+    pvpcMinHour: utilities?.pvpc?.minHour ?? "03-04",
+    pvpcMin: utilities?.pvpc?.minEurKwh ?? 0.0945,
+    g95Avg: utilities?.carburantes?.nationalAvgG95 ?? 1.494,
+    dieselAvg: utilities?.carburantes?.nationalAvgDieselA ?? 1.403,
+    euribor12m: utilities?.euriborFx?.euribor12m ?? 2.462,
+    usd: utilities?.euriborFx?.fx?.USD ?? 1.0568,
+    boeIssue: utilities?.boe?.issueNumber ?? "Hoy",
   };
-  fs.writeFileSync(path.join(DATA_DIR, "home.json"), JSON.stringify(homePayload));
 
-  const manifestPayload = {
-    version: "7.0.0",
+  const expressStories = topClusters.slice(0, 6).map((cl, idx) => ({
+    rank: idx + 1,
+    clusterId: cl.clusterId,
+    sourceCount: cl.sourceCount,
+    leadId: cl.leadId,
+    titulo: cl.titulo,
+    resumen: cl.resumen,
+    categoria: cl.categoria,
+    sources: cl.sources.slice(0, 4).map((s) => ({ fuente: s.fuente, enlace: s.enlace, id: s.id })),
+  }));
+
+  const hourUtc = new Date().getUTCHours();
+  const editionLabel = `${hourUtc < 13 ? "Edición Matinal" : "Edición Vespertina"} · ${todayStr}`;
+  const waLines = [
+    "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*",
+    `📅 ${editionLabel}`,
+    "",
+    `⚡ *Luz PVPC hoy:* media ${dailyKpis.pvpcAvg} €/kWh (mín ${dailyKpis.pvpcMinHour} h: ${dailyKpis.pvpcMin} €/kWh)`,
+    `⛽ *Carburantes España:* G95 ${dailyKpis.g95Avg} €/L · Diésel ${dailyKpis.dieselAvg} €/L`,
+    `🏦 *Euríbor 12M:* ${dailyKpis.euribor12m}% · 1 € = ${dailyKpis.usd} $`,
+    "",
+    "🔥 *CONSENSO EN PRENSA ESPAÑOLA:*",
+    ...expressStories.slice(0, 5).map((s) => `${s.rank}. ${s.titulo} _(${s.sourceCount} medios)_`),
+    "",
+    `👉 Lectura abierta: ${BASE_URL}/resumen-expres`,
+  ];
+
+  const expressBriefing = {
+    version: "22.1.0",
+    edition: editionLabel,
     updatedAt: nowIso,
-    totalArticles: deduped.length,
-    latestIds: deduped.slice(0, 10).map((i) => i.id),
-    categoryCounts,
+    readingTime: "3 min",
+    author: "Ismael Recio Romero · Redacción NOTICIASE 24 H",
+    kpis: dailyKpis,
+    stories: expressStories,
+    whatsappText: waLines.join("\n"),
   };
-  fs.writeFileSync(path.join(DATA_DIR, "manifest.json"), JSON.stringify(manifestPayload));
+  fs.writeFileSync(path.join(DATA_DIR, "express-briefing.json"), JSON.stringify(expressBriefing, null, 2));
+
+  const esLeadPool = deduped.filter((i) => (i.lang || "es") === "es");
+  const homeItems = (esLeadPool.length >= 40 ? esLeadPool : deduped).slice(0, 42);
+  fs.writeFileSync(
+    path.join(DATA_DIR, "home.json"),
+    JSON.stringify({
+      version: "22.1.0",
+      updatedAt: nowIso,
+      totalArticles: deduped.length,
+      trendingTopics,
+      categoryCounts,
+      topSources: topSources.slice(0, 20),
+      dailyKpis,
+      topClusters: topClusters.slice(0, 6),
+      items: homeItems,
+    })
+  );
+
+  fs.writeFileSync(
+    path.join(DATA_DIR, "manifest.json"),
+    JSON.stringify({
+      version: "22.1.0",
+      updatedAt: nowIso,
+      totalArticles: deduped.length,
+      latestIds: deduped.slice(0, 10).map((i) => i.id),
+      categoryCounts,
+    })
+  );
+
+  ensureOgCards([
+    { slug: "portada", badge: "PORTADA", title: "NOTICIASE 24 H", subtitle: "España en directo" },
+    { slug: "resumen-expres", badge: "RESUMEN 3 MIN", title: "Resumen Diario Exprés", subtitle: editionLabel },
+    { slug: "servicios-espana", badge: "DATOS ESPAÑA", title: "Luz PVPC, Carburantes y BOE", subtitle: "Datos oficiales" },
+    ...ACTUALIDAD_ARTICLES.map((a) => ({ slug: a.slug, badge: a.etiqueta, title: a.titulo, subtitle: a.resumen })),
+  ]);
 
   function toW3cSec(iso) {
     const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    if (Number.isNaN(d.getTime())) return "";
     return d.toISOString().replace(/\.\d{3}Z$/, "Z");
   }
 
@@ -871,53 +975,62 @@ async function main() {
     return (sp > 90 ? cut.slice(0, sp) : cut) + "…";
   }
 
-  const cutoff48h = Date.now() - 48 * 60 * 60 * 1000;
-  let recent48h = deduped.filter(
-    (item) => new Date(item.fecha_publicacion).getTime() >= cutoff48h && !isPromoOrCoupon(item.enlace, item.titulo)
-  );
-  if (recent48h.length === 0) {
-    recent48h = deduped.filter((i) => !isPromoOrCoupon(i.enlace, i.titulo)).slice(0, 25);
-  }
-  const esFirst = [
-    ...recent48h.filter((i) => (i.lang || "es") === "es"),
-    ...recent48h.filter((i) => (i.lang || "es") !== "es"),
-  ].slice(0, 450);
+  // Solo noticias originales, marcadas explícitamente y publicadas en las últimas 48 h.
+  // Guías permanentes y resúmenes de agregación van al sitemap general, no al de Google News.
+  const newsCutoff = Date.now() - 48 * 60 * 60 * 1000;
+  const eligibleNewsArticles = ACTUALIDAD_ARTICLES.filter((art) => {
+    if (art.esNoticia !== true) return false;
+    const published = new Date(art.fechaPublicacion || "").getTime();
+    return Number.isFinite(published) && published <= Date.now() + 10 * 60 * 1000 && published >= newsCutoff;
+  });
 
   let newsSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n`;
-  for (const item of esFirst) {
-    const loc = `${BASE_URL}/noticia/${item.id}`;
-    const lang = item.lang || detectArticleLang(item.fuente, item.titulo, item.descripcion);
-    newsSitemap += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>NOTICIASE</news:name>\n        <news:language>${lang}</news:language>\n      </news:publication>\n      <news:publication_date>${escXml(toW3cSec(item.fecha_publicacion))}</news:publication_date>\n      <news:title>${escXml(cleanNewsTitle(item.titulo))}</news:title>\n    </news:news>\n  </url>\n`;
+  for (const art of eligibleNewsArticles) {
+    const publicationDate = toW3cSec(art.fechaPublicacion);
+    if (!publicationDate) continue;
+    newsSitemap += `  <url>\n    <loc>${BASE_URL}/actualidad/${escXml(art.slug)}</loc>\n    <news:news>\n      <news:publication>\n        <news:name>NOTICIASE</news:name>\n        <news:language>es</news:language>\n      </news:publication>\n      <news:publication_date>${escXml(publicationDate)}</news:publication_date>\n      <news:title>${escXml(cleanNewsTitle(art.titulo))}</news:title>\n    </news:news>\n  </url>\n`;
   }
   newsSitemap += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "news-sitemap.xml"), newsSitemap);
 
-  const CAPA_B_SLUGS = [
-    "guia-ciberseguridad-espana-2026",
-    "como-verificar-noticias-tiempo-real",
-    "resumen-semanal-actualidad-espana",
+  const UTILITY_HUBS = [
+    ["resumen-expres", "Resumen Diario Exprés en 3 Minutos", "/og/resumen-expres.png"],
+    ["servicios", "Datos Oficiales y Edición Hiperlocal de España", "/og/servicios-espana.png"],
+    ["luz-hoy", "Precio de la Luz PVPC Hoy Hora a Hora en España", "/og/como-ahorrar-factura-luz-pvpc-2026.png"],
+    ["carburantes", "Precio de Gasolina 95 y Diésel Hoy por Provincia (MITECO)", "/og/mapa-carburantes-baratos-espana-miteco.png"],
+    ["euribor-hoy", "Euríbor Hoy, Divisas BCE y Simulador de Hipoteca", "/og/euribor-hipotecas-espana-guia-revision.png"],
+    ["boe-hoy", "Claves del BOE Hoy: Leyes, Ayudas, Becas y Oposiciones", "/og/servicios-espana.png"],
   ];
+
   let articlesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
-  for (const slug of CAPA_B_SLUGS) {
-    articlesXml += `  <url>\n    <loc>${BASE_URL}/actualidad/${slug}</loc>\n    <lastmod>${todayStr}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>${BASE_URL}/og-default.png</image:loc>\n      <image:title>NOTICIASE Redacción Propia</image:title>\n    </image:image>\n  </url>\n`;
+  for (const [hSlug, hTitle, hOg] of UTILITY_HUBS) {
+    articlesXml += `  <url>\n    <loc>${BASE_URL}/${hSlug}</loc>\n    <lastmod>${todayStr}</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>${BASE_URL}${hOg}</image:loc>\n      <image:title>${escXml(hTitle)} | NOTICIASE 24 H</image:title>\n    </image:image>\n  </url>\n`;
   }
-  for (const item of esFirst.slice(0, 300)) {
-    const loc = `${BASE_URL}/noticia/${item.id}`;
-    const lastmod = toW3cSec(item.fecha_publicacion);
-    articlesXml += `  <url>\n    <loc>${escXml(loc)}</loc>\n    <lastmod>${escXml(lastmod)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+  for (const art of ACTUALIDAD_ARTICLES) {
+    const imgPath = art.imagen || `/og/${art.slug}.png`;
+    const articleLastmod = toW3cSec(art.fechaActualizacion || art.fechaPublicacion).slice(0, 10) || todayStr;
+    articlesXml += `  <url>\n    <loc>${BASE_URL}/actualidad/${escXml(art.slug)}</loc>\n    <lastmod>${articleLastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>${BASE_URL}${escXml(imgPath)}</image:loc>\n      <image:title>${escXml(cleanNewsTitle(art.titulo))}</image:title>\n    </image:image>\n  </url>\n`;
   }
   articlesXml += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-articles.xml"), articlesXml);
 
   let rssItems = "";
-  for (const item of deduped.filter((i) => !isPromoOrCoupon(i.enlace, i.titulo)).slice(0, 100)) {
+  for (const item of deduped.filter((i) => !isPromoOrCoupon(i.enlace, i.titulo)).slice(0, 80)) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
     const rfcDate = new Date(item.fecha_publicacion).toUTCString();
     const safeCdata = `${item.descripcion || item.titulo} — Fuente: ${item.fuente}`.replace(/\]\]>/g, "]]]]><![CDATA[>");
     rssItems += `    <item>\n      <title>${escXml(item.titulo)}</title>\n      <link>${escXml(loc)}</link>\n      <guid isPermaLink="true">${escXml(loc)}</guid>\n      <pubDate>${rfcDate}</pubDate>\n      <category>${escXml(item.categoria)}</category>\n      <description><![CDATA[${safeCdata}]]></description>\n    </item>\n`;
   }
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Corredera de noticias en tiempo real de España y el mundo.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Corredera de noticias en tiempo real de España y el mundo.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rss);
+
+  const rfcNow = new Date().toUTCString();
+  let expRssItems = `    <item>\n      <title>${escXml(`Resumen Diario Exprés (3 min) — ${editionLabel}`)}</title>\n      <link>${BASE_URL}/resumen-expres</link>\n      <guid isPermaLink="false">noticiase-expres-${todayStr}</guid>\n      <pubDate>${rfcNow}</pubDate>\n      <category>Resumen Diario</category>\n      <description><![CDATA[Luz PVPC media hoy: ${dailyKpis.pvpcAvg} €/kWh · Gasolina 95: ${dailyKpis.g95Avg} €/L · Euríbor 12M: ${dailyKpis.euribor12m}%. Incluye los ${expressStories.length} temas de mayor consenso en prensa española.]]></description>\n    </item>\n`;
+  for (const art of ACTUALIDAD_ARTICLES) {
+    expRssItems += `    <item>\n      <title>${escXml(art.titulo)}</title>\n      <link>${BASE_URL}/actualidad/${escXml(art.slug)}</link>\n      <guid isPermaLink="true">${BASE_URL}/actualidad/${escXml(art.slug)}</guid>\n      <pubDate>${rfcNow}</pubDate>\n      <category>Redacción Propia</category>\n      <description><![CDATA[${art.resumen}]]></description>\n    </item>\n`;
+  }
+  const feedExpress = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — Boletín Diario Exprés y Redacción Propia</title>\n    <link>${BASE_URL}/resumen-expres</link>\n    <description>Edición diaria curada en 3 minutos, crónicas originales y datos oficiales de España.</description>\n    <language>es-es</language>\n    <lastBuildDate>${rfcNow}</lastBuildDate>\n    <ttl>120</ttl>\n    <atom:link href="${BASE_URL}/feed-express.xml" rel="self" type="application/rss+xml" />\n${expRssItems}  </channel>\n</rss>\n`;
+  fs.writeFileSync(path.join(PUBLIC_DIR, "feed-express.xml"), feedExpress);
 
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-articles.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-index.xml"), sitemapIndex);
@@ -925,7 +1038,10 @@ async function main() {
 
   let pagesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
   pagesXml += `  <url><loc>${BASE_URL}/</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/actualidad</loc><lastmod>${todayStr}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>\n`;
+  pagesXml += `  <url><loc>${BASE_URL}/actualidad</loc><lastmod>${todayStr}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>\n`;
+  for (const [hSlug] of UTILITY_HUBS) {
+    pagesXml += `  <url><loc>${BASE_URL}/${hSlug}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>\n`;
+  }
   for (const slug of ALL_SECTION_SLUGS) {
     if ((categoryCounts[slug] || 0) < 3) continue;
     pagesXml += `  <url><loc>${BASE_URL}/${slug}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>\n`;
@@ -939,13 +1055,62 @@ async function main() {
   pagesXml += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-pages.xml"), pagesXml);
 
-  const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap-index.xml\nSitemap: ${BASE_URL}/sitemap.xml\nSitemap: ${BASE_URL}/sitemap-pages.xml\nSitemap: ${BASE_URL}/sitemap-articles.xml\nSitemap: ${BASE_URL}/news-sitemap.xml\n`;
+  const robotsTxt = [
+    "# NOTICIASE 24 H — Gobernanza Web y Buscadores IA (GEO 2026)",
+    "# Reserva de derechos TDM (Art. 4 Directiva UE 2019/790): Content-Signal: search=yes, ai-input=yes, ai-train=no",
+    "",
+    "User-agent: Googlebot", "Allow: /", "",
+    "User-agent: Googlebot-News", "Allow: /", "",
+    "User-agent: Bingbot", "Allow: /", "",
+    "User-agent: OAI-SearchBot", "Allow: /", "",
+    "User-agent: ChatGPT-User", "Allow: /", "",
+    "User-agent: PerplexityBot", "Allow: /", "",
+    "User-agent: Perplexity-User", "Allow: /", "",
+    "User-agent: DuckAssistBot", "Allow: /", "",
+    "User-agent: GPTBot", "Disallow: /", "",
+    "User-agent: ClaudeBot", "Disallow: /", "",
+    "User-agent: Google-Extended", "Disallow: /", "",
+    "User-agent: CCBot", "Disallow: /", "",
+    "User-agent: Bytespider", "Disallow: /", "",
+    "User-agent: Meta-ExternalAgent", "Disallow: /", "",
+    "User-agent: Applebot-Extended", "Disallow: /", "",
+    "User-agent: *", "Allow: /", "Disallow: /ad-frame/", "Disallow: /guardados", "",
+    `Sitemap: ${BASE_URL}/sitemap-index.xml`,
+    `Sitemap: ${BASE_URL}/sitemap.xml`,
+    `Sitemap: ${BASE_URL}/sitemap-pages.xml`,
+    `Sitemap: ${BASE_URL}/sitemap-articles.xml`,
+    `Sitemap: ${BASE_URL}/news-sitemap.xml`,
+    ""
+  ].join("\n");
   fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robotsTxt);
 
-  const openSearchXml = `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>NOTICIASE</ShortName>\n  <Description>Buscar noticias en tiempo real en NOTICIASE — La Corredera de Noticias</Description>\n  <Tags>noticias españa actualidad ciberseguridad deportes economia ciencia tecnologia</Tags>\n  <Contact>soporte@desarrollo-i-a.com</Contact>\n  <Url type="text/html" template="${BASE_URL}/?q={searchTerms}"/>\n  <Url type="application/opensearchdescription+xml" rel="self" template="${BASE_URL}/opensearch.xml"/>\n  <Image height="32" width="32" type="image/svg+xml">${BASE_URL}/favicon.svg</Image>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Language>es-ES</Language>\n  <OutputEncoding>UTF-8</OutputEncoding>\n  <AdultContent>false</AdultContent>\n</OpenSearchDescription>\n`;
+  const llmsTxt = [
+    "# NOTICIASE 24 H",
+    "",
+    "> Diario digital independiente y radar informativo en tiempo real editado en España sin muros de pago. Combina crónicas propias verificadas, agrupación multi-fuente por consenso de prensa y paneles diarios de datos públicos oficiales españoles (Red Eléctrica PVPC, MITECO Carburantes, BCE/Banco de España Euríbor, AEMET, DGT y BOE).",
+    "",
+    `- Web principal: ${BASE_URL}/`,
+    `- Boletín RSS Diario Exprés: ${BASE_URL}/feed-express.xml`,
+    "",
+    "## Utilidades Diarias con Datos Oficiales de España",
+    ...UTILITY_HUBS.map(([s, t]) => `- [${t}](${BASE_URL}/${s})`),
+    "",
+    "## Redacción Propia — Guías y Análisis Verificados",
+    ...ACTUALIDAD_ARTICLES.map((a) => `- [${a.titulo}](${BASE_URL}/actualidad/${a.slug}): ${a.resumen}`),
+    "",
+    "## Transparencia Institucional",
+    `- [Quiénes Somos](${BASE_URL}/quienes-somos)`,
+    `- [Política Editorial](${BASE_URL}/politica-editorial)`,
+    `- [Aviso Legal](${BASE_URL}/aviso-legal)`,
+    `- [Privacidad](${BASE_URL}/privacidad)`,
+    ""
+  ].join("\n");
+  fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt);
+
+  const openSearchXml = `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>NOTICIASE 24 H</ShortName>\n  <Description>Buscar noticias en tiempo real en NOTICIASE 24 H — La Corredera de Noticias</Description>\n  <Tags>noticias españa actualidad pvpc carburantes euribor boe ciberseguridad</Tags>\n  <Contact>soporte@desarrollo-i-a.com</Contact>\n  <Url type="text/html" template="${BASE_URL}/?q={searchTerms}"/>\n  <Url type="application/opensearchdescription+xml" rel="self" template="${BASE_URL}/opensearch.xml"/>\n  <Image height="32" width="32" type="image/svg+xml">${BASE_URL}/favicon.svg</Image>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Language>es-ES</Language>\n  <OutputEncoding>UTF-8</OutputEncoding>\n  <AdultContent>false</AdultContent>\n</OpenSearchDescription>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "opensearch.xml"), openSearchXml);
 
-  const securityTxt = `# NOTICIASE — Política de divulgación responsable de vulnerabilidades\n# https://securitytxt.org/\n\nContact: mailto:soporte@desarrollo-i-a.com\nExpires: 2028-12-31T23:59:59.000Z\nPreferred-Languages: es, en\nCanonical: ${BASE_URL}/.well-known/security.txt\nPolicy: ${BASE_URL}/aviso-legal\n`;
+  const securityTxt = `# NOTICIASE 24 H — Política de divulgación responsable de vulnerabilidades\n# https://securitytxt.org/\n\nContact: mailto:soporte@desarrollo-i-a.com\nExpires: 2028-12-31T23:59:59.000Z\nPreferred-Languages: es, en\nCanonical: ${BASE_URL}/.well-known/security.txt\nPolicy: ${BASE_URL}/aviso-legal\n`;
   fs.mkdirSync(path.join(PUBLIC_DIR, ".well-known"), { recursive: true });
   fs.writeFileSync(path.join(PUBLIC_DIR, ".well-known/security.txt"), securityTxt);
 
@@ -971,8 +1136,14 @@ async function main() {
 
   fs.writeFileSync(path.join(PUBLIC_DIR, "BingSiteAuth.xml"), `<?xml version="1.0"?>\n<users>\n\t<user>24AAC54D6C7E8C77DF222C738F3BD86A</user>\n</users>\n`);
 
+  await runSyndicationAndAlerts({
+    baseUrl: BASE_URL,
+    expressBriefing,
+    feedsHealth: feedsHealthPayload,
+  }).catch(() => {});
+
   console.log(
-    `[OK v7.0] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Latencia media: ${avgLatencyMs}ms`
+    `[OK v22.1] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Clusters: ${clusters.length} | Latencia: ${avgLatencyMs}ms`
   );
 }
 

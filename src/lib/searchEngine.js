@@ -66,3 +66,78 @@ export function searchNewsFuzzy(items, rawQuery) {
 
   return scored.sort((a, b) => b.score - a.score).map((x) => x.item);
 }
+
+let workerInstance = null;
+let lastIndexedLength = -1;
+let lastFirstId = "";
+let seqReqId = 0;
+const pendingResolvers = new Map();
+
+function getSearchWorker() {
+  if (typeof window === "undefined" || typeof Worker === "undefined") return null;
+  if (!workerInstance) {
+    try {
+      workerInstance = new Worker(new URL("../workers/search.worker.js", import.meta.url), {
+        type: "module",
+      });
+      workerInstance.onmessage = (e) => {
+        const { type, reqId, ids } = e.data || {};
+        if (type === "RESULTS" && pendingResolvers.has(reqId)) {
+          const resolve = pendingResolvers.get(reqId);
+          pendingResolvers.delete(reqId);
+          resolve(ids);
+        }
+      };
+      workerInstance.onerror = () => {
+        workerInstance = null;
+      };
+    } catch {
+      workerInstance = null;
+    }
+  }
+  return workerInstance;
+}
+
+export function indexNewsInWorker(items) {
+  if (!Array.isArray(items) || items.length === 0) return;
+  const firstId = items[0]?.id || "";
+  if (items.length === lastIndexedLength && firstId === lastFirstId) return;
+  const w = getSearchWorker();
+  if (!w) return;
+  lastIndexedLength = items.length;
+  lastFirstId = firstId;
+  w.postMessage({
+    type: "INDEX",
+    items: items.map((i) => ({
+      id: i.id,
+      titulo: i.titulo,
+      fuente: i.fuente,
+      categoria: i.categoria,
+      descripcion: i.descripcion,
+    })),
+  });
+}
+
+export async function searchNewsWorkerIds(items, rawQuery) {
+  const q = (rawQuery || "").trim();
+  if (!q) return null;
+  const w = getSearchWorker();
+  if (!w) {
+    return searchNewsFuzzy(items, q).map((i) => i.id);
+  }
+  indexNewsInWorker(items);
+  const reqId = ++seqReqId;
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      if (pendingResolvers.has(reqId)) {
+        pendingResolvers.delete(reqId);
+        resolve(searchNewsFuzzy(items, q).map((i) => i.id));
+      }
+    }, 350);
+    pendingResolvers.set(reqId, (ids) => {
+      clearTimeout(timer);
+      resolve(ids);
+    });
+    w.postMessage({ type: "SEARCH", query: q, reqId });
+  });
+}

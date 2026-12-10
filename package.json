@@ -1,19 +1,24 @@
 {
   "name": "noticiase-corredera",
   "private": true,
-  "version": "5.0.0",
+  "version": "22.1.0",
   "type": "module",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
+    "check:syntax": "node --check scripts/fetch-news.mjs && node --check scripts/fetch-spain-utilities.mjs && node --check scripts/prerender.mjs && node --check scripts/validate-data.mjs && node --check scripts/ping-indexnow.mjs && node --check scripts/generate-og.mjs && node --check scripts/syndicate-social.mjs && node --check functions/_middleware.js",
     "preview": "vite preview",
     "fetch-news": "node scripts/fetch-news.mjs",
     "validate-data": "node scripts/validate-data.mjs",
     "ping-indexnow": "node scripts/ping-indexnow.mjs",
-    "setup-cf": "node scripts/setup-cloudflare-project.mjs"
+    "setup-cf": "node scripts/setup-cloudflare-project.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "fetch-spain": "node scripts/fetch-spain-utilities.mjs",
+    "generate-og": "node scripts/generate-og.mjs",
+    "syndicate": "node scripts/syndicate-social.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

@@ -30,6 +30,7 @@ export function PersonalizeModal() {
     setWideLayout,
     setStickyHeader,
     setShowImages,
+    setCalmMode,
     setHideRead,
     setDefaultLang,
     setReducedMotion,
@@ -433,6 +434,24 @@ export function PersonalizeModal() {
               </div>
 
               <div className="space-y-2.5">
+                <label
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-lg border cursor-pointer"
+                  style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--brand-accent)" }}
+                >
+                  <div>
+                    <p className="font-mono text-xs font-bold text-brand">Modo Lectura Calma (confort cognitivo)</p>
+                    <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+                      Pausa el teletipo, silencia distracciones y prioriza una lectura serena y enfocada.
+                    </p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(prefs.calmMode)}
+                    onChange={(e) => setCalmMode(e.target.checked)}
+                    className="w-5 h-5 shrink-0 accent-[var(--brand-accent)]"
+                  />
+                </label>
+
                 <label
                   className="flex items-center justify-between gap-3 p-3.5 rounded-lg border cursor-pointer"
                   style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}

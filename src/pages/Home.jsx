@@ -13,8 +13,10 @@ import { AdSlot } from "../components/AdSlot.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
-import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta } from "../lib/newsApi.js";
-import { searchNewsFuzzy } from "../lib/searchEngine.js";
+import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta, fetchClusters } from "../lib/newsApi.js";
+import { searchNewsFuzzy, indexNewsInWorker, searchNewsWorkerIds } from "../lib/searchEngine.js";
+import { SpainUtilitiesStrip } from "../components/SpainUtilitiesStrip.jsx";
+import { MultiSourceClusterFeed } from "../components/MultiSourceClusterFeed.jsx";
 import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
 import { applyHomeSEO } from "../lib/seo.js";
 import {
@@ -49,6 +51,9 @@ export default function Home() {
 
   const [news, setNews] = useState([]);
   const [meta, setMeta] = useState(null);
+  const [clusters, setClusters] = useState([]);
+  const [dailyKpis, setDailyKpis] = useState(null);
+  const [workerSearchIds, setWorkerSearchIds] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [hasNewUpdate, setHasNewUpdate] = useState(false);
@@ -84,6 +89,30 @@ export default function Home() {
     return () => clearTimeout(searchTimer.current);
   }, []);
 
+  // Busqueda difusa asincrona en Web Worker (INP < 200 ms en moviles Android Go)
+  useEffect(() => {
+    let cancelled = false;
+    const q = query.trim();
+    if (!q) {
+      setWorkerSearchIds(null);
+      return;
+    }
+    searchNewsWorkerIds(news, q).then((ids) => {
+      if (!cancelled) setWorkerSearchIds(ids);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [news, query]);
+
+  useEffect(() => {
+    if (clusters.length === 0) {
+      fetchClusters().then((c) => {
+        if (Array.isArray(c) && c.length > 0) setClusters(c);
+      }).catch(() => {});
+    }
+  }, [clusters.length]);
+
   const loadData = useCallback(async ({ force = false, signal } = {}) => {
     try {
       if (force) setRefreshing(true);
@@ -91,6 +120,8 @@ export default function Home() {
       if (signal?.aborted) return;
       const fastItems = Array.isArray(homeObj?.items) ? homeObj.items : [];
       setNews(fastItems);
+      if (Array.isArray(homeObj?.topClusters)) setClusters(homeObj.topClusters);
+      if (homeObj?.dailyKpis) setDailyKpis(homeObj.dailyKpis);
       if (homeObj?.updatedAt) {
         setMeta((prev) => ({ ...(prev || {}), ...homeObj }));
         knownUpdatedAt.current = homeObj.updatedAt;
@@ -110,6 +141,7 @@ export default function Home() {
         .then((fullItems) => {
           if (!signal?.aborted && Array.isArray(fullItems) && fullItems.length >= fastItems.length) {
             setNews(fullItems);
+            indexNewsInWorker(fullItems);
           }
         })
         .catch(() => {});
@@ -262,7 +294,12 @@ export default function Home() {
     }
 
     if (query.trim()) {
-      list = searchNewsFuzzy(list, query);
+      if (Array.isArray(workerSearchIds)) {
+        const orderMap = new Map(workerSearchIds.map((id, idx) => [id, idx]));
+        list = list.filter((i) => orderMap.has(i.id)).sort((a, b) => orderMap.get(a.id) - orderMap.get(b.id));
+      } else {
+        list = searchNewsFuzzy(list, query);
+      }
     }
     return list;
   }, [
@@ -276,6 +313,7 @@ export default function Home() {
     timeWindow,
     onlyWithPhoto,
     query,
+    workerSearchIds,
   ]);
 
   const hasCustomFilter = Boolean(
@@ -593,6 +631,7 @@ export default function Home() {
       </div>
 
       <main id="contenido-principal" className="flex-1 layout-shell py-5 sm:py-6">
+        {!query && <SpainUtilitiesStrip dailyKpis={dailyKpis} />}
         {!loading && activeNews.length >= 5 && (
           <AudioBriefingBar items={activeNews.slice(0, 5)} />
         )}
@@ -649,6 +688,7 @@ export default function Home() {
           </div>
         )}
 
+        {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
         <AdSlot variant="horizontal" placementId="home-top" />
 
         {showHero && heroLead && (

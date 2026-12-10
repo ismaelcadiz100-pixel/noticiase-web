@@ -28,6 +28,8 @@ const DEFAULT_PREFS = {
   wideLayout: false,
   stickyHeader: true,
   showImages: true,
+  calmMode: false,
+  provinceSlug: "cadiz",
   hideRead: false,
   defaultLang: "all",
   reducedMotion: false,
@@ -70,6 +72,9 @@ export function UserPrefsProvider({ children }) {
         }
       }
       if (raw) return sanitizePrefs(JSON.parse(raw));
+      if (typeof navigator !== "undefined" && navigator.connection?.saveData) {
+        return { ...DEFAULT_PREFS, showImages: false };
+      }
     } catch {}
     return DEFAULT_PREFS;
   });
@@ -151,7 +156,8 @@ export function UserPrefsProvider({ children }) {
     root.dataset.fontFamily = prefs.fontFamily;
     root.dataset.accent = prefs.accentColor;
     root.dataset.wide = prefs.wideLayout ? "true" : "false";
-    root.dataset.motion = prefs.reducedMotion ? "reduce" : "auto";
+    root.dataset.motion = prefs.reducedMotion || prefs.calmMode ? "reduce" : "auto";
+    root.dataset.calm = prefs.calmMode ? "true" : "false";
 
     if (resolvedTheme === "dark" || resolvedTheme === "amoled") root.classList.add("dark");
     else root.classList.remove("dark");
@@ -185,6 +191,17 @@ export function UserPrefsProvider({ children }) {
   const setWideLayout = useCallback((wideLayout) => setPrefs((p) => ({ ...p, wideLayout: Boolean(wideLayout) })), []);
   const setStickyHeader = useCallback((stickyHeader) => setPrefs((p) => ({ ...p, stickyHeader: Boolean(stickyHeader) })), []);
   const setShowImages = useCallback((showImages) => setPrefs((p) => ({ ...p, showImages: Boolean(showImages) })), []);
+  const setCalmMode = useCallback((calmMode) => setPrefs((p) => ({ ...p, calmMode: Boolean(calmMode) })), []);
+  const toggleCalmMode = useCallback(() => {
+    setPrefs((p) => {
+      const next = !p.calmMode;
+      notify(next ? "Modo Lectura Calma activado" : "Modo Lectura Calma desactivado", "ok");
+      return { ...p, calmMode: next, tickerPaused: next ? true : p.tickerPaused };
+    });
+  }, [notify]);
+  const setProvinceSlug = useCallback((provinceSlug) => {
+    setPrefs((p) => ({ ...p, provinceSlug: String(provinceSlug || "cadiz") }));
+  }, []);
   const setHideRead = useCallback((hideRead) => setPrefs((p) => ({ ...p, hideRead: Boolean(hideRead) })), []);
   const setDefaultLang = useCallback((defaultLang) => setPrefs((p) => ({ ...p, defaultLang })), []);
   const setReducedMotion = useCallback((reducedMotion) => setPrefs((p) => ({ ...p, reducedMotion: Boolean(reducedMotion) })), []);
@@ -357,6 +374,9 @@ export function UserPrefsProvider({ children }) {
         setWideLayout,
         setStickyHeader,
         setShowImages,
+        setCalmMode,
+        toggleCalmMode,
+        setProvinceSlug,
         setHideRead,
         setDefaultLang,
         setReducedMotion,

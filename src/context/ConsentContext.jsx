@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { SITE_CONFIG } from "../config/site.js";
 
-const STORAGE_KEY = "noticiase-consent-v3";
+const STORAGE_KEY = "noticiase-consent-v4";
 const MAX_CONSENT_AGE_MS = 730 * 24 * 60 * 60 * 1000; // 24 meses maximo (Guia Cookies AEPD)
 
 const ConsentContext = createContext({
@@ -15,33 +15,42 @@ const ConsentContext = createContext({
 });
 
 function loadGoogleAnalytics() {
-  if (!SITE_CONFIG.gaMeasurementId || document.getElementById("ga4-script")) return;
-  const s = document.createElement("script");
-  s.id = "ga4-script";
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.gaMeasurementId}`;
-  document.head.appendChild(s);
-
+  const measurementId = SITE_CONFIG.gaMeasurementId;
+  if (!measurementId) return;
+  window[`ga-disable-${measurementId}`] = false;
   window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
+  window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+  if (document.getElementById("ga4-script")) {
+    window.gtag("consent", "update", { analytics_storage: "granted" });
+    return;
   }
-  window.gtag = gtag;
-  gtag("js", new Date());
-  gtag("config", SITE_CONFIG.gaMeasurementId, { anonymize_ip: true });
+  window.gtag("consent", "default", { analytics_storage: "granted" });
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId, { anonymize_ip: true });
+  const script = document.createElement("script");
+  script.id = "ga4-script";
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+  document.head.appendChild(script);
+}
+
+function revokeGoogleAnalytics() {
+  const measurementId = SITE_CONFIG.gaMeasurementId;
+  if (!measurementId) return;
+  window[`ga-disable-${measurementId}`] = true;
+  if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "denied" });
 }
 
 export function ConsentProvider({ children }) {
   const [consent, setConsent] = useState(() => {
+    if (typeof window === "undefined") return null;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("noticiase-consent-v2");
+      const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed?.updatedAt) {
-          const age = Date.now() - new Date(parsed.updatedAt).getTime();
-          if (age > MAX_CONSENT_AGE_MS) return null;
-        }
-        return parsed;
+        const updatedAt = new Date(parsed?.updatedAt || "").getTime();
+        if (!Number.isFinite(updatedAt) || Date.now() - updatedAt > MAX_CONSENT_AGE_MS || updatedAt > Date.now() + 60_000) return null;
+        return { analytics: parsed.analytics === true, ads: parsed.ads === true, updatedAt: parsed.updatedAt };
       }
     } catch {}
     return null;
@@ -49,9 +58,8 @@ export function ConsentProvider({ children }) {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    if (consent?.analytics) {
-      loadGoogleAnalytics();
-    }
+    if (consent?.analytics === true) loadGoogleAnalytics();
+    else revokeGoogleAnalytics();
   }, [consent]);
 
   const persist = useCallback((next) => {
@@ -59,7 +67,7 @@ export function ConsentProvider({ children }) {
     setConsent(payload);
     setShowModal(false);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {}
   }, []);
 

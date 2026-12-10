@@ -25,7 +25,8 @@
           root.dataset.fontFamily = ff;
           root.dataset.accent = acc;
           root.dataset.wide = p && p.wideLayout ? "true" : "false";
-          root.dataset.motion = p && p.reducedMotion ? "reduce" : "auto";
+          root.dataset.motion = p && (p.reducedMotion || p.calmMode) ? "reduce" : "auto";
+          root.dataset.calm = p && p.calmMode ? "true" : "false";
           if (resolved === "dark" || resolved === "amoled") root.classList.add("dark");
           else root.classList.remove("dark");
         } catch (e) {}
@@ -33,7 +34,7 @@
     </script>
 
     <title>NOTICIASE 24 H — La Corredera de Noticias en Tiempo Real</title>
-    <meta name="description" content="La Corredera de Noticias en tiempo real de España y el mundo. 26 secciones personalizables, actualización autónoma cada 30 minutos, ciberseguridad, economía, deportes, ciencia y tecnología." />
+    <meta name="description" content="La Corredera de Noticias en tiempo real de España y el mundo. 26 secciones personalizables, actualización periódica y verificada, ciberseguridad, economía, deportes, ciencia y tecnología." />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot-news" content="index, follow" />
     <meta name="google-site-verification" content="db91d08ae33eb8b5" />
@@ -43,13 +44,13 @@
     <meta name="theme-color" content="#0a1220" />
     <meta name="format-detection" content="telephone=no" />
 
-    <link rel="canonical" href="https://noticiase.pages.dev/" />
+    <link rel="canonical" href="https://noticiase.xyz/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://noticiase.pages.dev/sitemap.xml" />
-    <link rel="alternate" type="application/rss+xml" title="NOTICIASE — Feed RSS" href="https://noticiase.pages.dev/feed.xml" />
-    <link rel="search" type="application/opensearchdescription+xml" title="NOTICIASE" href="https://noticiase.pages.dev/opensearch.xml" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://noticiase.xyz/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="NOTICIASE — Feed RSS" href="https://noticiase.xyz/feed.xml" />
+    <link rel="search" type="application/opensearchdescription+xml" title="NOTICIASE" href="https://noticiase.xyz/opensearch.xml" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -57,8 +58,8 @@
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content="NOTICIASE 24 H — La Corredera de Noticias en Tiempo Real" />
     <meta property="og:description" content="Actualidad en tiempo real de España y el mundo en 26 secciones temáticas personalizables." />
-    <meta property="og:url" content="https://noticiase.pages.dev/" />
-    <meta property="og:image" content="https://noticiase.pages.dev/og-default.png" />
+    <meta property="og:url" content="https://noticiase.xyz/" />
+    <meta property="og:image" content="https://noticiase.xyz/og/portada.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -67,7 +68,7 @@
     <meta name="twitter:site" content="@noticiasees" />
     <meta name="twitter:title" content="NOTICIASE 24 H — La Corredera de Noticias" />
     <meta name="twitter:description" content="Noticias en tiempo real de España y el mundo en 26 secciones." />
-    <meta name="twitter:image" content="https://noticiase.pages.dev/og-default.png" />
+    <meta name="twitter:image" content="https://noticiase.xyz/og/portada.png" />
 
     <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,8 +85,8 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://noticiase.pages.dev/#website",
-            "url": "https://noticiase.pages.dev/",
+            "@id": "https://noticiase.xyz/#website",
+            "url": "https://noticiase.xyz/",
             "name": "NOTICIASE",
             "alternateName": "La Corredera de Noticias",
             "inLanguage": "es-ES",
@@ -93,20 +94,20 @@
               "@type": "SearchAction",
               "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://noticiase.pages.dev/?q={search_term_string}"
+                "urlTemplate": "https://noticiase.xyz/?q={search_term_string}"
               },
               "query-input": "required name=search_term_string"
             }
           },
           {
             "@type": "NewsMediaOrganization",
-            "@id": "https://noticiase.pages.dev/#organization",
+            "@id": "https://noticiase.xyz/#organization",
             "name": "NOTICIASE",
-            "url": "https://noticiase.pages.dev/",
+            "url": "https://noticiase.xyz/",
             "email": "soporte@desarrollo-i-a.com",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://noticiase.pages.dev/og-default.png",
+              "url": "https://noticiase.xyz/og/portada.png",
               "width": 1200,
               "height": 630
             },

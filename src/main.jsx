@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router";
 import { UserPrefsProvider } from "./context/UserPrefsContext.jsx";
 import { ConsentProvider } from "./context/ConsentContext.jsx";
 import App from "./App.jsx";
+import { initRumTelemetry } from "./lib/rum.js";
 import "./index.css";
 
 if (typeof window !== "undefined") {
@@ -18,6 +19,8 @@ if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("noticiase-pwa-installed"));
   });
 }
+
+initRumTelemetry();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

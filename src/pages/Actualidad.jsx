@@ -35,6 +35,7 @@ export default function Actualidad() {
         description: article.resumen,
         path: `/actualidad/${article.slug}`,
         section: "Redacción Propia",
+        ogImage: article.imagen || "/og/discover-16x9.png",
       });
       const ldId = "seo-actualidad-ld";
       let el = document.getElementById(ldId);
@@ -46,7 +47,7 @@ export default function Actualidad() {
       }
       el.textContent = JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "NewsArticle",
+        "@type": article.esNoticia === true ? "NewsArticle" : "Article",
         headline: article.titulo,
         description: article.resumen,
         url,
@@ -180,6 +181,34 @@ export default function Actualidad() {
                   <p key={idx} style={{ color: "var(--text-primary)" }}>{p}</p>
                 ))}
               </div>
+
+              {article.tabla && (
+                <div className="overflow-x-auto rounded-lg border p-3.5" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                  {article.tabla.caption && (
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">
+                      {article.tabla.caption}
+                    </p>
+                  )}
+                  <table className="w-full text-left font-mono text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b" style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}>
+                        {article.tabla.headers.map((h, i) => (
+                          <th key={i} className="py-2 px-2.5">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y" style={{ borderColor: "var(--border-subtle)" }}>
+                      {article.tabla.rows.map((row, rIdx) => (
+                        <tr key={rIdx}>
+                          {row.map((cell, cIdx) => (
+                            <td key={cIdx} className="py-2 px-2.5">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
               {article.fuentes?.length > 0 && (
                 <div className="pt-4 border-t space-y-2" style={{ borderColor: "var(--border-subtle)" }}>

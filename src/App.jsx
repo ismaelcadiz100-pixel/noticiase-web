@@ -3,13 +3,12 @@ import { Routes, Route, Link } from "react-router";
 import Home from "./pages/Home.jsx";
 import { SECTIONS } from "./config/sections.js";
 import { CookieConsent } from "./components/CookieConsent.jsx";
-import { PersonalizeModal } from "./components/PersonalizeModal.jsx";
 import { MobileBottomNav } from "./components/MobileBottomNav.jsx";
 import { ReadingProgressBar } from "./components/ReadingProgressBar.jsx";
-import { QuickViewModal } from "./components/QuickViewModal.jsx";
 import { ToastContainer } from "./components/ToastContainer.jsx";
 import { Header } from "./components/Header.jsx";
 import { Footer } from "./components/Footer.jsx";
+import { useUserPrefs } from "./context/UserPrefsContext.jsx";
 import { applySectionSEO } from "./lib/seo.js";
 
 const SectionPage = lazy(() => import("./pages/SectionPage.jsx"));
@@ -18,6 +17,16 @@ const Guardados = lazy(() => import("./pages/Guardados.jsx"));
 const Estadisticas = lazy(() => import("./pages/Estadisticas.jsx"));
 const Legal = lazy(() => import("./pages/Legal.jsx"));
 const Actualidad = lazy(() => import("./pages/Actualidad.jsx"));
+const ResumenExpres = lazy(() => import("./pages/ResumenExpres.jsx"));
+const ServiciosEspana = lazy(() => import("./pages/ServiciosEspana.jsx"));
+
+// Modales pesados diferidos con React.lazy (ahorra ~49 KB de parseo JS en el arranque movil)
+const PersonalizeModal = lazy(() =>
+  import("./components/PersonalizeModal.jsx").then((m) => ({ default: m.PersonalizeModal }))
+);
+const QuickViewModal = lazy(() =>
+  import("./components/QuickViewModal.jsx").then((m) => ({ default: m.QuickViewModal }))
+);
 
 function Loader() {
   return (
@@ -31,7 +40,7 @@ function NotFound() {
   useEffect(() => {
     applySectionSEO({
       title: "Página no encontrada (404) | NOTICIASE 24 H",
-      description: "La ruta solicitada no existe en NOTICIASE.",
+      description: "La ruta solicitada no existe en NOTICIASE 24 H.",
       path: "/",
       section: "404",
       noindex: true,
@@ -61,12 +70,20 @@ function NotFound() {
 }
 
 export default function App() {
+  const { personalizeOpen, quickViewArticle } = useUserPrefs();
+
   return (
     <>
       <ReadingProgressBar />
       <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/resumen-expres" element={<ResumenExpres />} />
+          <Route path="/servicios" element={<ServiciosEspana initialTab="all" />} />
+          <Route path="/luz-hoy" element={<ServiciosEspana initialTab="luz" />} />
+          <Route path="/carburantes" element={<ServiciosEspana initialTab="carburantes" />} />
+          <Route path="/euribor-hoy" element={<ServiciosEspana initialTab="euribor" />} />
+          <Route path="/boe-hoy" element={<ServiciosEspana initialTab="boe" />} />
           <Route path="/noticia/:id" element={<Noticia />} />
           <Route path="/guardados" element={<Guardados />} />
           <Route path="/estadisticas" element={<Estadisticas />} />
@@ -84,8 +101,16 @@ export default function App() {
         </Routes>
       </Suspense>
       <MobileBottomNav />
-      <PersonalizeModal />
-      <QuickViewModal />
+      {personalizeOpen && (
+        <Suspense fallback={null}>
+          <PersonalizeModal />
+        </Suspense>
+      )}
+      {quickViewArticle && (
+        <Suspense fallback={null}>
+          <QuickViewModal />
+        </Suspense>
+      )}
       <ToastContainer />
       <CookieConsent />
     </>

@@ -1,14 +1,16 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import {
   Shield, Sun, Moon, BookOpen, Cpu, Zap, RefreshCw, Search, X, Radio,
-  BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play, Download, Newspaper,
+  BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play, Download, Eye,
 } from "lucide-react";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { CoffeeDonateInline } from "./CoffeeDonate.jsx";
 import { SectionIcon } from "./Icons.jsx";
 import { getEditionLabel, timeAgo } from "../lib/textUtils.js";
+
+const MobileDrawer = lazy(() => import("./MobileDrawer.jsx"));
 
 function useLiveClock() {
   const fmt = () => new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
@@ -32,6 +34,7 @@ export function Header({
   const {
     prefs,
     cycleTheme,
+    toggleCalmMode,
     toggleTickerPaused,
     toggleTickerHidden,
     setPersonalizeOpen,
@@ -119,11 +122,9 @@ export function Header({
   const themeLabel = `Tema actual: ${prefs.theme} (pulsar para cambiar)`;
 
   let tickerLoop = [];
-  if (tickerItems.length > 0) {
+  if (tickerItems.length > 0 && !prefs.calmMode) {
     const minTrack = [];
-    while (minTrack.length < 8) {
-      minTrack.push(...tickerItems);
-    }
+    while (minTrack.length < 8) minTrack.push(...tickerItems);
     const baseSlice = minTrack.slice(0, Math.max(8, tickerItems.length));
     tickerLoop = [...baseSlice, ...baseSlice];
   }
@@ -139,19 +140,13 @@ export function Header({
   }
 
   function handleInput(val) {
-    if (isControlledSearch) {
-      onSearchChange(val);
-    } else {
-      setFallbackQuery(val);
-    }
+    if (isControlledSearch) onSearchChange(val);
+    else setFallbackQuery(val);
   }
 
   function handleClear() {
-    if (isControlledSearch) {
-      onClearSearch?.();
-    } else {
-      setFallbackQuery("");
-    }
+    if (isControlledSearch) onClearSearch?.();
+    else setFallbackQuery("");
     searchInputRef.current?.focus();
   }
 
@@ -164,7 +159,6 @@ export function Header({
         Saltar al contenido principal
       </a>
 
-      {/* Corredera superior en directo */}
       {tickerLoop.length > 0 && !prefs.tickerHidden && (
         <div
           className="overflow-hidden flex items-center h-8 border-b"
@@ -230,7 +224,6 @@ export function Header({
         </div>
       )}
 
-      {/* Barra de edición y estado */}
       <div
         className="border-b text-[10px] font-mono"
         style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
@@ -242,7 +235,18 @@ export function Header({
             <span className="hidden md:inline capitalize"> · {today}</span>
           </span>
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-            {prefs.tickerHidden && tickerItems.length > 0 && (
+            <button
+              type="button"
+              onClick={toggleCalmMode}
+              aria-pressed={prefs.calmMode}
+              className="inline-flex items-center gap-1 font-bold hover:underline cursor-pointer"
+              style={{ color: prefs.calmMode ? "var(--brand-accent)" : "var(--text-secondary)" }}
+              title="Modo Lectura Calma: pausa movimientos y despeja el ruido visual"
+            >
+              <Eye className="w-3 h-3" aria-hidden="true" />
+              <span>{prefs.calmMode ? "Calma: ON" : "Modo Calma"}</span>
+            </button>
+            {prefs.tickerHidden && tickerItems.length > 0 && !prefs.calmMode && (
               <button
                 type="button"
                 onClick={toggleTickerHidden}
@@ -251,23 +255,14 @@ export function Header({
                 <Play className="w-2.5 h-2.5 fill-current" /> Mostrar corredera
               </button>
             )}
-            {meta?.totalArticles > 0 && (
-              <span className="whitespace-nowrap">
-                <strong style={{ color: "var(--text-primary)" }}>
-                  {meta.totalArticles.toLocaleString("es-ES")}
-                </strong>{" "}
-                <span className="hidden min-[400px]:inline">noticias</span>
-              </span>
-            )}
             {meta?.updatedAt && <span className="hidden lg:inline">Actualizado {timeAgo(meta.updatedAt)}</span>}
             <Link to="/estadisticas" className="inline-flex items-center gap-1 hover:underline text-brand whitespace-nowrap">
-              <BarChart3 className="w-3 h-3" aria-hidden="true" /> RSS
+              <BarChart3 className="w-3 h-3" aria-hidden="true" /> CWV & RSS
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Cabecera principal con espacio garantizado al 100% para NOTICIASE 24 H en todos los dispositivos */}
       <header
         className={`border-b transition-shadow ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""}`}
         style={{
@@ -278,7 +273,6 @@ export function Header({
         }}
       >
         <div className="layout-shell py-2.5 sm:py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5 xl:gap-4">
-          {/* Fila 1 (Móvil / Tablet / Portátil < 1280px) o Columna Izquierda (Escritorio >= 1280px) */}
           <div className="flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
@@ -313,7 +307,6 @@ export function Header({
               </Link>
             </div>
 
-            {/* En móvil (< lg): solo 2 iconos compactos a la derecha para dejar todo el ancho libre a NOTICIASE 24 H */}
             <div className="flex lg:hidden items-center gap-1.5 shrink-0">
               <button
                 type="button"
@@ -321,7 +314,6 @@ export function Header({
                 className="hidden min-[345px]:flex w-9 h-9 sm:w-10 sm:h-10 rounded-md border items-center justify-center cursor-pointer shrink-0"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label="Personalizar NOTICIASE 24 H"
-                title="Personalizar NOTICIASE 24 H"
               >
                 <SlidersHorizontal className="w-4 h-4 text-brand" />
               </button>
@@ -331,14 +323,19 @@ export function Header({
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label={themeLabel}
-                title={themeLabel}
               >
                 <ThemeIcon className="w-4 h-4" />
               </button>
             </div>
 
-            {/* En portátiles medianos / tablets horizontales (lg a xl: 1024px-1279px): botonera completa a la derecha con amplio margen */}
             <div className="hidden lg:flex xl:hidden items-center gap-2 shrink-0">
+              <Link
+                to="/resumen-expres"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-brand-soft text-brand font-mono text-[11px] font-bold uppercase tracking-wider"
+              >
+                <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Resumen 3m</span>
+              </Link>
               <button
                 type="button"
                 onClick={() => setPersonalizeOpen(true)}
@@ -355,35 +352,8 @@ export function Header({
               >
                 <Bookmark className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
                 <span>Guardados</span>
-                {prefs.bookmarks.length > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-brand text-white text-[10px]">
-                    {prefs.bookmarks.length}
-                  </span>
-                )}
               </Link>
-              {pwaPrompt && (
-                <button
-                  type="button"
-                  onClick={handleInstallHeader}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-85 cursor-pointer"
-                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
-                >
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Instalar App</span>
-                </button>
-              )}
               <CoffeeDonateInline compact />
-              {onRefresh && (
-                <button
-                  type="button"
-                  onClick={onRefresh}
-                  disabled={refreshing}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-md bg-brand text-white font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-50 hover:opacity-90 cursor-pointer"
-                  aria-label="Actualizar noticias ahora"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
-                </button>
-              )}
               <button
                 type="button"
                 onClick={cycleTheme}
@@ -396,7 +366,6 @@ export function Header({
             </div>
           </div>
 
-          {/* Fila 2 en móvil/tablet (< lg) con Buscador + App + Café; y columna central en escritorio (>= xl) */}
           <div className="flex items-center gap-1.5 sm:gap-2 flex-1 xl:max-w-xl min-w-0">
             <form onSubmit={handleSearchSubmit} className="relative flex-1 min-w-0" role="search">
               <Search
@@ -441,7 +410,6 @@ export function Header({
               )}
             </form>
 
-            {/* Botones rápidos móviles junto al buscador para no restar ni un píxel al logotipo superior */}
             <div className="flex lg:hidden items-center gap-1.5 shrink-0">
               <button
                 type="button"
@@ -459,7 +427,6 @@ export function Header({
                   className="inline-flex items-center justify-center gap-1 px-2.5 min-h-[40px] rounded-md border font-mono text-[10px] font-bold uppercase cursor-pointer shrink-0"
                   style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
                   aria-label="Instalar aplicación"
-                  title="Instalar App"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden min-[400px]:inline">App</span>
@@ -469,8 +436,14 @@ export function Header({
             </div>
           </div>
 
-          {/* Acciones escritorio panorámico (>= 1280px xl) */}
           <div className="hidden xl:flex items-center gap-2 shrink-0">
+            <Link
+              to="/resumen-expres"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md bg-brand-soft text-brand font-mono text-[11px] font-bold uppercase tracking-wider hover:opacity-90"
+            >
+              <Zap className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Resumen 3m</span>
+            </Link>
             <button
               type="button"
               onClick={() => setPersonalizeOpen(true)}
@@ -513,7 +486,6 @@ export function Header({
                 disabled={refreshing}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-md bg-brand text-white font-mono text-[11px] font-bold uppercase tracking-wider disabled:opacity-50 hover:opacity-90 cursor-pointer"
                 aria-label="Actualizar noticias ahora"
-                title="Actualizar noticias ahora"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
               </button>
@@ -524,7 +496,6 @@ export function Header({
               className="w-10 h-10 rounded-md border flex items-center justify-center cursor-pointer"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
               aria-label={themeLabel}
-              title={themeLabel}
             >
               <ThemeIcon className="w-4 h-4" />
             </button>
@@ -538,12 +509,29 @@ export function Header({
         >
           <div className="layout-shell flex items-center gap-1 overflow-x-auto scrollbar-none">
             <Link
+              to="/resumen-expres"
+              aria-current={pathname === "/resumen-expres" ? "page" : undefined}
+              className="shrink-0 flex items-center gap-1 px-2.5 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
+              style={{ borderBottomColor: pathname === "/resumen-expres" ? "var(--brand-accent)" : "transparent" }}
+            >
+              <span>⚡ Resumen 3m</span>
+            </Link>
+            <Link
+              to="/servicios"
+              aria-current={pathname === "/servicios" ? "page" : undefined}
+              className="shrink-0 flex items-center gap-1 px-2.5 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold"
+              style={{
+                borderBottomColor: ["/servicios", "/luz-hoy", "/carburantes", "/euribor-hoy", "/boe-hoy"].includes(pathname) ? "#0284c7" : "transparent",
+                color: "#0284c7",
+              }}
+            >
+              <span>🇪🇸 Datos Hoy</span>
+            </Link>
+            <Link
               to="/actualidad"
               aria-current={pathname.startsWith("/actualidad") ? "page" : undefined}
-              className="shrink-0 flex items-center gap-1.5 px-3 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
-              style={{
-                borderBottomColor: pathname.startsWith("/actualidad") ? "var(--brand-accent)" : "transparent",
-              }}
+              className="shrink-0 flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
+              style={{ borderBottomColor: pathname.startsWith("/actualidad") ? "var(--brand-accent)" : "transparent" }}
             >
               <span>★ Propia</span>
             </Link>
@@ -579,120 +567,9 @@ export function Header({
       </header>
 
       {sectionsDrawerOpen && (
-        <div
-          className="fixed inset-0 z-[70] bg-black/65 backdrop-blur-xs lg:hidden flex"
-          onClick={() => setSectionsDrawerOpen(false)}
-        >
-          <aside
-            className="w-[88%] max-w-xs h-[100dvh] overflow-y-auto p-4 pb-safe border-r flex flex-col gap-4"
-            style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-subtle)",
-              color: "var(--text-primary)",
-            }}
-            onClick={(e) => e.stopPropagation()}
-            aria-label="Menú lateral de secciones de NOTICIASE 24 H"
-          >
-            <div className="flex items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--border-subtle)" }}>
-              <div className="flex items-center gap-2 shrink-0">
-                <div className="w-8 h-8 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
-                  <Shield className="w-4 h-4" aria-hidden="true" />
-                </div>
-                <span className="font-display text-2xl tracking-wider whitespace-nowrap">
-                  NOTICIASE <span className="text-brand">24 H</span>
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSectionsDrawerOpen(false)}
-                className="w-9 h-9 rounded-md border flex items-center justify-center cursor-pointer shrink-0"
-                style={{ borderColor: "var(--border-subtle)" }}
-                aria-label="Cerrar menú"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              {pwaPrompt && (
-                <button
-                  type="button"
-                  onClick={handleInstallHeader}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
-                  style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Instalar Aplicación</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  setSectionsDrawerOpen(false);
-                  setPersonalizeOpen(true);
-                }}
-                className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold cursor-pointer"
-                style={{ borderColor: "var(--brand-accent)", backgroundColor: "color-mix(in srgb, var(--brand-accent) 12%, transparent)" }}
-              >
-                <SlidersHorizontal className="w-4 h-4 text-brand" aria-hidden="true" /> Estudio de Personalización
-              </button>
-              <Link
-                to="/actualidad"
-                className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold"
-                style={{ borderColor: "var(--border-subtle)" }}
-              >
-                <Newspaper className="w-4 h-4 text-brand" aria-hidden="true" /> Redacción Propia
-              </Link>
-              <Link
-                to="/guardados"
-                className="flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold"
-                style={{ borderColor: "var(--border-subtle)" }}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-brand" aria-hidden="true" /> Guardados Offline
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-brand text-white text-[10px]">
-                  {prefs.bookmarks.length}
-                </span>
-              </Link>
-              <Link
-                to="/estadisticas"
-                className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold"
-                style={{ borderColor: "var(--border-subtle)" }}
-              >
-                <BarChart3 className="w-4 h-4 text-brand" aria-hidden="true" /> Estadísticas y Salud RSS
-              </Link>
-              <CoffeeDonateInline compact />
-            </div>
-
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest mb-2" style={{ color: "var(--text-muted)" }}>
-                Todas las secciones ({SECTIONS.length})
-              </p>
-              <div className="grid grid-cols-1 gap-1 pb-8">
-                {SECTIONS.map((sec) => (
-                  <Link
-                    key={sec.slug}
-                    to={`/${sec.slug}`}
-                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-md font-mono text-xs hover:opacity-85"
-                    style={{
-                      backgroundColor: pathname === `/${sec.slug}` ? `${sec.accent}20` : "transparent",
-                      color: pathname === `/${sec.slug}` ? sec.accent : "var(--text-primary)",
-                    }}
-                  >
-                    <span className="inline-flex items-center gap-2.5 truncate">
-                      <SectionIcon name={sec.icon} className="w-4 h-4 shrink-0" style={{ color: sec.accent }} />
-                      <span className="truncate">{sec.label}</span>
-                    </span>
-                    {meta?.categoryCounts?.[sec.slug] !== undefined && (
-                      <span className="text-[10px] opacity-70">{meta.categoryCounts[sec.slug]}</span>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </aside>
-        </div>
+        <Suspense fallback={null}>
+          <MobileDrawer meta={meta} pwaPrompt={pwaPrompt} onInstall={handleInstallHeader} />
+        </Suspense>
       )}
     </>
   );

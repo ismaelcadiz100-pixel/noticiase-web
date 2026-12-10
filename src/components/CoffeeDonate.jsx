@@ -46,7 +46,7 @@ export function CoffeeDonateInline({ compact = false }) {
   }
 
   async function handleSharePortal() {
-    const shareUrl = SITE_CONFIG.baseUrl || "https://noticiase.pages.dev";
+    const shareUrl = SITE_CONFIG.baseUrl || "https://noticiase.xyz";
     try {
       if (navigator.share) {
         await navigator.share({
@@ -108,8 +108,7 @@ export function CoffeeDonateInline({ compact = false }) {
               ¿Te resulta útil NOTICIASE 24 H? Apoya el proyecto o instala la App
             </h3>
             <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
-              Portal 100 % gratuito sin muros de pago. Puedes invitar a un café (1 €, <strong>3 € sugerido</strong> o 5 €),
-              añadirnos a tus favoritos en Google o llevar la App en tu móvil.
+              Portal gratuito sin muros de pago. Puedes apoyar voluntariamente el proyecto mediante PayPal; el importe disponible se mostrará en el propio servicio antes de confirmar la aportación.
             </p>
           </div>
         </div>
@@ -127,23 +126,30 @@ export function CoffeeDonateInline({ compact = false }) {
               </button>
             )}
 
-            <a
-              href={SITE_CONFIG.googleFavoritesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold hover:opacity-90 transition-all"
-              style={{
-                borderColor: "var(--brand-accent)",
-                color: "var(--brand-accent)",
-                backgroundColor: "color-mix(in srgb, var(--brand-accent) 10%, transparent)",
-              }}
+            <div
+              google-favorites-btn=""
+              data-label="source"
+              data-lang="es"
+              className="inline-flex"
             >
-              <Star className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
-              <span>Favorito en Google</span>
-            </a>
+              <a
+                href={SITE_CONFIG.googleFavoritesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold hover:opacity-90 transition-all"
+                style={{
+                  borderColor: "var(--brand-accent)",
+                  color: "var(--brand-accent)",
+                  backgroundColor: "color-mix(in srgb, var(--brand-accent) 10%, transparent)",
+                }}
+              >
+                <Star className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
+                <span>Favorito en Google</span>
+              </a>
+            </div>
 
             <a
-              href="/feed.xml"
+              href="/feed-express.xml"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold hover:opacity-85 transition-opacity"
@@ -151,7 +157,7 @@ export function CoffeeDonateInline({ compact = false }) {
               aria-label="Suscribirse al Feed RSS de NOTICIASE"
             >
               <Radio className="w-3.5 h-3.5 text-[#f97316] shrink-0" aria-hidden="true" />
-              <span>RSS</span>
+              <span>Boletín RSS</span>
             </a>
 
             <button
@@ -184,7 +190,7 @@ export function CoffeeDonateInline({ compact = false }) {
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#635bff] text-white hover:brightness-105 active:scale-95 transition-all shadow-xs"
               >
                 <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Tarjeta / Bizum · 3 €</span>
+                <span>Tarjeta / Bizum · aportar</span>
               </a>
             )}
             <a
@@ -195,10 +201,10 @@ export function CoffeeDonateInline({ compact = false }) {
               data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#ffc439] text-[#003087] hover:brightness-95 active:scale-95 transition-all shadow-xs"
               title="PayPal - Forma segura de apoyar NOTICIASE"
-              aria-label="Botón Donar con PayPal para un café"
+              aria-label="Apoyar Noticiase mediante PayPal"
             >
               <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>PayPal · Café (3 €)</span>
+              <span>Apoyar mediante PayPal</span>
             </a>
           </div>
         </div>

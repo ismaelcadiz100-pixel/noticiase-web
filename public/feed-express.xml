@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NOTICIASE 24 H — Boletín Diario Exprés y Redacción Propia</title>
+    <link>https://noticiase.xyz/resumen-expres</link>
+    <description>Edición diaria curada en 3 minutos, crónicas originales y datos oficiales de España (PVPC, carburantes, Euríbor y BOE).</description>
+    <language>es-es</language>
+    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <ttl>120</ttl>
+    <atom:link href="https://noticiase.xyz/feed-express.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Resumen Diario Exprés (3 min) — Edición Diaria · 9 de diciembre de 2026</title>
+      <link>https://noticiase.xyz/resumen-expres</link>
+      <guid isPermaLink="false">noticiase-expres-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Resumen Diario</category>
+      <description><![CDATA[Luz PVPC media hoy: 0.1468 €/kWh · Gasolina 95: 1.494 €/L · Euríbor 12M: 2.462%. Incluye los 6 temas de mayor consenso en prensa española.]]></description>
+    </item>
+    <item>
+      <title>Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el phishing</title>
+      <link>https://noticiase.xyz/actualidad/guia-ciberseguridad-espana-2026</link>
+      <guid isPermaLink="true">https://noticiase.xyz/actualidad/guia-ciberseguridad-espana-2026</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Redacción Propia</category>
+      <description><![CDATA[Manual actualizado y verificado con recomendaciones oficiales de INCIBE y CCN-CERT para detectar estafas por SMS, llamadas suplantadas y redirecciones maliciosas.]]></description>
+    </item>
+    <item>
+      <title>Guía práctica de la tarifa PVPC en España: cómo leer las 24 horas de Red Eléctrica y ahorrar en tu factura de luz</title>
+      <link>https://noticiase.xyz/actualidad/como-ahorrar-factura-luz-pvpc-2026</link>
+      <guid isPermaLink="true">https://noticiase.xyz/actualidad/como-ahorrar-factura-luz-pvpc-2026</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Redacción Propia</category>
+      <description><![CDATA[Análisis de los tramos horarios oficiales de Red Eléctrica (REData), ventanas solares y nocturnas y consejos verificados de consumo doméstico.]]></description>
+    </item>
+    <item>
+      <title>Euríbor e hipotecas en España: cómo se calcula tu cuota con la referencia oficial del Banco de España</title>
+      <link>https://noticiase.xyz/actualidad/euribor-hipotecas-espana-guia-revision</link>
+      <guid isPermaLink="true">https://noticiase.xyz/actualidad/euribor-hipotecas-espana-guia-revision</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Redacción Propia</category>
+      <description><![CDATA[Explicación clara de la fórmula de amortización francesa, revisión anual o semestral y diferencias reales entre hipoteca fija, mixta y variable.]]></description>
+    </item>
+    <item>
+      <title>Precios de gasolina y diésel en España: cómo localizar las estaciones más económicas por provincia con datos oficiales MITECO</title>
+      <link>https://noticiase.xyz/actualidad/mapa-carburantes-baratos-espana-miteco</link>
+      <guid isPermaLink="true">https://noticiase.xyz/actualidad/mapa-carburantes-baratos-espana-miteco</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Redacción Propia</category>
+      <description><![CDATA[Metodología del Geoportal de Hidrocarburos del MITECO, diferencias fiscales entre Península, Baleares y Canarias y ahorro anual por depósito.]]></description>
+    </item>
+    <item>
+      <title>Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales</title>
+      <link>https://noticiase.xyz/actualidad/como-verificar-noticias-tiempo-real</link>
+      <guid isPermaLink="true">https://noticiase.xyz/actualidad/como-verificar-noticias-tiempo-real</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Redacción Propia</category>
+      <description><![CDATA[Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, leyes del BOE y alertas oficiales.]]></description>
+    </item>
+    <item>
+      <title>Claves de la semana en España: economía doméstica, vivienda, empleo y agenda tecnológica</title>
+      <link>https://noticiase.xyz/actualidad/resumen-semanal-actualidad-espana</link>
+      <guid isPermaLink="true">https://noticiase.xyz/actualidad/resumen-semanal-actualidad-espana</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Redacción Propia</category>
+      <description><![CDATA[Síntesis clara y ordenada de los temas que marcan el bolsillo y el debate público en España con enlaces directos a fuentes primarias.]]></description>
+    </item>
+  </channel>
+</rss>

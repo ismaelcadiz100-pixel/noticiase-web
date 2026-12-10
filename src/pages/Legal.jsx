@@ -95,7 +95,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
-            <strong>NOTICIASE 24 H</strong> (La Corredera de Noticias) es una publicación digital independiente editada en España sin muros de pago. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.
+            <strong>NOTICIASE 24 H</strong> (La Corredera de Noticias) es un <strong>proyecto editorial individual con finalidad no lucrativa</strong>, impulsado y desarrollado por su titular en su propio nombre. No constituye por sí mismo una asociación, fundación ni otra entidad con personalidad jurídica propia. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.
           </p>
         </section>
 
@@ -121,7 +121,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             3. Propiedad intelectual y derechos de editores (Art. 129 bis LPI)
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
-            NOTICIASE respeta íntegramente los derechos de propiedad intelectual de editoriales de prensa y agencias conforme al artículo 129 bis del Texto Refundido de la Ley de Propiedad Intelectual. La corredera se limita a facilitar hiperenlaces directos y extractos breves estrictamente informativos, remitiendo siempre al medio original para la lectura completa. Cualquier titular de derechos puede solicitar la exclusión inmediata de su fuente escribiendo a{" "}
+            NOTICIASE 24 H aplica una separación estricta de doble capa (marcando con noindex las vistas previas de fuentes externas), reserva expresamente los derechos de minería de textos y datos (TDM) conforme al artículo 4 de la Directiva (UE) 2019/790 sobre sus crónicas originales y respeta íntegramente los derechos de propiedad intelectual de editoriales de prensa y agencias conforme al artículo 129 bis del Texto Refundido de la Ley de Propiedad Intelectual. La corredera se limita a facilitar hiperenlaces directos y extractos breves estrictamente informativos, remitiendo siempre al medio original para la lectura completa. Cualquier titular de derechos puede solicitar la exclusión inmediata de su fuente escribiendo a{" "}
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a>.
           </p>
         </section>

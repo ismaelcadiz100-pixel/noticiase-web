@@ -5,8 +5,8 @@ import { useConsent } from "../context/ConsentContext.jsx";
 
 export function CookieConsent() {
   const { consent, acceptAll, rejectAll, saveCustom, showModal, setShowModal } = useConsent();
-  const [analytics, setAnalytics] = useState(true);
-  const [ads, setAds] = useState(true);
+  const [analytics, setAnalytics] = useState(false);
+  const [ads, setAds] = useState(false);
 
   useEffect(() => {
     if (consent) {
@@ -62,9 +62,9 @@ export function CookieConsent() {
         </div>
 
         <p className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
-          Usamos almacenamiento local técnico necesario para guardar tus preferencias de lectura. Con tu permiso,
-          activamos <strong>medición analítica anónima</strong> y, en su caso, espacios de patrocinio limpios sin
-          ventanas emergentes. Puedes aceptar, rechazar al mismo nivel o configurar tus preferencias cuando quieras.{" "}
+          Las cookies técnicas permiten las funciones esenciales y no requieren esta elección. Solo activaremos
+          <strong> analítica</strong> y <strong>publicidad</strong> si las aceptas. Puedes rechazar ambas o elegirlas
+          por separado; cambiar tu decisión después es posible desde la configuración de cookies.{" "}
           <Link to="/cookies" className="underline text-brand">
             Ver política de cookies
           </Link>
@@ -84,7 +84,7 @@ export function CookieConsent() {
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span>
-                <strong>Analítica (Google Analytics)</strong> — Medición agregada y anónima de audiencia.
+                <strong>Analítica (Google Analytics)</strong> — Medición de audiencia mediante Google Analytics.
               </span>
               <input
                 type="checkbox"
@@ -111,8 +111,8 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={rejectAll}
-            className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
-            style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+            className="flex-1 px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
+            style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)", backgroundColor: "color-mix(in srgb, var(--brand-accent) 9%, transparent)" }}
           >
             Rechazar todo
           </button>
@@ -120,8 +120,8 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => saveCustom(analytics, ads)}
-              className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
-              style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
+              className="flex-1 px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"
+              style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)", backgroundColor: "color-mix(in srgb, var(--brand-accent) 9%, transparent)" }}
             >
               Guardar selección
             </button>
@@ -139,7 +139,8 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={acceptAll}
-            className="px-5 py-2.5 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
+            className="flex-1 px-5 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-90 cursor-pointer"
+            style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)", backgroundColor: "color-mix(in srgb, var(--brand-accent) 9%, transparent)" }}
           >
             Aceptar todo
           </button>

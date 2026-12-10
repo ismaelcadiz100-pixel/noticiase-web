@@ -1,5 +1,5 @@
 /**
- * Reloj gratuito opcional en Cloudflare Workers (Cron Trigger cada 30 min: */30 * * * *)
+ * Plantilla opcional inactiva. No desplegar ni programar mientras GitHub Actions sea el único scheduler autorizado.
  * Sustituye TU_USUARIO_GITHUB por tu nombre de usuario en GitHub y guarda GH_DISPATCH_TOKEN en Variables & Secrets.
  */
 export default {

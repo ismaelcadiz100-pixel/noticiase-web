@@ -71,6 +71,7 @@ export default function Noticia() {
   const [related, setRelated] = useState([]);
   const [prevArticle, setPrevArticle] = useState(null);
   const [nextArticle, setNextArticle] = useState(null);
+  const [cluster, setCluster] = useState(null);
   const [meta, setMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -136,7 +137,7 @@ export default function Noticia() {
     setFontSize(order[(order.indexOf(prefs.fontSize) + 1) % order.length]);
   }, [prefs.fontSize, setFontSize]);
 
-  const pageUrl = typeof window !== "undefined" ? window.location.href : `https://noticiase.pages.dev/noticia/${id}`;
+  const pageUrl = typeof window !== "undefined" ? window.location.href : `https://noticiase.xyz/noticia/${id}`;
 
   async function handleCopy() {
     try {
@@ -336,6 +337,34 @@ export default function Noticia() {
                       #{tag}
                     </Link>
                   ))}
+                </div>
+              )}
+
+              {/* Comparativa Multi-Fuente cuando el suceso es cubierto por varios medios */}
+              {cluster && cluster.sources?.length >= 2 && (
+                <div
+                  className="mb-5 p-4 rounded-lg border space-y-2.5"
+                  style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--brand-accent)" }}
+                >
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand">
+                    Cobertura contrastada en {cluster.sourceCount} medios independientes:
+                  </p>
+                  <div className="space-y-2 text-xs">
+                    {cluster.sources.map((s) => (
+                      <div key={s.id} className="flex items-center justify-between gap-2">
+                        <a
+                          href={safeUrl(s.enlace)}
+                          target={prefs.openExternalNewTab ? "_blank" : "_self"}
+                          rel="noopener noreferrer"
+                          className="hover:underline truncate"
+                        >
+                          <strong className="font-mono uppercase mr-1.5">{s.fuente}:</strong>
+                          <span>{s.titulo}</span>
+                        </a>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" aria-hidden="true" />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
 

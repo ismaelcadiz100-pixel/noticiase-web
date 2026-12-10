@@ -146,7 +146,7 @@ export const NewsCard = memo(function NewsCard({
   if (magazine) {
     return (
       <article
-        className="rounded-xl overflow-hidden border flex flex-col sm:flex-row group transition-shadow hover:shadow-md"
+        className="cv-auto rounded-xl overflow-hidden border flex flex-col sm:flex-row group transition-shadow hover:shadow-md"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
@@ -251,7 +251,7 @@ export const NewsCard = memo(function NewsCard({
   if (compact) {
     return (
       <article
-        className="flex items-start justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-3 border-b transition-colors hover:opacity-95"
+        className="cv-auto flex items-start justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-3 border-b transition-colors hover:opacity-95"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
@@ -319,7 +319,7 @@ export const NewsCard = memo(function NewsCard({
 
   return (
     <article
-      className="rounded-lg overflow-hidden border flex flex-col group transition-shadow hover:shadow-md"
+      className="cv-auto rounded-lg overflow-hidden border flex flex-col group transition-shadow hover:shadow-md"
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-subtle)",
@@ -359,12 +359,23 @@ export const NewsCard = memo(function NewsCard({
 
       <div className="p-4 flex flex-col flex-1">
         <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[10px]">
-          <span
-            className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs truncate max-w-[65%]"
-            style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
-          >
-            {item.fuente}
-          </span>
+          <div className="flex items-center gap-1.5 min-w-0 max-w-[68%]">
+            <span
+              className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs truncate"
+              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
+            >
+              {item.fuente}
+            </span>
+            {item.clusterCount >= 2 && (
+              <span
+                className="shrink-0 px-1.5 py-0.5 rounded-xs border font-bold text-[9px] uppercase"
+                style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
+                title={`Noticia contrastada en ${item.clusterCount} medios`}
+              >
+                {item.clusterCount} medios
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-1.5 shrink-0" style={{ color: "var(--text-muted)" }}>
             <Clock className="w-3 h-3" aria-hidden="true" />
             <span>{ago}</span>

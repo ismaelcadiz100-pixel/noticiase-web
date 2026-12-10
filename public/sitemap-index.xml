@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://noticiase.pages.dev/sitemap-pages.xml</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://noticiase.xyz/sitemap-pages.xml</loc>
+    <lastmod>2026-12-09</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://noticiase.pages.dev/sitemap-articles.xml</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://noticiase.xyz/sitemap-articles.xml</loc>
+    <lastmod>2026-12-09</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://noticiase.pages.dev/news-sitemap.xml</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://noticiase.xyz/news-sitemap.xml</loc>
+    <lastmod>2026-12-09</lastmod>
   </sitemap>
 </sitemapindex>

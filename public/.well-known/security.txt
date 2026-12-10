@@ -4,5 +4,5 @@
 Contact: mailto:soporte@desarrollo-i-a.com
 Expires: 2028-12-31T23:59:59.000Z
 Preferred-Languages: es, en
-Canonical: https://noticiase.pages.dev/.well-known/security.txt
-Policy: https://noticiase.pages.dev/aviso-legal
+Canonical: https://noticiase.xyz/.well-known/security.txt
+Policy: https://noticiase.xyz/aviso-legal

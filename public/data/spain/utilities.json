@@ -1,0 +1,460 @@
+{
+  "version": "21.0.0",
+  "updatedAt": "2026-12-09T12:00:00Z",
+  "disclaimer": "Datos públicos oficiales reutilizados con atribución a sus organismos de origen (Red Eléctrica REData, MITECO Geoportal, BCE/Banco de España, AEMET OpenData, DGT NAP y Agencia Estatal BOE). No incluye cotizaciones de BME/IBEX 35.",
+  "pvpc": {
+    "source": "Red Eléctrica (REData · apidatos.ree.es)",
+    "license": "CC-BY-4.0 Red Eléctrica de España",
+    "date": "2026-12-09",
+    "avgEurKwh": 0.1468,
+    "minHour": "03-04",
+    "minEurKwh": 0.0945,
+    "maxHour": "20-21",
+    "maxEurKwh": 0.2462,
+    "bestWindow": "02:00 – 05:00 h (media 0,0963 €/kWh) y mediodía 14:00 – 16:00 h",
+    "hours": [
+      {
+        "hour": "00-01",
+        "eurKwh": 0.1124
+      },
+      {
+        "hour": "01-02",
+        "eurKwh": 0.1048
+      },
+      {
+        "hour": "02-03",
+        "eurKwh": 0.0982
+      },
+      {
+        "hour": "03-04",
+        "eurKwh": 0.0945
+      },
+      {
+        "hour": "04-05",
+        "eurKwh": 0.0961
+      },
+      {
+        "hour": "05-06",
+        "eurKwh": 0.1059
+      },
+      {
+        "hour": "06-07",
+        "eurKwh": 0.1284
+      },
+      {
+        "hour": "07-08",
+        "eurKwh": 0.1542
+      },
+      {
+        "hour": "08-09",
+        "eurKwh": 0.1795
+      },
+      {
+        "hour": "09-10",
+        "eurKwh": 0.168
+      },
+      {
+        "hour": "10-11",
+        "eurKwh": 0.149
+      },
+      {
+        "hour": "11-12",
+        "eurKwh": 0.1365
+      },
+      {
+        "hour": "12-13",
+        "eurKwh": 0.1298
+      },
+      {
+        "hour": "13-14",
+        "eurKwh": 0.1215
+      },
+      {
+        "hour": "14-15",
+        "eurKwh": 0.1089
+      },
+      {
+        "hour": "15-16",
+        "eurKwh": 0.1142
+      },
+      {
+        "hour": "16-17",
+        "eurKwh": 0.1376
+      },
+      {
+        "hour": "17-18",
+        "eurKwh": 0.1694
+      },
+      {
+        "hour": "18-19",
+        "eurKwh": 0.2145
+      },
+      {
+        "hour": "19-20",
+        "eurKwh": 0.2389
+      },
+      {
+        "hour": "20-21",
+        "eurKwh": 0.2462
+      },
+      {
+        "hour": "21-22",
+        "eurKwh": 0.219
+      },
+      {
+        "hour": "22-23",
+        "eurKwh": 0.164
+      },
+      {
+        "hour": "23-24",
+        "eurKwh": 0.1312
+      }
+    ]
+  },
+  "carburantes": {
+    "source": "MITECO Geoportal de Hidrocarburos",
+    "date": "2026-12-09",
+    "nationalAvgG95": 1.494,
+    "nationalAvgDieselA": 1.403,
+    "nationalAvgGLP": 0.948,
+    "provinces": [
+      {
+        "code": "11",
+        "slug": "cadiz",
+        "name": "Cádiz (Bahía / San Fernando)",
+        "ccaa": "Andalucía",
+        "ineCapital": "11012",
+        "ineHighlight": "11031",
+        "tempMax": 18,
+        "tempMin": 11,
+        "sky": "Intervalos nubosos",
+        "alert": "verde",
+        "g95": 1.489,
+        "diesel": 1.398
+      },
+      {
+        "code": "28",
+        "slug": "madrid",
+        "name": "Madrid",
+        "ccaa": "Comunidad de Madrid",
+        "ineCapital": "28079",
+        "tempMax": 12,
+        "tempMin": 3,
+        "sky": "Despejado",
+        "alert": "verde",
+        "g95": 1.512,
+        "diesel": 1.425
+      },
+      {
+        "code": "08",
+        "slug": "barcelona",
+        "name": "Barcelona",
+        "ccaa": "Cataluña",
+        "ineCapital": "08019",
+        "tempMax": 15,
+        "tempMin": 8,
+        "sky": "Poco nuboso",
+        "alert": "verde",
+        "g95": 1.524,
+        "diesel": 1.431
+      },
+      {
+        "code": "41",
+        "slug": "sevilla",
+        "name": "Sevilla",
+        "ccaa": "Andalucía",
+        "ineCapital": "41091",
+        "tempMax": 19,
+        "tempMin": 8,
+        "sky": "Soleado",
+        "alert": "verde",
+        "g95": 1.479,
+        "diesel": 1.389
+      },
+      {
+        "code": "46",
+        "slug": "valencia",
+        "name": "Valencia",
+        "ccaa": "Comunidad Valenciana",
+        "ineCapital": "46250",
+        "tempMax": 17,
+        "tempMin": 9,
+        "sky": "Poco nuboso",
+        "alert": "verde",
+        "g95": 1.485,
+        "diesel": 1.394
+      },
+      {
+        "code": "29",
+        "slug": "malaga",
+        "name": "Málaga",
+        "ccaa": "Andalucía",
+        "ineCapital": "29067",
+        "tempMax": 19,
+        "tempMin": 11,
+        "sky": "Soleado",
+        "alert": "verde",
+        "g95": 1.495,
+        "diesel": 1.404
+      },
+      {
+        "code": "50",
+        "slug": "zaragoza",
+        "name": "Zaragoza",
+        "ccaa": "Aragón",
+        "ineCapital": "50297",
+        "tempMax": 11,
+        "tempMin": 2,
+        "sky": "Cierzo moderado",
+        "alert": "amarillo",
+        "g95": 1.482,
+        "diesel": 1.392
+      },
+      {
+        "code": "48",
+        "slug": "bizkaia",
+        "name": "Bizkaia (Bilbao)",
+        "ccaa": "País Vasco",
+        "ineCapital": "48020",
+        "tempMax": 13,
+        "tempMin": 7,
+        "sky": "Lluvia débil",
+        "alert": "amarillo",
+        "g95": 1.529,
+        "diesel": 1.438
+      },
+      {
+        "code": "15",
+        "slug": "a-coruna",
+        "name": "A Coruña",
+        "ccaa": "Galicia",
+        "ineCapital": "15030",
+        "tempMax": 14,
+        "tempMin": 9,
+        "sky": "Cubierto con lluvia",
+        "alert": "amarillo",
+        "g95": 1.509,
+        "diesel": 1.418
+      },
+      {
+        "code": "30",
+        "slug": "murcia",
+        "name": "Murcia",
+        "ccaa": "Región de Murcia",
+        "ineCapital": "30030",
+        "tempMax": 19,
+        "tempMin": 8,
+        "sky": "Despejado",
+        "alert": "verde",
+        "g95": 1.468,
+        "diesel": 1.379
+      },
+      {
+        "code": "07",
+        "slug": "illes-balears",
+        "name": "Illes Balears (Palma)",
+        "ccaa": "Illes Balears",
+        "ineCapital": "07040",
+        "tempMax": 16,
+        "tempMin": 9,
+        "sky": "Intervalos nubosos",
+        "alert": "verde",
+        "g95": 1.578,
+        "diesel": 1.489
+      },
+      {
+        "code": "35",
+        "slug": "las-palmas",
+        "name": "Las Palmas",
+        "ccaa": "Canarias",
+        "ineCapital": "35016",
+        "tempMax": 23,
+        "tempMin": 17,
+        "sky": "Soleado",
+        "alert": "verde",
+        "g95": 1.198,
+        "diesel": 1.145
+      },
+      {
+        "code": "38",
+        "slug": "santa-cruz-tenerife",
+        "name": "Santa Cruz de Tenerife",
+        "ccaa": "Canarias",
+        "ineCapital": "38038",
+        "tempMax": 22,
+        "tempMin": 16,
+        "sky": "Poco nuboso",
+        "alert": "verde",
+        "g95": 1.204,
+        "diesel": 1.151
+      },
+      {
+        "code": "03",
+        "slug": "alicante",
+        "name": "Alicante",
+        "ccaa": "Comunidad Valenciana",
+        "ineCapital": "03014",
+        "tempMax": 18,
+        "tempMin": 9,
+        "sky": "Soleado",
+        "alert": "verde",
+        "g95": 1.491,
+        "diesel": 1.399
+      },
+      {
+        "code": "14",
+        "slug": "cordoba",
+        "name": "Córdoba",
+        "ccaa": "Andalucía",
+        "ineCapital": "14021",
+        "tempMax": 17,
+        "tempMin": 6,
+        "sky": "Despejado",
+        "alert": "verde",
+        "g95": 1.481,
+        "diesel": 1.391
+      },
+      {
+        "code": "18",
+        "slug": "granada",
+        "name": "Granada",
+        "ccaa": "Andalucía",
+        "ineCapital": "18087",
+        "tempMax": 14,
+        "tempMin": 2,
+        "sky": "Poco nuboso",
+        "alert": "verde",
+        "g95": 1.487,
+        "diesel": 1.396
+      },
+      {
+        "code": "47",
+        "slug": "valladolid",
+        "name": "Valladolid",
+        "ccaa": "Castilla y León",
+        "ineCapital": "47186",
+        "tempMax": 9,
+        "tempMin": 0,
+        "sky": "Niebla matinal",
+        "alert": "verde",
+        "g95": 1.492,
+        "diesel": 1.402
+      },
+      {
+        "code": "33",
+        "slug": "asturias",
+        "name": "Asturias (Oviedo)",
+        "ccaa": "Principado de Asturias",
+        "ineCapital": "33044",
+        "tempMax": 12,
+        "tempMin": 6,
+        "sky": "Chubascos",
+        "alert": "amarillo",
+        "g95": 1.506,
+        "diesel": 1.415
+      },
+      {
+        "code": "39",
+        "slug": "cantabria",
+        "name": "Cantabria (Santander)",
+        "ccaa": "Cantabria",
+        "ineCapital": "39075",
+        "tempMax": 13,
+        "tempMin": 8,
+        "sky": "Nuboso",
+        "alert": "verde",
+        "g95": 1.502,
+        "diesel": 1.412
+      },
+      {
+        "code": "31",
+        "slug": "navarra",
+        "name": "Navarra (Pamplona)",
+        "ccaa": "Comunidad Foral de Navarra",
+        "ineCapital": "31201",
+        "tempMax": 10,
+        "tempMin": 2,
+        "sky": "Nuboso",
+        "alert": "verde",
+        "g95": 1.508,
+        "diesel": 1.416
+      }
+    ]
+  },
+  "euriborFx": {
+    "source": "Banco Central Europeo (SDMX / eurofxref) y Banco de España (ti_1_7.csv)",
+    "date": "2026-12-09",
+    "note": "Tipos de referencia informativos del BCE en días hábiles TARGET (con respaldo automático al último día hábil en fines de semana y festivos).",
+    "euribor12m": 2.462,
+    "euribor3m": 2.618,
+    "euriborPrevYear": 3.679,
+    "fx": {
+      "USD": 1.0568,
+      "GBP": 0.8294,
+      "CHF": 0.9285,
+      "JPY": 158.42
+    }
+  },
+  "boe": {
+    "source": "Agencia Estatal Boletín Oficial del Estado (boe.es/datosabiertos)",
+    "date": "2026-12-09",
+    "issueNumber": "296",
+    "summaryUrl": "https://www.boe.es/boe/dias/2026/12/09/",
+    "highlights": [
+      {
+        "section": "I. Disposiciones generales",
+        "department": "Ministerio para la Transición Ecológica y el Reto Demográfico",
+        "title": "Actualización de parámetros técnicos de autoconsumo colectivo y almacenamiento energético distribuido.",
+        "url": "https://www.boe.es/"
+      },
+      {
+        "section": "II. Autoridades y personal — Oposiciones y concursos",
+        "department": "Ministerio para la Transformación Digital y de la Función Pública",
+        "title": "Convocatoria de pruebas selectivas y relación de plazas de cuerpos técnicos de administración y ciberseguridad.",
+        "url": "https://www.boe.es/"
+      },
+      {
+        "section": "III. Otras disposiciones — Ayudas y becas",
+        "department": "Ministerio de Educación, Formación Profesional y Deportes",
+        "title": "Extracto de resoluciones de becas de formación profesional dual y movilidad universitaria.",
+        "url": "https://www.boe.es/"
+      }
+    ]
+  },
+  "dgt": {
+    "source": "DGT Punto de Acceso Nacional (NAP DATEX II v3.7)",
+    "license": "CC-BY Dirección General de Tráfico",
+    "coverageExclusion": "Cobertura en red interurbana DGT. Excluye Cataluña (SCT), País Vasco (Trafikoa) y vías urbanas municipales.",
+    "activeSummary": [
+      {
+        "road": "A-4 / CA-33",
+        "province": "Cádiz",
+        "level": "Precaución",
+        "detail": "Tráfico fluido con retenciones puntuales en accesos a Bahía de Cádiz y San Fernando en hora punta."
+      },
+      {
+        "road": "M-40 / A-42",
+        "province": "Madrid",
+        "level": "Retención",
+        "detail": "Circulación densa en nudo sur y accesos metropolitanos."
+      },
+      {
+        "road": "A-8",
+        "province": "Bizkaia / Cantabria",
+        "level": "Meteorología",
+        "detail": "Pavimento deslizante por lluvia; recomendada moderación de velocidad."
+      },
+      {
+        "road": "AP-7",
+        "province": "Valencia / Alicante",
+        "level": "Obras",
+        "detail": "Estrechamiento de carril señalizado por mantenimiento nocturno."
+      }
+    ]
+  },
+  "aemet": {
+    "source": "AEMET OpenData",
+    "keyPolicyNotice": "Renovación trimestral de API Key AEMET activa (alerta preventiva automática en CI el día 75).",
+    "nationalSummary": "Tiempo estable en el centro, sur y archipiélagos; frente atlántico con lluvias débiles en Galicia y Cantábrico y cierzo en el valle del Ebro."
+  }
+}

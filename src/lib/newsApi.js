@@ -32,6 +32,27 @@ export async function fetchManifest(opts) {
   }
 }
 
+export async function fetchClusters(opts) {
+  try {
+    const data = await fetchJson("/data/clusters.json", opts);
+    return Array.isArray(data?.clusters) ? data.clusters : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchSpainUtilities(opts) {
+  return await fetchJson("/data/spain/utilities.json", opts);
+}
+
+export async function fetchExpressBriefing(opts) {
+  return await fetchJson("/data/express-briefing.json", opts);
+}
+
+export async function fetchFeedsHealth(opts) {
+  return await fetchJson("/data/feeds-health.json", opts);
+}
+
 export async function fetchLatestNews(opts) {
   try {
     const data = await fetchJson("/data/latest.json", opts);
@@ -55,14 +76,20 @@ export async function fetchMeta(opts) {
 }
 
 export async function fetchArticleById(id, opts) {
-  const all = await fetchAllNews(opts);
+  const [all, clusters] = await Promise.all([
+    fetchAllNews(opts),
+    fetchClusters(opts).catch(() => []),
+  ]);
   const article = all.find((item) => item.id === id) || null;
   if (!article) {
-    return { article: null, related: [], prevArticle: null, nextArticle: null };
+    return { article: null, related: [], prevArticle: null, nextArticle: null, cluster: null };
   }
 
+  const cluster = article.clusterId
+    ? clusters.find((c) => c.clusterId === article.clusterId) || null
+    : null;
+
   const artLang = article.lang || "es";
-  // Anterior y siguiente estrictamente dentro de la misma sección y el mismo idioma
   const sameScope = all.filter(
     (item) => item.categoria === article.categoria && (item.lang || "es") === artLang
   );
@@ -70,7 +97,6 @@ export async function fetchArticleById(id, opts) {
   const prevArticle = scopeIdx > 0 ? sameScope[scopeIdx - 1] : null;
   const nextArticle = scopeIdx >= 0 && scopeIdx < sameScope.length - 1 ? sameScope[scopeIdx + 1] : null;
 
-  // Relacionadas por coincidencia de palabras clave en la misma sección e idioma
   const titleWords = new Set(
     String(article.titulo || "")
       .toLowerCase()
@@ -89,5 +115,5 @@ export async function fetchArticleById(id, opts) {
     .slice(0, 4)
     .map((x) => x.item);
 
-  return { article, related, prevArticle, nextArticle };
+  return { article, related, prevArticle, nextArticle, cluster };
 }

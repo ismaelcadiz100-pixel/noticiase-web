@@ -32,77 +32,42 @@
 <body>
   <div id="ad-root">
     <script>
-      (function () {
-        var p = new URLSearchParams(window.location.search);
-        var key = (p.get("key") || "").replace(/[^a-zA-Z0-9_-]/g, "");
-        var w = Math.max(120, Math.min(1200, Number(p.get("w")) || 300));
-        var h = Math.max(40, Math.min(600, Number(p.get("h")) || 250));
-        var paramSrc = (p.get("src") || "").trim();
-        var root = document.getElementById("ad-root");
-        if (root) {
-          root.style.width = w + "px";
-          root.style.height = h + "px";
-        }
-        if (!key) return;
+    (function () {
+      "use strict";
+      var params = new URLSearchParams(window.location.search);
+      var key = (params.get("key") || "").trim();
+      var width = Math.max(120, Math.min(1200, Number(params.get("w")) || 300));
+      var height = Math.max(40, Math.min(600, Number(params.get("h")) || 250));
+      var root = document.getElementById("ad-root");
+      if (!/^[a-f0-9]{32}$/i.test(key) || !root) return;
 
-        // Opciones globales exactas requeridas por Adsterra
-        window.atOptions = {
-          key: key,
-          format: "iframe",
-          height: h,
-          width: w,
-          params: {}
-        };
+      root.style.width = width + "px";
+      root.style.height = height + "px";
+      window.atOptions = { key: key, format: "iframe", height: height, width: width, params: {} };
 
-        // 1º: URL oficial Anti-Adblock de Adsterra (https://bauval.org/22/<key>)
-        var primarySrc =
-          paramSrc && paramSrc.indexOf("https://") === 0
-            ? paramSrc
-            : "https://bauval.org/22/" + key;
+      // El endpoint principal y el fallback se construyen aquí; no aceptar URLs arbitrarias desde query string.
+      var primary = "https://bauval.org/22/" + key;
+      var fallback = "https://www.highperformanceformat.com/" + key + "/invoke.js";
 
-        var fallbacks = [
-          "https://bauval.org/22/" + key,
-          "https://www.highperformanceformat.com/" + key + "/invoke.js"
-        ].filter(function (u, i, arr) {
-          return u !== primarySrc && arr.indexOf(u) === i;
-        });
-
-        function hasBanner() {
-          return Boolean(
-            root && root.querySelector("iframe, img, canvas, ins, a, div[id]")
-          );
-        }
-
-        // Inyección síncrona exacta como el código oficial de Adsterra
-        document.write(
-          '<scr' + 'ipt data-cfasync="false" src="' + primarySrc.replace(/"/g, "") + '"></scr' + 'ipt>'
-        );
-
-        function tryFallback(idx) {
-          if (hasBanner() || idx >= fallbacks.length) return;
-          window.atOptions = { key: key, format: "iframe", height: h, width: w, params: {} };
-          var s = document.createElement("script");
-          s.async = false;
-          s.setAttribute("data-cfasync", "false");
-          s.src = fallbacks[idx];
-          s.onload = function () {
-            setTimeout(function () {
-              if (!hasBanner()) tryFallback(idx + 1);
-            }, 1200);
-          };
-          s.onerror = function () {
-            tryFallback(idx + 1);
-          };
-          root.appendChild(s);
-        }
-
-        window.addEventListener("load", function () {
-          setTimeout(function () {
-            if (!hasBanner()) tryFallback(0);
-          }, 1500);
-        });
-      })();
-    </script>
+      function hasCreative() {
+        return Boolean(root.querySelector("iframe, img, canvas, ins, a, [id]"));
+      }
+      function inject(url, done) {
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = url;
+        script.setAttribute("data-cfasync", "false");
+        script.onload = function () { window.setTimeout(done, 1000); };
+        script.onerror = done;
+        root.appendChild(script);
+      }
+      inject(primary, function () {
+        if (hasCreative()) return;
+        window.atOptions = { key: key, format: "iframe", height: height, width: width, params: {} };
+        inject(fallback, function () {});
+      });
+    })();
+  </script>
   </div>
 </body>
 </html>

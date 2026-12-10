@@ -1,8 +1,8 @@
 /**
- * Motor de síntesis de voz (TTS) multiplataforma sin APIs de pago.
- * - Divide cualquier texto en frases breves (<150 caracteres) encadenadas por onend (evita el corte de 15 s en Chrome Desktop).
- * - Implementa Pausa/Reanudación mediante cancel() + índice de frase (evita el bug de speechSynthesis.pause() en Chrome Android).
- * - Selecciona automáticamente voz es-ES o en-US según el idioma real de la noticia.
+ * Motor TTS multiplataforma endurecido (v22):
+ * - Prioriza voces locales del dispositivo (voice.localService === true) para evitar el corte de ~15 s de voces de red en Chrome Desktop y funcionar offline.
+ * - Divide cualquier texto en frases breves (<150 caracteres) encadenadas por onend.
+ * - Pausa/Reanudacion sin speechSynthesis.pause() nativo (inmune al bug de Chrome Android) e ignora eventos onerror 'interrupted'/'canceled' al pausar.
  */
 
 let cachedVoices = [];
@@ -10,7 +10,8 @@ let cachedVoices = [];
 export function isTtsSupported() {
   return (
     typeof window !== "undefined" &&
-    "speechSynthesis" in window &&
+    typeof window.speechSynthesis === "object" &&
+    window.speechSynthesis !== null &&
     typeof window.SpeechSynthesisUtterance !== "undefined"
   );
 }
@@ -51,6 +52,8 @@ export function pickVoice(langCode) {
   const prefix = langCode === "en" ? "en" : "es";
   const exact = langCode === "en" ? "en-us" : "es-es";
   return (
+    voices.find((v) => v.localService && v.lang?.toLowerCase() === exact) ||
+    voices.find((v) => v.localService && v.lang?.toLowerCase().startsWith(prefix)) ||
     voices.find((v) => v.lang?.toLowerCase() === exact) ||
     voices.find((v) => v.lang?.toLowerCase().startsWith(prefix)) ||
     null
@@ -91,7 +94,7 @@ export function createChunkedSpeaker({ onStateChange } = {}) {
   let index = 0;
   let lang = "es";
   let rate = 1.02;
-  let state = "idle"; // "idle" | "playing" | "paused"
+  let state = "idle";
 
   function emit() {
     onStateChange?.({ state, index, total: chunks.length, lang });
@@ -129,7 +132,9 @@ export function createChunkedSpeaker({ onStateChange } = {}) {
       }
     };
 
-    utter.onerror = () => {
+    utter.onerror = (ev) => {
+      const errCode = String(ev?.error || "").toLowerCase();
+      if (errCode === "interrupted" || errCode === "canceled") return;
       if (state !== "playing") return;
       state = "idle";
       emit();

@@ -7,6 +7,7 @@ import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { AdSlot } from "../components/AdSlot.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { fetchMeta } from "../lib/newsApi.js";
+import { getLiveVitals } from "../lib/rum.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { foldAccents, formatDateLong, includesNormalized } from "../lib/textUtils.js";
 
@@ -15,6 +16,17 @@ export default function Estadisticas() {
   const [loading, setLoading] = useState(true);
   const [healthFilter, setHealthFilter] = useState("all"); // "all" | "ok" | "err"
   const [feedQuery, setFeedQuery] = useState("");
+  const [vitals, setVitals] = useState(() => getLiveVitals());
+
+  useEffect(() => {
+    const sync = () => setVitals(getLiveVitals());
+    window.addEventListener("noticiase-vitals-updated", sync);
+    const iv = setInterval(sync, 1500);
+    return () => {
+      window.removeEventListener("noticiase-vitals-updated", sync);
+      clearInterval(iv);
+    };
+  }, []);
 
   useEffect(() => {
     applySectionSEO({
@@ -88,6 +100,41 @@ export default function Estadisticas() {
           ))}
         </div>
 
+                {/* Telemetría Real Core Web Vitals sin cookies (LCP, INP + LoAF, CLS, TTFB) */}
+        <div
+          className="rounded-xl border p-5 mb-6"
+          style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+        >
+          <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+              Core Web Vitals en Vivo (Tu Dispositivo · RUM 0 % Cookies)
+            </h2>
+            <span className="font-mono text-[10px]" style={{ color: "var(--text-muted)" }}>
+              Umbrales Google P75: LCP ≤ 2500 ms · INP ≤ 200 ms · CLS ≤ 0.1
+            </span>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+            {[
+              ["LCP (Pintado Mayor)", vitals.LCP ? `${vitals.LCP.value} ms` : "Midiendo…", vitals.LCP?.rating],
+              ["INP (Interacción)", vitals.INP ? `${vitals.INP.value} ms` : "Interactúa…", vitals.INP?.rating],
+              ["CLS (Estabilidad)", vitals.CLS && typeof vitals.CLS === "object" ? String(vitals.CLS.value) : "0.0000", vitals.CLS?.rating || "good"],
+              ["TTFB (Respuesta Edge)", vitals.TTFB ? `${vitals.TTFB.value} ms` : "Midiendo…", vitals.TTFB?.rating],
+            ].map(([lbl, val, rating]) => (
+              <div key={lbl} className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>{lbl}</span>
+                <strong
+                  className="text-base"
+                  style={{
+                    color: rating === "poor" ? "#ef4444" : rating === "needs-improvement" ? "#f59e0b" : "#16a34a",
+                  }}
+                >
+                  {val}
+                </strong>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Enlaces directos de verificación técnica SEO y Sindicación */}
         <div
           className="rounded-xl border p-5 mb-8 flex flex-wrap items-center justify-between gap-3"
@@ -103,6 +150,8 @@ export default function Estadisticas() {
               ["Sitemap Artículos", "/sitemap-articles.xml"],
               ["Sitemap Secciones", "/sitemap-pages.xml"],
               ["Feed RSS 2.0", "/feed.xml"],
+              ["RSS Boletín Exprés", "/feed-express.xml"],
+              ["GEO llms.txt", "/llms.txt"],
               ["Robots.txt", "/robots.txt"],
             ].map(([label, href]) => (
               <a

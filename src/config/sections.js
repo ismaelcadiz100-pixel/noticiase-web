@@ -6,7 +6,7 @@ export const SECTIONS = [
     accent: "#f0b44a",
     icon: "Zap",
     seoTitle: "Última Hora — Noticias en Tiempo Real | NOTICIASE 24 H",
-    seoDesc: "Titulares de última hora actualizados automáticamente cada 30 minutos desde más de 100 fuentes.",
+    seoDesc: "Selección de titulares de actualidad procedentes de fuentes identificadas, con actualización periódica y enlaces al medio original.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
       { id: "esp", label: "España", keys: ["españa", "madrid", "barcelona", "gobierno", "congreso"] },

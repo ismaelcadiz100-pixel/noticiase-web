@@ -4,9 +4,9 @@
   <Description>Buscar noticias en tiempo real en NOTICIASE — La Corredera de Noticias</Description>
   <Tags>noticias españa actualidad ciberseguridad deportes economia ciencia tecnologia</Tags>
   <Contact>soporte@desarrollo-i-a.com</Contact>
-  <Url type="text/html" template="https://noticiase.pages.dev/?q={searchTerms}"/>
-  <Url type="application/opensearchdescription+xml" rel="self" template="https://noticiase.pages.dev/opensearch.xml"/>
-  <Image height="32" width="32" type="image/svg+xml">https://noticiase.pages.dev/favicon.svg</Image>
+  <Url type="text/html" template="https://noticiase.xyz/?q={searchTerms}"/>
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://noticiase.xyz/opensearch.xml"/>
+  <Image height="32" width="32" type="image/svg+xml">https://noticiase.xyz/favicon.svg</Image>
   <InputEncoding>UTF-8</InputEncoding>
   <Language>es-ES</Language>
   <OutputEncoding>UTF-8</OutputEncoding>

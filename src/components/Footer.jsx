@@ -64,10 +64,17 @@ export function Footer() {
             Actualidad
           </p>
           <div className="flex flex-col gap-1.5 text-xs font-mono">
+            <Link to="/resumen-expres" className="font-bold text-brand hover:underline">
+              ⚡ Resumen Diario (3 min)
+            </Link>
             <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">
               <Newspaper className="w-3.5 h-3.5" aria-hidden="true" /> Redacción Propia
             </Link>
-            {SECTIONS.slice(0, 6).map((s) => (
+            <Link to="/luz-hoy" className="hover:underline">Precio Luz PVPC Hoy</Link>
+            <Link to="/carburantes" className="hover:underline">Gasolina y Diésel Hoy</Link>
+            <Link to="/euribor-hoy" className="hover:underline">Euríbor y Simulador</Link>
+            <Link to="/boe-hoy" className="hover:underline">Claves del BOE Hoy</Link>
+            {SECTIONS.slice(0, 3).map((s) => (
               <Link key={s.slug} to={`/${s.slug}`} className="hover:underline">
                 {s.label}
               </Link>

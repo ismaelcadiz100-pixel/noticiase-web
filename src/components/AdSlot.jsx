@@ -24,7 +24,7 @@ const ADSTERRA_UNITS = {
 };
 
 export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad" }) {
-  const { consent, acceptAll } = useConsent();
+  const { consent, openPreferences } = useConsent();
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== "undefined" ? window.innerWidth >= 768 : true
   );
@@ -57,7 +57,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
   if (slotKey === "midFeedMobile" && isDesktop) return null;
 
   // Respeto estricto AEPD: cero peticiones antes o en caso de rechazo
-  if (consent?.ads === false) return null;
+  if (consent !== null && consent?.ads !== true) return null;
 
   const isRect =
     variant === "rectangle" ||
@@ -71,7 +71,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
       ? ADSTERRA_UNITS.desktopHorizontal
       : ADSTERRA_UNITS.mobileHorizontal;
 
-  const frameUrl = `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&src=${encodeURIComponent(unit.scriptSrc)}&id=${encodeURIComponent(placementId || slotKey || "slot")}`;
+  const frameUrl = `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&id=${encodeURIComponent(placementId || slotKey || "slot")}`;
 
   const wrapperClass =
     variant === "infeedCard"
@@ -102,11 +102,11 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
       {consent === null ? (
         <button
           type="button"
-          onClick={acceptAll}
+          onClick={openPreferences}
           className="font-mono text-[11px] underline py-2 cursor-pointer text-center"
           style={{ color: "var(--text-secondary)" }}
         >
-          Aceptar cookies para activar espacios patrocinados
+          Configurar cookies para ver publicidad
         </button>
       ) : blockedFallback ? (
         <Link
@@ -140,8 +140,8 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
               height={unit.height}
               scrolling="no"
               loading="lazy"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
-              referrerPolicy="origin-when-cross-origin"
+              sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+              referrerPolicy="strict-origin-when-cross-origin"
               onError={() => setBlockedFallback(true)}
               style={{
                 border: 0,

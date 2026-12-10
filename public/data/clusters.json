@@ -1,0 +1,933 @@
+{
+  "version": "21.0.0",
+  "updatedAt": "2026-12-09T12:00:00Z",
+  "totalClusters": 25,
+  "clusters": [
+    {
+      "clusterId": "cl-19f087665f",
+      "sourceCount": 7,
+      "leadId": "19f087665fbade",
+      "titulo": "La NASA abre una ventana a los grandes enigmas del universo: primeras imágenes del telescopio ‘Nancy Grace Roman’",
+      "resumen": "El nuevo observatorio espacial cartografiará más de mil millones de galaxias para entender cómo la materia oscura da forma al cosmos y por qué la energía oscura acelera su expansión",
+      "categoria": "ciencia",
+      "imagen": "https://imagenes.elpais.com/resizer/v2/OGLIIMQHUNBWZD756V4SZKVNQI.jpg?auth=8f3df896b74dbf0b703ba51dbdcad0c50aa83390ee88ae78e8af48b7931ea95d",
+      "fecha_publicacion": "2026-12-07T20:50:44.000Z",
+      "entities": [
+        "Roman Space",
+        "Space Telescope",
+        "NASA",
+        "Nancy Grace"
+      ],
+      "sources": [
+        {
+          "id": "19f087665fbade",
+          "fuente": "El País Ciencia",
+          "titulo": "La NASA abre una ventana a los grandes enigmas del universo: primeras imágenes del telescopio ‘Nancy Grace Roman’",
+          "enlace": "https://elpais.com/ciencia/2026-12-07/la-nasa-abre-una-ventana-a-los-grandes-enigmas-del-universo-primeras-imagenes-del-telescopio-nancy-grace-roman.html",
+          "categoria": "ciencia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T20:50:44.000Z"
+        },
+        {
+          "id": "d522dfdea71e60",
+          "fuente": "La Vanguardia Ciencia",
+          "titulo": "El telescopio espacial Nancy Grace Roman muestra sus primeras imágenes del universo",
+          "enlace": "https://www.lavanguardia.com/ciencia/20261207/11702948/telescopio-espacial-nancy-grace-roman-muestra-primeras-imagenes-universo.html",
+          "categoria": "ciencia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T21:07:17.000Z"
+        },
+        {
+          "id": "429860fc2e752d",
+          "fuente": "The Verge",
+          "titulo": "Here are the first photos from NASA’s new Roman Space Telescope",
+          "enlace": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+          "categoria": "tecnologia",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T23:46:01.000Z"
+        },
+        {
+          "id": "ea4b68b923de98",
+          "fuente": "NASA",
+          "titulo": "NASA’s Roman Space Telescope First Images Revealed",
+          "enlace": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
+          "categoria": "espacio",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T23:12:16.000Z"
+        },
+        {
+          "id": "18e0871e0b41c9",
+          "fuente": "Space.com",
+          "titulo": "NASA unveils stunning 1st images from Nancy Grace Roman Space Telescope to reveal 'just how extraordinarily beautiful the universe really is'",
+          "enlace": "https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images",
+          "categoria": "espacio",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T21:17:11.000Z"
+        },
+        {
+          "id": "b308cae2e7fc5d",
+          "fuente": "Wired",
+          "titulo": "NASA’s First Roman Space Telescope Images Usher in New Era of Astronomy",
+          "enlace": "https://www.wired.com/story/nasas-first-roman-space-telescope-images-new-era-astronomy/",
+          "categoria": "tecnologia",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T21:50:54.000Z"
+        },
+        {
+          "id": "e939512eeb36ef",
+          "fuente": "Al Jazeera",
+          "titulo": "NASA reveals breathtaking first images from Roman Space Telescope",
+          "enlace": "https://www.aljazeera.com/news/2026/12/8/nasa-reveals-breathtaking-first-images-from-roman-space-telescope?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-08T00:26:24.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-034d4c7ab9",
+      "sourceCount": 4,
+      "leadId": "034d4c7ab9fc47",
+      "titulo": "Trump amenaza con retirar las tropas de Europa y la ayuda a Ucrania si los demócratas no aprueban sus cuentas y evitan otro 'shutdown'",
+      "resumen": "Los republicanos necesitan algunos votos demócratas en el Senado para evitar un nuevo cierre de la Administración federal a partir del viernes: la oposición está presionando para incluir restricciones a la financiación de las operaciones militares como parte de cualquier…",
+      "categoria": "politica",
+      "imagen": "https://static.eldiario.es/clip/35d2fe7f-04c6-44bb-97f2-0b6556c19d4a_16-9-discover-aspect-ratio_default_0.jpg",
+      "fecha_publicacion": "2026-12-07T18:34:40.000Z",
+      "entities": [
+        "Ucrania",
+        "OTAN",
+        "Europa",
+        "Asia"
+      ],
+      "sources": [
+        {
+          "id": "034d4c7ab9fc47",
+          "fuente": "elDiario.es",
+          "titulo": "Trump amenaza con retirar las tropas de Europa y la ayuda a Ucrania si los demócratas no aprueban sus cuentas y evitan otro 'shutdown'",
+          "enlace": "https://www.eldiario.es/internacional/trump-amenaza-retirar-tropas-europa-ayuda-ucrania-si-democratas-no-aprueban-cuentas-evitan-shutdown_1_13721753.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T18:34:40.000Z"
+        },
+        {
+          "id": "79a710878573b9",
+          "fuente": "La Vanguardia",
+          "titulo": "Trump dice que retirará tropas de Europa, la OTAN, Ucrania y Asia si hay cierre de Gobierno",
+          "enlace": "https://www.lavanguardia.com/internacional/20261207/11702941/trump-dice-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T19:08:42.000Z"
+        },
+        {
+          "id": "61a9b54e613156",
+          "fuente": "El Mundo Internacional",
+          "titulo": "Trump chantajea a los Demócratas en la negociación presupuestaria: \"Si fuerzan un cierre del Gobierno, nos veremos obligados a retirar nuestras tropas, incluidas Ucrania y la OTAN\"",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/07/6b170e4cfdddff15458b4573.html",
+          "categoria": "internacional",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T20:30:48.000Z"
+        },
+        {
+          "id": "d3dc5055228ff2",
+          "fuente": "Expansión",
+          "titulo": "Trump amenaza con retirar tropas de Europa, Ucrania y la OTAN si los demócratas fuerzan el cierre del Gobierno",
+          "enlace": "https://www.expansion.com/economia/2026/12/07/trump-asegura-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T18:59:17.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-a547a800e2",
+      "sourceCount": 3,
+      "leadId": "a547a800e2c4e7",
+      "titulo": "Australian suspected of spying for China arrested in Sydney",
+      "resumen": "Man, 40, expected to face foreign interference offences after being arrested in joint operation on Tuesday Get our breaking news email , free app or daily news podcast An Australian suspected of spying for China’s Ministry of State Security has been arrested in Sydney’s CBD…",
+      "categoria": "internacional",
+      "imagen": "https://i.guim.co.uk/img/media/e901e030b553d33888fd9cca85d0af8ca50611e5/6_0_2012_1609/master/2012.jpg?width=140&quality=85&auto=format&fit=max&s=7da79721a0c77486d1e0a5c7e54aaaf6",
+      "fecha_publicacion": "2026-12-08T00:33:51.000Z",
+      "entities": [
+        "China",
+        "Sydney",
+        "Arrested",
+        "Suspicion"
+      ],
+      "sources": [
+        {
+          "id": "a547a800e2c4e7",
+          "fuente": "The Guardian",
+          "titulo": "Australian suspected of spying for China arrested in Sydney",
+          "enlace": "https://www.theguardian.com/australia-news/2026/dec/08/australian-suspected-of-spying-for-china-arrested-in-sydney-ntwnfb",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-08T00:33:51.000Z"
+        },
+        {
+          "id": "8b9a821f62a504",
+          "fuente": "The New York Times",
+          "titulo": "Australian Arrested on Suspicion of Collecting Information for China",
+          "enlace": "https://www.nytimes.com/2026/12/07/world/asia/australia-china-spy-arrest.html",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-08T02:36:29.000Z"
+        },
+        {
+          "id": "a3835fa6b1cf80",
+          "fuente": "Al Jazeera",
+          "titulo": "Australian police arrest citizen accused of spying for China",
+          "enlace": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-08T02:29:42.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-7bb2f14272",
+      "sourceCount": 3,
+      "leadId": "7bb2f14272c494",
+      "titulo": "El once que medita Flick ante el Manchester City",
+      "resumen": "Hansi Flick tiene que recomponer su once inicial de cara al partido ante el Manchester City dada la importante baja de Pedri , el último futbolista azulgrana en caer lesionado. La ausencia por motivos físicos del canario se suma a la de otros jugadores importantes como Lamine…",
+      "categoria": "deportes",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/07/6b16b0d97ac06.jpeg",
+      "fecha_publicacion": "2026-12-07T20:33:58.000Z",
+      "entities": [
+        "Manchester City",
+        "City",
+        "Flick",
+        "Cherki"
+      ],
+      "sources": [
+        {
+          "id": "7bb2f14272c494",
+          "fuente": "Mundo Deportivo",
+          "titulo": "El once que medita Flick ante el Manchester City",
+          "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261207/1004260364/once-medita-flick-manchester-city.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T20:33:58.000Z"
+        },
+        {
+          "id": "f1417216972eb6",
+          "fuente": "El País Deportes",
+          "titulo": "Rayan Cherki, síntoma de convulsión en el Manchester City",
+          "enlace": "https://elpais.com/deportes/futbol/2026-12-08/rayan-cherki-sintoma-de-convulsion-en-el-manchester-city.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T04:30:01.000Z"
+        },
+        {
+          "id": "fb392ff84c3cae",
+          "fuente": "Al Jazeera",
+          "titulo": "What’s the endgame for Manchester City and the Premier League?",
+          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/7/whats-the-endgame-for-manchester-city-and-the-premier-league?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T18:33:04.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-a7d97b13df",
+      "sourceCount": 3,
+      "leadId": "a7d97b13dfb286",
+      "titulo": "40-12. Las 'guerreras' avanzan con un récord para el recuerdo de Danila So Delgado: ¡veintidós goles!",
+      "resumen": "La selección española femenina de balonmano ha derrotado este lunes con total autoridad a Turquía, por 40-12, en la tercera jornada del grupo C del Europeo . Lo ha hecho para atar el segundo puesto de grupo que vale el billete para la segunda fase del campeonato, aunque el pase…",
+      "categoria": "deportes",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/05/6b1448a78fe62.jpeg",
+      "fecha_publicacion": "2026-12-07T16:58:58.000Z",
+      "entities": [
+        "Delgado",
+        "Danila",
+        "Las",
+        "Turquía"
+      ],
+      "sources": [
+        {
+          "id": "a7d97b13dfb286",
+          "fuente": "Mundo Deportivo",
+          "titulo": "40-12. Las 'guerreras' avanzan con un récord para el recuerdo de Danila So Delgado: ¡veintidós goles!",
+          "enlace": "https://www.mundodeportivo.com/balonmano/20261207/1004260299/40-12-guerreras-avanzan-record-recuerdo-danila-delgado-veintidos-goles.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T16:58:58.000Z"
+        },
+        {
+          "id": "a297ad4216fb4e",
+          "fuente": "El País Deportes",
+          "titulo": "El asombroso récord de Danila So Delgado en el balonmano femenino: 22 goles a Turquía",
+          "enlace": "https://elpais.com/deportes/2026-12-07/el-asombroso-record-de-danila-so-delgado-en-el-balonmano-femenino-22-goles-a-turquia.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T18:03:00.000Z"
+        },
+        {
+          "id": "7e168c4015c60a",
+          "fuente": "La Vanguardia",
+          "titulo": "Danila So Delgado marca 22 goles, récord en un partido del Europeo",
+          "enlace": "https://www.lavanguardia.com/deportes/otros-deportes/20261207/11702883/delgado-marca-22-goles-record-partido-europeo.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T17:06:28.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-779df7d03c",
+      "sourceCount": 2,
+      "leadId": "779df7d03c4f12",
+      "titulo": "La hora de la verdad en Sajonia-Anhalt: la ultraderecha de AfD confía en gobernar con los votos de tres tránsfugas de la CDU",
+      "resumen": "Siegmund aspira a formar el primer gobierno de la extrema derecha en Alemania rompiendo el 'cordón sanitario' político. Más información: \"Menos Hitler y más Bismarck\": la AfD reniega del nazismo pero su nostalgia imperial inspirada por Putin inquieta a Europa",
+      "categoria": "politica",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11419438.jpg?p=w:1706/h:960&h=ZBS0Naio",
+      "fecha_publicacion": "2026-12-08T04:00:00.000Z",
+      "entities": [
+        "CDU",
+        "Alemania"
+      ],
+      "sources": [
+        {
+          "id": "779df7d03c4f12",
+          "fuente": "El Español",
+          "titulo": "La hora de la verdad en Sajonia-Anhalt: la ultraderecha de AfD confía en gobernar con los votos de tres tránsfugas de la CDU",
+          "enlace": "https://www.elespanol.com/mundo/europa/20261208/hora-verdad-sajonia-anhalt-ultraderecha-afd-confia-gobernar-votos-transfugas-cdu/1003744486294_0.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T04:00:00.000Z"
+        },
+        {
+          "id": "3f4db36bf2901e",
+          "fuente": "La Vanguardia",
+          "titulo": "La ultraderecha cuenta con gobernar por primera vez un land en Alemania",
+          "enlace": "https://www.lavanguardia.com/internacional/20261208/11702927/ultraderecha-alemania-siegmund-sajonia-anhalt-investidura-land-cortafuegos-afd.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T05:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-c8300ba4c2",
+      "sourceCount": 2,
+      "leadId": "c8300ba4c28346",
+      "titulo": "Robles votó como jueza del Supremo que un Gobierno en funciones no podía indultar pero decidirá sobre García Ortiz",
+      "resumen": "Suscribió un voto particular en el que sostenía que, tras la celebración de elecciones, el Gobierno no goza \"de la plena legitimidad que dan las urnas\". Más información: La jefa de gabinete de Feijóo, Marta Varela, pidió a Rubio que el Gobierno en funciones no indulte al fiscal…",
+      "categoria": "politica",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11419598.jpg?p=c:1887:1064:nowe:31:86/w:1706/h:960&h=HocK5pXL",
+      "fecha_publicacion": "2026-12-08T04:00:00.000Z",
+      "entities": [
+        "García Ortiz",
+        "Ortiz",
+        "Supremo"
+      ],
+      "sources": [
+        {
+          "id": "c8300ba4c28346",
+          "fuente": "El Español",
+          "titulo": "Robles votó como jueza del Supremo que un Gobierno en funciones no podía indultar pero decidirá sobre García Ortiz",
+          "enlace": "https://www.elespanol.com/espana/politica/20261208/robles-voto-jueza-supremo-gobierno-funciones-no-podia-indultar-decidira-garcia-ortiz/1003744486266_0.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T04:00:00.000Z"
+        },
+        {
+          "id": "ec306c625e4c88",
+          "fuente": "El Mundo",
+          "titulo": "Moncloa se resiste a descartar el indulto a García Ortiz: \"Lo vamos a mirar\"",
+          "enlace": "https://www.elmundo.es/espana/2026/12/07/6b16d38d21efa0696a8b4576.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T21:31:24.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-142e1ac974",
+      "sourceCount": 2,
+      "leadId": "142e1ac97400df",
+      "titulo": "España se situó entre los dos países con más paro de la UE todos los meses del gobierno de Sánchez y lideró la mitad",
+      "resumen": "De los 101 meses del Ejecutivo del PSOE registró el mayor paro en 52 y dos meses extra de forma compartida. Más información: La afiliación cae en el mes de noviembre en 11.035 personas por la destrucción de 126.000 contratos en la hostelería",
+      "categoria": "politica",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11374752.jpg?p=g:fp:0.37:0.46/w:1706/h:960&h=C_D8OzQI",
+      "fecha_publicacion": "2026-12-08T04:00:00.000Z",
+      "entities": [
+        "UE",
+        "Sánchez",
+        "Fondos"
+      ],
+      "sources": [
+        {
+          "id": "142e1ac97400df",
+          "fuente": "El Español",
+          "titulo": "España se situó entre los dos países con más paro de la UE todos los meses del gobierno de Sánchez y lideró la mitad",
+          "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261208/espana-situo-paises-paro-ue-meses-gobierno-sanchez-lidero-mitad/1003744483881_0.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T04:00:00.000Z"
+        },
+        {
+          "id": "de295eed749704",
+          "fuente": "El Mundo",
+          "titulo": "Feijóo exige a Sánchez los nombres de los 100 mayores agraciados con los Fondos UE y los importes recibidos",
+          "enlace": "https://www.elmundo.es/espana/2026/12/07/6b16d3ba21efa0cf278b4576.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T21:31:31.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-578bca2d88",
+      "sourceCount": 2,
+      "leadId": "578bca2d8812af",
+      "titulo": "Malestar del PP con Moncloa por enfangar el traspaso de poderes: «No se les puede pedir un mínimo de elegancia»",
+      "resumen": "Traspaso de poderes a la gresca entre Partido Popular y PSOE. El breve encuentro entre Pedro Sánchez y Alberto Núñez Feijóo en los fastos por el Día de la Constitución el domingo con ese correcto intercambio verbal - aquel «nos vemos en unos días», seguido de un «cuando…",
+      "categoria": "politica",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-08T00:35:21.000Z",
+      "entities": [
+        "PP",
+        "Moncloa"
+      ],
+      "sources": [
+        {
+          "id": "578bca2d8812af",
+          "fuente": "ABC",
+          "titulo": "Malestar del PP con Moncloa por enfangar el traspaso de poderes: «No se les puede pedir un mínimo de elegancia»",
+          "enlace": "https://www.abc.es/espana/malestar-pp-moncloa-enfagar-traspaso-poderes-puede-20261208013521-nt.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T00:35:21.000Z"
+        },
+        {
+          "id": "6d8bc407dbd7c4",
+          "fuente": "Expansión",
+          "titulo": "Los 93 requerimientos del PP al Gobierno en funciones antes del traspaso de poderes",
+          "enlace": "https://www.expansion.com/economia/2026/12/07/93-requerimientos-pp-gobierno-funciones-traspaso-poderes.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T20:20:02.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-d158599245",
+      "sourceCount": 2,
+      "leadId": "d1585992452f5e",
+      "titulo": "Noche sangrienta en Tetuán: dos asesinatos en apenas 900 metros",
+      "resumen": "Un ruido seco sobresaltó ayer a los vecinos de la calle del General Cabrera (en el distrito de Tetuán) sin que ninguno de ellos, a excepción de los residentes de un piso del número 27, imaginara el motivo. Allí dentro, acababa de recibir dos tiros a bocajarro un dominicano de…",
+      "categoria": "politica",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-08T00:25:24.000Z",
+      "entities": [
+        "Tetuán"
+      ],
+      "sources": [
+        {
+          "id": "d1585992452f5e",
+          "fuente": "ABC",
+          "titulo": "Noche sangrienta en Tetuán: dos asesinatos en apenas 900 metros",
+          "enlace": "https://www.abc.es/espana/madrid/noche-sangrienta-tetuan-buscan-dos-encapuchados-matar-20261208012524-nt.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T00:25:24.000Z"
+        },
+        {
+          "id": "03282f8a322b78",
+          "fuente": "El Mundo Sucesos",
+          "titulo": "Noche sangrienta en Tetuán con dos asesinatos (un tiroteo y un apuñalamiento) a 800 metros de distancia en menos de tres horas",
+          "enlace": "https://www.elmundo.es/madrid/2026/12/08/6b16f6a221efa0947e8b458c.html",
+          "categoria": "sucesos",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T23:09:05.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-0c536b59a9",
+      "sourceCount": 2,
+      "leadId": "0c536b59a934da",
+      "titulo": "La decisión de la Fed podría cambiar el rumbo de bitcoin: esto espera el mercado",
+      "resumen": "La inflación no cede y el empleo se enfría: la Fed tendrá que enviar una señal que podría sacudir los activos de riesgo. La nota La decisión de la Fed podría cambiar el rumbo de bitcoin: esto espera el mercado se publicó primero en CriptoNoticias - Noticias de Bitcoin, Ethereum…",
+      "categoria": "criptomonedas",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-07T23:38:49.000Z",
+      "entities": [
+        "Fed"
+      ],
+      "sources": [
+        {
+          "id": "0c536b59a934da",
+          "fuente": "CriptoNoticias",
+          "titulo": "La decisión de la Fed podría cambiar el rumbo de bitcoin: esto espera el mercado",
+          "enlace": "https://www.criptonoticias.com/mercados/decision-fed-podria-cambiar-rumbo-bitcoin-mercado/",
+          "categoria": "criptomonedas",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T23:38:49.000Z"
+        },
+        {
+          "id": "404be7f8662a86",
+          "fuente": "Expansión",
+          "titulo": "La Fed se prepara para cerrar el año subiendo tipos",
+          "enlace": "https://www.expansion.com/mercados/2026/12/08/fed-prepara-cerrar-ano-subiendo-tipos.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-08T00:14:09.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-7ac5ebedc5",
+      "sourceCount": 2,
+      "leadId": "7ac5ebedc5b718",
+      "titulo": "Histórico: el árbitro somalí deportado en el Mundial pitará en la UEFA Conference League",
+      "resumen": "Decisión histórica de la UEFA . El árbitro somalí Omar Artan ha sido designado por el máximo organismo del fútbol europeo para dirigir este jueves (21 h./Movistar +) el partido entre el Thun suizo y el Gante belga de la quinta jornada de la fase liga de la Conference League. Se…",
+      "categoria": "deportes",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/07/6b173622d0247.jpeg",
+      "fecha_publicacion": "2026-12-07T23:00:00.000Z",
+      "entities": [
+        "Conference League",
+        "League",
+        "Mundial",
+        "UEFA"
+      ],
+      "sources": [
+        {
+          "id": "7ac5ebedc5b718",
+          "fuente": "Mundo Deportivo",
+          "titulo": "Histórico: el árbitro somalí deportado en el Mundial pitará en la UEFA Conference League",
+          "enlace": "https://www.mundodeportivo.com/futbol/conference-league/20261208/1004260390/historico-arbitro-somali-deporto-em-mundial-pitara-uefa-conference-league.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T23:00:00.000Z"
+        },
+        {
+          "id": "9553039a5ca0e7",
+          "fuente": "BBC Sport",
+          "titulo": "Somali ref denied World Cup duty is given Conference League game",
+          "enlace": "https://www.bbc.co.uk/sport/football/articles/cmx2x612pjx2o?at_medium=RSS&at_campaign=rss",
+          "categoria": "deportes",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T23:04:37.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-da3f46da56",
+      "sourceCount": 2,
+      "leadId": "da3f46da569e50",
+      "titulo": "The UK social media ban kicks in on May 26. Here’s what to expect.",
+      "resumen": "In an initial tranche of regulations, the government says it wants kids off YouTube, Instagram, TikTok, and more.",
+      "categoria": "internacional",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-07T22:30:00.000Z",
+      "entities": [
+        "UK",
+        "May"
+      ],
+      "sources": [
+        {
+          "id": "da3f46da569e50",
+          "fuente": "Politico Europe",
+          "titulo": "The UK social media ban kicks in on May 26. Here’s what to expect.",
+          "enlace": "https://www.politico.eu/article/the-uk-social-media-ban-kicks-in-on-may-26-heres-what-to-expect/",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T22:30:00.000Z"
+        },
+        {
+          "id": "61f779929b5f47",
+          "fuente": "Al Jazeera",
+          "titulo": "UK to enforce under-16 social media ban from May 2027",
+          "enlace": "https://www.aljazeera.com/news/2026/12/8/uk-to-enforce-under-16-social-media-ban-from-may-2027?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-08T03:26:32.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-d96ed44d9a",
+      "sourceCount": 2,
+      "leadId": "d96ed44d9a2173",
+      "titulo": "6-1: El Sevilla no tiene piedad con un Málaga sin pulso",
+      "resumen": "Sevilla y Málaga cerraron la decimoquinta jornada de LaLiga EA Sports con un nuevo triunfo nervionense, un equipo que, con una nueva goleada, afianza su candidatura europea frente a un cuadro blanquiazul que lo mantiene hundido en la tabla como colista de Primera, sin conocer…",
+      "categoria": "deportes",
+      "imagen": "https://imagenes2.mundodeportivo.com/files/og_thumbnail/uploads/2026/12/07/6b172af04df79.jpeg",
+      "fecha_publicacion": "2026-12-07T21:59:29.000Z",
+      "entities": [
+        "Sevilla",
+        "Málaga",
+        "Funes"
+      ],
+      "sources": [
+        {
+          "id": "d96ed44d9a2173",
+          "fuente": "Mundo Deportivo",
+          "titulo": "6-1: El Sevilla no tiene piedad con un Málaga sin pulso",
+          "enlace": "https://www.mundodeportivo.com/futbol/sevilla/20261207/1004260382/sevilla-no-piedad-malaga-pulso.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T21:59:29.000Z"
+        },
+        {
+          "id": "28abe3f10f0d36",
+          "fuente": "El País Deportes",
+          "titulo": "El Sevilla destroza al colista Málaga y pone en peligro el puesto de Funes",
+          "enlace": "https://elpais.com/deportes/futbol/2026-12-07/el-sevilla-destroza-al-colista-malaga-y-pone-en-peligro-el-puesto-de-funes.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T22:29:52.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-575b235d79",
+      "sourceCount": 2,
+      "leadId": "575b235d79bf9d",
+      "titulo": "Trump threatens troop and Ukraine cuts if US government shuts down",
+      "resumen": "Speaking at the Reagan National Defense Forum on Friday, Trump called on US lawmakers to \"finish the job\" and pass what he called the \"most sweeping investment in America's military ever.\"",
+      "categoria": "internacional",
+      "imagen": "https://images.euronews.com/articles/stories/10/02/43/83/696x392_cmsv2_0446061a-019a-5653-9bc4-85f89ee1e297-10024383.jpg",
+      "fecha_publicacion": "2026-12-07T20:39:01.000Z",
+      "entities": [
+        "Ukraine",
+        "US",
+        "Europe"
+      ],
+      "sources": [
+        {
+          "id": "575b235d79bf9d",
+          "fuente": "Euronews",
+          "titulo": "Trump threatens troop and Ukraine cuts if US government shuts down",
+          "enlace": "https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T20:39:01.000Z"
+        },
+        {
+          "id": "1454dfc4228d1b",
+          "fuente": "BBC News",
+          "titulo": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
+          "enlace": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo?at_medium=RSS&at_campaign=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-08T03:23:34.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-8aef2984bd",
+      "sourceCount": 2,
+      "leadId": "8aef2984bd84bb",
+      "titulo": "Kindle books are getting author commentaries",
+      "resumen": "Amazon's new Author Notes feature shows comments from the author in your Kindle books, like their favorite quotes or their inspiration for a scene. A few books that have the notes already include Verity by Colleen Hoover, The Silent Patient by Alex Michaelides, The Alchemist by…",
+      "categoria": "tecnologia",
+      "imagen": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/kindle-author-notes-jp-amazon-news-261130.jpg?quality=90&strip=all&crop=0,0,100,100",
+      "fecha_publicacion": "2026-12-07T19:58:19.000Z",
+      "entities": [],
+      "sources": [
+        {
+          "id": "8aef2984bd84bb",
+          "fuente": "The Verge",
+          "titulo": "Kindle books are getting author commentaries",
+          "enlace": "https://www.theverge.com/tech/1051506/amazon-kindle-author-notes-commentaries",
+          "categoria": "tecnologia",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T19:58:19.000Z"
+        },
+        {
+          "id": "e8a231766bf1f0",
+          "fuente": "TechCrunch",
+          "titulo": "Kindle books are getting their own version of a director’s commentary with ‘Author Notes’",
+          "enlace": "https://techcrunch.com/2026/12/07/kindle-books-are-getting-their-own-version-of-a-directors-commentary-with-author-notes/",
+          "categoria": "tecnologia",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T16:46:51.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-f9145e7da8",
+      "sourceCount": 2,
+      "leadId": "f9145e7da85852",
+      "titulo": "Murderer swaps places with daughter to escape Belgian prison",
+      "resumen": "The 44-year-old Jessica Lancini walked out of the prison after swapping clothes with her 15-year-old daughter.",
+      "categoria": "internacional",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-07T19:55:59.000Z",
+      "entities": [
+        "Belgian"
+      ],
+      "sources": [
+        {
+          "id": "f9145e7da85852",
+          "fuente": "Al Jazeera",
+          "titulo": "Murderer swaps places with daughter to escape Belgian prison",
+          "enlace": "https://www.aljazeera.com/news/2026/12/7/murderer-swaps-places-with-daughter-to-escape-belgian-prison?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T19:55:59.000Z"
+        },
+        {
+          "id": "8a0b016218ab46",
+          "fuente": "BBC News",
+          "titulo": "Belgian murderer swaps clothes with daughter to escape prison",
+          "enlace": "https://www.bbc.co.uk/news/articles/cw23j99l87y8o?at_medium=RSS&at_campaign=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T17:08:23.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-387a360b36",
+      "sourceCount": 2,
+      "leadId": "387a360b362e8a",
+      "titulo": "El magnate francés Vincent Bolloré, abofeteado al llegar a su juicio por presunta corrupción en la campaña electoral de Togo",
+      "resumen": "El dueño de Vivendi está siendo investigado por la presunta corrupción del presidente togolés, a cambio de ventajas para sus negocios portuarios. Más información: Así es Vincent Bolloré, promotor del candidato extremista Eric Zemmour y magnate de medios",
+      "categoria": "politica",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11419627.jpg?p=w:1706/h:960&h=3sTlnnQ8",
+      "fecha_publicacion": "2026-12-07T19:53:42.000Z",
+      "entities": [
+        "Vincent Bolloré",
+        "Bolloré",
+        "Togo"
+      ],
+      "sources": [
+        {
+          "id": "387a360b362e8a",
+          "fuente": "El Español",
+          "titulo": "El magnate francés Vincent Bolloré, abofeteado al llegar a su juicio por presunta corrupción en la campaña electoral de Togo",
+          "enlace": "https://www.elespanol.com/mundo/europa/20261207/magnate-frances-vincent-bollore-abofeteado-llegar-juicio-presunta-corrupcion-campana-electoral-togo/1003744486640_0.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T19:53:42.000Z"
+        },
+        {
+          "id": "d9038be37fa857",
+          "fuente": "El País Economía",
+          "titulo": "El empresario francés Vincent Bolloré, abofeteado a las puertas de un tribunal que lo juzga por “corrupción de funcionario público extranjero”",
+          "enlace": "https://elpais.com/economia/2026-12-07/el-empresario-frances-vincent-bollore-abofeteado-a-las-puertas-de-un-tribunal-que-lo-juzga-por-corrupcion-de-funcionario-publico-extranjero.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T18:04:42.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-64ff983022",
+      "sourceCount": 2,
+      "leadId": "64ff9830224ea5",
+      "titulo": "José Vicente, asesinado de una puñalada por defender a una joven de una agresión sexual: «Es un héroe»",
+      "resumen": "Pasadas las tres de la madrugada del domingo, pleno centro de Valencia. Zona Cánovas, entre las calles Burriana y Joaquín Costa. El corazón de la ciudad, que pretendía amanecer con la jornada festiva del Maratón, pero que se encontró con la muerte de un joven en las…",
+      "categoria": "politica",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-07T19:52:20.000Z",
+      "entities": [
+        "Vicente",
+        "José Vicente",
+        "Valencia"
+      ],
+      "sources": [
+        {
+          "id": "64ff9830224ea5",
+          "fuente": "ABC",
+          "titulo": "José Vicente, asesinado de una puñalada por defender a una joven de una agresión sexual: «Es un héroe»",
+          "enlace": "https://www.abc.es/espana/comunidad-valenciana/jose-vicente-asesinado-punalada-tras-defender-joven-20261207204823-nt.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T19:52:20.000Z"
+        },
+        {
+          "id": "61bfe882039cec",
+          "fuente": "El Mundo",
+          "titulo": "Una puñalada mortal acaba con la vida de José Vicente cuando defendía a una chica de una agresión sexual en Valencia",
+          "enlace": "https://www.elmundo.es/comunidad-valenciana/2026/12/07/6b16eb01e4d4d8e8178b4595.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T17:50:59.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-4b3add53a7",
+      "sourceCount": 2,
+      "leadId": "4b3add53a780bb",
+      "titulo": "Your Christmas tree may be home to some unexpected guests—up to 25,000 of them",
+      "resumen": "You've decorated the tree, untangled the lights, persuaded the angel to stay upright and treated yourself to a mincemeat pie. But there's one Christmas tradition you might not have anticipated: sharing your living room with a collection of uninvited guests. Some have six legs…",
+      "categoria": "ciencia",
+      "imagen": "https://scx1.b-cdn.net/csz/news/tmb/2026/christmas-tree.jpg",
+      "fecha_publicacion": "2026-12-07T18:40:02.000Z",
+      "entities": [
+        "Christmas",
+        "Nativity",
+        "Peter",
+        "Square"
+      ],
+      "sources": [
+        {
+          "id": "4b3add53a780bb",
+          "fuente": "Phys.org",
+          "titulo": "Your Christmas tree may be home to some unexpected guests—up to 25,000 of them",
+          "enlace": "https://phys.org/news/2026-12-christmas-tree-home-unexpected-guests.html",
+          "categoria": "ciencia",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T18:40:02.000Z"
+        },
+        {
+          "id": "33c4b8dfa6b13b",
+          "fuente": "Euronews",
+          "titulo": "Vatican lights up Christmas tree and unveils Nativity scene in St Peter's Square",
+          "enlace": "https://www.euronews.com/video/2026/12/07/vatican-lights-up-christmas-tree-and-unveils-nativity-scene-in-st-peters-square",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T22:26:10.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-99a6edbab2",
+      "sourceCount": 2,
+      "leadId": "99a6edbab2e517",
+      "titulo": "La Eurocámara respalda el nombramiento de Hernández de Cos como presidente del Banco Central Europeo",
+      "resumen": "El exgobernador del Banco de España promete mano dura para combatir la inflación: \"Defenderé con determinación la estabilidad de precios\" De Cos será nombrado oficialmente en el Consejo Europeo del 17 de diciembre y asumirá el cargo el próximo 8 de febrero. Más información: Así…",
+      "categoria": "politica",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11419600.jpg?p=w:1706/h:960&h=dcQ1CjzI",
+      "fecha_publicacion": "2026-12-07T18:26:56.000Z",
+      "entities": [
+        "Hernández",
+        "Cos",
+        "Eurocámara",
+        "Banco Central"
+      ],
+      "sources": [
+        {
+          "id": "99a6edbab2e517",
+          "fuente": "El Español",
+          "titulo": "La Eurocámara respalda el nombramiento de Hernández de Cos como presidente del Banco Central Europeo",
+          "enlace": "https://www.elespanol.com/invertia/economia/bancos-centrales/20261207/eurocamara-respalda-nombramiento-hernandez-cos-presidente-banco-central-europeo/1003744486584_0.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T18:26:56.000Z"
+        },
+        {
+          "id": "ea3de40693ef12",
+          "fuente": "El País Economía",
+          "titulo": "El Parlamento Europeo respalda por amplia mayoría el nombramiento de Hernández de Cos como presidente del BCE",
+          "enlace": "https://elpais.com/economia/2026-12-07/el-parlamento-europeo-respalda-por-amplia-mayoria-el-nombramiento-de-hernandez-de-cos-como-presidente-del-bce.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T18:28:17.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-ba93798e5f",
+      "sourceCount": 2,
+      "leadId": "ba93798e5fc92a",
+      "titulo": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
+      "resumen": "The White House says the funding strategy was 'thoroughly vetted' by the justice department but some experts are questioning it.",
+      "categoria": "internacional",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e5a6/live/efe7a040-f261-11f1-96a0-edd3735fea89.jpg",
+      "fecha_publicacion": "2026-12-07T17:38:53.000Z",
+      "entities": [
+        "DC",
+        "House",
+        "Trump"
+      ],
+      "sources": [
+        {
+          "id": "ba93798e5fc92a",
+          "fuente": "BBC News",
+          "titulo": "White House uses $300m in settlement funds for Trump's DC projects, reports say",
+          "enlace": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T17:38:53.000Z"
+        },
+        {
+          "id": "4473d6c4b556fc",
+          "fuente": "Al Jazeera",
+          "titulo": "Trump administration diverts $300m TikTok settlement to DC projects",
+          "enlace": "https://www.aljazeera.com/news/2026/12/7/trump-administration-diverts-300m-tiktok-settlement-to-dc-projects?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T20:37:28.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-05843487da",
+      "sourceCount": 2,
+      "leadId": "05843487da5e4f",
+      "titulo": "Pilot who dropped leaflets over Cuba reportedly missing after crash in Florida",
+      "resumen": "Canadian pilot Steven Mylrea, 37, appeared to be active on social media after reported plane crash in the Everglades A Canadian pilot who recently dropped leaflets over Cuba’s capital while flying a small plane on Friday is said to be missing after a crash in the Florida…",
+      "categoria": "internacional",
+      "imagen": "https://i.guim.co.uk/img/media/60c431471fa429ecd6716ff9312bc7f9076459a7/31_0_1920_1536/master/1920.jpg?width=140&quality=85&auto=format&fit=max&s=7b923c5a56170f3391e1920ad62e26e5",
+      "fecha_publicacion": "2026-12-07T17:22:04.000Z",
+      "entities": [
+        "Cuba",
+        "Florida",
+        "Canadian"
+      ],
+      "sources": [
+        {
+          "id": "05843487da5e4f",
+          "fuente": "The Guardian",
+          "titulo": "Pilot who dropped leaflets over Cuba reportedly missing after crash in Florida",
+          "enlace": "https://www.theguardian.com/us-news/2026/dec/07/pilot-leaflets-cuba-missing-florida",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T17:22:04.000Z"
+        },
+        {
+          "id": "7a28852008a756",
+          "fuente": "Al Jazeera",
+          "titulo": "Search on for Canadian pilot who crash-landed in Florida after Cuba stunt",
+          "enlace": "https://www.aljazeera.com/news/2026/12/7/search-on-for-canadian-pilot-who-crash-landed-in-florida-after-cuba-stunt?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-07T20:47:43.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-1fff013b9b",
+      "sourceCount": 2,
+      "leadId": "1fff013b9b9e62",
+      "titulo": "Discurso de Anne Carson previo a la entrega del Nobel de Literatura: ‘Tipos de quién’",
+      "resumen": "La ganadora del máximo galardón de las letras ofrece una conferencia sobre su trabajo y la obra de Homero antes de recoger el premio en la ceremonia del próximo jueves",
+      "categoria": "cultura",
+      "imagen": "https://imagenes.elpais.com/resizer/v2/WOYBEZ3IGJCCRMR5BCLZB6YHPY.jpg?auth=af03212043307f0174463e9851a17fdcd25e6decd300b3ac4e8f8d90a58e8abb",
+      "fecha_publicacion": "2026-12-07T17:01:58.000Z",
+      "entities": [
+        "Anne Carson",
+        "Carson",
+        "Nobel",
+        "Literatura"
+      ],
+      "sources": [
+        {
+          "id": "1fff013b9b9e62",
+          "fuente": "El País Cultura",
+          "titulo": "Discurso de Anne Carson previo a la entrega del Nobel de Literatura: ‘Tipos de quién’",
+          "enlace": "https://elpais.com/cultura/2026-12-07/discurso-de-anne-carson-previo-a-la-entrega-del-nobel-de-literatura-tipos-de-quien.html",
+          "categoria": "cultura",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T17:01:58.000Z"
+        },
+        {
+          "id": "5f852bfcf0d49f",
+          "fuente": "El Mundo Cultura",
+          "titulo": "La premio nobel Anne Carson reivindica la vigencia de Homero en Estocolmo",
+          "enlace": "https://www.elmundo.es/cultura/literatura/2026/12/07/6b170b55fdddffde598b458e.html",
+          "categoria": "cultura",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-07T19:44:50.000Z"
+        }
+      ]
+    }
+  ]
+}

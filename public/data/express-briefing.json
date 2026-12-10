@@ -1,0 +1,181 @@
+{
+  "version": "21.0.0",
+  "edition": "Edición Diaria · 9 de diciembre de 2026",
+  "updatedAt": "2026-12-09T12:00:00Z",
+  "readingTime": "3 min",
+  "author": "Ismael Recio Romero · Redacción NOTICIASE 24 H",
+  "kpis": {
+    "pvpcAvg": 0.1468,
+    "pvpcMinHour": "03-04",
+    "pvpcMin": 0.0945,
+    "g95Avg": 1.494,
+    "dieselAvg": 1.403,
+    "euribor12m": 2.462,
+    "usd": 1.0568,
+    "boeIssue": "296"
+  },
+  "stories": [
+    {
+      "rank": 1,
+      "clusterId": "cl-19f087665f",
+      "sourceCount": 7,
+      "leadId": "19f087665fbade",
+      "titulo": "La NASA abre una ventana a los grandes enigmas del universo: primeras imágenes del telescopio ‘Nancy Grace Roman’",
+      "resumen": "El nuevo observatorio espacial cartografiará más de mil millones de galaxias para entender cómo la materia oscura da forma al cosmos y por qué la energía oscura acelera su expansión",
+      "categoria": "ciencia",
+      "sources": [
+        {
+          "fuente": "El País Ciencia",
+          "enlace": "https://elpais.com/ciencia/2026-12-07/la-nasa-abre-una-ventana-a-los-grandes-enigmas-del-universo-primeras-imagenes-del-telescopio-nancy-grace-roman.html",
+          "id": "19f087665fbade"
+        },
+        {
+          "fuente": "La Vanguardia Ciencia",
+          "enlace": "https://www.lavanguardia.com/ciencia/20261207/11702948/telescopio-espacial-nancy-grace-roman-muestra-primeras-imagenes-universo.html",
+          "id": "d522dfdea71e60"
+        },
+        {
+          "fuente": "The Verge",
+          "enlace": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+          "id": "429860fc2e752d"
+        },
+        {
+          "fuente": "NASA",
+          "enlace": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
+          "id": "ea4b68b923de98"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "clusterId": "cl-034d4c7ab9",
+      "sourceCount": 4,
+      "leadId": "034d4c7ab9fc47",
+      "titulo": "Trump amenaza con retirar las tropas de Europa y la ayuda a Ucrania si los demócratas no aprueban sus cuentas y evitan otro 'shutdown'",
+      "resumen": "Los republicanos necesitan algunos votos demócratas en el Senado para evitar un nuevo cierre de la Administración federal a partir del viernes: la oposición está presionando para incluir restricciones a la financiación de las operaciones militares como parte de cualquier…",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/internacional/trump-amenaza-retirar-tropas-europa-ayuda-ucrania-si-democratas-no-aprueban-cuentas-evitan-shutdown_1_13721753.html",
+          "id": "034d4c7ab9fc47"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/internacional/20261207/11702941/trump-dice-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
+          "id": "79a710878573b9"
+        },
+        {
+          "fuente": "El Mundo Internacional",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/07/6b170e4cfdddff15458b4573.html",
+          "id": "61a9b54e613156"
+        },
+        {
+          "fuente": "Expansión",
+          "enlace": "https://www.expansion.com/economia/2026/12/07/trump-asegura-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
+          "id": "d3dc5055228ff2"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "clusterId": "cl-a547a800e2",
+      "sourceCount": 3,
+      "leadId": "a547a800e2c4e7",
+      "titulo": "Australian suspected of spying for China arrested in Sydney",
+      "resumen": "Man, 40, expected to face foreign interference offences after being arrested in joint operation on Tuesday Get our breaking news email , free app or daily news podcast An Australian suspected of spying for China’s Ministry of State Security has been arrested in Sydney’s CBD…",
+      "categoria": "internacional",
+      "sources": [
+        {
+          "fuente": "The Guardian",
+          "enlace": "https://www.theguardian.com/australia-news/2026/dec/08/australian-suspected-of-spying-for-china-arrested-in-sydney-ntwnfb",
+          "id": "a547a800e2c4e7"
+        },
+        {
+          "fuente": "The New York Times",
+          "enlace": "https://www.nytimes.com/2026/12/07/world/asia/australia-china-spy-arrest.html",
+          "id": "8b9a821f62a504"
+        },
+        {
+          "fuente": "Al Jazeera",
+          "enlace": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
+          "id": "a3835fa6b1cf80"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "clusterId": "cl-7bb2f14272",
+      "sourceCount": 3,
+      "leadId": "7bb2f14272c494",
+      "titulo": "El once que medita Flick ante el Manchester City",
+      "resumen": "Hansi Flick tiene que recomponer su once inicial de cara al partido ante el Manchester City dada la importante baja de Pedri , el último futbolista azulgrana en caer lesionado. La ausencia por motivos físicos del canario se suma a la de otros jugadores importantes como Lamine…",
+      "categoria": "deportes",
+      "sources": [
+        {
+          "fuente": "Mundo Deportivo",
+          "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261207/1004260364/once-medita-flick-manchester-city.html",
+          "id": "7bb2f14272c494"
+        },
+        {
+          "fuente": "El País Deportes",
+          "enlace": "https://elpais.com/deportes/futbol/2026-12-08/rayan-cherki-sintoma-de-convulsion-en-el-manchester-city.html",
+          "id": "f1417216972eb6"
+        },
+        {
+          "fuente": "Al Jazeera",
+          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/7/whats-the-endgame-for-manchester-city-and-the-premier-league?traffic_source=rss",
+          "id": "fb392ff84c3cae"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "clusterId": "cl-a7d97b13df",
+      "sourceCount": 3,
+      "leadId": "a7d97b13dfb286",
+      "titulo": "40-12. Las 'guerreras' avanzan con un récord para el recuerdo de Danila So Delgado: ¡veintidós goles!",
+      "resumen": "La selección española femenina de balonmano ha derrotado este lunes con total autoridad a Turquía, por 40-12, en la tercera jornada del grupo C del Europeo . Lo ha hecho para atar el segundo puesto de grupo que vale el billete para la segunda fase del campeonato, aunque el pase…",
+      "categoria": "deportes",
+      "sources": [
+        {
+          "fuente": "Mundo Deportivo",
+          "enlace": "https://www.mundodeportivo.com/balonmano/20261207/1004260299/40-12-guerreras-avanzan-record-recuerdo-danila-delgado-veintidos-goles.html",
+          "id": "a7d97b13dfb286"
+        },
+        {
+          "fuente": "El País Deportes",
+          "enlace": "https://elpais.com/deportes/2026-12-07/el-asombroso-record-de-danila-so-delgado-en-el-balonmano-femenino-22-goles-a-turquia.html",
+          "id": "a297ad4216fb4e"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/deportes/otros-deportes/20261207/11702883/delgado-marca-22-goles-record-partido-europeo.html",
+          "id": "7e168c4015c60a"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "clusterId": "cl-779df7d03c",
+      "sourceCount": 2,
+      "leadId": "779df7d03c4f12",
+      "titulo": "La hora de la verdad en Sajonia-Anhalt: la ultraderecha de AfD confía en gobernar con los votos de tres tránsfugas de la CDU",
+      "resumen": "Siegmund aspira a formar el primer gobierno de la extrema derecha en Alemania rompiendo el 'cordón sanitario' político. Más información: \"Menos Hitler y más Bismarck\": la AfD reniega del nazismo pero su nostalgia imperial inspirada por Putin inquieta a Europa",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/mundo/europa/20261208/hora-verdad-sajonia-anhalt-ultraderecha-afd-confia-gobernar-votos-transfugas-cdu/1003744486294_0.html",
+          "id": "779df7d03c4f12"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/internacional/20261208/11702927/ultraderecha-alemania-siegmund-sajonia-anhalt-investidura-land-cortafuegos-afd.html",
+          "id": "3f4db36bf2901e"
+        }
+      ]
+    }
+  ],
+  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 9 dic 2026 · Edición verificada multi-fuente\n\n⚡ *Luz PVPC hoy:* media 0.1468 €/kWh (mín 03-04 h: 0.0945 €/kWh)\n⛽ *Carburantes España:* G95 1.494 €/L · Diésel 1.403 €/L\n🏦 *Euríbor 12M:* 2.462% · 1 € = 1.0568 $\n\n🔥 *TEMAS DE MAYOR CONSENSO EN PRENSA:*\n1. La NASA abre una ventana a los grandes enigmas del universo: primeras imágenes del telescopio ‘Nancy Grace Roman’ _(7 medios)_\n2. Trump amenaza con retirar las tropas de Europa y la ayuda a Ucrania si los demócratas no aprueban sus cuentas y evitan otro 'shutdown' _(4 medios)_\n3. Australian suspected of spying for China arrested in Sydney _(3 medios)_\n4. El once que medita Flick ante el Manchester City _(3 medios)_\n5. 40-12. Las 'guerreras' avanzan con un récord para el recuerdo de Danila So Delgado: ¡veintidós goles! _(3 medios)_\n\n👉 Lectura abierta y sin muros: https://noticiase.xyz/resumen-expres"
+}

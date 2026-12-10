@@ -238,3 +238,21 @@ html[data-motion="reduce"] *::after {
     padding: 0 !important;
   }
 }
+
+/* Baseline CSS content-visibility: auto para tarjetas bajo el pliegue (0 KB JS, acelera pintado inicial en Android Go) */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+.contain-panel {
+  contain: layout style paint;
+}
+
+/* Modo Lectura Calma: foco cognitivo sereno sin movimiento ni ruido visual */
+html[data-calm="true"] .animate-ticker {
+  animation: none !important;
+}
+html[data-calm="true"] .calm-hide {
+  display: none !important;
+}

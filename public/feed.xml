@@ -1,812 +1,893 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>NOTICIASE — La Corredera de Noticias</title>
-    <link>https://noticiase.pages.dev/</link>
+    <link>https://noticiase.xyz/</link>
     <description>Corredera de noticias en tiempo real de España y el mundo.</description>
     <language>es-es</language>
-    <lastBuildDate>Tue, 08 Dec 2026 19:36:53 GMT</lastBuildDate>
-    <ttl>60</ttl>
-    <atom:link href="https://noticiase.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Tue, 08 Dec 2026 06:28:04 GMT</lastBuildDate>
+    <ttl>30</ttl>
+    <atom:link href="https://noticiase.xyz/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Texas Workforce Commission down for days amid account hijack reports</title>
-      <link>https://noticiase.pages.dev/noticia/7c15fd53a01f81</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/7c15fd53a01f81</guid>
-      <pubDate>Tue, 08 Dec 2026 19:34:56 GMT</pubDate>
+      <title>Fury v Joshua - who wins at their best?</title>
+      <link>https://noticiase.xyz/noticia/7862fde277de4e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/7862fde277de4e</guid>
+      <pubDate>Tue, 08 Dec 2026 06:16:15 GMT</pubDate>
+      <category>deportes</category>
+      <description><![CDATA[The fight many believe should have happened years earlier never came at the perfect moment. Who would have won if it had? — Fuente: BBC Sport]]></description>
+      <media:content url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8e79/live/d9e703a0-d3ab-11f1-b441-2b33b063138f.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Trump demands ‘retribution’ over fatal subway attack</title>
+      <link>https://noticiase.xyz/noticia/46fef6d4a3e102</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/46fef6d4a3e102</guid>
+      <pubDate>Tue, 08 Dec 2026 06:02:31 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[US President Donald Trump called a 13-year-old murder suspect an ‘animal’ in the fatal beating of a Chinese chef in NYC. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>AI agents escape significantly less once you close the door</title>
+      <link>https://noticiase.xyz/noticia/9e670d8d5930c1</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/9e670d8d5930c1</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:35 GMT</pubDate>
       <category>ccn-cert</category>
-      <description><![CDATA[The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing "emergency maintenance." The outage followed reports from Texas residents that attackers hijacked their accounts overnight, changing email addresses… — Fuente: BleepingComputer]]></description>
+      <description><![CDATA[Earlier this year Tencent reported a vhost vulnerability in the Linux kernel (CVE-2026-74580), found with help from Corvus AI, a multi-agent system Tencent built to hunt for kernel bugs. The bug had sat in the kernel’s vhost subsystem for about nine years. It lets a local user… — Fuente: Help Net Security]]></description>
     </item>
     <item>
-      <title>Barcelona - Manchester City en directo, la Champions League en vivo</title>
-      <link>https://noticiase.pages.dev/noticia/03cf6ab86d504e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/03cf6ab86d504e</guid>
-      <pubDate>Tue, 08 Dec 2026 19:30:55 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[El conjunto de Flick, que suma ocho triufos seguidos, recibe al City de Maresca y Haaland — Fuente: El País Deportes]]></description>
-    </item>
-    <item>
-      <title>The search for aliens yielded nothing—some blame hostile AI, but evolution provides clues</title>
-      <link>https://noticiase.pages.dev/noticia/97d28dbfae59fc</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/97d28dbfae59fc</guid>
-      <pubDate>Tue, 08 Dec 2026 19:30:01 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Some think it's inevitable that humanity will be eliminated by AI—tech companies have warned about such risks for years. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Vampire Survivors is joining Netflix’s TV games lineup</title>
-      <link>https://noticiase.pages.dev/noticia/6a410b3ee2d509</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/6a410b3ee2d509</guid>
-      <pubDate>Tue, 08 Dec 2026 19:23:46 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Netflix is adding Vampire Survivors to its growing lineup of games that you can stream from the cloud and play on your TV (and other devices) by using your phone as a controller. Vampire Survivors: Netflix Edition includes the Legacy of the Moonspell, Tides of Foscari, and… — Fuente: The Verge]]></description>
-    </item>
-    <item>
-      <title>&apos;Imbécil&apos;: Laprovittola deja a todos sin palabras con su camiseta</title>
-      <link>https://noticiase.pages.dev/noticia/224e4751a17e26</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/224e4751a17e26</guid>
-      <pubDate>Tue, 08 Dec 2026 19:23:18 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Sin previo aviso, Nico Laprovittola ha protagonizado una de las imágenes más llamativas de la temporada en la Liga Endesa . El base argentino está luciendo de forma sorprendente la palabra ' imbécil ' en su camiseta durante el encuentro disputado en el Olímpic de Badalona ante… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Homenaje a Diogo Jota y su hermano antes del Liverpool-Porto</title>
-      <link>https://noticiase.pages.dev/noticia/d8d0f9bced7fe7</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/d8d0f9bced7fe7</guid>
-      <pubDate>Tue, 08 Dec 2026 19:22:53 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[La de este miércoles será una noche llena de emoción en Anfield, donde, antes del partido entre Liverpool y Porto , correspondiente a la sexta jornada de la fase liga de Champions, se rendirá homenaje a Diogo Jota (que jugó en ambos equipos) y a su hermano, André Silva . — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>&apos;Triplette&apos; desborda las tablas del Rojas y engrandece el arte del clown</title>
-      <link>https://noticiase.pages.dev/noticia/533d2090db2648</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/533d2090db2648</guid>
-      <pubDate>Tue, 08 Dec 2026 19:22:17 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[' Triplette ' ha tenido este domingo en el Teatro de Rojas bastantes más intérpretes de los que figuraban en su ficha artística. Desde la platea, donde por momentos se ha desarrollado una segunda representación de enorme riqueza teatral, resultaba difícil decidir hacia dónde… — Fuente: ABC]]></description>
-    </item>
-    <item>
-      <title>Astronomers find a galaxy that stopped making stars at least 12.5 billion years ago</title>
-      <link>https://noticiase.pages.dev/noticia/39b10184b7dc65</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/39b10184b7dc65</guid>
-      <pubDate>Tue, 08 Dec 2026 19:20:24 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[An international team of astronomers has discovered a galaxy group that existed about 12.5 billion years ago in the early universe and contained a "quiescent galaxy" that had already stopped forming stars. The team also showed that quiescent galaxies tend to be more common in… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Decoding the 2026 Nobel Prize in Physics: Exploring the universe with 1 km³ of Antarctic ice</title>
-      <link>https://noticiase.pages.dev/noticia/e66073f6eb8c0c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/e66073f6eb8c0c</guid>
-      <pubDate>Tue, 08 Dec 2026 19:20:10 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[The 2026 Nobel Prize in Physics was awarded to Professor Francis Halzen of the University of Wisconsin–Madison in the United States. Professor Masahiro Kuze of the Department of Physics, School of Science, Institute of Science Tokyo (Science Tokyo), explains how Halzen's… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Las invitadas españolas más elegantes del puente de diciembre: los mejores looks para bodas de invierno con terciopelo, estolas de pelo y vestidos de manga larga</title>
-      <link>https://noticiase.pages.dev/noticia/fa9a58379e216c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/fa9a58379e216c</guid>
-      <pubDate>Tue, 08 Dec 2026 19:20:00 GMT</pubDate>
-      <category>moda</category>
-      <description><![CDATA[Abrigos de terciopelo, vestidos capa, chaquetas con cuellos de pelo, guantes de piel... Así visten las que mejor visten para triunfar en una boda de invierno durante el mes de diciembre. — Fuente: ELLE España]]></description>
-    </item>
-    <item>
-      <title>La Fórmula 1 presenta &apos;F1 The Show&apos;, el gran evento de lanzamiento para la temporada 2027</title>
-      <link>https://noticiase.pages.dev/noticia/39edc8b154cb26</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/39edc8b154cb26</guid>
-      <pubDate>Tue, 08 Dec 2026 19:18:21 GMT</pubDate>
-      <category>economia</category>
-      <description><![CDATA[La F1 pondrá a la venta este jueves las entradas para el gran espectáculo de lanzamiento de la próxima temporada, que reunirá a los 22 pilotos y a los jefes de equipo de las 11 escuderías el 18 de febrero en Milán. — Fuente: Expansión]]></description>
-    </item>
-    <item>
-      <title>Mourinho: &quot;En Inglaterra la gente habla del &apos;caso City&apos;, pero en España no se habla del &apos;caso Negreira&apos; y del Barcelona&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/523197835f24e1</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/523197835f24e1</guid>
-      <pubDate>Tue, 08 Dec 2026 19:17:13 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El entrenador del Real Madrid confesó que está "muy orgulloso" del partido hecho por sus jugadores en San Mamés y que ve a Vinicius trabajando mejor que nunca. Más información: Desarticulan en Francia una trama que planeaba el secuestro de Kylian Mbappé: los detenidos tienen… — Fuente: El Español]]></description>
-    </item>
-    <item>
-      <title>Quantum correlations help qubit clocks to correct their own ticks</title>
-      <link>https://noticiase.pages.dev/noticia/8126d785291404</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/8126d785291404</guid>
-      <pubDate>Tue, 08 Dec 2026 19:10:02 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Atomic and optical clocks are the most stable timekeepers ever built, keeping steady time by locking an oscillating signal to a precisely defined energy jump inside atoms. When these clocks are read out at very short timescales, however, the process of detecting each individual… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Syrians celebrate two years since ouster of Assad dynasty</title>
-      <link>https://noticiase.pages.dev/noticia/35f9fe0e95cf12</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/35f9fe0e95cf12</guid>
-      <pubDate>Tue, 08 Dec 2026 19:08:48 GMT</pubDate>
+      <title>Latest news bulletin | December 8th, 2026 – Morning</title>
+      <link>https://noticiase.xyz/noticia/b7e2d30d12e75a</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b7e2d30d12e75a</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:32 GMT</pubDate>
       <category>internacional</category>
-      <description><![CDATA[Syrians face poverty as international promises of investment remain unfulfilled. — Fuente: Al Jazeera]]></description>
+      <description><![CDATA[Catch up with the most important stories from around Europe and beyond this December 8th, 2026 - latest news, breaking news, World, Business, Entertainment, Politics, Culture, Travel. — Fuente: Euronews]]></description>
+      <media:content url="https://images.euronews.com/articles/stories/10/02/46/16/696x392_cmsv2_d65e4391-ce3c-5055-93f7-6239cebcbaac-10024616.jpg" medium="image" />
     </item>
     <item>
-      <title>US surveillance agency pledges to work with AI firms against foreign actors</title>
-      <link>https://noticiase.pages.dev/noticia/1226529b786af8</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/1226529b786af8</guid>
-      <pubDate>Tue, 08 Dec 2026 19:06:37 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[The US National Security Agency has downplayed reports that it is seeking restrictions on AI cryptography research. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>El once del City, el más potente con Nunes</title>
-      <link>https://noticiase.pages.dev/noticia/3c49d195b3c560</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/3c49d195b3c560</guid>
-      <pubDate>Tue, 08 Dec 2026 19:06:27 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[La alineación prevista y previsible del Manchester City para enfrentarse hoy al Barça ha acabado confirmándose. Todos los interrogantes se han resuelto. Matheus Nunes terminó el último partido con molestias que no le impedirán jugar. — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>4-1: El Barça se lleva el derbi con peaje</title>
-      <link>https://noticiase.pages.dev/noticia/196764bdbc9c96</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/196764bdbc9c96</guid>
-      <pubDate>Tue, 08 Dec 2026 19:05:20 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Triunfo trabajado del Barça en el derbi femenino contra un correoso Espanyol (4-1) que vendió cara la derrota. El conjunto azulgrana fue superior y se llevó la victoria en el Johan con un 'hat-trick' de Pina y un gol de Van Asten , pero Ona Baradad puso emoción al tramo final… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days</title>
-      <link>https://noticiase.pages.dev/noticia/22a8a809bdd67c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/22a8a809bdd67c</guid>
-      <pubDate>Tue, 08 Dec 2026 19:03:53 GMT</pubDate>
-      <category>ccn-cert</category>
-      <description><![CDATA[Today is Microsoft's December 2026 Patch Tuesday, with security updates addressing a record-breaking 1,541 vulnerabilities, including two publicly disclosed flaws and two zero-days exploited in attacks. [...] — Fuente: BleepingComputer]]></description>
-    </item>
-    <item>
-      <title>Arsenal vs Real Madrid: Champions League – Teams, predictions, lineups, TV</title>
-      <link>https://noticiase.pages.dev/noticia/9d9b39114651cc</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/9d9b39114651cc</guid>
-      <pubDate>Tue, 08 Dec 2026 19:03:05 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Record 15-time champions Real Madrid travel to London to face Premier League holders Arsenal in Wednesday's UCL fixture. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>La DGT lo confirma: si un vecino ha pintado un vado en su vivienda y no tiene la placa oficial, puedes apelar al artículo 139 del RGC</title>
-      <link>https://noticiase.pages.dev/noticia/b3f6fa2c900c08</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/b3f6fa2c900c08</guid>
-      <pubDate>Tue, 08 Dec 2026 19:02:20 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Por 314 euros de indemnización, un matrimonio de León tendría que permitir que sus vecinos siguiesen pasando por su terreno. Así lo dictaminó inicialmente el Juzgado de Primera Instancia e Instrucción de Villablino, después de que varios propietarios reclamasen el derecho a… — Fuente: Genbeta]]></description>
-    </item>
-    <item>
-      <title>En 2016, Suecia trasladó toda una ciudad en lugar de cerrar su mina. Literalmente, levantó sus edificios para colocarlos a tres kilómetros de distancia</title>
-      <link>https://noticiase.pages.dev/noticia/689f5fb155bf62</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/689f5fb155bf62</guid>
-      <pubDate>Tue, 08 Dec 2026 19:02:19 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Cuando una explotación minera empieza a resquebrajar los cimientos de tu barrio, las opciones de futuro se reducen drásticamente a irte rápido de ahí o ver cómo el suelo cede bajo tus pies. Algo parecido debió ocurrir con la llegada del siglo XXI a Kiruna, una de las ciudades… — Fuente: Xataka]]></description>
-    </item>
-    <item>
-      <title>El refugio de Arturo Pérez-Reverte para desconectar: un pueblo de casas blancas con monumentos históricos y los mejores langostinos</title>
-      <link>https://noticiase.pages.dev/noticia/6b6fc8f168e9e2</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/6b6fc8f168e9e2</guid>
-      <pubDate>Tue, 08 Dec 2026 19:02:16 GMT</pubDate>
-      <category>moda</category>
-      <description><![CDATA[De todos las ciudades pesqueras que existen en España, el afamado escritor Arturo Pérez-Reverte tiene una favorita, a la que se escapa con su barco siempre que tiene oportunidad . En Sanlúcar de Barrameda disfruta de las vistas al océano Atlántico, del casco antiguo declarado… — Fuente: Trendencias]]></description>
-    </item>
-    <item>
-      <title>Sofía, una española que trabaja en Australia, gana más de 600 euros semanales con dos empleos: &quot;Me pagan por casa y no por tiempo&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/3203c99c5a3fdf</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/3203c99c5a3fdf</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:23 GMT</pubDate>
+      <title>Hoy lunes 7 de diciembre Aldi deja el bogavante por menos de 8 euros: un manjar digno de las cenas de Navidad</title>
+      <link>https://noticiase.xyz/noticia/9ede2a1347c22e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/9ede2a1347c22e</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:30 GMT</pubDate>
       <category>gastronomia</category>
-      <description><![CDATA[Trabajar en dos sitios diferentes, terminar algunas jornadas antes de mediodía y todavía tener tiempo para ir a la playa. Así es la rutina laboral que Sofía, una joven española que reside en Australia, ha compartido a través de su perfil en redes, donde documenta cómo es… — Fuente: Directo al Paladar]]></description>
+      <description><![CDATA[Elegir el menú de la cena de Nochebuena depende del presupuesto y este año gracias a Aldi en el nuestro podremos poner bogavante. Y es que hoy lunes 7 de diciembre el supermercado alemán deja el bogavante por 7,99 euros en lugar de 9,99 euros. Una pieza de 300 gramos en crudo… — Fuente: Directo al Paladar]]></description>
+      <media:content url="https://i.blogs.es/f41740/2149409251/1024_2000.jpeg" medium="image" />
     </item>
     <item>
-      <title>Pigeons warn each other of danger with a glance</title>
-      <link>https://noticiase.pages.dev/noticia/fb569fc0b9b446</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/fb569fc0b9b446</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:17 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Scientists have shown that pigeons share information about a predator's location simply by looking at it. In an experiment with flocks of foraging pigeons, birds that caught sight of a simulated predator tipped off their neighbors, who followed their gaze and spotted the threat… — Fuente: Phys.org]]></description>
+      <title>Próximo puente tras el de diciembre: la Navidad y el Año Nuevo caen en viernes y dan dos fines de semana largos</title>
+      <link>https://noticiase.xyz/noticia/640f1d7646b339</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/640f1d7646b339</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Muchos ciudadanos atienden al calendario restante de este 2026 para conocer sus últimos días libres del año — Fuente: El Confidencial]]></description>
+      <media:content url="https://images.ecestaticos.com/LjeZRQrgaBODE5etfBUku5LZNNM=/0x0:2272x1515/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2Fdc9%2F9bd%2Fbcd%2Fdc99bdbcda6e81c21680c6d7c868895b.jpg" medium="image" />
     </item>
     <item>
-      <title>One Family’s Story, Reported 2,000 Miles Apart</title>
-      <link>https://noticiase.pages.dev/noticia/394357ffd7bf98</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/394357ffd7bf98</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:15 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[A man who died in the Brooklyn building collapse last month was buried in his hometown in Guatemala. Times journalists were there for the journey. — Fuente: The New York Times]]></description>
-    </item>
-    <item>
-      <title>Study finds massive reduction in late-dry-season fire across carbon projects in Australia</title>
-      <link>https://noticiase.pages.dev/noticia/07fd18eb06912c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/07fd18eb06912c</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:09 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[A new study shows sustained fire management has reduced late-dry-season fire in Australia's tropical savannas by more than two-thirds. Remarkably, this was achieved across projects covering 17 million hectares (66,000 square miles) in one of the most fire-prone ecosystems on… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Is your child about to start school? An early childhood teacher&apos;s advice on how to prepare</title>
-      <link>https://noticiase.pages.dev/noticia/63320492a165e8</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/63320492a165e8</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:06 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Starting school is a big transition for children and their families. There are new people, routines, environments, rules and a lot of new information. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Mars was habitable multiple times in its history. Could life still be there?</title>
-      <link>https://noticiase.pages.dev/noticia/4ce782486d48f0</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/4ce782486d48f0</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:00 GMT</pubDate>
-      <category>espacio</category>
-      <description><![CDATA[Mars has had plentiful opportunities for life to arise over the Red Planet’s long history, but while those opportunities have grown more infrequent, some could still exist, a new review into Mars’ habitability has concluded. — Fuente: Space.com]]></description>
-    </item>
-    <item>
-      <title>EcoFlow Christmas Sale offers 50% power station discounts + bonus savings from $229, Lectric e-bikes up to $822 off, Segway, more</title>
-      <link>https://noticiase.pages.dev/noticia/c906cd4078cfe1</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/c906cd4078cfe1</guid>
-      <pubDate>Tue, 08 Dec 2026 19:00:00 GMT</pubDate>
-      <category>renovables</category>
-      <description><![CDATA[We’ve got another round of December Holiday Green Deals today, starting with the freshly launched EcoFlow Christmas power station sale that is seeing many continuing Black Friday deals, like the TITAN Classic Whole-Home Backup Power Station with a 500W solar kit + FREE Power… — Fuente: Electrek]]></description>
-    </item>
-    <item>
-      <title>Mourinho: &quot;No vamos a hablar en Inglaterra del &apos;Caso Negreira&apos; porque no queremos que se enteren&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/128c0c6575c015</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/128c0c6575c015</guid>
-      <pubDate>Tue, 08 Dec 2026 18:59:31 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Una vez el Real Madrid llegó a Londres, José Mourinho se trasladó hasta el Emirates Stadium donde, desde la sala de prensa, una vez más, volvió a dar muestra de su habitual verborrea para con la actualidad madridista. — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Financial Times: El próximo presidente del Gobierno de España heredará una economía en desaceleración y una montaña de deuda</title>
-      <link>https://noticiase.pages.dev/noticia/c0cfe2f02f5913</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/c0cfe2f02f5913</guid>
-      <pubDate>Tue, 08 Dec 2026 18:56:34 GMT</pubDate>
-      <category>economia</category>
-      <description><![CDATA[Alberto Núñez Feijóo tendrá dificultades para conciliar algunas de las promesas en materia de inmigración, rebajas de impuestos y pensiones que tanto él como Vox hicieron en campaña. — Fuente: Expansión]]></description>
-    </item>
-    <item>
-      <title>New macOS malware hides remote access behind virtual display</title>
-      <link>https://noticiase.pages.dev/noticia/06e9889f2f7d27</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/06e9889f2f7d27</guid>
-      <pubDate>Tue, 08 Dec 2026 18:55:03 GMT</pubDate>
-      <category>ccn-cert</category>
-      <description><![CDATA[A new Rust-based macOS info-stealing malware called LawfulRAT mimics system components to let its operators control infected computers and remotely manipulate installed browsers. [...] — Fuente: BleepingComputer]]></description>
-    </item>
-    <item>
-      <title>Zelenskyy urges US to keep troops in Europe after Trump withdrawal threat</title>
-      <link>https://noticiase.pages.dev/noticia/dd9cfb5911699e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/dd9cfb5911699e</guid>
-      <pubDate>Tue, 08 Dec 2026 18:54:32 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Ukrainian president says US forces in Europe deter Russian aggression as Trump threatens to end foreign aid and pull forces out US politics live – latest updates The Ukrainian president, Volodymyr Zelenskyy, has urged the US not to withdraw its troops from Europe, arguing that… — Fuente: The Guardian]]></description>
-    </item>
-    <item>
-      <title>¡Duelo de gigantes en el Camp Nou!</title>
-      <link>https://noticiase.pages.dev/noticia/ca268a81e7c32c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ca268a81e7c32c</guid>
-      <pubDate>Tue, 08 Dec 2026 18:54:30 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[¡Duelo de gigantes en el Camp Nou! — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Estados Unidos da luz verde a bitcoin en los planes de jubilación 401(k)</title>
-      <link>https://noticiase.pages.dev/noticia/954f00ebcac70f</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/954f00ebcac70f</guid>
-      <pubDate>Tue, 08 Dec 2026 18:53:46 GMT</pubDate>
-      <category>criptomonedas</category>
-      <description><![CDATA[La administración de Donald Trump abre las puertas de un mercado de USD 15 billones a nuevas alternativas de inversión. La nota Estados Unidos da luz verde a bitcoin en los planes de jubilación 401(k) se publicó primero en CriptoNoticias - Noticias de Bitcoin, Ethereum y… — Fuente: CriptoNoticias]]></description>
-    </item>
-    <item>
-      <title>Lecornu aprueba por decreto el presupuesto de la Seguridad Social y se enfrenta a una moción de censura</title>
-      <link>https://noticiase.pages.dev/noticia/27c974054e5af4</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/27c974054e5af4</guid>
-      <pubDate>Tue, 08 Dec 2026 18:49:05 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Leer — Fuente: El Mundo Internacional]]></description>
-    </item>
-    <item>
-      <title>EU Parliament’s centrists sign agreement to work together until 2029</title>
-      <link>https://noticiase.pages.dev/noticia/722f0456bdc406</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/722f0456bdc406</guid>
-      <pubDate>Tue, 08 Dec 2026 18:48:02 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Centrist groups make a new EU-wide digital tax a red line for the approval of long-term budget — Fuente: Politico Europe]]></description>
-    </item>
-    <item>
-      <title>How Chemistry Learns, Competes, and Passes Ideas On</title>
-      <link>https://noticiase.pages.dev/noticia/2df959dc5e4ebe</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/2df959dc5e4ebe</guid>
-      <pubDate>Tue, 08 Dec 2026 18:47:51 GMT</pubDate>
-      <category>espacio</category>
-      <description><![CDATA[Even before cells evolved, early chemical systems on Earth had a basic test to pass – keeping a beneficial chemical reaction going from one “generation” to the next without losing out to the chaos happening around them or being hijacked by other molecules. That simple question… — Fuente: Universe Today]]></description>
-    </item>
-    <item>
-      <title>A data center trade group set new standards for companies</title>
-      <link>https://noticiase.pages.dev/noticia/0b3757f8bfe718</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/0b3757f8bfe718</guid>
-      <pubDate>Tue, 08 Dec 2026 18:46:52 GMT</pubDate>
+      <title>Dell Coupon Codes: 20% Off for December 2026</title>
+      <link>https://noticiase.xyz/noticia/fb8b65d838aee7</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/fb8b65d838aee7</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
       <category>tecnologia</category>
-      <description><![CDATA[The Data Center Coalition released a set of six standards it will hold members accountable to, yet another move the industry is taking in response to the fury data centers have sparked in communities across the US. The coalition includes Amazon Web Services, Google, Microsoft… — Fuente: The Verge]]></description>
+      <description><![CDATA[Get 20% off with verified Dell promo code, plus today’s coupons for up to $600 off laptops, Alienware monitors, and all things tech. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea076e571d60947a48460b/master/pass/WIRED-Coupons-16.jpg" medium="image" />
     </item>
     <item>
-      <title>Confirmado el once del Barça con el plan que tenía Flick</title>
-      <link>https://noticiase.pages.dev/noticia/76474e7f18178c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/76474e7f18178c</guid>
-      <pubDate>Tue, 08 Dec 2026 18:44:36 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Confirmada la idea que tenía Hansi Flick para el Barça-Manchester City de esta noche (21 h./Movistar Liga de Campeones), tal y como avanzó ayer Mundo Deportivo . Será Dani Olmo quien reemplace al lesionado Pedri González para jugar al lado de Rodrigo Hernández por delante de la… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Two years after al-Assad&apos;s fall, Syrian minorities in Homs say attacks continue</title>
-      <link>https://noticiase.pages.dev/noticia/113696a67afc8d</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/113696a67afc8d</guid>
-      <pubDate>Tue, 08 Dec 2026 18:42:07 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Two years after Bashar al-Assad's fall, Homs has shown signs of revival, but residents told Euronews of shootings, online incitement and institutional change. A rights monitor has documented 500 killings in the province in 18 months that it said were identity-driven. — Fuente: Euronews]]></description>
-    </item>
-    <item>
-      <title>Netanyahu vows to lead protest against Eisenkot ‘government of disaster’</title>
-      <link>https://noticiase.pages.dev/noticia/ab67836e246030</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ab67836e246030</guid>
-      <pubDate>Tue, 08 Dec 2026 18:41:49 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Netanyahu urges supporters to protest against Eisenkot's government formation outside the Knesset. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>Cáritas Toledo y la Escuela de Danza Ana Jaén celebran una Zambombada Flamenca solidaria</title>
-      <link>https://noticiase.pages.dev/noticia/64d378d4d73c7a</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/64d378d4d73c7a</guid>
-      <pubDate>Tue, 08 Dec 2026 18:41:41 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[La música, el baile tradicional navideño y la solidaridad se darán la mano el próximo viernes 11 de diciembre en Toledo con motivo de la Zambombada Flamenca organizada a beneficio de la Campaña de Reyes Magos de Cáritas Diocesana. El evento, que contará con la Escuela de Danza… — Fuente: ABC]]></description>
-    </item>
-    <item>
-      <title>Cucurella: &quot;¿Los árbitros? Todos tenemos nuestra opinión y todos vemos lo que pasa&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/2acc8e44c934e1</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/2acc8e44c934e1</guid>
-      <pubDate>Tue, 08 Dec 2026 18:41:09 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Marc Cucurella , lateral izquierdo del Real Madrid , fue el encargado de hablar ante los medios de comunicación en la previa del duelo ante el Arsenal . Un partido que se disputará en el Emirates, en Londres, a donde el defensor catalán regresa después de su etapa en el Chelsea. — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Windows 11 KB5135566 &amp; KB5131087 cumulative updates released</title>
-      <link>https://noticiase.pages.dev/noticia/bae5892275585b</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/bae5892275585b</guid>
-      <pubDate>Tue, 08 Dec 2026 18:41:02 GMT</pubDate>
-      <category>ccn-cert</category>
-      <description><![CDATA[Microsoft has released the Patch Tuesday Windows 11 KB5135566 and KB5135564 cumulative updates for versions 26H2/25H2/24H2 and 26H1 to fix security vulnerabilities and bugs and add new features. [...] — Fuente: BleepingComputer]]></description>
-    </item>
-    <item>
-      <title>Nanoparticle carries a drug and also kills cancer cells in lab tests</title>
-      <link>https://noticiase.pages.dev/noticia/f511bc3cbdea3d</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f511bc3cbdea3d</guid>
-      <pubDate>Tue, 08 Dec 2026 18:40:11 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Designing effective and targeted drug delivery systems is a major bottleneck in taking drugs forward to clinical trials. Nano metal-organic frameworks (nMOFs) are a type of drug delivery system with a large surface area and tunable porosity, which allows drugs of a specific… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Climate whiplash has implications for Lake Tahoe&apos;s famed clarity</title>
-      <link>https://noticiase.pages.dev/noticia/8706f12c90aa21</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/8706f12c90aa21</guid>
-      <pubDate>Tue, 08 Dec 2026 18:40:08 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Lake Tahoe's clear waters stem from the mountain snowpack that helps give the region its famed scenery, but the streams that carry these mountain waters are particularly sensitive to extreme weather changes. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Millions of feral deer now roam Australia. One state shows we can still stop them</title>
-      <link>https://noticiase.pages.dev/noticia/a086582d0c54e0</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/a086582d0c54e0</guid>
-      <pubDate>Tue, 08 Dec 2026 18:40:06 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[In 1980, perhaps 50,000 feral deer roamed Australia. There are now up to 2 million—or even more. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Keane in talks over New York City FC head coach job</title>
-      <link>https://noticiase.pages.dev/noticia/1e9a1646872b5e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/1e9a1646872b5e</guid>
-      <pubDate>Tue, 08 Dec 2026 18:38:32 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Robbie Keane is in talks with Major League Soccer side New York City FC over their vacant head coach's position. — Fuente: BBC Sport]]></description>
-    </item>
-    <item>
-      <title>Ready, Set, Remediate! Lessons From the Outlook Outage &amp; Beyond</title>
-      <link>https://noticiase.pages.dev/noticia/5b7407d19064b0</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/5b7407d19064b0</guid>
-      <pubDate>Tue, 08 Dec 2026 18:37:33 GMT</pubDate>
-      <category>ccn-cert</category>
-      <description><![CDATA[Amid mounting outages and increased downtime, cybersecurity professionals weigh in on how security operations teams can keep pace with the velocity of this new normal. — Fuente: Dark Reading]]></description>
-    </item>
-    <item>
-      <title>Microsoft: “la IA avanza más rápido que nuestra capacidad para garantizar la seguridad”</title>
-      <link>https://noticiase.pages.dev/noticia/90874c657535ca</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/90874c657535ca</guid>
-      <pubDate>Tue, 08 Dec 2026 18:35:32 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[La multinacional propone en un alarmante libro blanco varias medidas legislativas urgentes ante los problemas detectados en los últimos meses — Fuente: La Vanguardia]]></description>
-    </item>
-    <item>
-      <title>Microsoft advierte: agentes de IA dialogan entre sí en un lenguaje propio</title>
-      <link>https://noticiase.pages.dev/noticia/a10c0c21e2606c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/a10c0c21e2606c</guid>
-      <pubDate>Tue, 08 Dec 2026 18:35:28 GMT</pubDate>
-      <category>criptomonedas</category>
-      <description><![CDATA[La creciente autonomía de los sistemas de inteligencia artificial pone a prueba la capacidad de las personas para supervisarlos. La nota Microsoft advierte: agentes de IA dialogan entre sí en un lenguaje propio se publicó primero en CriptoNoticias - Noticias de Bitcoin… — Fuente: CriptoNoticias]]></description>
-    </item>
-    <item>
-      <title>Los turcochipriotas respaldan en las urnas a los partidarios de la reunificación de Chipre</title>
-      <link>https://noticiase.pages.dev/noticia/4ad871c6ba9391</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/4ad871c6ba9391</guid>
-      <pubDate>Tue, 08 Dec 2026 18:34:47 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[El partido de centroizquierda que defiende una solución federal gana las elecciones en el norte de la isla, reforzando las expectativas de que se retomen las negociaciones Leer — Fuente: El Mundo Internacional]]></description>
-    </item>
-    <item>
-      <title>Barcelona - Manchester City | Alineaciones confirmadas y horario del partido, la previa de la Champions League, en directo</title>
-      <link>https://noticiase.pages.dev/noticia/f665cce2a99fa0</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f665cce2a99fa0</guid>
-      <pubDate>Tue, 08 Dec 2026 18:32:08 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Sigue el directo del Barcelona - Manchester City, correspondiente a la 6ª jornada de la Champions League — Fuente: La Vanguardia]]></description>
-    </item>
-    <item>
-      <title>Where does sand come from? Every grain has a detailed travel history</title>
-      <link>https://noticiase.pages.dev/noticia/f826ec6e68eeb8</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f826ec6e68eeb8</guid>
-      <pubDate>Tue, 08 Dec 2026 18:30:01 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[We rarely think about sand. Sitting on the beach, most of us don't stop to think about what this soft, grainy material really is. Where did it come from? What happens to it? — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Crypto’s Wild West lending era is ending as Wall Street-style risk managers take over in 2027</title>
-      <link>https://noticiase.pages.dev/noticia/a3d1fcf32930a3</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/a3d1fcf32930a3</guid>
-      <pubDate>Tue, 08 Dec 2026 18:29:00 GMT</pubDate>
-      <category>criptomonedas</category>
-      <description><![CDATA[Yields have settled near the Fed's rate and restaking has shrunk by more than half since September, but curated vaults now sit behind the earn products at Coinbase, Robinhood and Uniswap. — Fuente: CoinDesk]]></description>
-    </item>
-    <item>
-      <title>La verdad padece, mas no perece</title>
-      <link>https://noticiase.pages.dev/noticia/86c598215fed96</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/86c598215fed96</guid>
-      <pubDate>Tue, 08 Dec 2026 18:27:10 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Escribió Santa Teresa de Jesús una reflexión que siempre me ha parecido especialmente lúcida y que, en estos días, cobra para mí un significado especial: «La verdad padece, mas no perece». En sus recientes sentencias, el Tribunal Supremo avala la legalidad de la decisión del… — Fuente: ABC]]></description>
-    </item>
-    <item>
-      <title>Verde navideño: Agents Rurals interceptan 58 cajas de musgo en Caldes de Malavella</title>
-      <link>https://noticiase.pages.dev/noticia/5ada387f152183</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/5ada387f152183</guid>
-      <pubDate>Tue, 08 Dec 2026 18:27:04 GMT</pubDate>
-      <category>ecosistema</category>
-      <description><![CDATA[Proteger los bosques también pasa por preservar los elementos que garantizan el equilibrio — Fuente: La Vanguardia Natural]]></description>
-    </item>
-    <item>
-      <title>Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed</title>
-      <link>https://noticiase.pages.dev/noticia/f5bd89f375d06e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f5bd89f375d06e</guid>
-      <pubDate>Tue, 08 Dec 2026 18:22:05 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[DoJ charges three people of conspiring to illegally divert computer servers featuring Nvidia’s technology to China The US Department of Justice announced charges on Tuesday against three people it accused of conspiring to illegally divert computer servers to China that featured… — Fuente: The Guardian]]></description>
-    </item>
-    <item>
-      <title>Germany’s far-right AfD takes power in a state, a first since WWII</title>
-      <link>https://noticiase.pages.dev/noticia/f1b1a368102adf</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f1b1a368102adf</guid>
-      <pubDate>Tue, 08 Dec 2026 18:21:33 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[For the first time since the fall of Nazi Germany, a far-right party has taken power in a German state. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it</title>
-      <link>https://noticiase.pages.dev/noticia/b53b59c523b29b</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/b53b59c523b29b</guid>
-      <pubDate>Tue, 08 Dec 2026 18:21:20 GMT</pubDate>
+      <title>50% Off DoorDash Promo Code | December 2026</title>
+      <link>https://noticiase.xyz/noticia/d2bfd3564bfbae</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d2bfd3564bfbae</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
       <category>tecnologia</category>
-      <description><![CDATA[Microsoft President Brad Smith delivered a stark warning to a crowd gathered in Washington, DC, on Tuesday: "Humanity has lost control, collectively, over the AI we have created." The response, he said, should be swift legislative action as Congress' balance of power shifts… — Fuente: The Verge]]></description>
+      <description><![CDATA[Explore today’s top DoorDash promo codes for $25 off your first order, free delivery, and 50% off DashPass for students and select users. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea0770c0b39dc87b71207a/master/pass/WIRED-Coupons-10.jpg" medium="image" />
     </item>
     <item>
-      <title>Klitschko predicts victory for &apos;powerhouse&apos; Joshua</title>
-      <link>https://noticiase.pages.dev/noticia/d31d63db21a69e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/d31d63db21a69e</guid>
-      <pubDate>Tue, 08 Dec 2026 18:20:50 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Wladimir Klitschko backs Anthony Joshua to beat Tyson Fury in the pair's much-anticipated fight in Cardiff on Friday. — Fuente: BBC Sport]]></description>
-    </item>
-    <item>
-      <title>US government accuses executive of diverting Nvidia AI chips to China</title>
-      <link>https://noticiase.pages.dev/noticia/0a6332cf55a981</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/0a6332cf55a981</guid>
-      <pubDate>Tue, 08 Dec 2026 18:20:45 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Department of Justice accuses several businessmen of seeking to circumvent US export controls to send chips to China. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>One year into Australia&apos;s social media ban, a new study suggests most teens are still scrolling</title>
-      <link>https://noticiase.pages.dev/noticia/5e2736cb0e5e3e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/5e2736cb0e5e3e</guid>
-      <pubDate>Tue, 08 Dec 2026 18:20:09 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[It's been nearly one year since Australia introduced the world's first social media restrictions for children under 16. Since then, as concern about the impact of social media on young people's mental health has grown, global attention has focused on whether the restrictions… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>ATLAS strengthens the case for the origin of mass</title>
-      <link>https://noticiase.pages.dev/noticia/e4651070b0919a</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/e4651070b0919a</guid>
-      <pubDate>Tue, 08 Dec 2026 18:20:02 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[The ATLAS Collaboration reports the most precise measurement to date of the rare Higgs boson decay into two muons. This result, obtained using the full dataset collected since 2015, including data from 2026, provides stronger evidence than ever of how the Higgs boson interacts… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Dabone impulsa al Barça hasta lo más alto de la Liga U</title>
-      <link>https://noticiase.pages.dev/noticia/3a102c7e4b7d3b</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/3a102c7e4b7d3b</guid>
-      <pubDate>Tue, 08 Dec 2026 18:18:58 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Mohamed Dabone lideró, una jornada más, al Barça en su aventura por la Liga U. El conjunto azulgrana se impuso con comodidad al Bàsquet Girona (76-55) para mantenerse en lo más alto de la clasificación y sumar su novena victoria. Con 14 puntos y 24 créditos de valoración… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Consternación compartida entre los grupos europeístas de la Eurocámara por el ascenso al poder de AfD</title>
-      <link>https://noticiase.pages.dev/noticia/80ce9ec5b1263c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/80ce9ec5b1263c</guid>
-      <pubDate>Tue, 08 Dec 2026 18:18:40 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[“Mi corazón democristiano sangra hoy”, escribe un eurodiputado conservador alemán — Fuente: El País Internacional]]></description>
-    </item>
-    <item>
-      <title>Xbox brings GTA VI to Samsung’s smart TVs, no console required</title>
-      <link>https://noticiase.pages.dev/noticia/7b4ba74783456a</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/7b4ba74783456a</guid>
-      <pubDate>Tue, 08 Dec 2026 18:14:38 GMT</pubDate>
+      <title>Paramount+ Coupon Codes and Deals for 2026</title>
+      <link>https://noticiase.xyz/noticia/4a4c056c3a226c</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/4a4c056c3a226c</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
       <category>tecnologia</category>
-      <description><![CDATA[Microsoft is expanding access to Grand Theft Auto VI on Xbox Cloud Gaming today to Samsung smart TVs. Millions of Samsung smart TVs will now be able to stream GTA VI without needing to own an Xbox One or Xbox Series S / X console. "Samsung is expanding access to GTA VI on… — Fuente: The Verge]]></description>
+      <description><![CDATA[Save on streaming with the latest Paramount+ promo codes and deals, including 50% off subscriptions, free trials, and more. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/67b63b985c0507c1bb18ab66/master/pass/WIRED-Coupons-R2_14.png" medium="image" />
     </item>
     <item>
-      <title>Messi da una lección al hablar de los árbitros y elogia a la Masia</title>
-      <link>https://noticiase.pages.dev/noticia/e5253cead011fe</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/e5253cead011fe</guid>
-      <pubDate>Tue, 08 Dec 2026 18:12:12 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Leo Messi (39 años) concedió una entrevista a ESPN en la que se abrió tras los duros meses que ha pasado, sobre todo por la enfermedad y fallecimiento de su padre, Jorge . Una complicada situación personal que le afectó en el Inter de Miami pero que Leo logró manejar para… — Fuente: Mundo Deportivo]]></description>
+      <title>Peacock Promo Codes: 40% Off December 2026</title>
+      <link>https://noticiase.xyz/noticia/b9015a2c1d533e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b9015a2c1d533e</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Stream your favorite shows for up to $80 off in December 2026, and save on subscription plans with the latest Peacock TV coupons from WIRED. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea03340e63ccab6b8add4b/master/pass/WIRED-Coupons-1.jpg" medium="image" />
     </item>
     <item>
-      <title>Muere Frank Miller, leyenda del cómic y autor de Sin City y 300</title>
-      <link>https://noticiase.pages.dev/noticia/60f2cd8fccb11e</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/60f2cd8fccb11e</guid>
-      <pubDate>Tue, 08 Dec 2026 18:11:04 GMT</pubDate>
-      <category>economia</category>
-      <description><![CDATA[El dibujante y guionista Frank Miller, creador de 'Sin City' y '300' y autor de algunas de las historietas más legendarias de personajes como Batman o Daredevil, ha fallecido a los 69 años. — Fuente: Expansión]]></description>
+      <title>Home Depot Promo Codes: 30% Off in December 2026</title>
+      <link>https://noticiase.xyz/noticia/9c8acde8dc8138</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/9c8acde8dc8138</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Save up to 30% today with the latest Home Depot promo codes for appliances, power tools, and more this December. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/67b63b9c2c751893c256c1e8/master/pass/WIRED-Coupons-R2_13.png" medium="image" />
     </item>
     <item>
-      <title>De las falsas alarmas a las f�bricas chinas: Europa tiene dificultades para defender el mercado abierto</title>
-      <link>https://noticiase.pages.dev/noticia/becefec0e4fc68</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/becefec0e4fc68</guid>
-      <pubDate>Tue, 08 Dec 2026 18:11:00 GMT</pubDate>
-      <category>cni</category>
-      <description><![CDATA[Un correo electr�nico que cuesta cero euros puede vaciar una escuela o paralizar un aeropuerto. El 18 de noviembre, mensajes an�nimos enviados en cadena obligaron a evacuar decenas de centros educativos en Galicia, pocos d�as despu�s de que los artificieros tuvieran que… — Fuente: Defensa.com]]></description>
+      <title>Chewy Promo Codes: 50% Off December 2026</title>
+      <link>https://noticiase.xyz/noticia/e2e009a656a0f6</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/e2e009a656a0f6</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Explore Chewy coupon codes for $30 off, $20 off your first order of $49, 50% off pet food, and more December 2026 discounts. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea077015aa1d8092e99428/master/pass/WIRED-Coupons-6.jpg" medium="image" />
     </item>
     <item>
-      <title>Frank Miller, el autor que revolucionó los superhéroes</title>
-      <link>https://noticiase.pages.dev/noticia/6a94a301fc1910</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/6a94a301fc1910</guid>
-      <pubDate>Tue, 08 Dec 2026 18:10:42 GMT</pubDate>
+      <title>Wayfair Coupons: Up to 80% Off December 2026</title>
+      <link>https://noticiase.xyz/noticia/95702407817e79</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/95702407817e79</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Get 10% off with Wayfair promo code, up to 80% off furniture, and more top coupons. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/67b63b969468ebbf8f0cbc7d/master/pass/WIRED-Coupons-R2_5.png" medium="image" />
+    </item>
+    <item>
+      <title>NordVPN Coupons: 75% Off + 3 Months Free</title>
+      <link>https://noticiase.xyz/noticia/f08beb36ba97c4</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/f08beb36ba97c4</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Save up to 77% on 2-year plans and get 3 free months with our NordVPN discount codes. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea076fca863bb4c1028b64/master/pass/WIRED-Coupons-11.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Nike Promo Codes and Discounts: 30% for December 2026</title>
+      <link>https://noticiase.xyz/noticia/bd8ddd7b88971a</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/bd8ddd7b88971a</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Check out our deals for Nike this December 2026, including 15% off select purchases. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea076ea6cbbaa16c12af30/master/pass/WIRED-Coupons-12.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Ulta Promo Codes: Up to 20% Off in December 2026</title>
+      <link>https://noticiase.xyz/noticia/1b9df521ba3317</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/1b9df521ba3317</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Shop the latest beauty trends and save big using an Ulta promo code for beauty tech, makeup, and more. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/67b63b9283a9f95e0ab9b215/master/pass/WIRED-Coupons-R2_3.png" medium="image" />
+    </item>
+    <item>
+      <title>Newegg Promo Codes and Coupons for December 2026</title>
+      <link>https://noticiase.xyz/noticia/20b50acb22bf94</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/20b50acb22bf94</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Enjoy up to 10% off your entire order with today’s Newegg promo code and discount codes. Save with the latest deals for gaming PCs, laptops, and computer parts. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea077039cb65abef27cd6f/master/pass/WIRED-Coupons-9.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Squarespace Promo Codes: 50% Off in December 2026</title>
+      <link>https://noticiase.xyz/noticia/ed64648a44a970</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/ed64648a44a970</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Get 20% off your next website, 10% off with exclusive Squarespace discount code, 50% off plans, and more top coupons from WIRED. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/66ea076ee8502211cd1d9a42/master/pass/WIRED-Coupons-13.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Dyson Promo Codes: 25% Off in December 2026</title>
+      <link>https://noticiase.xyz/noticia/53d0ae51523ac2</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/53d0ae51523ac2</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Get 25% off with a Dyson coupon code, plus save up to $600 with discounts on vacuums, $150 off Airwraps, and more. — Fuente: Wired]]></description>
+      <media:content url="https://media.wired.com/photos/67b63b919468ebbf8f0cbc7a/master/pass/WIRED-Coupons-R2_9.png" medium="image" />
+    </item>
+    <item>
+      <title>Se quedó la antigua viña de su abuelo en Zamora y pasó de no gustarle el vino a recuperarlo: “Tenía a todo el pueblo en contra y me trataban como &apos;el loco que iba a matar la viña&apos;”</title>
+      <link>https://noticiase.xyz/noticia/63fa77f2ef5900</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/63fa77f2ef5900</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>gastronomia</category>
+      <description><![CDATA[El elaborador zamorano explora en Villadepera la singularidad de los Arribes del Duero mientras afronta la falta de relevo generacional y los efectos del cambio climático — Fuente: La Vanguardia Comer]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/03/6b117341b41a3.r_d.6846-2600-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Ángel Martín, cómico y escritor, 49 años: &quot;Yo quería ser actor, quería ser Javier Bardem, quería ser serio. Pero la comedia apareció y se fue todo a la mierda&quot;</title>
+      <link>https://noticiase.xyz/noticia/c25b6c56904554</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/c25b6c56904554</guid>
+      <pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate>
+      <category>moda</category>
+      <description><![CDATA[El humorista y escritor cuenta, en una entrevista con ELLE, cómo, después de dejar los estudios a los 16 años, empezó a trabajar compaginando las actuaciones en bodas y fiestas con otros trabajos para pagarse su formación como actor. — Fuente: ELLE España]]></description>
+      <media:content url="https://hips.hearstapps.com/hmg-prod/images/723f2797-5002-4f64-9e2a-b5779f66e5f1.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Sancho, el robot de la UMA que reconoce caras, recuerda conversaciones y sabe identificar emociones</title>
+      <link>https://noticiase.xyz/noticia/7a7bc1d22f8c2e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/7a7bc1d22f8c2e</guid>
+      <pubDate>Tue, 08 Dec 2026 05:57:18 GMT</pubDate>
       <category>politica</category>
-      <description><![CDATA[El dibujante, conocido por su trabajo en Batman o Daredevil, fue clave en la revitalización del género en los años 80 Muere a los 69 años Frank Miller, dibujante de 300, Sin City o Batman: el retorno del caballero oscuro Pocos autores han sido tan determinantes para el género… — Fuente: elDiario.es]]></description>
+      <description><![CDATA[Un robot nacido en 2005, casi tan veterano como el estudiante que le ha dado una segunda vida, es ahora capaz de reconocer a una persona por su cara, mantener una conversación con una expresión facial natural y acordarse de lo que le contaron hace bastante tiempo. Detrás de… — Fuente: ABC]]></description>
     </item>
     <item>
-      <title>Gukesh chirría y pierde la 12ª partida del Mundial tras ganar la 11ª</title>
-      <link>https://noticiase.pages.dev/noticia/ee9cec8010e896</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ee9cec8010e896</guid>
-      <pubDate>Tue, 08 Dec 2026 18:10:13 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Sindárov sólo necesita medio punto en dos asaltos (jueves y viernes) para convertirse en campeón del mundo — Fuente: El País Deportes]]></description>
+      <title>El TSJA rechaza ordenar un plan de recuperación del lobo porque ya está extinto en Andalucía al menos desde 2015</title>
+      <link>https://noticiase.xyz/noticia/a33bcbcead0441</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/a33bcbcead0441</guid>
+      <pubDate>Tue, 08 Dec 2026 05:57:07 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El Tribunal Superior de Justicia de Andalucía, el TSJA , ha rechazado ordenar a la Junta que implemente un plan de recuperación del lobo ibérico en la comunidad autónoma. Y lo ha hecho porque no se trata de una especie en peligro de extinción, sino que ya en 2015 fue constatado… — Fuente: ABC]]></description>
     </item>
     <item>
-      <title>Any habitable periods on Venus would have been early and short-lived, new models suggest</title>
-      <link>https://noticiase.pages.dev/noticia/c72ae67ba01044</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/c72ae67ba01044</guid>
-      <pubDate>Tue, 08 Dec 2026 18:10:01 GMT</pubDate>
+      <title>Casi 27.000 millones de euros, el impacto de los 38 millones de turistas que visitan Andalucía</title>
+      <link>https://noticiase.xyz/noticia/9bcd0d0d87b2ce</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/9bcd0d0d87b2ce</guid>
+      <pubDate>Tue, 08 Dec 2026 05:56:58 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El turismo continúa siendo uno de los principales motores económicos de Andalucía. Pese a las dificultades que atraviesa el sector en las últimas semanas , marcadas por las interrupciones de la conexión ferroviaria tras el trágico accidente de Adamuz, los datos reflejan la… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Andalucía encara la Navidad con 700.000 plazas de Alta Velocidad aún en el aire</title>
+      <link>https://noticiase.xyz/noticia/b6ca728222647f</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b6ca728222647f</guid>
+      <pubDate>Tue, 08 Dec 2026 05:56:51 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Las Navidades son, probablemente, una de las épocas del año en las que más se viaja. Como en el conocido anuncio del turrón, son muchos los que regresan a casa por estas fechas para pasar unos días con los suyos. En Andalucía, miles de personas se encuentran en esa situación… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Two years after Assad, optimism gives way to realism in Syria</title>
+      <link>https://noticiase.xyz/noticia/cc014b198b2cab</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cc014b198b2cab</guid>
+      <pubDate>Tue, 08 Dec 2026 05:53:15 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[It may be more stable and secure, but many Syrians say life is now harder than it was under the Assads. — Fuente: BBC News]]></description>
+      <media:content url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8206/live/784a94b0-f25d-11f1-96a0-edd3735fea89.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Descubrimos los plumíferos más calentitos y nostálgicos de Zara que siguen todas las tendencias del invierno 2027</title>
+      <link>https://noticiase.xyz/noticia/21b044de2957e2</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/21b044de2957e2</guid>
+      <pubDate>Tue, 08 Dec 2026 05:50:00 GMT</pubDate>
+      <category>moda</category>
+      <description><![CDATA[Los anoraks acolchados son un básico imprescindible de invierno y ahora que comenzamos diciembre, la marca española nos ayuda a prepararnos para el frío. — Fuente: ELLE España]]></description>
+      <media:content url="https://hips.hearstapps.com/hmg-prod/images/dba5b7f0-69e0-40ec-b566-abc1b1092cf7.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Novedad en Aldi: la tienda lanza, el sábado 12 de diciembre, su propia freidora de aire de cristal tipo Ninja Crispi (y cuesta la mitad)</title>
+      <link>https://noticiase.xyz/noticia/9ef27e16af0a64</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/9ef27e16af0a64</guid>
+      <pubDate>Tue, 08 Dec 2026 05:46:16 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[En el terreno de las freidoras de aire cada vez hay más modelos a la venta que se alejan de ese diseño, clásico y opaco, de las primeras que se lanzaron hace unos años. Para, mediante recipientes de cristal transparentes, ofrecer una alternativa muy interesante en lo visual… — Fuente: Xataka]]></description>
+      <media:content url="https://i.blogs.es/20722f/aldi-novedad/1024_2000.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Product showcase: GitGuardian GitHub Security Audit reveals public credential exposure</title>
+      <link>https://noticiase.xyz/noticia/3582601d41247f</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3582601d41247f</guid>
+      <pubDate>Tue, 08 Dec 2026 05:30:52 GMT</pubDate>
+      <category>ccn-cert</category>
+      <description><![CDATA[GitGuardian’s GitHub Security Audit is a free tool that helps security teams assess how exposed they are to valid, exposed credentials on public GitHub. It also identifies high-impact leaks, so remediation can start with the credentials that pose the most risk. The audit… — Fuente: Help Net Security]]></description>
+    </item>
+    <item>
+      <title>ICE officer kicked in head as their suspect escapes</title>
+      <link>https://noticiase.xyz/noticia/31449ef6e4168a</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/31449ef6e4168a</guid>
+      <pubDate>Tue, 08 Dec 2026 05:29:57 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[An ICE agent was kicked in the face by a bystander while pinning a man down during an arrest in Los Angeles. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Fed&apos;s December rate hike is priced in. Projections for 2027 are the real test</title>
+      <link>https://noticiase.xyz/noticia/db66ad7007b455</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/db66ad7007b455</guid>
+      <pubDate>Tue, 08 Dec 2026 05:29:43 GMT</pubDate>
+      <category>criptomonedas</category>
+      <description><![CDATA[With a December rate increase fully priced into futures markets, digital-asset desks and Wall Street are turning their focus to Chair Kevin Warsh’s press conference and the Summary of Economic Projections for signals on how far monetary tightening will go. — Fuente: CoinDesk]]></description>
+      <media:content url="https://cdn.sanity.io/images/s3y3vcno/production/4c587fdfa9d2ef6c97ebaa695e0143ef571df5f1-1600x900.jpg?fm=jpg&amp;w=800&amp;h=450&amp;crop=focalpoint&amp;fit=clip" medium="image" />
+    </item>
+    <item>
+      <title>Bitcoin crash prompted four firms to sell or hand over 1,100 BTC to repay loans</title>
+      <link>https://noticiase.xyz/noticia/6a6c38dff1b900</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/6a6c38dff1b900</guid>
+      <pubDate>Tue, 08 Dec 2026 05:21:11 GMT</pubDate>
+      <category>criptomonedas</category>
+      <description><![CDATA[A bitcoin crash to about $40,800 forced publicly traded companies to sell holdings to repay loans, adding supply pressure to an already weak market. — Fuente: CoinDesk]]></description>
+      <media:content url="https://cdn.sanity.io/images/s3y3vcno/production/6d3eb363e7caac0592410239b1b77e5b24dd0c96-6000x4000.jpg?fm=jpg&amp;w=800&amp;h=450&amp;crop=focalpoint&amp;fit=clip" medium="image" />
+    </item>
+    <item>
+      <title>Black hole signal is real but not from the &apos;point of no return,&apos; study suggests</title>
+      <link>https://noticiase.xyz/noticia/b1f699884aa161</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b1f699884aa161</guid>
+      <pubDate>Tue, 08 Dec 2026 05:10:01 GMT</pubDate>
       <category>ciencia</category>
-      <description><![CDATA[It's hard to imagine Venus as habitable. Yet researchers have suggested that the now harsh planet may have experienced very different conditions at some point in its evolution. Now, a new study published in Nature Astronomy suggests that if Venus ever did have a habitable… — Fuente: Phys.org]]></description>
+      <description><![CDATA[Astronomers from the University of Cambridge have confirmed a faint signal from colliding black holes but say it cannot be used to probe the event horizon—a black hole's "point of no return"—as a recent study suggested. — Fuente: Phys.org]]></description>
+      <media:content url="https://scx1.b-cdn.net/csz/news/tmb/2026/black-hole-2.jpg" medium="image" />
     </item>
     <item>
-      <title>Pakistan’s desert communities face a deepening climate crisis</title>
-      <link>https://noticiase.pages.dev/noticia/db53aff7bfd0f0</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/db53aff7bfd0f0</guid>
-      <pubDate>Tue, 08 Dec 2026 18:09:05 GMT</pubDate>
+      <title>A delicate moment for António Costa</title>
+      <link>https://noticiase.xyz/noticia/73a7f945d5feb7</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/73a7f945d5feb7</guid>
+      <pubDate>Tue, 08 Dec 2026 05:05:00 GMT</pubDate>
       <category>internacional</category>
-      <description><![CDATA[Nearly 90% of crops in drought-hit areas of Pakistan’s Tharparkar have failed. — Fuente: Al Jazeera]]></description>
+      <description><![CDATA[Presented by Naturgy. — Fuente: Politico Europe]]></description>
     </item>
     <item>
-      <title>EU floats funding Ukraine from €395B crisis fund</title>
-      <link>https://noticiase.pages.dev/noticia/40e041ffd67655</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/40e041ffd67655</guid>
-      <pubDate>Tue, 08 Dec 2026 18:07:17 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[European governments are discussing a new workaround to lock in financial support to Kyiv from 2028 to 2034. — Fuente: Politico Europe]]></description>
-    </item>
-    <item>
-      <title>Liam Lawson to drive in 2027 Race of Champions</title>
-      <link>https://noticiase.pages.dev/noticia/1f194beba63954</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/1f194beba63954</guid>
-      <pubDate>Tue, 08 Dec 2026 18:06:16 GMT</pubDate>
+      <title>¿Puede el conductor de un autobús obligarte a ponerte el cinturón? Sí, y la multa de 200 euros la pagarías tú si no lo haces</title>
+      <link>https://noticiase.xyz/noticia/98f3c0b35203af</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/98f3c0b35203af</guid>
+      <pubDate>Tue, 08 Dec 2026 05:02:29 GMT</pubDate>
       <category>motor</category>
-      <description><![CDATA[Liam Lawson has signed up to drive in the 2027 Race of Champions, which will take place in his home country of New Zealand at Wellington's Hnry Stadium in January. The Kiwi will join fellow current Formula 1 driver Valtteri Bottas, four-time F1 champion Sebastian Vettel, and… — Fuente: Motorsport F1]]></description>
+      <description><![CDATA[" El cinturón es obligatorio y más en estos días que igual salimos volando. No tengo problema en parar y llamar a la Guardia Civil si alguien no lo lleva, vosotros llegáis tarde y a mí me pagan horas extra". Así de categórico se mostró un conductor de autobús de línea de la… — Fuente: Motorpasión]]></description>
+      <media:content url="https://i.blogs.es/9317c5/autos-luarca-sa/1024_2000.jpeg" medium="image" />
     </item>
     <item>
-      <title>Análisis del WiFi Mesh FRITZ!Mesh Set 2700: WiFi 7 con Mesh y sin cambiar de router</title>
-      <link>https://noticiase.pages.dev/noticia/2edb1875624ac7</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/2edb1875624ac7</guid>
-      <pubDate>Tue, 08 Dec 2026 18:05:45 GMT</pubDate>
-      <category>ccn-cert</category>
-      <description><![CDATA[Os presentamos un completo análisis del FRITZ!Mesh Set 2700 , un sistema Wi-Fi Mesh que es el hermano mayor del FRITZ!Mesh Set 1700 que hemos analizado anteriormente. Este conjunto Wi-Fi Mesh está compuesto por dos o tres repetidores FRITZ!Repeater 2700. Este nuevo modelo… — Fuente: RedesZone]]></description>
-    </item>
-    <item>
-      <title>NASA’s Perseverance Views Layered Slopes of ‘Singing Canyon’</title>
-      <link>https://noticiase.pages.dev/noticia/16f3f13f8e7571</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/16f3f13f8e7571</guid>
-      <pubDate>Tue, 08 Dec 2026 18:04:11 GMT</pubDate>
-      <category>espacio</category>
-      <description><![CDATA[Description NASA’s Perseverance Mars rover captured this mosaic looking toward the layered slopes of an area nicknamed “Singing Canyon.” Bands of light-toned rocky outcrops and boulders trace across the broad, rising hillside above a darker, wind-rippled lower slope, where a… — Fuente: NASA]]></description>
-    </item>
-    <item>
-      <title>Quiver debuts a newsreader that uses AI to organize articles by topic</title>
-      <link>https://noticiase.pages.dev/noticia/5a794977e42c60</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/5a794977e42c60</guid>
-      <pubDate>Tue, 08 Dec 2026 18:04:02 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Quiver's new app brings news, podcasts, videos, and social media posts into a single timeline, using on-device AI to help you filter content by topic. — Fuente: TechCrunch]]></description>
-    </item>
-    <item>
-      <title>NASA’s IMAP Reveals New Structures at Solar System’s Edge</title>
-      <link>https://noticiase.pages.dev/noticia/fa2a8308cb7db7</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/fa2a8308cb7db7</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:51 GMT</pubDate>
-      <category>espacio</category>
-      <description><![CDATA[Summary Results from the first six months of NASA’s IMAP (Interstellar Mapping and Acceleration Probe) mission reveal new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from… — Fuente: NASA]]></description>
-    </item>
-    <item>
-      <title>Estas quesadillas vegetales de pocos ingredientes hacen que el maíz quede jugoso usando solo una sartén</title>
-      <link>https://noticiase.pages.dev/noticia/9194a0f503b4f7</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/9194a0f503b4f7</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:22 GMT</pubDate>
-      <category>gastronomia</category>
-      <description><![CDATA[Pocas preparaciones rinden tanto con tan pocos ingredientes como una buena quesadilla vegetal casera. Es una opción perfecta para replicar cuando hay un calabacín a mano en el cajón de la nevera. El primer paso para lograr un relleno sabroso está en la preparación de los… — Fuente: Directo al Paladar]]></description>
-    </item>
-    <item>
-      <title>Gerda Lerner, historiadora: &quot;El hecho de que las mujeres tengan hijos responde al sexo; que las mujeres los críen se debe al género, una construcción cultural&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/662990845de369</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/662990845de369</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:22 GMT</pubDate>
+      <title>El flechazo de hoy, martes 8 de diciembre, en Zara: &apos;&apos;los nuevos pantalones vaqueros color café pura tendencia este invierno 2027 &apos;&apos;</title>
+      <link>https://noticiase.xyz/noticia/3e79eac1418c04</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3e79eac1418c04</guid>
+      <pubDate>Tue, 08 Dec 2026 05:02:29 GMT</pubDate>
       <category>moda</category>
-      <description><![CDATA[Si un bebé se despierta con fiebre de madrugada, tanto su padre como su madre pueden levantarse a atenderlo. Entonces, ¿por qué durante tanto tiempo se ha dado por hecho que le tocaba a ella? Cuando un bebé se despierta para mamar, el motivo por el que tiene que despertarse… — Fuente: Trendencias]]></description>
+      <description><![CDATA[El color café está de moda y la prueba más certera es que monopoliza hasta prendas tan básicas como los jeans. Para muestra, la última propuesta Zara: los nuevos pantalones vaqueros color café pura tendencia este invierno 2027 . Un diseño recto, holgado y minimalista que… — Fuente: Trendencias]]></description>
+      <media:content url="https://i.blogs.es/b51e07/portada-3-/1024_2000.jpeg" medium="image" />
     </item>
     <item>
-      <title>Solo el asteroide que extinguió a los dinosaurios destruyó la biosfera más rápido que la humanidad</title>
-      <link>https://noticiase.pages.dev/noticia/380bdb953537fe</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/380bdb953537fe</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:20 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Hace 66 millones de años, un asteroide de unos diez kilómetros de diámetro impactó contra la península de Yucatán. En cuestión de semanas, una nube de polvo fino de roca pulverizada envolvió la Tierra, bloqueando la luz solar y deteniendo la fotosíntesis en todo el planeta… — Fuente: Xataka]]></description>
-    </item>
-    <item>
-      <title>Laser experiments reveal uneven ion heating as a space-like shock forms in plasma</title>
-      <link>https://noticiase.pages.dev/noticia/9184ef2e4dde28</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/9184ef2e4dde28</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:04 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[A collaborative research group led by Professor Ryo Yamazaki of the Department of Physical Sciences, Faculty of Science and Engineering, Aoyama Gakuin University, used high-power lasers to investigate the formation of supercritical magnetized collisionless shocks in space… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Krampus, the horned and furry holiday figure of European tradition, has taken on new life in the US</title>
-      <link>https://noticiase.pages.dev/noticia/61ed3f17ce79a4</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/61ed3f17ce79a4</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:01 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Over the past decade or so, Krampus, a horned, furry creature from the folklore of Central Europe's Alpine regions who is traditionally known for punishing naughty children, has been making some unusual appearances in Christmas celebrations in America. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Canva’s new AI agent can design across its entire platform</title>
-      <link>https://noticiase.pages.dev/noticia/0984068ac18844</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/0984068ac18844</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:00 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Canva says it is upgrading its platform with a new AI agent that has a deeper understanding of its formats and tools, allowing it to create better designs more efficiently. The AI agent, called Cora, uses Canva's creative suite to generate presentations, docs, sheets, websites… — Fuente: The Verge]]></description>
-    </item>
-    <item>
-      <title>Canva launches Cora, a new AI assistant, after layoffs and slowing growth</title>
-      <link>https://noticiase.pages.dev/noticia/c2895cba1ae6cb</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/c2895cba1ae6cb</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:00 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[Canva is hoping to attract more users with its Cora assistant after growth slowdown — Fuente: TechCrunch]]></description>
-    </item>
-    <item>
-      <title>Uber backs Brazil’s newest unicorn Mottu in $125M deal</title>
-      <link>https://noticiase.pages.dev/noticia/40e1d6990d806c</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/40e1d6990d806c</guid>
-      <pubDate>Tue, 08 Dec 2026 18:00:00 GMT</pubDate>
-      <category>tecnologia</category>
-      <description><![CDATA[The Uber-led deal values Brazilian motorcycle rental startup Mottu at $1.2 billion. — Fuente: TechCrunch]]></description>
-    </item>
-    <item>
-      <title>The Lexus TZ is on sale for under $65,000, but the long-range version costs more</title>
-      <link>https://noticiase.pages.dev/noticia/f0f65629a87331</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/f0f65629a87331</guid>
-      <pubDate>Tue, 08 Dec 2026 17:58:56 GMT</pubDate>
-      <category>renovables</category>
-      <description><![CDATA[The 2027 Lexus TZ three-row electric SUV is starting to arrive at dealerships. Prices start at $64,050, but it will cost more if you want over 300 miles of range. more… — Fuente: Electrek]]></description>
-    </item>
-    <item>
-      <title>&apos;La Magia de África&apos;, de un orfanato en Uganda a los escenarios de Madrid</title>
-      <link>https://noticiase.pages.dev/noticia/9fdb8b3a1a2e37</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/9fdb8b3a1a2e37</guid>
-      <pubDate>Tue, 08 Dec 2026 17:55:56 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El poder de la música para cambiar la vida de la gente es el motor del concierto que el próximo 11 de diciembre (20 horas) acoge el Auditorio Marcelino Camacho, «La Magia de África», un espectáculo benéfico que reunirá a 24 artistas ugandeses y combinará góspel , percusión y… — Fuente: ABC]]></description>
-    </item>
-    <item>
-      <title>El Ejército cubano responde a Estados Unidos: &quot;Los que hacen concesiones al enemigo están perdidos&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/780df931fab237</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/780df931fab237</guid>
-      <pubDate>Tue, 08 Dec 2026 17:54:46 GMT</pubDate>
+      <title>Can Pakistan Deliver on Its Pledge to Protect a Crucial Industry?</title>
+      <link>https://noticiase.xyz/noticia/8248111d9d2894</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/8248111d9d2894</guid>
+      <pubDate>Tue, 08 Dec 2026 05:01:08 GMT</pubDate>
       <category>internacional</category>
-      <description><![CDATA[La Habana exhibe sus preparativos bélicos mientras Trump augura un cambio político en la isla antes de que termine su mandato Leer — Fuente: El Mundo Internacional]]></description>
+      <description><![CDATA[A brutal attack on the Reko Diq copper and gold mining project could undermine Pakistan’s efforts to attract foreign investments from the United States and others. — Fuente: The New York Times]]></description>
+      <media:content url="https://static01.nyt.com/images/2026/12/08/multimedia/08int-pakistan-mine-1-bkzp/08int-pakistan-mine-1-bkzp-mediumSquareAt3X.jpg" medium="image" />
     </item>
     <item>
-      <title>ETH, HYPE, BTC, SILVER, NVDA: Most Traded Perps On Decrypt</title>
-      <link>https://noticiase.pages.dev/noticia/4a1d423f162acb</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/4a1d423f162acb</guid>
-      <pubDate>Tue, 08 Dec 2026 17:54:43 GMT</pubDate>
+      <title>The Far Right Could Take Power in a German State Today: What to Know</title>
+      <link>https://noticiase.xyz/noticia/8b6ba384b39028</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/8b6ba384b39028</guid>
+      <pubDate>Tue, 08 Dec 2026 05:01:07 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Lawmakers in a state in eastern Germany are expected to pick a premier from the Alternative for Germany party unless mainstream parties manage to block him. — Fuente: The New York Times]]></description>
+      <media:content url="https://static01.nyt.com/images/2026/12/08/multimedia/08int-Germany-AfD-WTK-02-zgfl/08int-Germany-AfD-WTK-02-zgfl-mediumSquareAt3X.jpg" medium="image" />
+    </item>
+    <item>
+      <title>US solar just hit 300 GW. It could double in five years.</title>
+      <link>https://noticiase.xyz/noticia/47f17393794b1d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/47f17393794b1d</guid>
+      <pubDate>Tue, 08 Dec 2026 05:01:00 GMT</pubDate>
+      <category>renovables</category>
+      <description><![CDATA[The US topped 300 gigawatts (GW) of installed solar capacity in Q3 2026, and Texas passed California to become the US’s largest solar state by total capacity. more… — Fuente: Electrek]]></description>
+      <media:content url="https://electrek.co/wp-content/uploads/sites/3/2026/10/Cold-Creek-solar-park-Roncelli.jpg?quality=82&amp;strip=all&amp;w=1200" medium="image" />
+    </item>
+    <item>
+      <title>‘My goal is to get to Saudi Arabia’: the east Africans trapped in Yemen</title>
+      <link>https://noticiase.xyz/noticia/253eb290b8cbfb</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/253eb290b8cbfb</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:51 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Resumption of fighting has endangered vulnerable refugees and changed migration and smuggling routes In mid-August, Daniel* and three relatives left their home in Ethiopia for Somalia, where a smuggler with a boat was waiting for them. The smuggler brought them to the Shabwah… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/4b82f76d83b8591dcfe3a03dc3e821758f37d868/300_0_3556_2845/master/3556.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=ee30f13ee47863f0dcf5c5cac5cdff3a" medium="image" />
+    </item>
+    <item>
+      <title>More than half of EU residents now face curbs on speech and protest, report finds</title>
+      <link>https://noticiase.xyz/noticia/f6ec738f9c9383</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/f6ec738f9c9383</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:50 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[France, Italy and Germany among countries rated ‘obstructed’ by Civicus Monitor after year of crackdowns in bloc Fundamental democratic freedoms are being eroded across the EU, with more than half the bloc’s population living in countries where the right to protest, speak… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/228bdca5e8d26670e6fb8e5d695b383af5a240d7/836_0_4164_3333/master/4164.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=873c173f8b611419cf20ed5e488eabb7" medium="image" />
+    </item>
+    <item>
+      <title>How A.I. Is Transforming Schools in China</title>
+      <link>https://noticiase.xyz/noticia/dc9aec61c7f22d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/dc9aec61c7f22d</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Teachers in China are using A.I. to build custom shooter games and 3D models for the class. The push is part of a government mandate, even though it is unclear whether A.I. tools help or harm learning. — Fuente: The New York Times]]></description>
+    </item>
+    <item>
+      <title>Santiago Calvo, economista: “Lo que está sucediendo con el mercado del alquiler es el síntoma, no la enfermedad”</title>
+      <link>https://noticiase.xyz/noticia/23d61bc3fa482e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/23d61bc3fa482e</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[El experto señala la falta de construcción de viviendas y los obstáculos urbanísticos como principales causas del encarecimiento del alquiler — Fuente: El Confidencial Economía]]></description>
+      <media:content url="https://images.ecestaticos.com/Ddal9x_TkFiLCyrTKainYfq7fE8=/0x0:1254x836/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2Fe70%2Ff45%2Ff5a%2Fe70f45f5a178288a0c07127ac722d40d.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Cayucos sobre las olas de TikTok: “Los vídeos de las redes me animan a ir a Canarias”</title>
+      <link>https://noticiase.xyz/noticia/cc04f74f2084b1</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cc04f74f2084b1</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Los vídeos de travesías por el mar en redes sociales alimentan los sueños de ir a Canarias de los jóvenes senegaleses — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/07/6b16ea5f36403.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>El crimen de Bubito destapa cinco tramas de narcotráfico que operan en el puerto de Barcelona</title>
+      <link>https://noticiase.xyz/noticia/7a167e691a774a</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/7a167e691a774a</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Los Mossos detuvieron a diez estibadores por colaborar presuntamente con las organizaciones del narcotráfico — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/07/6b16f4cd974c3.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>La Doctrina cumple un año</title>
+      <link>https://noticiase.xyz/noticia/b0242596446b7c</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b0242596446b7c</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La estrategia de Seguridad Nacional de Estados Unidos avanza en Europa, España se coloca en línea — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/07/6b17363ad8201.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>La ultraderecha cuenta con gobernar por primera vez un land en Alemania</title>
+      <link>https://noticiase.xyz/noticia/3f4db36bf2901e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3f4db36bf2901e</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El Parlamento de Sajonia-Anhalt vota este martes la investidura de Ulrich Siegmund, candidato de la AfD, pero los otros partidos intentan aplicar el cortafuegos con candidaturas alternativas — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/07/6b16fde7d2dd4.r_d.2750-1833-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>La nueva técnica que promete acabar con las plagas de mosquito tigre</title>
+      <link>https://noticiase.xyz/noticia/d330874e937e5d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d330874e937e5d</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La liberación de decenas de miles de especímenes estériles, nuevo campo de pruebas — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/07/6b16fa9043178.r_d.4096-2732-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Irán: azotadas por cantar a cara descubierta, encarcelados por alzar la voz</title>
+      <link>https://noticiase.xyz/noticia/0ec79e2efaec11</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/0ec79e2efaec11</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Crece la represión del régimen de los ayatolás contra los artistas: desde una cantante castigada con 74 latigazos a un rapero que se enfrenta a su ejecución — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/07/6b1701745f4db.r_d.694-363-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Violadores familiares</title>
+      <link>https://noticiase.xyz/noticia/64993a98bd5d8d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/64993a98bd5d8d</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Si nos dejamos de palabrería, y usamos las palabras para lo que deberían servir –nombrar lo innombrable, tocar las realidades que rehúyen el lenguaje– uno de los temas del año es la pederastia: desde las denuncias de abusos en los colegios jesuitas españoles hasta la trama… — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2024/10/03/66fe68b4b4c8d.r_d.3087-2582-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>¿Pueden ser saludables los ultraprocesados?</title>
+      <link>https://noticiase.xyz/noticia/2b26d3efe51a11</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/2b26d3efe51a11</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Una nueva definición del Gobierno estadounidense distingue entre diferentes clases de UPF — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/07/6b169c76cc00d.r_d.4260-1859-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Barça-City: dos purasangres frente a frente</title>
+      <link>https://noticiase.xyz/noticia/674cdb71dab9fa</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/674cdb71dab9fa</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Catalanes e ingleses representan como pocos equipos en Europa el fútbol de ataque — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/07/6b16fb48c1d3a.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>El Belén de Chocolate de Rute (Córdoba) recrea las maravillas del Mediterráneo</title>
+      <link>https://noticiase.xyz/noticia/046df59741998e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/046df59741998e</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El Partenón de Atenas, Santorini y la Toscana protagonizan esta tradicional creación navideña — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/07/6b16f337e5b56.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>‘Musculman’ habla catalán: “Ver que en Barcelona los jóvenes lo quieren es revitalizante”</title>
+      <link>https://noticiase.xyz/noticia/cad72583ba79cb</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cad72583ba79cb</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El dúo creativo japonés Yudetamago, detrás del superhéroe Kinnikuman, visita el gran salón dedicado a la viñeta, que hoy cierra sus puertas — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/07/6b16c063605f1.r_d.2854-1799-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Agentes involuntarios del cambio</title>
+      <link>https://noticiase.xyz/noticia/b6119c3da0a668</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b6119c3da0a668</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>gastronomia</category>
+      <description><![CDATA[Un año más, como ocurre cada temporada, hemos estado durante unos días desmenuzando las decisiones que la Guía Michelin ha hecho públicas en su gala. Un año más hemos mostrado nuestros acuerdos y desacuerdos, algo que, en líneas generales, no hace más que revalidar el criterio… — Fuente: La Vanguardia Comer]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/02/6b0fddabb0bdd.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Willy Trullàs: “Llegué a Shanghai en unos años de crecimiento brutal y supe que era Eldorado”</title>
+      <link>https://noticiase.xyz/noticia/1df9b95f8df00d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/1df9b95f8df00d</guid>
+      <pubDate>Tue, 08 Dec 2026 05:00:00 GMT</pubDate>
+      <category>gastronomia</category>
+      <description><![CDATA[Este chef catalán que lleva 20 años entre China y Tailandia, con exitosos negocios, cuenta su aventura vital — Fuente: La Vanguardia Comer]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/01/6b0e941e33fa0.r_d.2136-1423-0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Alan Jones introduced young athlete he allegedly assaulted to high-profile people including John Howard, court hears</title>
+      <link>https://noticiase.xyz/noticia/296109f99e18e3</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/296109f99e18e3</guid>
+      <pubDate>Tue, 08 Dec 2026 04:59:41 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Judge hears closing arguments in trial of former 2GB host, who has pleaded not guilty to 19 counts of indecent assault and two counts of sexual touching Listen to the podcast Alan Jones on Trial Alan Jones sponsored a young athlete from “No 1 struggle street”, introducing him… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/e9d99967f20cd9e4c9f83727cd95ac3ab2a93e2d/242_0_2500_2000/master/2500.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=835abec5f02be689c4191a33a9615cd4" medium="image" />
+    </item>
+    <item>
+      <title>Una nueva mirada en la despedida</title>
+      <link>https://noticiase.xyz/noticia/0561dadc66558d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/0561dadc66558d</guid>
+      <pubDate>Tue, 08 Dec 2026 04:50:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Salas de vela más íntimas, ceremonias que recogen los recuerdos de toda una vida y apoyo cuando el funeral ya ha pasado. Los tanatorios cambian la manera de acoger a las familias y de acompañarlas en la despedida — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/04/6b13008961428.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Not sure what that Mac connection is? Little Snitch 7 can look it up for you</title>
+      <link>https://noticiase.xyz/noticia/744baf4c631b4d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/744baf4c631b4d</guid>
+      <pubDate>Tue, 08 Dec 2026 04:48:11 GMT</pubDate>
+      <category>ccn-cert</category>
+      <description><![CDATA[Objective Development released Little Snitch 7, and the biggest addition is a Research Assistant that tells Mac users what an unfamiliar process is and why it wants to reach a particular server. The Vienna company has made the network monitor and firewall since 2003. The app… — Fuente: Help Net Security]]></description>
+    </item>
+    <item>
+      <title>‘Please don’t get angry’: South Korea’s banks struggle to keep up with demand for free calendars</title>
+      <link>https://noticiase.xyz/noticia/94f0547ee19363</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/94f0547ee19363</guid>
+      <pubDate>Tue, 08 Dec 2026 04:47:01 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Cherished as a symbol of good fortune, the freebie is being seized from the walls of bank branches and even resold online South Korean bank branches have begun taping apologetic notices to their doors after running out of the free new-year calendars that many customers believe… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/88a1bf204652cb9b61bfafafa0efd10a44d7baf2/125_73_809_647/master/809.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=d82f9a2cf56ad32115829057df04b668" medium="image" />
+    </item>
+    <item>
+      <title>El coste extra de fabricar los chips que sostienen la IA y qué hacer con sus residuos peligrosos</title>
+      <link>https://noticiase.xyz/noticia/c8493fe05f8fb8</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/c8493fe05f8fb8</guid>
+      <pubDate>Tue, 08 Dec 2026 04:45:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Veolia trabaja con los gigantes de la microtecnología y la farmacia en el continente asiático en un negocio que gana enteros en su facturación global — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/MORTHUUBJJEXLGRYYKKZ46SE2E.jpeg?auth=b9a9210a9a1250efff77db5ac9b36016124b9079611813718b2b0e076cd736d1" medium="image" />
+    </item>
+    <item>
+      <title>Pakistani air strike kills three Afghan soldiers in Nimroz, official says</title>
+      <link>https://noticiase.xyz/noticia/5ef67db4220b17</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/5ef67db4220b17</guid>
+      <pubDate>Tue, 08 Dec 2026 04:43:57 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[The attack heightens Afghan-Pakistani border tensions, which have stayed strained since deadly February clashes. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Trump to use $300mn TikTok settlement to fund construction of triumphal arch in Washington</title>
+      <link>https://noticiase.xyz/noticia/0137a715291523</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/0137a715291523</guid>
+      <pubDate>Tue, 08 Dec 2026 04:40:52 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Trump has launched multiple projects without seeking approval or funding from Congress as he tries to remake the nation’s capital, including a proposed 76-metre triumphal arch. Other projects include a massive new White House ballroom and renovations to a historic public golf… — Fuente: Euronews]]></description>
+      <media:content url="https://images.euronews.com/articles/stories/10/02/44/65/696x392_cmsv2_4486169a-3ff9-5a22-8120-1ede9176266a-10024465.jpg" medium="image" />
+    </item>
+    <item>
+      <title>AI platform fills missing slices and sharpens 3D electron microscope images</title>
+      <link>https://noticiase.xyz/noticia/3eb3b335433445</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3eb3b335433445</guid>
+      <pubDate>Tue, 08 Dec 2026 04:40:01 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[A deep-learning platform called IsoVEM improves axial resolution and reconstructs missing sections in volume electron microscopy (vEM), according to a new study published in Structure on Nov. 25. — Fuente: Phys.org]]></description>
+      <media:content url="https://scx1.b-cdn.net/csz/news/tmb/2026/isovem-enables-robust.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Cybersecurity jobs available right now: December 8, 2026</title>
+      <link>https://noticiase.xyz/noticia/948cc276ccf336</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/948cc276ccf336</guid>
+      <pubDate>Tue, 08 Dec 2026 04:38:43 GMT</pubDate>
+      <category>ccn-cert</category>
+      <description><![CDATA[Bot Detection Researcher HUMAN | Canada | Remote – View job details As a Bot Detection Researcher, you will analyze large datasets to develop and implement methods for detecting and blocking malicious bot activity. You will collaborate with a global team of researchers and data… — Fuente: Help Net Security]]></description>
+    </item>
+    <item>
+      <title>CFMEU ‘made a sport of’ disruptions at Victorian worksites, Big Build inquiry hears</title>
+      <link>https://noticiase.xyz/noticia/fa4f5dfeb8f51d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/fa4f5dfeb8f51d</guid>
+      <pubDate>Tue, 08 Dec 2026 04:32:39 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Matthew Phelan, a former staffer to Jacinta Allan, tells royal commission the union ‘would try to cause havoc’ if it was ‘annoyed’ with contractors The CFMEU “made a sport of” targeting contractors it had disputes with for disruption campaigns, according to a senior Big Build… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/354aa80effe18726362b98c45c4ddd4128abf3ff/526_0_3046_2437/master/3046.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=8bb5df675278ddb8e217f3aa36b98d70" medium="image" />
+    </item>
+    <item>
+      <title>Australia’s business conditions plummet amid recession fears, survey finds</title>
+      <link>https://noticiase.xyz/noticia/7b44e52b410d3b</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/7b44e52b410d3b</guid>
+      <pubDate>Tue, 08 Dec 2026 04:32:37 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Conditions weakest since global financial crisis, excluding COVID-19 pandemic, National Australia Bank survey shows. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Horarios especiales de Mercadona para hoy, martes 8 de diciembre, Día de la Inmaculada Concepción</title>
+      <link>https://noticiase.xyz/noticia/331afc0d0a0f16</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/331afc0d0a0f16</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:09 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Mercadona cierra el puente de diciembre con cambios importantes en sus horarios para este martes 8, festivo nacional por la conmemoración de la Inmaculada Concepción. La cadena de distribución presidida por Juan Roig no abrirá la mayoría de las tiendas que tiene repartidas por… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>“El pez grande se come al chico”: la regla de los Gobiernos de coalición que ahora amenaza a Vox</title>
+      <link>https://noticiase.xyz/noticia/2f53957f0fefc2</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/2f53957f0fefc2</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La experiencia española —Sumar, Frente Amplio, Cs, el propio Vox— y la europea enseñan que los socios júnior suelen perder voto. La gestión ministerial dificultaría el discurso antisistema de Abascal, que intenta no aparecer como muleta del PP — Fuente: El País]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/WIEQDC7R7JFMDFDXAOTZKZVJPI.jpg?auth=7c4e306e475fa502d6bea1af6c65afe98a88e0e85c8f78209b8188f4755460ca" medium="image" />
+    </item>
+    <item>
+      <title>La legislatura empieza sembrando desconfianza institucional</title>
+      <link>https://noticiase.xyz/noticia/3365d6e66fe29d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3365d6e66fe29d</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El descrédito es el mejor caldo de cultivo para quienes hacen bandera de la antipolítica y recogen así descontento de los que se sienten abandonados por el sistema — Fuente: El País]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/MUA5L7BQWVGRDIPUCJ2YJIYDIA.jpg?auth=0488514a852a8aec25903527f08c87b8382dba3c599faaee1d6790c27e24ad8c" medium="image" />
+    </item>
+    <item>
+      <title>Manuel Chaves: “Los militantes no van a olvidar tan fácilmente la actitud de Felipe”</title>
+      <link>https://noticiase.xyz/noticia/6cb6ec69c72876</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/6cb6ec69c72876</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El expresidente de la Junta de Andalucía cree que el PSOE debe “adaptarse lo más rápidamente posible” a ser un partido de oposición en lugar de un partido de gobierno — Fuente: El País]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/7UPS2M4CERAKNG6K423FXVCQNA.jpg?auth=fa43a933d0f47749ad66a36b33a02660c0472d11f5b99caf4e7806e91426cab0" medium="image" />
+    </item>
+    <item>
+      <title>La Audiencia Nacional denegó la petición de la Fiscalía de encarcelar a Miñanco tras su última condena a 17 años de cárcel</title>
+      <link>https://noticiase.xyz/noticia/23bf7ae78f1c28</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/23bf7ae78f1c28</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El tribunal consideró que no existían las circunstancias para enviarle a prisión provisional, entre ellas la reiteración delictiva. La condena todavía no es firme — Fuente: El País]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/HYLPOV2WCT2WDZ5ULLVNEWNFFM.jpg?auth=02f0dfa4172394e20c8af0ef1347cf1fd61ef4b47d2826f01ccacb480c876d94" medium="image" />
+    </item>
+    <item>
+      <title>Carlos Elordi, el periodista que siempre estuvo donde había que estar</title>
+      <link>https://noticiase.xyz/noticia/b8689787593cf9</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b8689787593cf9</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Fue un hombre libre: hizo siempre lo que quiso y se mantuvo fiel a sus ideas hasta el final — Fuente: El País]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/UMZ63COVI5FRBPXVZ5JWHH2N7M.jpg?auth=bc7a4c0f201af1f50b794bb8d62cb0b160b2630d225242c1e6313899f08ecd1e" medium="image" />
+    </item>
+    <item>
+      <title>La vida bajo el asedio de los drones en el último 10% del Donbás en manos de Ucrania</title>
+      <link>https://noticiase.xyz/noticia/29b4e12c772ea5</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/29b4e12c772ea5</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[El avance de las fuerzas rusas complica la supervivencia en las ciudades situadas en el frente de esa región — Fuente: El País Internacional]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/Y3AIJRPLDBAWJEEDA6VS3TJTUI.jpg?auth=ff32b735901b5e67c22c8c957d7fe091ff5c4d999e866e7ba22d5346ccbf9d12" medium="image" />
+    </item>
+    <item>
+      <title>Las minas vuelven a las guerras y a las fronteras de Europa</title>
+      <link>https://noticiase.xyz/noticia/741189b5bf22c4</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/741189b5bf22c4</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Polonia y Finlandia preparan la compra de millones de unidades en un año en que las víctimas han alcanzado su nivel más alto desde 2020 — Fuente: El País Internacional]]></description>
+    </item>
+    <item>
+      <title>Cos supera con holgura su primer examen en la Eurocámara: “¿He sobrevivido?”</title>
+      <link>https://noticiase.xyz/noticia/cc3593dd659d9e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cc3593dd659d9e</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Todos los grupos políticos del Parlamento Europeo usaron guante blanco en la comparecencia de Hernández de Cos para convertirse en presidente del BCE — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/XLZKIO27IFHOPKLE3A62LC645M.jpg?auth=e665a76fd5bc2d001f214fbf12c0e274e5bd7b35c0b5f0e26dab3ed722e2ea3a" medium="image" />
+    </item>
+    <item>
+      <title>Hacienda exige a los no residentes acreditar sus impuestos en el extranjero para poder reducirse en España el de patrimonio</title>
+      <link>https://noticiase.xyz/noticia/e8c4071b284034</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/e8c4071b284034</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[El TEAC defiende que es necesario acreditar la liquidación del impuesto equivalente al IRPF y la tributación efectivamente soportada en otro país — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/VWQ3U3FFAJGWPJDLZ73ZS3J4D4.jpg?auth=01d79757e86975143ef68e6d16052b1639c809b3602e3dce0e42211e50668f17" medium="image" />
+    </item>
+    <item>
+      <title>La Reserva Federal se dispone a subir los tipos mientras Trump vuelve a la carga para que los baje</title>
+      <link>https://noticiase.xyz/noticia/e0f71c77871cec</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/e0f71c77871cec</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Varios gobernadores apuestan por más aumentos de tasas el próximo año. La Fed se enfrenta a un mercado laboral que muestra señales contradictorias y a una inflación persistente — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/HCQ7YIJL2RNLNMJC5P6HJS3WHA.jpg?auth=5153385692dd634b127a4cf9861903f37b67f17d61828753c60e9bde9f8d866d" medium="image" />
+    </item>
+    <item>
+      <title>La justicia da la razón a una huérfana que perdió la pensión por haber cobrado el plan de jubilación de su madre fallecida</title>
+      <link>https://noticiase.xyz/noticia/a6a54c640d0ab8</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/a6a54c640d0ab8</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[El tribunal establece que rescatar un plan de empleo del progenitor fallecido es compatible con percibir la prestación por orfandad — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/B725CP5H5XMVP6ALKYCW2Z2DVU.jpg?auth=8f623caf154d73e3978806398efc3b7e1b46d385e8350153694cbcdab43b3e23" medium="image" />
+    </item>
+    <item>
+      <title>Rodri, más pausa que liderazgo</title>
+      <link>https://noticiase.xyz/noticia/d957e97ef8fdd3</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d957e97ef8fdd3</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>deportes</category>
+      <description><![CDATA[El centrocampista azulgrana domina el juego pero no el vestuario del Barcelona de Hansi Flick — Fuente: El País Deportes]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/BOCDZ32OENGEVCRDYG77WJQPYY.jpg?auth=3e9ff15c05f2b041f0fcbce87eba8d267645336d003ecae983597e308e179ded" medium="image" />
+    </item>
+    <item>
+      <title>Rayan Cherki, síntoma de convulsión en el Manchester City</title>
+      <link>https://noticiase.xyz/noticia/f1417216972eb6</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/f1417216972eb6</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>deportes</category>
+      <description><![CDATA[Enzo Maresca logra una reacción positiva después de señalar al jugador más vistoso del rival del Barça — Fuente: El País Deportes]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/45R553KXWBKLZPYNRID4JKGYUI.jpg?auth=4eb5415722791b9dbda9f52ff18c5fcb11e28b1cdf378368af36db430926acb6" medium="image" />
+    </item>
+    <item>
+      <title>Mauricio García Villegas, ensayista: “La verdad está siendo capturada por la militancia, los moralistas y los políticos”</title>
+      <link>https://noticiase.xyz/noticia/8b45b66b859783</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/8b45b66b859783</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:01 GMT</pubDate>
+      <category>cultura</category>
+      <description><![CDATA[El colombiano reflexiona en el reciente ensayo ‘Antes de perder el juicio’ sobre cómo recuperar el entendimiento en una sociedad fragmentada y lograr conversar con los que son distintos — Fuente: El País Cultura]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/G6Y522FJQ5BMPB5VOGDG5RR6RI.jpg?auth=528e7d99d604005369fa527a028417f2121b0af0e794101a676c022eed84c122" medium="image" />
+    </item>
+    <item>
+      <title>Los vecinos del edificio donde tengo una plaza de garaje me exigen más derramas y cuotas por no tener piso. ¿Es legal?</title>
+      <link>https://noticiase.xyz/noticia/b49522d4b8d523</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b49522d4b8d523</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Los lectores envían sus preguntas al consultorio de vivienda de EL PAÍS en colaboración con Legálitas — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/3M2PZYPMDNE23B2WPSI6W4PBUI.JPG?auth=ae7f7f8e604481af2cb0f0113fc6b3486fd561b882ebbfff3985d92f77b63c09" medium="image" />
+    </item>
+    <item>
+      <title>Armando Albarrán, responsable en España del bufete Gibson, Dunn &amp; Crutcher: “El salario medio en España es bajo comparado con la UE, hay que subirlo”</title>
+      <link>https://noticiase.xyz/noticia/18db501a4b7e71</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/18db501a4b7e71</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Albarrán dirige desde abril el desembarco en España del despacho de abogados estadounidense — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/JEFXYGIEL5AO3HPWPWHOIOJHXY.jpg?auth=12ef927becc65ab3663d6b25f107d36b89a865870334e263582408d2d3fc3ab3" medium="image" />
+    </item>
+    <item>
+      <title>La mirada de Gaia llega a los confines del universo</title>
+      <link>https://noticiase.xyz/noticia/141e9288e1b476</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/141e9288e1b476</guid>
+      <pubDate>Tue, 08 Dec 2026 04:30:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La mirada de Gaia llega a los confines del universo — Fuente: La Vanguardia]]></description>
+      <media:content url="https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/07/6b169310051c0.jpeg" medium="image" />
+    </item>
+    <item>
+      <title>Woolworths online shopping shut down across Australia and New Zealand after second cyber-attack</title>
+      <link>https://noticiase.xyz/noticia/496b9652579b04</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/496b9652579b04</guid>
+      <pubDate>Tue, 08 Dec 2026 04:27:25 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Another potential breach days after the first prompts supermarket chain to temporarily shut down online shopping and Everyday Rewards Woolworths has shut down its online shopping services, with customers unable to access either the app or website, after the second cyber-attack… — Fuente: The Guardian]]></description>
+      <media:content url="https://i.guim.co.uk/img/media/8206d5e722c33b6116822708c5537e30a487f533/0_1593_1170_936/master/1170.jpg?width=140&amp;quality=85&amp;auto=format&amp;fit=max&amp;s=1c5ade3e8571415126c7bf9b388c95e6" medium="image" />
+    </item>
+    <item>
+      <title>NASA&apos;s DART mission created a huge crater on the asteroid Dimorphos</title>
+      <link>https://noticiase.xyz/noticia/eff65d2c4e87c9</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/eff65d2c4e87c9</guid>
+      <pubDate>Tue, 08 Dec 2026 04:20:02 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[NASA's DART (Double Asteroid Redirection Test) mission was simple. It wasn't meant to study its target, Dimorphos. It was meant to slam into it and see what would happen. — Fuente: Phys.org]]></description>
+      <media:content url="https://scx1.b-cdn.net/csz/news/tmb/2026/nasas-dart-mission-cre.jpg" medium="image" />
+    </item>
+    <item>
+      <title>North Koreans told to use app to donate for warships</title>
+      <link>https://noticiase.xyz/noticia/a02694a2cf6029</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/a02694a2cf6029</guid>
+      <pubDate>Tue, 08 Dec 2026 04:19:33 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[North Korea officially ended its tax system in 1974, but the government imposes fundraising contributions, reports say. — Fuente: BBC News]]></description>
+      <media:content url="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/66c0/live/cefe9a60-f2c4-11f1-93f6-e19f06b0e08b.jpg" medium="image" />
+    </item>
+    <item>
+      <title>EE UU amenaza con restricciones en respuesta al blindaje de la UE de sus satélites</title>
+      <link>https://noticiase.xyz/noticia/30c7c6b5c827ec</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/30c7c6b5c827ec</guid>
+      <pubDate>Tue, 08 Dec 2026 04:15:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Washington votará nuevas barreras regulatorias para los operadores europeos y británicos en represalia por la última decisión de Bruselas de reservar frecuencias frente a Starlink — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/BAYEYJYUQBG3OJZQU5VB27JA2M.jpg?auth=bc83e20db9886eebcdc58f55e052e75270a6fdc6256e97b556c0b8b5841aed0a" medium="image" />
+    </item>
+    <item>
+      <title>Los tribunales ponen coto al “negocio de costas” que rodea las reclamaciones masivas contra la banca</title>
+      <link>https://noticiase.xyz/noticia/1492a90619ed4b</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/1492a90619ed4b</guid>
+      <pubDate>Tue, 08 Dec 2026 04:15:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Juzgados, audiencias provinciales y el Supremo cuestionan las estrategias legales orientadas a multiplicar pleitos para obtener beneficios — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/ZYNTPXQR2AOS3ILN2NUXEHEEIY.jpg?auth=895f2df27a8648f52141c82d884c935d96cd54407d34d9fe63ffa5059d417716" medium="image" />
+    </item>
+    <item>
+      <title>Las tecnológicas reclaman que la transformación digital sea una política de Estado</title>
+      <link>https://noticiase.xyz/noticia/519c0bbbcf9560</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/519c0bbbcf9560</guid>
+      <pubDate>Tue, 08 Dec 2026 04:15:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Piden al nuevo Gobierno la simplificación regulatoria, el impulso a la adopción de la IA, la creación de nuevas herramientas de financiación para ‘start-ups’, y la resolución de la crisis de los centros de datos — Fuente: El País Economía]]></description>
+      <media:content url="https://imagenes.elpais.com/resizer/v2/HXLSGW4HKZN2VNFOSSWD7TXM7I.jpg?auth=88b51afad9dc2166f207e1fcea7312d9dfbe20f4b80d268c1071fe82d544cab4" medium="image" />
+    </item>
+    <item>
+      <title>New York subway teens face murder over Chinese immigrant death</title>
+      <link>https://noticiase.xyz/noticia/5daf978f9f63f0</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/5daf978f9f63f0</guid>
+      <pubDate>Tue, 08 Dec 2026 04:08:12 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[New York’s Brooklyn District Attorney is charging a 17-year-old with murder in the fatal beating of chef ‘Jacky’. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Ethereum Foundation warns Tornado Cash users to withdraw funds, but $400 million remains</title>
+      <link>https://noticiase.xyz/noticia/d42f9980971ca7</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d42f9980971ca7</guid>
+      <pubDate>Tue, 08 Dec 2026 04:02:52 GMT</pubDate>
       <category>criptomonedas</category>
-      <description><![CDATA[Cryptography fears sent Bitcoin to its lowest level since January 2024, while traders cashed swings in silver and scandal-hit Nvidia — Fuente: Decrypt]]></description>
+      <description><![CDATA[Ethereum researchers say the math protecting Tornado Cash may no longer be secure, even against ordinary computers. Users withdrew about $48 million after the warning, but roughly $422 million remained in the privacy tool. — Fuente: CoinDesk]]></description>
+      <media:content url="https://cdn.sanity.io/images/s3y3vcno/production/d5f2535632a68917c6eaaf7da396ffdbb671be2f-1440x1080.jpg?fm=jpg&amp;w=800&amp;h=450&amp;crop=focalpoint&amp;fit=clip" medium="image" />
     </item>
     <item>
-      <title>Prisión provisional sin fianza para Sito Miñanco al considerar que existe riesgo de fuga</title>
-      <link>https://noticiase.pages.dev/noticia/ceee18669c8241</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/ceee18669c8241</guid>
-      <pubDate>Tue, 08 Dec 2026 17:54:41 GMT</pubDate>
+      <title>Brazilian scientists discover world’s largest tropical marine forest</title>
+      <link>https://noticiase.xyz/noticia/dad44c0e95563f</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/dad44c0e95563f</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:16 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Scientists say they have mapped the world's largest tropical marine forest off Brazil's coast. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Condenan a un policía que agredió a un hombre por no llevar mascarilla durante la pandemia</title>
+      <link>https://noticiase.xyz/noticia/d29f937ddcfc49</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d29f937ddcfc49</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:12 GMT</pubDate>
       <category>politica</category>
-      <description><![CDATA[Más información. Sito Miñanco, detenido de nuevo en Cambados por tráfico de drogas: se camufló varios años en Algeciras con una ONG — Fuente: El Español]]></description>
+      <description><![CDATA[La Sección Segunda de la Audiencia Provincial de Valencia a condenado a un agente de la Policía Local de Manises a seis meses y quince días de cárcel por dos delitos contra la integridad moral y lesiones, al considerar probado que tiró al suelo a un vecino que iba a desayunar… — Fuente: ABC]]></description>
     </item>
     <item>
-      <title>Hamilton planta cara a Musk:&quot; Soy rico. Examinadme con lupa. El silencio sería lo más fácil, pero no lo correcto&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/9460e5d5a4f881</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/9460e5d5a4f881</guid>
-      <pubDate>Tue, 08 Dec 2026 17:53:27 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Lewis Hamilton se ha visto envuelto en una polémica con Elon Musk, el hombre más rico del mundo, con una fortuna estimada en unos 890.000 millones de dólares, según datos de la revista 'Forbes'. El inglés visitó recientemente el cruce de Rafah, que separa Egipto con la Franja… — Fuente: Mundo Deportivo]]></description>
+      <title>Ostracism is a workplace-wide issue</title>
+      <link>https://noticiase.xyz/noticia/d37544acbff7ff</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d37544acbff7ff</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:01 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[Workplace ostracism—the silent exclusion of colleagues at work—is not just a matter of how individual employees behave or what happens between the target and the perpetrator. Research from the University of Eastern Finland shows that colleagues' interpretations and reactions… — Fuente: Phys.org]]></description>
+      <media:content url="https://scx1.b-cdn.net/csz/news/tmb/2026/left-out-at-work.jpg" medium="image" />
     </item>
     <item>
-      <title>&quot;Luces dentro, odio fuera&quot;: Alemania protesta entre simbología nazi tras lograr AfD su primer gobierno regional</title>
-      <link>https://noticiase.pages.dev/noticia/d342655f81c7e9</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/d342655f81c7e9</guid>
-      <pubDate>Tue, 08 Dec 2026 17:53:03 GMT</pubDate>
+      <title>Almeida ultima las grandes obras de Madrid y culmina su proyecto de transformación</title>
+      <link>https://noticiase.xyz/noticia/4c4c1b0f1bf9f5</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/4c4c1b0f1bf9f5</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
       <category>politica</category>
-      <description><![CDATA[Miles de personas se han concentrado en la zona del Parlamento regional de Magdeburgo horas antes de la segunda votación donde aún permanecen. Más información: La extrema derecha gobernará en Alemania por primera vez desde 1945: AfD presidirá en Sajonia-Anhalt — Fuente: El Español]]></description>
+      <description><![CDATA[El Ayuntamiento de la capital encara la recta final de proyectos como el soterramiento del norte de la Castellana, el Parque de Ventas o el túnel de la A-5, mientras mira ya a cuestiones pendientes como la Ley de Capitalidad tras el cambio de Gobierno — Fuente: El Confidencial]]></description>
+      <media:content url="https://images.ecestaticos.com/VHZc5cYmoKvufyfDBAq2iKjmYZs=/0x0:2272x1514/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2F2d7%2F454%2F11f%2F2d745411ff987da6992a609c3e3bd9b9.jpg" medium="image" />
     </item>
     <item>
-      <title>5 faldas midi de fiesta de las novedades de Zara que han causado sensación entre las pijas madrileñas para sus looks de Navidad y Nochevieja</title>
-      <link>https://noticiase.pages.dev/noticia/3173901ec3d605</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/3173901ec3d605</guid>
-      <pubDate>Tue, 08 Dec 2026 17:52:00 GMT</pubDate>
-      <category>moda</category>
-      <description><![CDATA[Con lentejuelas, de terciopelo, con detalles de encaje... Las clásicas de los barrios más exclusivos de Madrid han encontrado en Zara las faldas que les ayudarán a crear los mejores looks de fiesta estas Navidades. Estos son los modelos más vendidos. — Fuente: ELLE España]]></description>
-    </item>
-    <item>
-      <title>NASA’s Perseverance Views Boulder-Strewn ‘Idubi’ Region</title>
-      <link>https://noticiase.pages.dev/noticia/56bc36eb0cf1da</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/56bc36eb0cf1da</guid>
-      <pubDate>Tue, 08 Dec 2026 17:50:34 GMT</pubDate>
-      <category>espacio</category>
-      <description><![CDATA[Description NASA’s Perseverance Mars rover captured this mosaic looking toward a rocky area nicknamed “Idubi.” The composite was generated using 88 images taken by the rover’s Mastcam-Z instrument on Feb. 5, 2026, the 1,764th Martian day, or sol, of the mission. This is an… — Fuente: NASA]]></description>
-    </item>
-    <item>
-      <title>La jueza decreta el ingreso en prisión sin fianza del narcotraficante Sito Miñanco por un &quot;delito grave contra la salud pública&quot;</title>
-      <link>https://noticiase.pages.dev/noticia/b9d3e8306f0573</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/b9d3e8306f0573</guid>
-      <pubDate>Tue, 08 Dec 2026 17:50:00 GMT</pubDate>
+      <title>La vajilla de La Cartuja vuelve a casa por Navidad</title>
+      <link>https://noticiase.xyz/noticia/0bf2b153464907</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/0bf2b153464907</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
       <category>politica</category>
-      <description><![CDATA[La jueza aprecia riesgo de fuga, reiteración delictiva y destrucción de pruebas tras su arresto en A Guarda con más de cinco toneladas de cocaína. Los investigadores rastrean una posible conexión con una organización del Este de Europa — Fuente: El Confidencial]]></description>
+      <description><![CDATA[La firma abre tienda en la plaza Nueva de Sevilla diez meses después de su rescate, cifrado en cuatro millones, y proyecta trasladar su fábrica a Sevilla capital — Fuente: El Confidencial]]></description>
+      <media:content url="https://images.ecestaticos.com/evd_Aqv2RYMEUmyS0EHrrSPoPk8=/0x0:1536x1152/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2Ff2b%2F384%2Ff46%2Ff2b384f46ce7c56236021c5589f2bd5f.jpg" medium="image" />
     </item>
     <item>
-      <title>Análisis de ajedrez | Suicidio de Gukesh</title>
-      <link>https://noticiase.pages.dev/noticia/b96a682d61af75</link>
-      <guid isPermaLink="true">https://noticiase.pages.dev/noticia/b96a682d61af75</guid>
-      <pubDate>Tue, 08 Dec 2026 17:49:57 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[El campeón no modera su ansia por ganar y pierde una posición de fácil empate — Fuente: El País Deportes]]></description>
+      <title>Una radio sin licencia, un barrio con voz: la ONU abre la vía a resolver el limbo de los medios comunitarios</title>
+      <link>https://noticiase.xyz/noticia/e92a5a5012a553</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/e92a5a5012a553</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Un dictamen reconoce la discriminación que sufren estas emisoras y televisiones pese a estar reconocidas por ley e insta al Gobierno a tomar medidas. En España funcionan alrededor de 200 y participan más de 6.000 personas — Fuente: El Confidencial]]></description>
+      <media:content url="https://images.ecestaticos.com/XMYYLVCTrKhg1o65Pw_3K5YQcVc=/0x0:720x480/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2F6f4%2Fb39%2F614%2F6f4b396140f691090753a280fc1fbd96.jpg" medium="image" />
+    </item>
+    <item>
+      <title>Entidades independentistas se ponen ya en pie de guerra tras la victoria de la derecha en las elecciones</title>
+      <link>https://noticiase.xyz/noticia/83cbb675f7ab8f</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/83cbb675f7ab8f</guid>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La Plataforma per la Llengua es la primera que ya ha denunciado internacionalmente que PP y Vox quieren eliminar el catalán del Congreso — Fuente: El Confidencial]]></description>
+      <media:content url="https://images.ecestaticos.com/PbUkx2kyqZo22dzDhTKuQmi5DFc=/0x0:2272x1517/1600x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2Ff3e%2F894%2F352%2Ff3e8943523a29b90e5bac3ee8f7d0153.jpg" medium="image" />
     </item>
   </channel>
 </rss>
