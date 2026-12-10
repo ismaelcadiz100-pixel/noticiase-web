@@ -164,7 +164,7 @@ jobs:
         if: steps.zip.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          find . -path './.git' -prune -o -type f -iname '*.zip' -print -delete
+          find . -type f -iname '*.zip' ! -path './.git/*' -print -delete
           mkdir -p incoming
           touch incoming/.gitkeep
 
