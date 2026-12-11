@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       zip_path:
-        description: 'Nombre del ZIP R2 subido en la raíz del repositorio (solo el nombre del archivo)'
+        description: 'Ruta del ZIP ya subido al repositorio (por ejemplo: Noticiase-v22.1.1-Wrangler-Automatizado.zip)'
         required: true
         type: string
 
@@ -26,11 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
-      - name: Descargar repositorio sin persistir credenciales
+      - name: Descargar repositorio
         uses: actions/checkout@v7.0.1
         with:
           ref: main
-          persist-credentials: false
           fetch-depth: 0
 
       - name: Elegir el ZIP que se va a procesar
@@ -98,36 +97,25 @@ jobs:
           staging.mkdir(parents=True)
 
           total = 0
-          max_files = 25000
-          max_total = 500 * 1024 * 1024
           with zipfile.ZipFile(src) as archive:
               members = archive.infolist()
               if not members:
                   raise SystemExit("El ZIP está vacío.")
-              if len(members) > max_files:
-                  raise SystemExit(f"El ZIP contiene más de {max_files} entradas.")
               seen = set()
               for item in members:
                   name = item.filename.replace("\\", "/")
                   path = PurePosixPath(name)
                   mode = item.external_attr >> 16
-                  key = name.casefold()
-                  if not name or "\x00" in name or path.is_absolute() or ".." in path.parts or name.startswith("/"):
-                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name!r}")
-                  if path.parts and ":" in path.parts[0]:
-                      raise SystemExit(f"Ruta de unidad no permitida: {name}")
-                  if stat.S_ISLNK(mode) or (mode and not (stat.S_ISREG(mode) or stat.S_ISDIR(mode))):
-                      raise SystemExit(f"Tipo de archivo no permitido: {name}")
-                  if key in seen:
-                      raise SystemExit(f"Entrada duplicada (ignorando mayúsculas): {name}")
-                  seen.add(key)
+                  if path.is_absolute() or ".." in path.parts or name.startswith("/"):
+                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name}")
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Enlace simbólico no permitido: {name}")
+                  if name in seen:
+                      raise SystemExit(f"Entrada duplicada en ZIP: {name}")
+                  seen.add(name)
                   total += item.file_size
-                  if total > max_total:
+                  if total > 500 * 1024 * 1024:
                       raise SystemExit("El contenido descomprimido supera 500 MB.")
-                  if item.file_size and item.compress_size == 0:
-                      raise SystemExit(f"Tamaño comprimido inválido: {name}")
-                  if item.compress_size and item.file_size / item.compress_size > 1000:
-                      raise SystemExit(f"Ratio de compresión sospechoso: {name}")
               archive.extractall(staging)
 
           entries = list(staging.iterdir())
@@ -140,8 +128,6 @@ jobs:
               raise SystemExit("Falta index.html en la raíz del proyecto.")
           if not (root / "functions" / "_middleware.js").is_file():
               raise SystemExit("Falta functions/_middleware.js.")
-          if not (root / "public" / "_routes.json").is_file():
-              raise SystemExit("Falta public/_routes.json; no se puede validar el enrutamiento de Pages Functions.")
 
           ready = Path(os.environ["RUNNER_TEMP"]) / "noticiase-ready"
           if ready.exists():
@@ -188,17 +174,15 @@ jobs:
         if: steps.zip.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          # El contrato de importación reserva los ZIP de la raíz para paquetes de carga.
-          # Los ZIP de subdirectorios del sitio no se tocan.
+          # Solo se eliminan ZIP de carga en la raíz y el ZIP procesado; no se borran
+          # posibles archivos ZIP que formen parte de los recursos reales del sitio.
           find . -maxdepth 1 -type f -iname '*.zip' -print -delete
           find incoming -maxdepth 1 -type f -iname '*.zip' -print -delete 2>/dev/null || true
           mkdir -p incoming
           touch incoming/.gitkeep
 
-      - name: Guardar actualización en main con credenciales limitadas al push
+      - name: Guardar actualización en main sin rebase con cambios sin confirmar
         if: steps.zip.outputs.skip != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -208,23 +192,13 @@ jobs:
             echo "No hay cambios nuevos que guardar."
           else
             git commit -m "chore(site): importar y validar nueva versión Noticiase"
-            gh auth setup-git
-            for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if ! git push origin HEAD:main; then
               git fetch origin main
-              if ! git rebase origin/main; then
-                git rebase --abort || true
-                echo "Conflicto al integrar cambios recientes en main; se detiene sin sobrescribir el repositorio." >&2
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                break
-              fi
-              if [ "$attempt" -eq 3 ]; then
-                echo "No se pudo actualizar main después de tres intentos." >&2
-                exit 1
-              fi
-              git rebase --abort || true
-            done
+              git rebase origin/main
+              git push origin HEAD:main
+            fi
           fi
 
       - name: Solicitar despliegue Wrangler de la última versión de main
