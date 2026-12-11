@@ -1,0 +1,425 @@
+name: Noticiase — Build Vite v2 (autodetección y diagnóstico)
+run-name: Noticiase Vite v2 · ${{ github.ref_name }} · solo preproducción
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_name:
+        description: "Opcional. Nombre o ruta relativa del ZIP maestro. Déjalo vacío para autodetectar el proyecto o el ZIP."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noticiase-vite-v2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-vite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Descargar el repositorio sin guardar credenciales
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Diagnosticar y localizar el proyecto o ZIP
+        id: preflight
+        shell: bash
+        env:
+          ZIP_INPUT: ${{ inputs.zip_name }}
+        run: |
+          set -Eeuo pipefail
+          cd "$GITHUB_WORKSPACE"
+          echo "Repositorio: $GITHUB_REPOSITORY" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Rama: $GITHUB_REF_NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Commit: $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Archivos ZIP encontrados en el repositorio" >> "$GITHUB_STEP_SUMMARY"
+          mapfile -t all_zips < <(find . -type f -iname '*.zip' -not -path './.git/*' -print | sort)
+          if ((${#all_zips[@]})); then
+            printf '%s\n' "${all_zips[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No hay archivos ZIP versionados en el repositorio." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+          # Si se ha subido el proyecto completo directamente a la raíz,
+          # se usa ese árbol y se evita depender de un ZIP.
+          if [[ -z "${ZIP_INPUT//[[:space:]]/}" ]] && \
+             [[ -f package.json && -f package-lock.json && -f index.html && \
+                -f functions/_middleware.js && -f public/_routes.json ]]; then
+            echo "mode=repository" >> "$GITHUB_OUTPUT"
+            echo "source_path=$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
+            echo "Se detectó el proyecto completo directamente en la raíz del repositorio." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          selected=""
+          if [[ -n "${ZIP_INPUT//[[:space:]]/}" ]]; then
+            # Solo se acepta una ruta relativa dentro del checkout.
+            if [[ "$ZIP_INPUT" == /* || "$ZIP_INPUT" == *".."* || "$ZIP_INPUT" == *"\\"* ]]; then
+              echo "::error::La ruta del ZIP debe ser relativa y no puede contener '..' ni barras invertidas."
+              exit 1
+            fi
+            if [[ -f "$ZIP_INPUT" ]]; then
+              selected="$ZIP_INPUT"
+            else
+              mapfile -t matches < <(find . -type f -name "$(basename -- "$ZIP_INPUT")" -not -path './.git/*' -print | sort)
+              if [[ "$ZIP_INPUT" == */* ]]; then
+                filtered=()
+                for match in "${matches[@]}"; do
+                  [[ "$match" == "./$ZIP_INPUT" ]] && filtered+=("$match")
+                done
+                matches=("${filtered[@]}")
+              fi
+              if ((${#matches[@]} == 1)); then
+                selected="${matches[0]}"
+              elif ((${#matches[@]} > 1)); then
+                echo "::error::Hay varios ZIP con ese nombre. Indica la ruta relativa completa:"
+                printf '%s\n' "${matches[@]}"
+                exit 1
+              fi
+            fi
+            if [[ -z "$selected" ]]; then
+              echo "::error::No se encontró el ZIP indicado: $ZIP_INPUT"
+              echo "Revisa la lista de ZIP mostrada en el resumen; no se ha intentado instalar ni compilar."
+              exit 1
+            fi
+          else
+            # Autodetección conservadora: primero el nombre maestro esperado;
+            # después, una única coincidencia inequívoca de ZIP maestro.
+            preferred='NOTICIASE-MAESTRO-GITHUB-PREPRODUCCION-2026-12-11.zip'
+            mapfile -t preferred_matches < <(find . -type f -name "$preferred" -not -path './.git/*' -print | sort)
+            if ((${#preferred_matches[@]} == 1)); then
+              selected="${preferred_matches[0]}"
+            else
+              mapfile -t master_matches < <(find . -type f -iname 'NOTICIASE-MAESTRO*PREPRODUCCION*.zip' -not -path './.git/*' -print | sort)
+              if ((${#master_matches[@]} == 1)); then
+                selected="${master_matches[0]}"
+              elif ((${#master_matches[@]} > 1)); then
+                echo "::error::Se encontraron varios ZIP maestros. Vuelve a ejecutar e indica el nombre/ruta exacta en zip_name:"
+                printf '%s\n' "${master_matches[@]}"
+                exit 1
+              else
+                echo "::error::No se encontró el ZIP maestro esperado ni un proyecto completo en la raíz."
+                echo "Sube el ZIP maestro a este repositorio y vuelve a ejecutar; consulta la lista de ZIP del resumen."
+                exit 1
+              fi
+            fi
+          fi
+
+          echo "mode=zip" >> "$GITHUB_OUTPUT"
+          echo "zip_path=$selected" >> "$GITHUB_OUTPUT"
+          echo "ZIP seleccionado: $selected" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Extraer ZIP en aislamiento y validar estructura
+        id: extract
+        if: steps.preflight.outcome == 'success' && steps.preflight.outputs.mode == 'zip'
+        shell: bash
+        env:
+          ZIP_FILE: ${{ steps.preflight.outputs.zip_path }}
+        run: |
+          set -Eeuo pipefail
+          python3 - <<'PY'
+          import os, stat, zipfile, shutil
+          from pathlib import Path, PurePosixPath
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          source = (workspace / os.environ["ZIP_FILE"]).resolve()
+          if workspace not in source.parents or not source.is_file():
+              raise SystemExit("El ZIP no existe dentro del repositorio o su ruta no es válida.")
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          staging = temp / "noticiase-v2-staging"
+          ready = temp / "noticiase-v2-candidate"
+          for target in (staging, ready):
+              if target.exists():
+                  shutil.rmtree(target)
+              target.mkdir(parents=True)
+
+          max_files = 25000
+          max_total = 500 * 1024 * 1024
+          total = 0
+          seen = set()
+          with zipfile.ZipFile(source) as archive:
+              members = archive.infolist()
+              if not members or len(members) > max_files:
+                  raise SystemExit("ZIP vacío o con demasiadas entradas.")
+              for item in members:
+                  name = item.filename
+                  if (not name or "\\" in name or "\x00" in name
+                      or any(ord(char) < 32 or ord(char) == 127 for char in name)):
+                      raise SystemExit(f"Nombre de entrada no permitido: {name!r}")
+                  path = PurePosixPath(name)
+                  if path.is_absolute() or name.startswith("/") or ".." in path.parts:
+                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name!r}")
+                  if any(part in ("", ".") for part in name.rstrip("/").split("/")):
+                      raise SystemExit(f"Ruta ambigua dentro del ZIP: {name!r}")
+                  if path.parts and ":" in path.parts[0]:
+                      raise SystemExit(f"Ruta con unidad no permitida: {name!r}")
+                  mode = item.external_attr >> 16
+                  file_type = stat.S_IFMT(mode)
+                  if file_type == stat.S_IFLNK:
+                      raise SystemExit(f"No se admiten enlaces simbólicos: {name!r}")
+                  if file_type not in (0, stat.S_IFREG, stat.S_IFDIR):
+                      raise SystemExit(f"Tipo de archivo no permitido: {name!r}")
+                  normalized = path.as_posix().rstrip("/").casefold()
+                  if normalized in seen:
+                      raise SystemExit(f"Entrada duplicada (ignorando mayúsculas): {name!r}")
+                  seen.add(normalized)
+                  parts = [part.casefold() for part in path.parts]
+                  env_parts = [part for part in parts if part in {".env", ".dev.vars"}
+                               or part.startswith(".env.") or part.startswith(".dev.vars.")]
+                  if env_parts and not (len(parts) == 1 and parts[0] == ".env.example"):
+                      raise SystemExit(f"El ZIP contiene archivo de entorno/posible secreto: {name!r}")
+                  if len(parts) == 1 and parts[0] == ".env.example":
+                      template = archive.read(item).decode("utf-8", errors="replace")
+                      for line in template.splitlines():
+                          row = line.strip()
+                          if not row or row.startswith("#") or "=" not in row:
+                              continue
+                          key, value = row.split("=", 1)
+                          if any(word in key.upper() for word in ("TOKEN", "PASSWORD", "SECRET", "PRIVATE_KEY", "API_KEY")) and value.strip():
+                              raise SystemExit(".env.example contiene un valor de credencial.")
+                  total += item.file_size
+                  if total > max_total:
+                      raise SystemExit("El ZIP supera 500 MB descomprimidos.")
+                  if item.file_size and item.compress_size == 0:
+                      raise SystemExit(f"Tamaño comprimido inválido: {name!r}")
+                  if item.compress_size and item.file_size / item.compress_size > 1000:
+                      raise SystemExit(f"Ratio de compresión sospechoso: {name!r}")
+                  if item.flag_bits & 0x1:
+                      raise SystemExit(f"No se admiten entradas cifradas: {name!r}")
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit(f"CRC incorrecto en {bad!r}")
+              # Extraer manualmente después de validar todas las entradas.
+              for item in members:
+                  rel = PurePosixPath(item.filename)
+                  target = (staging / Path(*rel.parts)).resolve()
+                  if staging.resolve() not in target.parents and target != staging.resolve():
+                      raise SystemExit(f"La ruta sale del directorio temporal: {item.filename!r}")
+                  if item.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      with archive.open(item) as src, target.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
+
+          children = list(staging.iterdir())
+          root = children[0] if len(children) == 1 and children[0].is_dir() else staging
+          required = ["package.json", "package-lock.json", "index.html",
+                      "functions/_middleware.js", "public/_routes.json"]
+          missing = [name for name in required if not (root / name).is_file()]
+          if missing:
+              raise SystemExit("ZIP extraído, pero faltan archivos requeridos: " + ", ".join(missing))
+          shutil.copytree(root, ready, dirs_exist_ok=True,
+                          ignore=shutil.ignore_patterns("node_modules", "dist", ".vite", ".turbo", ".git"))
+          print(f"ZIP validado: {len(members)} entradas; {total} bytes descomprimidos.")
+          print("Fuentes copiadas a un directorio temporal aislado; el repositorio no se modifica.")
+          PY
+
+      - name: Elegir el directorio fuente
+        id: source
+        if: steps.preflight.outcome == 'success'
+        shell: bash
+        env:
+          MODE: ${{ steps.preflight.outputs.mode }}
+        run: |
+          set -Eeuo pipefail
+          if [[ "$MODE" == "repository" ]]; then
+            echo "path=$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
+          elif [[ "$MODE" == "zip" ]]; then
+            echo "path=$RUNNER_TEMP/noticiase-v2-candidate" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Modo de fuente desconocido: $MODE"
+            exit 1
+          fi
+
+      - name: Configurar Node.js 22.16.0
+        id: node
+        if: steps.source.outcome == 'success'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.16.0"
+          package-manager-cache: false
+
+      - name: Instalar dependencias exactas
+        id: install
+        if: steps.node.outcome == 'success'
+        working-directory: ${{ steps.source.outputs.path }}
+        run: npm ci --no-audit --no-fund
+
+      - name: Comprobar sintaxis
+        id: syntax
+        if: steps.install.outcome == 'success'
+        working-directory: ${{ steps.source.outputs.path }}
+        run: npm run check:syntax
+
+      - name: Validar datos y estructura editorial
+        id: data
+        if: steps.syntax.outcome == 'success'
+        working-directory: ${{ steps.source.outputs.path }}
+        run: npm run validate-data
+
+      - name: Ejecutar pruebas de regresión
+        id: tests
+        if: steps.data.outcome == 'success'
+        working-directory: ${{ steps.source.outputs.path }}
+        run: npm run test:release-gate
+
+      - name: Ejecutar Vite y prerender
+        id: build
+        if: steps.tests.outcome == 'success'
+        working-directory: ${{ steps.source.outputs.path }}
+        run: npm run build
+
+      - name: Verificar archivos de salida
+        id: verify_dist
+        if: steps.build.outcome == 'success'
+        shell: bash
+        working-directory: ${{ steps.source.outputs.path }}
+        run: |
+          set -Eeuo pipefail
+          for file in index.html _routes.json robots.txt sitemap-index.xml news-sitemap.xml; do
+            test -s "dist/$file" || { echo "::error::Falta dist/$file o está vacío."; exit 1; }
+          done
+          count="$(find dist -type f | wc -l | tr -d ' ')"
+          test "$count" -gt 10 || { echo "::error::dist contiene solo $count archivos; se esperaban más de 10."; exit 1; }
+          echo "Archivos generados en dist/: $count"
+
+      - name: Comprobar puerta editorial por separado (no autoriza despliegue)
+        id: editorial
+        if: steps.verify_dist.outcome == 'success'
+        continue-on-error: true
+        working-directory: ${{ steps.source.outputs.path }}
+        run: npm run validate-release
+
+      - name: Crear informe de build o diagnóstico
+        id: report
+        if: always()
+        shell: bash
+        env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          PREFLIGHT: ${{ steps.preflight.outcome }}
+          EXTRACT: ${{ steps.extract.outcome }}
+          SOURCE: ${{ steps.source.outcome }}
+          NODE: ${{ steps.node.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          DATA: ${{ steps.data.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          VERIFY: ${{ steps.verify_dist.outcome }}
+          EDITORIAL: ${{ steps.editorial.outcome }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          report="$GITHUB_WORKSPACE/NOTICIASE-BUILD-VITE-DIAGNOSTICO.txt"
+          {
+            echo "NOTICIASE — BUILD VITE V2 / DIAGNÓSTICO"
+            echo "Fecha UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Repositorio: $GITHUB_REPOSITORY"
+            echo "Rama: $GITHUB_REF_NAME"
+            echo "Commit: $COMMIT_SHA"
+            echo "Ejecución: $RUN_URL"
+            echo ""
+            printf '%-24s %s\n' "ETAPA" "RESULTADO"
+            printf '%-24s %s\n' "checkout" "${CHECKOUT:-no ejecutada}"
+            printf '%-24s %s\n' "preflight" "${PREFLIGHT:-no ejecutada}"
+            printf '%-24s %s\n' "extract ZIP" "${EXTRACT:-no necesario / omitida}"
+            printf '%-24s %s\n' "source" "${SOURCE:-no ejecutada}"
+            printf '%-24s %s\n' "setup Node" "${NODE:-no ejecutada}"
+            printf '%-24s %s\n' "npm ci" "${INSTALL:-no ejecutada}"
+            printf '%-24s %s\n' "check:syntax" "${SYNTAX:-no ejecutada}"
+            printf '%-24s %s\n' "validate-data" "${DATA:-no ejecutada}"
+            printf '%-24s %s\n' "test:release-gate" "${TESTS:-no ejecutada}"
+            printf '%-24s %s\n' "npm run build" "${BUILD:-no ejecutada}"
+            printf '%-24s %s\n' "verify dist" "${VERIFY:-no ejecutada}"
+            printf '%-24s %s\n' "validate-release" "${EDITORIAL:-no ejecutada}"
+            echo ""
+            if [[ "$CHECKOUT" != success ]]; then
+              echo "PRIMER BLOQUEO: checkout del repositorio. Revisa el paso 'Descargar el repositorio'."
+            elif [[ "$PREFLIGHT" != success ]]; then
+              echo "PRIMER BLOQUEO: localización del proyecto/ZIP. El resumen incluye la lista de ZIP encontrados y la causa concreta."
+            elif [[ "$EXTRACT" == failure ]]; then
+              echo "PRIMER BLOQUEO: validación o extracción del ZIP. Revisa el paso 'Extraer ZIP en aislamiento'."
+            elif [[ "$SOURCE" != success ]]; then
+              echo "PRIMER BLOQUEO: no se pudo preparar el directorio fuente."
+            elif [[ "$NODE" != success ]]; then
+              echo "PRIMER BLOQUEO: instalación/configuración de Node.js."
+            elif [[ "$INSTALL" != success ]]; then
+              echo "PRIMER BLOQUEO: npm ci (dependencias/red/lockfile). Vite todavía no se ha ejecutado."
+            elif [[ "$SYNTAX" != success ]]; then
+              echo "PRIMER BLOQUEO: comprobación de sintaxis. Vite todavía no se ha ejecutado."
+            elif [[ "$DATA" != success ]]; then
+              echo "PRIMER BLOQUEO: validación de datos. Vite todavía no se ha ejecutado."
+            elif [[ "$TESTS" != success ]]; then
+              echo "PRIMER BLOQUEO: pruebas de regresión. Vite todavía no se ha ejecutado."
+            elif [[ "$BUILD" != success ]]; then
+              echo "PRIMER BLOQUEO: npm run build (Vite o prerender)."
+            elif [[ "$VERIFY" != success ]]; then
+              echo "PRIMER BLOQUEO: verificación de los archivos generados en dist/."
+            else
+              echo "RESULTADO TÉCNICO: BUILD VITE Y DIST COMPLETADOS."
+              if [[ "$EDITORIAL" != success ]]; then
+                echo "PUBLICACIÓN: BLOQUEADA por validación editorial; no se ha desplegado nada."
+              else
+                echo "PUBLICACIÓN: sigue sin autorizarse automáticamente; este flujo no despliega."
+              fi
+            fi
+            echo ""
+            echo "Seguridad: sin commits, sin secretos, sin cambios DNS y sin despliegue."
+          } | tee "$report" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir diagnóstico aunque el build falle
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: noticiase-vite-v2-diagnostico-${{ github.run_number }}
+          path: ${{ github.workspace }}/NOTICIASE-BUILD-VITE-DIAGNOSTICO.txt
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Subir dist solo si la compilación técnica terminó bien
+        if: steps.verify_dist.outcome == 'success'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: noticiase-vite-dist-${{ github.run_number }}
+          path: |
+            ${{ steps.source.outputs.path }}/dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+
+      - name: Marcar resultado técnico final
+        if: always()
+        shell: bash
+        env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          PREFLIGHT: ${{ steps.preflight.outcome }}
+          EXTRACT: ${{ steps.extract.outcome }}
+          SOURCE: ${{ steps.source.outcome }}
+          NODE: ${{ steps.node.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          DATA: ${{ steps.data.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          VERIFY: ${{ steps.verify_dist.outcome }}
+        run: |
+          for value in "$CHECKOUT" "$PREFLIGHT" "$EXTRACT" "$SOURCE" "$NODE" "$INSTALL" "$SYNTAX" "$DATA" "$TESTS" "$BUILD" "$VERIFY"; do
+            if [[ "$value" != success && "$value" != skipped && "$value" != '' ]]; then exit 1; fi
+          done
+          for value in "$CHECKOUT" "$PREFLIGHT" "$SOURCE" "$NODE" "$INSTALL" "$SYNTAX" "$DATA" "$TESTS" "$BUILD" "$VERIFY"; do
+            [[ "$value" == success ]] || exit 1
+          done
+          echo "Build técnico completado. La validación editorial y el despliegue siguen siendo controles separados."
