@@ -1,0 +1,33 @@
+name: Noticiase — control de calidad
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "*.zip"
+      - "incoming/**"
+      - ".github/**"
+      - "*.md"
+      - "**/*.md"
+      - "docs/**"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:syntax
+      - run: npm run validate-data
+      - run: npm run build
