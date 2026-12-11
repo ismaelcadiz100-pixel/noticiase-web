@@ -1,113 +1,113 @@
 {
-  "version": "21.0.0",
-  "updatedAt": "2026-12-09T12:00:00Z",
+  "version": "22.1.0",
+  "updatedAt": "2026-12-11T23:46:39.224Z",
   "disclaimer": "Datos públicos oficiales reutilizados con atribución a sus organismos de origen (Red Eléctrica REData, MITECO Geoportal, BCE/Banco de España, AEMET OpenData, DGT NAP y Agencia Estatal BOE). No incluye cotizaciones de BME/IBEX 35.",
   "pvpc": {
     "source": "Red Eléctrica (REData · apidatos.ree.es)",
     "license": "CC-BY-4.0 Red Eléctrica de España",
-    "date": "2026-12-09",
-    "avgEurKwh": 0.1468,
-    "minHour": "03-04",
-    "minEurKwh": 0.0945,
+    "date": "2026-12-11",
+    "avgEurKwh": 0.2473,
+    "minHour": "14-15",
+    "minEurKwh": 0.1627,
     "maxHour": "20-21",
-    "maxEurKwh": 0.2462,
-    "bestWindow": "02:00 – 05:00 h (media 0,0963 €/kWh) y mediodía 14:00 – 16:00 h",
+    "maxEurKwh": 0.3554,
+    "bestWindow": "Tramo óptimo hoy: 14-15 h (0.1627 €/kWh)",
     "hours": [
       {
         "hour": "00-01",
-        "eurKwh": 0.1124
+        "eurKwh": 0.2238
       },
       {
         "hour": "01-02",
-        "eurKwh": 0.1048
+        "eurKwh": 0.2075
       },
       {
         "hour": "02-03",
-        "eurKwh": 0.0982
+        "eurKwh": 0.1871
       },
       {
         "hour": "03-04",
-        "eurKwh": 0.0945
+        "eurKwh": 0.1778
       },
       {
         "hour": "04-05",
-        "eurKwh": 0.0961
+        "eurKwh": 0.1718
       },
       {
         "hour": "05-06",
-        "eurKwh": 0.1059
+        "eurKwh": 0.1754
       },
       {
         "hour": "06-07",
-        "eurKwh": 0.1284
+        "eurKwh": 0.2061
       },
       {
         "hour": "07-08",
-        "eurKwh": 0.1542
+        "eurKwh": 0.2452
       },
       {
         "hour": "08-09",
-        "eurKwh": 0.1795
+        "eurKwh": 0.2836
       },
       {
         "hour": "09-10",
-        "eurKwh": 0.168
+        "eurKwh": 0.2524
       },
       {
         "hour": "10-11",
-        "eurKwh": 0.149
+        "eurKwh": 0.2832
       },
       {
         "hour": "11-12",
-        "eurKwh": 0.1365
+        "eurKwh": 0.2559
       },
       {
         "hour": "12-13",
-        "eurKwh": 0.1298
+        "eurKwh": 0.2499
       },
       {
         "hour": "13-14",
-        "eurKwh": 0.1215
+        "eurKwh": 0.2433
       },
       {
         "hour": "14-15",
-        "eurKwh": 0.1089
+        "eurKwh": 0.1627
       },
       {
         "hour": "15-16",
-        "eurKwh": 0.1142
+        "eurKwh": 0.181
       },
       {
         "hour": "16-17",
-        "eurKwh": 0.1376
+        "eurKwh": 0.2394
       },
       {
         "hour": "17-18",
-        "eurKwh": 0.1694
+        "eurKwh": 0.2637
       },
       {
         "hour": "18-19",
-        "eurKwh": 0.2145
+        "eurKwh": 0.3546
       },
       {
         "hour": "19-20",
-        "eurKwh": 0.2389
+        "eurKwh": 0.3524
       },
       {
         "hour": "20-21",
-        "eurKwh": 0.2462
+        "eurKwh": 0.3554
       },
       {
         "hour": "21-22",
-        "eurKwh": 0.219
+        "eurKwh": 0.353
       },
       {
         "hour": "22-23",
-        "eurKwh": 0.164
+        "eurKwh": 0.2612
       },
       {
         "hour": "23-24",
-        "eurKwh": 0.1312
+        "eurKwh": 0.2491
       }
     ]
   },
@@ -383,7 +383,7 @@
   },
   "euriborFx": {
     "source": "Banco Central Europeo (SDMX / eurofxref) y Banco de España (ti_1_7.csv)",
-    "date": "2026-12-09",
+    "date": "2026-12-11",
     "note": "Tipos de referencia informativos del BCE en días hábiles TARGET (con respaldo automático al último día hábil en fines de semana y festivos).",
     "euribor12m": 2.462,
     "euribor3m": 2.618,
@@ -397,27 +397,33 @@
   },
   "boe": {
     "source": "Agencia Estatal Boletín Oficial del Estado (boe.es/datosabiertos)",
-    "date": "2026-12-09",
-    "issueNumber": "296",
-    "summaryUrl": "https://www.boe.es/boe/dias/2026/12/09/",
+    "date": "2026-12-11",
+    "issueNumber": "307",
+    "summaryUrl": "https://www.boe.es/boe/dias/2026/12/11/",
     "highlights": [
       {
         "section": "I. Disposiciones generales",
-        "department": "Ministerio para la Transición Ecológica y el Reto Demográfico",
-        "title": "Actualización de parámetros técnicos de autoconsumo colectivo y almacenamiento energético distribuido.",
-        "url": "https://www.boe.es/"
+        "department": "TRIBUNAL CONSTITUCIONAL",
+        "title": "Conflicto entre órganos constitucionales n.º 7378-2026, contra el Acuerdo del Consejo de Ministros de 6 de octubre de 2026, por el que se rechaza el requerimiento formulado por el Senado, en relación ",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26019"
       },
       {
-        "section": "II. Autoridades y personal — Oposiciones y concursos",
-        "department": "Ministerio para la Transformación Digital y de la Función Pública",
-        "title": "Convocatoria de pruebas selectivas y relación de plazas de cuerpos técnicos de administración y ciberseguridad.",
-        "url": "https://www.boe.es/"
+        "section": "I. Disposiciones generales",
+        "department": "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA",
+        "title": "Orden ECM/1352/2026, de 2 de diciembre, por la que se acuerda la emisión, acuñación y puesta en circulación de monedas de 2 euro conmemorativas del Conjunto Arqueológico de Mérida.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26020"
       },
       {
-        "section": "III. Otras disposiciones — Ayudas y becas",
-        "department": "Ministerio de Educación, Formación Profesional y Deportes",
-        "title": "Extracto de resoluciones de becas de formación profesional dual y movilidad universitaria.",
-        "url": "https://www.boe.es/"
+        "section": "I. Disposiciones generales",
+        "department": "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA",
+        "title": "Resolución de 4 de diciembre de 2026, de la Secretaría General del Tesoro y Financiación Internacional, por la que se actualiza el Anexo 1 incluido en la Resolución de 4 de julio de 2017, de la Secret",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26021"
+      },
+      {
+        "section": "I. Disposiciones generales",
+        "department": "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
+        "title": "Resolución de 1 de diciembre de 2026, de la Secretaría General de Universidades, por la que se publica el Acuerdo del Consejo de Ministros de 24 de noviembre de 2026, por el que se establecen las cond",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26022"
       }
     ]
   },

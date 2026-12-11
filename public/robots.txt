@@ -1,6 +1,5 @@
-# NOTICIASE 24 H — Gobernanza de rastreadores Web y Buscadores IA (GEO 2026)
-# Reserva expresa de derechos TDM conforme al Art. 4 Directiva (UE) 2019/790:
-# Content-Signal: search=yes, ai-input=yes, ai-train=no
+# NOTICIASE 24 H — Gobernanza Web y Buscadores IA (GEO 2026)
+# Reserva de derechos TDM (Art. 4 Directiva UE 2019/790): Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Googlebot
 Allow: /
@@ -53,7 +52,3 @@ Disallow: /ad-frame/
 Disallow: /guardados
 
 Sitemap: https://noticiase.xyz/sitemap-index.xml
-Sitemap: https://noticiase.xyz/sitemap.xml
-Sitemap: https://noticiase.xyz/sitemap-pages.xml
-Sitemap: https://noticiase.xyz/sitemap-articles.xml
-Sitemap: https://noticiase.xyz/news-sitemap.xml

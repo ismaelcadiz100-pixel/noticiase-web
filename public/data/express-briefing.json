@@ -1,181 +1,218 @@
 {
-  "version": "21.0.0",
-  "edition": "Edición Diaria · 9 de diciembre de 2026",
-  "updatedAt": "2026-12-09T12:00:00Z",
+  "version": "22.1.2",
+  "edition": "Edición Vespertina · 2026-12-11",
+  "updatedAt": "2026-12-11T23:46:39.223Z",
   "readingTime": "3 min",
   "author": "Ismael Recio Romero · Redacción NOTICIASE 24 H",
   "kpis": {
-    "pvpcAvg": 0.1468,
-    "pvpcMinHour": "03-04",
-    "pvpcMin": 0.0945,
-    "g95Avg": 1.494,
-    "dieselAvg": 1.403,
-    "euribor12m": 2.462,
-    "usd": 1.0568,
-    "boeIssue": "296"
+    "pvpcAvg": null,
+    "pvpcMinHour": null,
+    "pvpcMin": null,
+    "g95Avg": null,
+    "dieselAvg": null,
+    "euribor12m": null,
+    "usd": null,
+    "boeIssue": null,
+    "verified": {
+      "pvpc": false,
+      "carburantes": false,
+      "aemet": false,
+      "dgt": false,
+      "euribor": false,
+      "fxBce": false,
+      "euriborBde": false,
+      "boe": false
+    }
+  },
+  "freshness": {
+    "windowHours": 48,
+    "freshArticlesCount": 1152,
+    "latestFreshArticleAt": "2026-12-11T23:40:04.000Z",
+    "stale": false,
+    "lastCheckedAt": "2026-12-11T23:46:39.223Z"
   },
   "stories": [
     {
       "rank": 1,
-      "clusterId": "cl-19f087665f",
-      "sourceCount": 7,
-      "leadId": "19f087665fbade",
-      "titulo": "La NASA abre una ventana a los grandes enigmas del universo: primeras imágenes del telescopio ‘Nancy Grace Roman’",
-      "resumen": "El nuevo observatorio espacial cartografiará más de mil millones de galaxias para entender cómo la materia oscura da forma al cosmos y por qué la energía oscura acelera su expansión",
-      "categoria": "ciencia",
+      "clusterId": "cl-828a6228f7",
+      "sourceCount": 5,
+      "leadId": "828a6228f7087e",
+      "titulo": "Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC",
+      "resumen": "Al menos cuatro personas han muerto al explotar un automóvil en una de las zonas más céntricas de la capital ucraniana, según han informado las autoridades, mientras la Fiscalía califica lo ocurrido de \"acto terrorista\" La guerra secreta que libran Ucrania y Rusia lejos del…",
+      "categoria": "politica",
       "sources": [
         {
-          "fuente": "El País Ciencia",
-          "enlace": "https://elpais.com/ciencia/2026-12-07/la-nasa-abre-una-ventana-a-los-grandes-enigmas-del-universo-primeras-imagenes-del-telescopio-nancy-grace-roman.html",
-          "id": "19f087665fbade"
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/internacional/coche-bomba-mata-general-ucraniano-centro-kiev-bbc_1_13730210.html",
+          "id": "828a6228f7087e"
         },
         {
-          "fuente": "La Vanguardia Ciencia",
-          "enlace": "https://www.lavanguardia.com/ciencia/20261207/11702948/telescopio-espacial-nancy-grace-roman-muestra-primeras-imagenes-universo.html",
-          "id": "d522dfdea71e60"
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/mundo/europa/20261211/terror-centro-kiev-muertos-explosion-coche-bomba/1003744490764_0.html",
+          "id": "d5492eccfeec70"
         },
         {
-          "fuente": "The Verge",
-          "enlace": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
-          "id": "429860fc2e752d"
+          "fuente": "El País Internacional",
+          "enlace": "https://elpais.com/internacional/2026-12-11/varios-muertos-al-explotar-un-coche-en-el-centro-de-kiev-en-un-acto-terrorista.html",
+          "id": "3fd8992c53b626"
         },
         {
-          "fuente": "NASA",
-          "enlace": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
-          "id": "ea4b68b923de98"
+          "fuente": "El Mundo Internacional",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1bdac221efa0dc7e8b4594.html",
+          "id": "dae41e102c84f9"
         }
       ]
     },
     {
       "rank": 2,
-      "clusterId": "cl-034d4c7ab9",
-      "sourceCount": 4,
-      "leadId": "034d4c7ab9fc47",
-      "titulo": "Trump amenaza con retirar las tropas de Europa y la ayuda a Ucrania si los demócratas no aprueban sus cuentas y evitan otro 'shutdown'",
-      "resumen": "Los republicanos necesitan algunos votos demócratas en el Senado para evitar un nuevo cierre de la Administración federal a partir del viernes: la oposición está presionando para incluir restricciones a la financiación de las operaciones militares como parte de cualquier…",
+      "clusterId": "cl-bc5e6ca511",
+      "sourceCount": 5,
+      "leadId": "bc5e6ca5114700",
+      "titulo": "Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\"",
+      "resumen": "El Gobierno en funciones solicita al Consejo de la UE que posponga la votación \"siguiendo el mismo principio que aplicó a la votación del Presupuesto\". Más información: La negativa de Sánchez a representar la postura de Feijóo en la UE bloquea el presupuesto europeo e indigna a…",
       "categoria": "politica",
       "sources": [
         {
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/espana/politica/20261211/feijoo-exige-sanchez-oponga-levantar-sanciones-ue-delcy-estrecha-relacion/1003744491124_0.html",
+          "id": "bc5e6ca5114700"
+        },
+        {
           "fuente": "elDiario.es",
-          "enlace": "https://www.eldiario.es/internacional/trump-amenaza-retirar-tropas-europa-ayuda-ucrania-si-democratas-no-aprueban-cuentas-evitan-shutdown_1_13721753.html",
-          "id": "034d4c7ab9fc47"
+          "enlace": "https://www.eldiario.es/politica/feijoo-pide-sanchez-vete-plan-europeo-levantar-sanciones-delcy-rodriguez_1_13730079.html",
+          "id": "8be1a97888aa30"
         },
         {
           "fuente": "La Vanguardia",
-          "enlace": "https://www.lavanguardia.com/internacional/20261207/11702941/trump-dice-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
-          "id": "79a710878573b9"
+          "enlace": "https://www.lavanguardia.com/politica/20261211/11706087/feijoo-exige-sanchez-rechace-levanten-sanciones-delcy-rodriguez-ue.html",
+          "id": "a68f232d90901c"
         },
         {
-          "fuente": "El Mundo Internacional",
-          "enlace": "https://www.elmundo.es/internacional/2026/12/07/6b170e4cfdddff15458b4573.html",
-          "id": "61a9b54e613156"
-        },
-        {
-          "fuente": "Expansión",
-          "enlace": "https://www.expansion.com/economia/2026/12/07/trump-asegura-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
-          "id": "d3dc5055228ff2"
+          "fuente": "El Mundo",
+          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1c78c5fdddff90038b457a.html",
+          "id": "1c2e0638f561d3"
         }
       ]
     },
     {
       "rank": 3,
-      "clusterId": "cl-a547a800e2",
-      "sourceCount": 3,
-      "leadId": "a547a800e2c4e7",
-      "titulo": "Australian suspected of spying for China arrested in Sydney",
-      "resumen": "Man, 40, expected to face foreign interference offences after being arrested in joint operation on Tuesday Get our breaking news email , free app or daily news podcast An Australian suspected of spying for China’s Ministry of State Security has been arrested in Sydney’s CBD…",
-      "categoria": "internacional",
+      "clusterId": "cl-104cb3508d",
+      "sourceCount": 4,
+      "leadId": "104cb3508d07c1",
+      "titulo": "Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin",
+      "resumen": "El presidente de EEUU anuncia \"un alto el fuego festivo desde el 31 de diciembre hasta el 2 de enero, y de nuevo desde el 6 hasta el 8 de enero, comenzando cada alto el fuego un minuto después de la medianoche\" Una tregua de varios días por Navidad en Ucrania. Es lo que ha…",
+      "categoria": "politica",
       "sources": [
         {
-          "fuente": "The Guardian",
-          "enlace": "https://www.theguardian.com/australia-news/2026/dec/08/australian-suspected-of-spying-for-china-arrested-in-sydney-ntwnfb",
-          "id": "a547a800e2c4e7"
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/internacional/trump-anuncia-dias-alto-fuego-ucrania-durante-navidad-hablar-putin_1_13731099.html",
+          "id": "104cb3508d07c1"
         },
         {
-          "fuente": "The New York Times",
-          "enlace": "https://www.nytimes.com/2026/12/07/world/asia/australia-china-spy-arrest.html",
-          "id": "8b9a821f62a504"
+          "fuente": "El Mundo Internacional",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1c3be8e85ece10038b45a5.html",
+          "id": "9bdc41dfb31c81"
         },
         {
-          "fuente": "Al Jazeera",
-          "enlace": "https://www.aljazeera.com/news/2026/12/8/australian-police-arrest-citizen-accused-of-spying-for-china?traffic_source=rss",
-          "id": "a3835fa6b1cf80"
+          "fuente": "La Vanguardia Internacional",
+          "enlace": "https://www.lavanguardia.com/internacional/20261211/11706026/nuevo-ataque-masivo-contra-ucrania-despues-de-que-putin-insistiese-en-sus-planes-militares.html",
+          "id": "3062614ec6b858"
+        },
+        {
+          "fuente": "El País Internacional",
+          "enlace": "https://elpais.com/internacional/2026-12-11/trump-asegura-que-putin-ha-accedido-a-una-tregua-de-navidad-en-ucrania.html",
+          "id": "f2ca87a0e0f59f"
         }
       ]
     },
     {
       "rank": 4,
-      "clusterId": "cl-7bb2f14272",
-      "sourceCount": 3,
-      "leadId": "7bb2f14272c494",
-      "titulo": "El once que medita Flick ante el Manchester City",
-      "resumen": "Hansi Flick tiene que recomponer su once inicial de cara al partido ante el Manchester City dada la importante baja de Pedri , el último futbolista azulgrana en caer lesionado. La ausencia por motivos físicos del canario se suma a la de otros jugadores importantes como Lamine…",
-      "categoria": "deportes",
+      "clusterId": "cl-cc29dafa6b",
+      "sourceCount": 4,
+      "leadId": "cc29dafa6b0590",
+      "titulo": "La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco",
+      "resumen": "El tribunal considera que si no paraliza este trámite, el proceso que se sigue ante la jurisdicción civil para cerrar esa fundación podría acabar con ella antes de que se pronuncie Víctimas del franquismo acusan a Ester Muñoz de “blanquear la dictadura” al querer derogar la ley…",
+      "categoria": "politica",
       "sources": [
         {
-          "fuente": "Mundo Deportivo",
-          "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261207/1004260364/once-medita-flick-manchester-city.html",
-          "id": "7bb2f14272c494"
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/sociedad/audiencia-nacional-suspende-orden-cultura-impulsaba-extincion-fundacion-nacional-francisco-franco_1_13730878.html",
+          "id": "cc29dafa6b0590"
         },
         {
-          "fuente": "El País Deportes",
-          "enlace": "https://elpais.com/deportes/futbol/2026-12-08/rayan-cherki-sintoma-de-convulsion-en-el-manchester-city.html",
-          "id": "f1417216972eb6"
+          "fuente": "El Mundo",
+          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1c2e0021efa099108b45b5.html",
+          "id": "5476377db86eb4"
         },
         {
-          "fuente": "Al Jazeera",
-          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/7/whats-the-endgame-for-manchester-city-and-the-premier-league?traffic_source=rss",
-          "id": "fb392ff84c3cae"
+          "fuente": "El País",
+          "enlace": "https://elpais.com/espana/2026-12-11/la-audiencia-nacional-da-la-razon-a-la-fundacion-franco-y-suspende-la-ejecucion-del-procedimiento-previo-para-instar-a-su-extincion.html",
+          "id": "d95006da8c53b9"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/politica/20261211/11706342/audiencia-nacional-suspende-cautetelarmente-extincion-fundacion-franco.html",
+          "id": "fe87b390140b91"
         }
       ]
     },
     {
       "rank": 5,
-      "clusterId": "cl-a7d97b13df",
-      "sourceCount": 3,
-      "leadId": "a7d97b13dfb286",
-      "titulo": "40-12. Las 'guerreras' avanzan con un récord para el recuerdo de Danila So Delgado: ¡veintidós goles!",
-      "resumen": "La selección española femenina de balonmano ha derrotado este lunes con total autoridad a Turquía, por 40-12, en la tercera jornada del grupo C del Europeo . Lo ha hecho para atar el segundo puesto de grupo que vale el billete para la segunda fase del campeonato, aunque el pase…",
-      "categoria": "deportes",
+      "clusterId": "cl-6d7e86edc9",
+      "sourceCount": 4,
+      "leadId": "6d7e86edc9c985",
+      "titulo": "La Junta Electoral rechaza por unanimidad el recurso de Vox y PP para repetir las elecciones en Melilla",
+      "resumen": "El organismo electoral ha desestimado otras reclamaciones sobre el voto exterior porque se presentaron fuera del plazo legal Los letrados de la Junta Electoral Central proponen rechazar el recurso de Vox y PP para repetir las elecciones en Melilla La Junta Electoral Central…",
+      "categoria": "politica",
       "sources": [
         {
-          "fuente": "Mundo Deportivo",
-          "enlace": "https://www.mundodeportivo.com/balonmano/20261207/1004260299/40-12-guerreras-avanzan-record-recuerdo-danila-delgado-veintidos-goles.html",
-          "id": "a7d97b13dfb286"
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/politica/junta-electoral-rechaza-unanimidad-recurso-vox-pp-repetir-elecciones-melilla_1_13730201.html",
+          "id": "6d7e86edc9c985"
         },
         {
-          "fuente": "El País Deportes",
-          "enlace": "https://elpais.com/deportes/2026-12-07/el-asombroso-record-de-danila-so-delgado-en-el-balonmano-femenino-22-goles-a-turquia.html",
-          "id": "a297ad4216fb4e"
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/espana/politica/20261211/junta-electoral-abre-segundo-expediente-intxaurrondo-criticas-feijoo-ultimo-dia-campana/1003744491226_0.html",
+          "id": "f031d0e19199ae"
         },
         {
           "fuente": "La Vanguardia",
-          "enlace": "https://www.lavanguardia.com/deportes/otros-deportes/20261207/11702883/delgado-marca-22-goles-record-partido-europeo.html",
-          "id": "7e168c4015c60a"
+          "enlace": "https://www.lavanguardia.com/politica/20261211/11706225/jec-expedienta-nuevo-intxaurrondo-poner-silla-vacia-feijoo.html",
+          "id": "311ac90a5538f7"
+        },
+        {
+          "fuente": "El Mundo",
+          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1bee83fc6c83034e8b456e.html",
+          "id": "0299bd39e40a73"
         }
       ]
     },
     {
       "rank": 6,
-      "clusterId": "cl-779df7d03c",
-      "sourceCount": 2,
-      "leadId": "779df7d03c4f12",
-      "titulo": "La hora de la verdad en Sajonia-Anhalt: la ultraderecha de AfD confía en gobernar con los votos de tres tránsfugas de la CDU",
-      "resumen": "Siegmund aspira a formar el primer gobierno de la extrema derecha en Alemania rompiendo el 'cordón sanitario' político. Más información: \"Menos Hitler y más Bismarck\": la AfD reniega del nazismo pero su nostalgia imperial inspirada por Putin inquieta a Europa",
+      "clusterId": "cl-33fc4fff7c",
+      "sourceCount": 3,
+      "leadId": "33fc4fff7c8545",
+      "titulo": "Inés Fernández-Ordóñez, la primera directora de la RAE: \"Mis acciones se examinarán con una lupa más potente\"",
+      "resumen": "Recién elegida como sucesora de Muñoz Machado, la filóloga explica sus prioridades al frente de la Academia. Es la primera mujer en el cargo en los 313 años de historia de la institución. Más información: Inés Fernández-Ordóñez se convierte en la primera mujer directora de la…",
       "categoria": "politica",
       "sources": [
         {
           "fuente": "El Español",
-          "enlace": "https://www.elespanol.com/mundo/europa/20261208/hora-verdad-sajonia-anhalt-ultraderecha-afd-confia-gobernar-votos-transfugas-cdu/1003744486294_0.html",
-          "id": "779df7d03c4f12"
+          "enlace": "https://www.elespanol.com/el-cultural/letras/20261211/ines-fernandez-ordonez-primera-directora-rae-acciones-examinaran-lupa-potente/1003744491635_0.html",
+          "id": "33fc4fff7c8545"
         },
         {
-          "fuente": "La Vanguardia",
-          "enlace": "https://www.lavanguardia.com/internacional/20261208/11702927/ultraderecha-alemania-siegmund-sajonia-anhalt-investidura-land-cortafuegos-afd.html",
-          "id": "3f4db36bf2901e"
+          "fuente": "El Mundo Cultura",
+          "enlace": "https://www.elmundo.es/cultura/literatura/2026/12/11/6b1c1d8921efa0520e8b45d2.html",
+          "id": "467fce42fd3ad6"
+        },
+        {
+          "fuente": "El País Cultura",
+          "enlace": "https://elpais.com/cultura/2026-12-11/rae-ni-antigua-ni-barbuda.html",
+          "id": "c307db25a11205"
         }
       ]
     }
   ],
-  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 9 dic 2026 · Edición verificada multi-fuente\n\n⚡ *Luz PVPC hoy:* media 0.1468 €/kWh (mín 03-04 h: 0.0945 €/kWh)\n⛽ *Carburantes España:* G95 1.494 €/L · Diésel 1.403 €/L\n🏦 *Euríbor 12M:* 2.462% · 1 € = 1.0568 $\n\n🔥 *TEMAS DE MAYOR CONSENSO EN PRENSA:*\n1. La NASA abre una ventana a los grandes enigmas del universo: primeras imágenes del telescopio ‘Nancy Grace Roman’ _(7 medios)_\n2. Trump amenaza con retirar las tropas de Europa y la ayuda a Ucrania si los demócratas no aprueban sus cuentas y evitan otro 'shutdown' _(4 medios)_\n3. Australian suspected of spying for China arrested in Sydney _(3 medios)_\n4. El once que medita Flick ante el Manchester City _(3 medios)_\n5. 40-12. Las 'guerreras' avanzan con un récord para el recuerdo de Danila So Delgado: ¡veintidós goles! _(3 medios)_\n\n👉 Lectura abierta y sin muros: https://noticiase.xyz/resumen-expres"
+  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 Edición Vespertina · 2026-12-11\n\nℹ️ Indicadores oficiales: pendientes de comprobación automática; no se muestran cifras guardadas.\n\n🔥 *CONSENSO EN PRENSA ESPAÑOLA:*\n1. Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC _(5 medios)_\n2. Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\" _(5 medios)_\n3. Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin _(4 medios)_\n4. La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco _(4 medios)_\n5. La Junta Electoral rechaza por unanimidad el recurso de Vox y PP para repetir las elecciones en Melilla _(4 medios)_\n\n👉 Lectura abierta: https://noticiase.xyz/resumen-expres"
 }
