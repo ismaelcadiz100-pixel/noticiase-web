@@ -1,10 +1,16 @@
 name: Deploy Noticiase to Cloudflare Pages
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "*.zip"
+      - "incoming/**"
+      - ".github/**"
+      - "*.md"
+      - "**/*.md"
+      - "docs/**"
 
 permissions:
   contents: read
@@ -19,11 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout del repositorio
+      - name: Checkout de la última versión de main
         uses: actions/checkout@v7.0.1
         with:
+          ref: main
           persist-credentials: false
-          fetch-depth: 1
+          fetch-depth: 2
 
       - name: Configurar Node.js 22.16.0
         uses: actions/setup-node@v7.1.0
@@ -34,7 +41,7 @@ jobs:
       - name: Comprobar configuración de despliegue (sin mostrar secretos)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: 8b8a4c8f9b2fa98bffec81aaa86321c6
         shell: bash
         run: |
           set -euo pipefail
@@ -42,11 +49,7 @@ jobs:
             echo "Falta el secreto CLOUDFLARE_API_TOKEN en Settings > Secrets and variables > Actions." >&2
             exit 1
           fi
-          if ! [[ "${CLOUDFLARE_ACCOUNT_ID:-}" =~ ^[A-Fa-f0-9]{32}$ ]]; then
-            echo "Falta la variable CLOUDFLARE_ACCOUNT_ID o no contiene exactamente 32 caracteres hexadecimales." >&2
-            exit 1
-          fi
-          echo "Configuración de Cloudflare presente. Los valores no se imprimen."
+          echo "Configuración presente. Los valores no se imprimen."
 
       - name: Instalar dependencias bloqueadas
         run: npm ci --no-audit --no-fund
@@ -65,26 +68,39 @@ jobs:
         run: |
           set -euo pipefail
           test -s dist/index.html || { echo "No existe dist/index.html después del build." >&2; exit 1; }
-          test -f functions/_middleware.js || { echo "Falta functions/_middleware.js; no se desplegará una web incompleta." >&2; exit 1; }
-          echo "Archivos estáticos y middleware presentes."
+          test -f functions/_middleware.js || { echo "Falta functions/_middleware.js en la raíz." >&2; exit 1; }
+          test -s public/_routes.json || { echo "Falta public/_routes.json en el código fuente." >&2; exit 1; }
+          test -s dist/_routes.json || { echo "Falta dist/_routes.json después del build." >&2; exit 1; }
+          echo "Build, middleware y configuración de rutas presentes."
 
       - name: Publicar en Cloudflare Pages mediante Wrangler
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: >-
-          npx --yes wrangler@4.172.1 pages deploy dist
-          --project-name=noticiase-web
-          --branch=main
+          CLOUDFLARE_ACCOUNT_ID: 8b8a4c8f9b2fa98bffec81aaa86321c6
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4.172.1 pages deploy dist \
+            --project-name=noticiase-web \
+            --branch=main \
+            --commit-hash="$GITHUB_SHA" \
+            --commit-message="Noticiase production deployment from GitHub Actions"
 
-      - name: Resumen
+      - name: Notificar a IndexNow tras la publicación correcta
+        if: success()
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+        run: npm run ping-indexnow
+
+      - name: Resumen de despliegue
         if: success()
         run: |
           {
-            echo "## Noticiase — despliegue Cloudflare Pages"
+            echo "## Noticiase — Cloudflare Pages publicado"
             echo "- Rama: main"
-            echo "- Proyecto Pages: noticiase-web"
+            echo "- Proyecto: noticiase-web"
             echo "- Build: npm run build"
             echo "- Salida: dist"
-            echo "- Pages Functions: carpeta functions/ incluida desde la raíz del repositorio"
+            echo "- Pages Functions: carpeta functions/ incluida desde la raíz"
+            echo "- Commit: $GITHUB_SHA"
           } >> "$GITHUB_STEP_SUMMARY"
