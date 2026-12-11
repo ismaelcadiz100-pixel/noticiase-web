@@ -4,32 +4,33 @@ on:
   push:
     branches: [main]
     paths:
-      - '**.zip'
+      - '*.zip'
   workflow_dispatch:
     inputs:
       zip_path:
-        description: 'Ruta del ZIP ya subido al repositorio (por ejemplo: noticiase-v22.1-listo-para-github.zip)'
+        description: 'Nombre del ZIP R2 subido en la raíz del repositorio (solo el nombre del archivo)'
         required: true
         type: string
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: noticiase-import-zip-main
+  group: noticiase-content-writers-main
   cancel-in-progress: false
 
 jobs:
   import-project:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      GIT_DEFAULT_HASH: sha256
+    timeout-minutes: 35
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v7
+      - name: Descargar repositorio sin persistir credenciales
+        uses: actions/checkout@v7.0.1
         with:
+          ref: main
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Elegir el ZIP que se va a procesar
@@ -57,27 +58,31 @@ jobs:
           elif len(candidates) == 1:
               print(candidates[0])
           else:
-              raise SystemExit("El commit debe añadir o modificar exactamente un ZIP. ZIP detectados: " + repr(candidates))
+              raise SystemExit("Sube un solo ZIP por commit. ZIP detectados: " + repr(candidates))
           PY
           )"
             if [ -z "$selected" ]; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "El commit solo ha eliminado ZIP antiguos; no hay nada que importar."
+              echo "El commit no añadió ni modificó ningún ZIP; no hay nada que importar."
               exit 0
             fi
           fi
+
           case "$selected" in
-            ""|/*|../*|*/../* ) echo "Ruta ZIP no válida: $selected" >&2; exit 1 ;;
+            ""|/*|*/*|*\\*)
+              echo "Indica únicamente el nombre de un ZIP situado en la raíz del repositorio." >&2
+              exit 1
+              ;;
           esac
-          [ -f "$selected" ] || { echo "No existe el ZIP: $selected" >&2; exit 1; }
           case "$selected" in
             *.zip|*.ZIP) ;;
             *) echo "El archivo indicado no termina en .zip" >&2; exit 1 ;;
           esac
+          [ -f "$selected" ] || { echo "No existe el ZIP: $selected" >&2; exit 1; }
           echo "file=$selected" >> "$GITHUB_OUTPUT"
           echo "Se procesará: $selected"
 
-      - name: Extraer en zona temporal y comprobar el ZIP
+      - name: Extraer en zona temporal y validar estructura y seguridad
         if: steps.zip.outputs.skip != 'true'
         env:
           ZIP_FILE: ${{ steps.zip.outputs.file }}
@@ -85,32 +90,59 @@ jobs:
           python3 - <<'PY'
           import os, stat, zipfile, shutil
           from pathlib import Path, PurePosixPath
+
           src = Path(os.environ["ZIP_FILE"])
           staging = Path(os.environ["RUNNER_TEMP"]) / "noticiase-staging"
           if staging.exists():
               shutil.rmtree(staging)
           staging.mkdir(parents=True)
+
           total = 0
+          max_files = 25000
+          max_total = 500 * 1024 * 1024
           with zipfile.ZipFile(src) as archive:
               members = archive.infolist()
               if not members:
                   raise SystemExit("El ZIP está vacío.")
+              if len(members) > max_files:
+                  raise SystemExit(f"El ZIP contiene más de {max_files} entradas.")
+              seen = set()
               for item in members:
                   name = item.filename.replace("\\", "/")
                   path = PurePosixPath(name)
                   mode = item.external_attr >> 16
-                  if path.is_absolute() or ".." in path.parts:
-                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name}")
-                  if stat.S_ISLNK(mode):
-                      raise SystemExit(f"Enlace simbólico no permitido: {name}")
+                  key = name.casefold()
+                  if not name or "\x00" in name or path.is_absolute() or ".." in path.parts or name.startswith("/"):
+                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name!r}")
+                  if path.parts and ":" in path.parts[0]:
+                      raise SystemExit(f"Ruta de unidad no permitida: {name}")
+                  if stat.S_ISLNK(mode) or (mode and not (stat.S_ISREG(mode) or stat.S_ISDIR(mode))):
+                      raise SystemExit(f"Tipo de archivo no permitido: {name}")
+                  if key in seen:
+                      raise SystemExit(f"Entrada duplicada (ignorando mayúsculas): {name}")
+                  seen.add(key)
                   total += item.file_size
-                  if total > 500 * 1024 * 1024:
+                  if total > max_total:
                       raise SystemExit("El contenido descomprimido supera 500 MB.")
+                  if item.file_size and item.compress_size == 0:
+                      raise SystemExit(f"Tamaño comprimido inválido: {name}")
+                  if item.compress_size and item.file_size / item.compress_size > 1000:
+                      raise SystemExit(f"Ratio de compresión sospechoso: {name}")
               archive.extractall(staging)
+
           entries = list(staging.iterdir())
           root = entries[0] if len(entries) == 1 and entries[0].is_dir() else staging
-          if not (root / "package.json").is_file() or not (root / "index.html").is_file():
-              raise SystemExit("El ZIP debe contener package.json e index.html en la raíz del proyecto.")
+          if not (root / "package.json").is_file():
+              raise SystemExit("Falta package.json en la raíz del proyecto.")
+          if not (root / "package-lock.json").is_file():
+              raise SystemExit("Falta package-lock.json; no se puede garantizar npm ci.")
+          if not (root / "index.html").is_file():
+              raise SystemExit("Falta index.html en la raíz del proyecto.")
+          if not (root / "functions" / "_middleware.js").is_file():
+              raise SystemExit("Falta functions/_middleware.js.")
+          if not (root / "public" / "_routes.json").is_file():
+              raise SystemExit("Falta public/_routes.json; no se puede validar el enrutamiento de Pages Functions.")
+
           ready = Path(os.environ["RUNNER_TEMP"]) / "noticiase-ready"
           if ready.exists():
               shutil.rmtree(ready)
@@ -118,13 +150,14 @@ jobs:
           print("ZIP extraído y estructura básica validada.")
           PY
 
-      - name: Configurar Node.js 22
+      - name: Configurar Node.js 22 sin caché automática
         if: steps.zip.outputs.skip != 'true'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: '22'
+          node-version: '22.16.0'
+          package-manager-cache: false
 
-      - name: Instalar desde cero y validar compilación
+      - name: Instalar dependencias y validar el proyecto importado
         if: steps.zip.outputs.skip != 'true'
         working-directory: ${{ runner.temp }}/noticiase-ready
         run: |
@@ -132,9 +165,11 @@ jobs:
           rm -rf node_modules .vite dist .turbo
           npm cache clean --force
           npm ci --no-audit --no-fund
+          npm run check:syntax
+          npm run validate-data
           npm run build
 
-      - name: Sustituir el proyecto sin borrar el importador ni secretos
+      - name: Sustituir archivos del proyecto conservando Git, workflows y datos de control
         if: steps.zip.outputs.skip != 'true'
         run: |
           set -euo pipefail
@@ -149,28 +184,65 @@ jobs:
             --exclude='/.dev.vars' \
             "$RUNNER_TEMP/noticiase-ready/" ./
 
-      - name: Eliminar ZIP procesado y ZIP antiguos del repositorio
+      - name: Eliminar ZIP procesado y ZIP anteriores del repositorio
         if: steps.zip.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          find . -type f -iname '*.zip' ! -path './.git/*' -print -delete
+          # El contrato de importación reserva los ZIP de la raíz para paquetes de carga.
+          # Los ZIP de subdirectorios del sitio no se tocan.
+          find . -maxdepth 1 -type f -iname '*.zip' -print -delete
+          find incoming -maxdepth 1 -type f -iname '*.zip' -print -delete 2>/dev/null || true
           mkdir -p incoming
           touch incoming/.gitkeep
 
-      - name: Guardar actualización en main
+      - name: Guardar actualización en main con credenciales limitadas al push
         if: steps.zip.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "No hay cambios que guardar."
+            echo "No hay cambios nuevos que guardar."
           else
             git commit -m "chore(site): importar y validar nueva versión Noticiase"
-            git push origin HEAD:main
+            gh auth setup-git
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "Conflicto al integrar cambios recientes en main; se detiene sin sobrescribir el repositorio." >&2
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "No se pudo actualizar main después de tres intentos." >&2
+                exit 1
+              fi
+              git rebase --abort || true
+            done
           fi
 
-      - name: Limpiar archivos temporales del runner
+      - name: Solicitar despliegue Wrangler de la última versión de main
+        if: steps.zip.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${GH_TOKEN}" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-cloudflare-pages.yml/dispatches" \
+            --data '{"ref":"main"}'
+          echo "Se ha solicitado el despliegue de la rama main."
+
+      - name: Limpiar temporales del runner
         if: always()
-        run: rm -rf "$RUNNER_TEMP/noticiase-staging" "$RUNNER_TEMP/noticiase-ready"
+        run: |
+          rm -rf "$RUNNER_TEMP/noticiase-staging" "$RUNNER_TEMP/noticiase-ready"
