@@ -1,0 +1,136 @@
+name: Noticiase — actualización editorial y validación
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Ejecuta la actualización cada hora, en el minuto 17 (UTC).
+    - cron: "17 * * * *"
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "**.zip"
+      - ".github/**"
+      - "*.md"
+      - "public/data/**"
+      - "public/feed.xml"
+      - "public/feed-express.xml"
+      - "public/llms.txt"
+      - "public/og/**"
+      - "public/news-sitemap.xml"
+      - "public/sitemap*.xml"
+      - "public/robots.txt"
+      - "public/opensearch.xml"
+      - "public/.well-known/security.txt"
+      - "public/google*.html"
+      - "incoming/**"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: noticiase-content-writers-main
+  cancel-in-progress: false
+
+env:
+  SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+  VITE_SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+
+jobs:
+  update-build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout completo de main sin persistir credenciales
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Configurar Node.js 22 sin caché persistente
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Limpiar cachés y restos de compilaciones anteriores
+        run: |
+          rm -rf node_modules .vite dist .turbo
+          npm cache clean --force
+
+      - name: Instalar dependencias bloqueadas desde cero
+        run: npm ci --no-audit --no-fund
+
+      - name: Recopilar y normalizar fuentes RSS/Atom
+        continue-on-error: true
+        run: npm run fetch-news
+
+      - name: Actualizar indicadores oficiales disponibles (REE, BCE, BdE y BOE)
+        continue-on-error: true
+        run: npm run fetch-spain
+
+      - name: Validar datos, fechas, sitemaps y seguridad
+        run: npm run validate-data
+
+      - name: Construir web estática y prerenderizada
+        run: npm run build
+
+      - name: Guardar snapshot validado en main con credenciales limitadas al push
+        id: save
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data public/feed.xml public/feed-express.xml public/llms.txt public/og public/news-sitemap.xml public/sitemap*.xml public/robots.txt public/opensearch.xml public/.well-known/security.txt public/google*.html
+          if git diff --cached --quiet; then
+            echo "No hay cambios editoriales que guardar."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(news): actualización automática validada"
+            gh auth setup-git
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "Conflicto al integrar cambios recientes en main; se detiene sin sobrescribir el repositorio." >&2
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "No se pudo actualizar main después de tres intentos." >&2
+                exit 1
+              fi
+              git rebase --abort || true
+            done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Solicitar despliegue Wrangler de la última versión de main
+        if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run deploy-cloudflare-pages.yml --ref main
+          echo "Solicitud workflow_dispatch enviada a Deploy Noticiase to Cloudflare Pages."
+
+      - name: Resumen de ejecución
+        run: |
+          {
+            echo "## Noticiase — actualización y publicación"
+            echo "- Rama: main"
+            echo "- Fuentes RSS/Atom: intento de actualización; si fallan todas, se conserva el último snapshot válido"
+            echo "- Indicadores oficiales disponibles: intento independiente de actualización mediante fetch-spain"
+            echo "- Build prerenderizado: correcto"
+            echo "- Despliegue Wrangler: solicitado cuando hubo cambios nuevos o ejecución manual"
+            echo "- Dominio previsto: $SITE_URL"
+            echo "- Sitemap general: $SITE_URL/sitemap-index.xml"
+            echo "- News sitemap: $SITE_URL/news-sitemap.xml"
+          } >> "$GITHUB_STEP_SUMMARY"
