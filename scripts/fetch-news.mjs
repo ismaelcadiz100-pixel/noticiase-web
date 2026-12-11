@@ -17,10 +17,11 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildStoryClusters } from "./lib/cluster-engine.mjs";
+import { FEEDS } from "./lib/feeds.mjs";
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
 import { ensureOgCards } from "./generate-og.mjs";
-import { runSyndicationAndAlerts } from "./syndicate-social.mjs";
 import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
+import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -35,199 +36,6 @@ const MAX_AGE_DAYS = 14;
 const MAX_PER_FEED = 22;
 const CONCURRENCY = 18;
 const FETCH_TIMEOUT_MS = 8000;
-
-const FEEDS = [
-  // ── Política / España / Portada ──────────────────────────────────────────
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada", fuente: "El País", categoria: "politica" },
-  { url: "https://www.elmundo.es/rss/espana.xml", fuente: "El Mundo", categoria: "politica" },
-  { url: "https://www.abc.es/rss/feeds/abc_EspanaEspana.xml", fuente: "ABC", categoria: "politica" },
-  { url: "https://www.lavanguardia.com/rss/home.xml", fuente: "La Vanguardia", categoria: "politica" },
-  { url: "https://www.elconfidencial.com/rss/espana.xml", fuente: "El Confidencial", categoria: "politica" },
-  { url: "https://www.eldiario.es/rss/", fuente: "elDiario.es", categoria: "politica" },
-  { url: "https://www.elespanol.com/rss/", fuente: "El Español", categoria: "politica" },
-  { url: "https://www.publico.es/rss/publico/politica", fuente: "Público", categoria: "politica" },
-  { url: "https://www.rtve.es/api/noticias.rss", fuente: "RTVE", categoria: "politica" },
-  { url: "https://www.20minutos.es/rss/ultima-hora/", fuente: "20minutos", categoria: "politica" },
-  { url: "https://cadenaser.com/rss/portada/", fuente: "Cadena SER", categoria: "politica" },
-  { url: "https://www.ondacero.es/rss/noticias.xml", fuente: "Onda Cero", categoria: "politica" },
-  { url: "https://www.elperiodico.com/es/rss/rss_portada.xml", fuente: "El Periódico", categoria: "politica" },
-
-  // ── Ciberseguridad ───────────────────────────────────────────────────────
-  { url: "https://www.incibe.es/rss/alertas-avisos.xml", fuente: "INCIBE", categoria: "ccn-cert" },
-  { url: "https://www.cisa.gov/cybersecurity-advisories/all.xml", fuente: "CISA", categoria: "ccn-cert" },
-  { url: "https://www.bleepingcomputer.com/feed/", fuente: "BleepingComputer", categoria: "ccn-cert" },
-  { url: "https://feeds.feedburner.com/TheHackersNews", fuente: "The Hacker News", categoria: "ccn-cert" },
-  { url: "https://krebsonsecurity.com/feed/", fuente: "Krebs on Security", categoria: "ccn-cert" },
-  { url: "https://www.helpnetsecurity.com/feed/", fuente: "Help Net Security", categoria: "ccn-cert" },
-  { url: "https://securelist.com/feed/", fuente: "Kaspersky Securelist", categoria: "ccn-cert" },
-  { url: "https://www.darkreading.com/rss.xml", fuente: "Dark Reading", categoria: "ccn-cert" },
-  { url: "https://www.redeszone.net/feed/", fuente: "RedesZone", categoria: "ccn-cert" },
-  { url: "https://www.muyseguridad.net/feed/", fuente: "MuySeguridad", categoria: "ccn-cert" },
-
-  // ── Inteligencia y Defensa ───────────────────────────────────────────────
-  { url: "https://www.defensa.gob.es/Galerias/rss/gabinete-comunicacion-noticias.xml", fuente: "Ministerio de Defensa", categoria: "cni" },
-  { url: "https://www.ieee.es/rss/publicaciones.xml", fuente: "IEEE España", categoria: "cni" },
-  { url: "https://www.realinstitutoelcano.org/feed/", fuente: "Real Instituto Elcano", categoria: "cni" },
-  { url: "https://www.lisainstitute.com/blogs/blog/rss.xml", fuente: "LISA Institute", categoria: "cni" },
-  { url: "https://www.infodefensa.com/rss", fuente: "Infodefensa", categoria: "cni" },
-  { url: "https://www.defensa.com/rss", fuente: "Defensa.com", categoria: "cni" },
-
-  // ── Internacional ────────────────────────────────────────────────────────
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada", fuente: "El País Internacional", categoria: "internacional" },
-  { url: "https://www.elmundo.es/rss/internacional.xml", fuente: "El Mundo Internacional", categoria: "internacional" },
-  { url: "https://www.lavanguardia.com/rss/internacional.xml", fuente: "La Vanguardia Internacional", categoria: "internacional" },
-  { url: "https://feeds.bbci.co.uk/news/world/rss.xml", fuente: "BBC News", categoria: "internacional" },
-  { url: "https://www.aljazeera.com/xml/rss/all.xml", fuente: "Al Jazeera", categoria: "internacional" },
-  { url: "https://www.theguardian.com/world/rss", fuente: "The Guardian", categoria: "internacional" },
-  { url: "https://www.euronews.com/rss?format=mrss&level=theme&name=news", fuente: "Euronews", categoria: "internacional" },
-  { url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", fuente: "The New York Times", categoria: "internacional" },
-  { url: "https://www.infobae.com/feeds/rss/", fuente: "Infobae", categoria: "internacional" },
-  { url: "https://www.politico.eu/feed/", fuente: "Politico Europe", categoria: "internacional" },
-
-  // ── Tecnología ───────────────────────────────────────────────────────────
-  { url: "https://www.xataka.com/feedburner.xml", fuente: "Xataka", categoria: "tecnologia" },
-  { url: "https://www.genbeta.com/feedburner.xml", fuente: "Genbeta", categoria: "tecnologia" },
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada", fuente: "El País Tecnología", categoria: "tecnologia" },
-  { url: "https://www.elmundo.es/rss/tecnologia.xml", fuente: "El Mundo Tecnología", categoria: "tecnologia" },
-  { url: "https://www.lavanguardia.com/rss/tecnologia.xml", fuente: "La Vanguardia Tecnología", categoria: "tecnologia" },
-  { url: "https://www.theverge.com/rss/index.xml", fuente: "The Verge", categoria: "tecnologia" },
-  { url: "https://techcrunch.com/feed/", fuente: "TechCrunch", categoria: "tecnologia" },
-  { url: "https://feeds.arstechnica.com/arstechnica/technology-lab", fuente: "Ars Technica", categoria: "tecnologia" },
-  { url: "https://www.wired.com/feed/rss", fuente: "Wired", categoria: "tecnologia" },
-
-  // ── Economía ─────────────────────────────────────────────────────────────
-  { url: "https://www.expansion.com/rss/portada.xml", fuente: "Expansión", categoria: "economia" },
-  { url: "https://www.eleconomista.es/rss/rss-seleccion-ee.php", fuente: "elEconomista", categoria: "economia" },
-  { url: "https://cincodias.elpais.com/seccion/rss/economia/", fuente: "Cinco Días", categoria: "economia" },
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada", fuente: "El País Economía", categoria: "economia" },
-  { url: "https://www.elconfidencial.com/rss/economia.xml", fuente: "El Confidencial Economía", categoria: "economia" },
-  { url: "https://www.elmundo.es/rss/economia.xml", fuente: "El Mundo Economía", categoria: "economia" },
-  { url: "https://www.bolsamania.com/noticias/rss/", fuente: "Bolsamanía", categoria: "economia" },
-
-  // ── Deportes ─────────────────────────────────────────────────────────────
-  { url: "https://e00-marca.uecdn.es/rss/portada.xml", fuente: "Marca", categoria: "deportes" },
-  { url: "https://www.as.com/rss/tags/ultimas_noticias.xml", fuente: "AS", categoria: "deportes" },
-  { url: "https://www.mundodeportivo.com/rss/home.xml", fuente: "Mundo Deportivo", categoria: "deportes" },
-  { url: "https://www.sport.es/rss/portada.xml", fuente: "Sport", categoria: "deportes" },
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada", fuente: "El País Deportes", categoria: "deportes" },
-  { url: "https://feeds.bbci.co.uk/sport/rss.xml", fuente: "BBC Sport", categoria: "deportes" },
-
-  // ── Ciencia ──────────────────────────────────────────────────────────────
-  { url: "https://www.agenciasinc.es/rss/Noticias", fuente: "Agencia SINC", categoria: "ciencia" },
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada", fuente: "El País Ciencia", categoria: "ciencia" },
-  { url: "https://www.elmundo.es/rss/ciencia.xml", fuente: "El Mundo Ciencia", categoria: "ciencia" },
-  { url: "https://www.lavanguardia.com/rss/ciencia.xml", fuente: "La Vanguardia Ciencia", categoria: "ciencia" },
-  { url: "https://www.nationalgeographic.com.es/rss/ciencia", fuente: "National Geographic", categoria: "ciencia" },
-  { url: "https://phys.org/rss-feed/", fuente: "Phys.org", categoria: "ciencia" },
-  { url: "https://feeds.nature.com/nature/rss/current", fuente: "Nature", categoria: "ciencia" },
-
-  // ── Salud ────────────────────────────────────────────────────────────────
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/salud/portada", fuente: "El País Salud", categoria: "salud" },
-  { url: "https://www.elmundo.es/rss/salud.xml", fuente: "El Mundo Salud", categoria: "salud" },
-  { url: "https://www.lavanguardia.com/rss/vida/salud.xml", fuente: "La Vanguardia Salud", categoria: "salud" },
-  { url: "https://www.infosalus.com/rss/", fuente: "Infosalus", categoria: "salud" },
-  { url: "https://feeds.bbci.co.uk/news/health/rss.xml", fuente: "BBC Salud", categoria: "salud" },
-
-  // ── Biomedicina ──────────────────────────────────────────────────────────
-  { url: "https://www.sciencedaily.com/rss/health_medicine.xml", fuente: "ScienceDaily Medicine", categoria: "biomedicina" },
-  { url: "https://feeds.nature.com/nature/rss/subject/biomedicine", fuente: "Nature Biomedicine", categoria: "biomedicina" },
-  { url: "https://www.medicalnewstoday.com/rss/news", fuente: "Medical News Today", categoria: "biomedicina" },
-  { url: "https://www.csic.es/es/actualidad/noticias/rss", fuente: "CSIC", categoria: "biomedicina" },
-
-  // ── Espacio ──────────────────────────────────────────────────────────────
-  { url: "https://www.nasa.gov/rss/dyn/breaking_news.rss", fuente: "NASA", categoria: "espacio" },
-  { url: "https://www.esa.int/rssfeed/Our_Activities/Space_Science", fuente: "ESA", categoria: "espacio" },
-  { url: "https://www.space.com/feeds/all", fuente: "Space.com", categoria: "espacio" },
-  { url: "https://spacenews.com/feed/", fuente: "SpaceNews", categoria: "espacio" },
-  { url: "https://www.universetoday.com/feed/", fuente: "Universe Today", categoria: "espacio" },
-
-  // ── Renovables ───────────────────────────────────────────────────────────
-  { url: "https://www.energias-renovables.com/feed/", fuente: "Energías Renovables", categoria: "renovables" },
-  { url: "https://www.pv-magazine.es/feed/", fuente: "PV Magazine España", categoria: "renovables" },
-  { url: "https://electrek.co/feed/", fuente: "Electrek", categoria: "renovables" },
-  { url: "https://www.evwind.com/feed/", fuente: "EVWind", categoria: "renovables" },
-
-  // ── Ecosistema ───────────────────────────────────────────────────────────
-  { url: "https://www.ecoticias.com/rss/", fuente: "Ecoticias", categoria: "ecosistema" },
-  { url: "https://www.ambientum.com/feed/", fuente: "Ambientum", categoria: "ecosistema" },
-  { url: "https://www.eldiario.es/rss/medioambiente/", fuente: "elDiario Medio Ambiente", categoria: "ecosistema" },
-  { url: "https://www.greenpeace.org/spain/feed/", fuente: "Greenpeace España", categoria: "ecosistema" },
-  { url: "https://www.lavanguardia.com/rss/natural.xml", fuente: "La Vanguardia Natural", categoria: "ecosistema" },
-
-  // ── Cultura ──────────────────────────────────────────────────────────────
-  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada", fuente: "El País Cultura", categoria: "cultura" },
-  { url: "https://www.elmundo.es/rss/cultura.xml", fuente: "El Mundo Cultura", categoria: "cultura" },
-  { url: "https://www.lavanguardia.com/rss/cultura.xml", fuente: "La Vanguardia Cultura", categoria: "cultura" },
-  { url: "https://www.ecartelera.com/rss/", fuente: "eCartelera", categoria: "cultura" },
-  { url: "https://vandal.elespanol.com/rss/noticias/", fuente: "Vandal", categoria: "cultura" },
-
-  // ── Motor ────────────────────────────────────────────────────────────────
-  { url: "https://www.motorpasion.com/feedburner.xml", fuente: "Motorpasión", categoria: "motor" },
-  { url: "https://www.motorsport.com/rss/f1/news/", fuente: "Motorsport F1", categoria: "motor" },
-  { url: "https://www.autopista.es/rss/", fuente: "Autopista", categoria: "motor" },
-  { url: "https://www.crash.net/rss/f1", fuente: "Crash.net F1", categoria: "motor" },
-
-  // ── Sucesos ──────────────────────────────────────────────────────────────
-  { url: "https://www.elmundo.es/rss/espana/sucesos.xml", fuente: "El Mundo Sucesos", categoria: "sucesos" },
-  { url: "https://www.abc.es/rss/feeds/abc_Sucesos.xml", fuente: "ABC Sucesos", categoria: "sucesos" },
-  { url: "https://www.lavanguardia.com/rss/sucesos.xml", fuente: "La Vanguardia Sucesos", categoria: "sucesos" },
-  { url: "https://www.elconfidencial.com/rss/espana/sucesos.xml", fuente: "El Confidencial Sucesos", categoria: "sucesos" },
-
-  // ── Viajes ───────────────────────────────────────────────────────────────
-  { url: "https://www.nationalgeographic.com.es/rss/viajes", fuente: "Nat Geo Viajes", categoria: "viajes" },
-  { url: "https://www.lavanguardia.com/rss/viajes.xml", fuente: "La Vanguardia Viajes", categoria: "viajes" },
-  { url: "https://www.elmundo.es/rss/viajes.xml", fuente: "El Mundo Viajes", categoria: "viajes" },
-  { url: "https://www.viajejet.com/feed/", fuente: "Viajejet", categoria: "viajes" },
-
-  // ── Gastronomía ──────────────────────────────────────────────────────────
-  { url: "https://www.directoalpaladar.com/feedburner.xml", fuente: "Directo al Paladar", categoria: "gastronomia" },
-  { url: "https://www.lavanguardia.com/rss/comer.xml", fuente: "La Vanguardia Comer", categoria: "gastronomia" },
-  { url: "https://www.gastronomiaycia.com/feed/", fuente: "Gastronomía & Cía", categoria: "gastronomia" },
-  { url: "https://www.recetasderechupete.com/feed/", fuente: "Recetas de Rechupete", categoria: "gastronomia" },
-
-  // ── Educación ────────────────────────────────────────────────────────────
-  { url: "https://www.educaciontrespuntocero.com/feed/", fuente: "Educación 3.0", categoria: "educacion" },
-  { url: "https://www.lavanguardia.com/rss/vida/educacion.xml", fuente: "La Vanguardia Educación", categoria: "educacion" },
-  { url: "https://www.abc.es/rss/feeds/abc_Educacion.xml", fuente: "ABC Educación", categoria: "educacion" },
-  { url: "https://www.eldiario.es/rss/educacion/", fuente: "elDiario Educación", categoria: "educacion" },
-
-  // ── Criptomonedas ────────────────────────────────────────────────────────
-  { url: "https://es.cointelegraph.com/rss", fuente: "Cointelegraph ES", categoria: "criptomonedas" },
-  { url: "https://www.criptonoticias.com/feed/", fuente: "CriptoNoticias", categoria: "criptomonedas" },
-  { url: "https://www.coindesk.com/arc/outboundfeeds/rss/", fuente: "CoinDesk", categoria: "criptomonedas" },
-  { url: "https://decrypt.co/feed", fuente: "Decrypt", categoria: "criptomonedas" },
-  { url: "https://beincrypto.es/feed/", fuente: "BeInCrypto ES", categoria: "criptomonedas" },
-
-  // ── Moda ─────────────────────────────────────────────────────────────────
-  { url: "https://www.vogue.es/rss", fuente: "Vogue España", categoria: "moda" },
-  { url: "https://www.trendencias.com/feedburner.xml", fuente: "Trendencias", categoria: "moda" },
-  { url: "https://www.elle.com/es/rss/all.xml/", fuente: "ELLE España", categoria: "moda" },
-  { url: "https://fashionunited.es/rss", fuente: "FashionUnited ES", categoria: "moda" },
-
-  // ── Empleo ───────────────────────────────────────────────────────────────
-  { url: "https://www.expansion.com/rss/empleo.xml", fuente: "Expansión Empleo", categoria: "empleo" },
-  { url: "https://www.eleconomista.es/rss/rss-empleo.php", fuente: "elEconomista Empleo", categoria: "empleo" },
-  { url: "https://www.elconfidencial.com/rss/economia/laboral.xml", fuente: "El Confidencial Laboral", categoria: "empleo" },
-  { url: "https://blog.infojobs.net/feed", fuente: "InfoJobs Blog", categoria: "empleo" },
-
-  // ── Inmobiliaria ─────────────────────────────────────────────────────────
-  { url: "https://www.idealista.com/news/feed", fuente: "idealista/news", categoria: "inmobiliaria" },
-  { url: "https://www.expansion.com/rss/inmobiliario.xml", fuente: "Expansión Inmobiliario", categoria: "inmobiliaria" },
-  { url: "https://www.eleconomista.es/rss/rss-inmobiliario.php", fuente: "elEconomista Inmobiliario", categoria: "inmobiliaria" },
-  { url: "https://www.elconfidencial.com/rss/vivienda.xml", fuente: "El Confidencial Vivienda", categoria: "inmobiliaria" },
-
-  // ── Agricultura ──────────────────────────────────────────────────────────
-  { url: "https://www.agronegocios.es/feed/", fuente: "Agronegocios", categoria: "agricultura" },
-  { url: "https://www.agrodigital.com/feed/", fuente: "AgroDigital", categoria: "agricultura" },
-  { url: "https://www.agronewscastillayleon.com/feed/", fuente: "AgroNews CyL", categoria: "agricultura" },
-  { url: "https://www.freshplaza.es/rss/", fuente: "FreshPlaza ES", categoria: "agricultura" },
-  // Respaldo extra para verticales de baja cadencia
-  { url: "https://www.eldiario.es/rss/economia/", fuente: "elDiario Economía", categoria: "economia" },
-  { url: "https://www.20minutos.es/rss/vivienda/", fuente: "20minutos Vivienda", categoria: "inmobiliaria" },
-  { url: "https://www.20minutos.es/rss/empleo/", fuente: "20minutos Empleo", categoria: "empleo" },
-  { url: "https://www.20minutos.es/rss/viajes/", fuente: "20minutos Viajes", categoria: "viajes" },
-  { url: "https://www.agenciasinc.es/rss/Noticias/Salud", fuente: "Agencia SINC Salud", categoria: "biomedicina" },
-];
 
 const ALL_SECTION_SLUGS = [
   "ultima-hora", "mas-leidas", "ccn-cert", "cni",
@@ -463,8 +271,10 @@ function jaccardSimilarity(setA, setB) {
   return union > 0 ? intersection / union : 0;
 }
 
-const PROMO_URL_RE = /\/(cupones|descuentos|ofertas|shopping|bazares|deals|promo-code|chollos|afiliados|patrocinado)(\/|$|\?)/i;
-const PROMO_TITLE_RE = /(c[oó]digo promocional|cupones? de descuento|chollo|la ganga de hoy|el flechazo de hoy|mejor precio en amazon|patrocinado|oferta flash|descuento exclusivo|por menos de \d+ euros)/i;
+// Excluye piezas publicitarias y páginas de cupones tanto en español como en inglés.
+// Se usan patrones concretos para no descartar noticias que mencionen descuentos como contexto.
+const PROMO_URL_RE = /\/(cupones?|descuentos?|ofertas?|shopping|bazares|deals?|promo(?:tion)?-?codes?|coupon-?codes?|chollos|afiliados|patrocinado)(\/|$|[?#])/i;
+const PROMO_TITLE_RE = /(?:\b(?:coupon|promo|promotion)\s*(?:code|codes)\b|\b(?:coupons?|vouchers?)\b.{0,35}\b(?:discount|deal|off|save|savings)\b|\b\d{1,3}%\s*(?:off|discount)\b|\b(?:up to|save)\s+\d{1,3}%\s*(?:off)?\b|\b(?:discount|deal|promo)\s+codes?\b|c[oó]digos?\s+(?:promocionales?|de descuento)|cupones?\s+(?:de descuento|promocionales?)|chollos?|la ganga de hoy|el flechazo de hoy|mejor precio en amazon|patrocinado|oferta flash|descuento exclusivo|por menos de \d+ euros)/i;
 
 function isPromoOrCoupon(url, titulo) {
   return PROMO_URL_RE.test(url || "") || PROMO_TITLE_RE.test(titulo || "");
@@ -733,6 +543,9 @@ async function main() {
   });
 
   const batches = await runPool(tasks, CONCURRENCY);
+  if (okFeeds === 0) {
+    throw new Error("Ninguna fuente RSS respondió correctamente; se conserva el último conjunto válido y se aborta la publicación de datos nuevos.");
+  }
   for (const parsed of batches) {
     for (const item of parsed) {
       if (!existingMap.has(item.id)) {
@@ -794,10 +607,11 @@ async function main() {
   const topClusters = clusters.slice(0, 24);
   fs.writeFileSync(
     path.join(DATA_DIR, "clusters.json"),
-    JSON.stringify({ version: "22.1.0", updatedAt: nowIso, totalClusters: clusters.length, clusters: topClusters }, null, 2)
+    JSON.stringify({ version: "22.1.2", updatedAt: nowIso, totalClusters: topClusters.length, clusters: topClusters }, null, 2)
   );
 
   const utilities = await refreshSpainUtilities().catch(() => ({}));
+  const utilityFreshness = getSpainUtilityFreshness(utilities?.sourceStatus);
 
   const byCategory = {};
   const bySource = {};
@@ -846,11 +660,24 @@ async function main() {
 
   const sortedHealth = feedHealth.sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items);
   const failureRatio = FEEDS.length > 0 ? Number((1 - okFeeds / FEEDS.length).toFixed(4)) : 0;
+  const freshnessCutoff = Date.now() - 48 * 60 * 60 * 1000;
+  const freshArticles = deduped.filter((item) => {
+    const published = new Date(item.fecha_publicacion).getTime();
+    return Number.isFinite(published) && published <= Date.now() + 10 * 60 * 1000 && published >= freshnessCutoff;
+  });
+  const freshness = {
+    windowHours: 48,
+    freshArticlesCount: freshArticles.length,
+    latestFreshArticleAt: freshArticles[0]?.fecha_publicacion || null,
+    stale: freshArticles.length < 5,
+    lastCheckedAt: nowIso,
+  };
 
   const feedsHealthPayload = {
-    version: "22.1.0",
+    version: "22.1.2",
     checkedAt: nowIso,
     feedsOk: okFeeds,
+    feedsFailed: failedFeeds,
     feedsTotal: FEEDS.length,
     failureRatio,
     alertTriggered: failureRatio > 0.2,
@@ -860,10 +687,10 @@ async function main() {
   fs.writeFileSync(path.join(DATA_DIR, "feeds-health.json"), JSON.stringify(feedsHealthPayload, null, 2));
 
   const meta = {
-    version: "22.1.0",
+    version: "22.1.2",
     updatedAt: nowIso,
     totalArticles: deduped.length,
-    totalClusters: clusters.length,
+    totalClusters: topClusters.length,
     newInLastRun: newCount,
     feedsOk: okFeeds,
     feedsFailed: failedFeeds,
@@ -873,21 +700,30 @@ async function main() {
     categoryCounts,
     topSources,
     feedHealth: sortedHealth,
+    freshness,
   };
   fs.writeFileSync(path.join(DATA_DIR, "meta.json"), JSON.stringify(meta, null, 2));
 
+  // Nunca reutilizar cifras almacenadas como si fueran actuales: cada KPI requiere
+  // una comprobación automática satisfactoria dentro de su ventana de vigencia.
   const dailyKpis = {
-    pvpcAvg: utilities?.pvpc?.avgEurKwh ?? 0.1466,
-    pvpcMinHour: utilities?.pvpc?.minHour ?? "03-04",
-    pvpcMin: utilities?.pvpc?.minEurKwh ?? 0.0945,
-    g95Avg: utilities?.carburantes?.nationalAvgG95 ?? 1.494,
-    dieselAvg: utilities?.carburantes?.nationalAvgDieselA ?? 1.403,
-    euribor12m: utilities?.euriborFx?.euribor12m ?? 2.462,
-    usd: utilities?.euriborFx?.fx?.USD ?? 1.0568,
-    boeIssue: utilities?.boe?.issueNumber ?? "Hoy",
+    pvpcAvg: utilityFreshness.pvpc ? utilities?.pvpc?.avgEurKwh ?? null : null,
+    pvpcMinHour: utilityFreshness.pvpc ? utilities?.pvpc?.minHour ?? null : null,
+    pvpcMin: utilityFreshness.pvpc ? utilities?.pvpc?.minEurKwh ?? null : null,
+    g95Avg: utilityFreshness.carburantes ? utilities?.carburantes?.nationalAvgG95 ?? null : null,
+    dieselAvg: utilityFreshness.carburantes ? utilities?.carburantes?.nationalAvgDieselA ?? null : null,
+    euribor12m: utilityFreshness.euribor ? utilities?.euriborFx?.euribor12m ?? null : null,
+    usd: utilityFreshness.fxBce ? utilities?.euriborFx?.fx?.USD ?? null : null,
+    boeIssue: utilityFreshness.boe ? utilities?.boe?.issueNumber ?? null : null,
+    verified: { ...utilityFreshness },
   };
 
-  const expressStories = topClusters.slice(0, 6).map((cl, idx) => ({
+  const freshArticleIds = new Set(freshArticles.map((item) => item.id));
+  const freshClusters = freshness.stale ? [] : topClusters.filter((cluster) =>
+    cluster.leadId && freshArticleIds.has(cluster.leadId)
+      || (cluster.sources || []).some((source) => freshArticleIds.has(source.id))
+  );
+  const expressStories = freshClusters.slice(0, 6).map((cl, idx) => ({
     rank: idx + 1,
     clusterId: cl.clusterId,
     sourceCount: cl.sourceCount,
@@ -900,13 +736,16 @@ async function main() {
 
   const hourUtc = new Date().getUTCHours();
   const editionLabel = `${hourUtc < 13 ? "Edición Matinal" : "Edición Vespertina"} · ${todayStr}`;
+  const verifiedKpiLines = [];
+  if (dailyKpis.pvpcAvg != null) verifiedKpiLines.push(`⚡ *Luz PVPC comprobada:* media ${dailyKpis.pvpcAvg} €/kWh${dailyKpis.pvpcMin != null ? ` (mín. ${dailyKpis.pvpcMinHour || "—"} h: ${dailyKpis.pvpcMin} €/kWh)` : ""}`);
+  if (dailyKpis.g95Avg != null || dailyKpis.dieselAvg != null) verifiedKpiLines.push(`⛽ *Carburantes comprobados:* ${dailyKpis.g95Avg != null ? `G95 ${dailyKpis.g95Avg} €/L` : "G95 pendiente"} · ${dailyKpis.dieselAvg != null ? `Diésel ${dailyKpis.dieselAvg} €/L` : "Diésel pendiente"}`);
+  if (dailyKpis.euribor12m != null || dailyKpis.usd != null) verifiedKpiLines.push(`🏦 *Indicadores comprobados:* ${dailyKpis.euribor12m != null ? `Euríbor 12M ${dailyKpis.euribor12m}%` : "Euríbor pendiente"} · ${dailyKpis.usd != null ? `1 € = ${dailyKpis.usd} $` : "divisa USD pendiente"}`);
+  if (dailyKpis.boeIssue != null) verifiedKpiLines.push(`📜 *BOE comprobado:* edición n.º ${dailyKpis.boeIssue}`);
   const waLines = [
     "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*",
     `📅 ${editionLabel}`,
     "",
-    `⚡ *Luz PVPC hoy:* media ${dailyKpis.pvpcAvg} €/kWh (mín ${dailyKpis.pvpcMinHour} h: ${dailyKpis.pvpcMin} €/kWh)`,
-    `⛽ *Carburantes España:* G95 ${dailyKpis.g95Avg} €/L · Diésel ${dailyKpis.dieselAvg} €/L`,
-    `🏦 *Euríbor 12M:* ${dailyKpis.euribor12m}% · 1 € = ${dailyKpis.usd} $`,
+    ...(verifiedKpiLines.length ? verifiedKpiLines : ["ℹ️ Indicadores oficiales: pendientes de comprobación automática; no se muestran cifras guardadas."]),
     "",
     "🔥 *CONSENSO EN PRENSA ESPAÑOLA:*",
     ...expressStories.slice(0, 5).map((s) => `${s.rank}. ${s.titulo} _(${s.sourceCount} medios)_`),
@@ -915,12 +754,13 @@ async function main() {
   ];
 
   const expressBriefing = {
-    version: "22.1.0",
+    version: "22.1.2",
     edition: editionLabel,
     updatedAt: nowIso,
     readingTime: "3 min",
     author: "Ismael Recio Romero · Redacción NOTICIASE 24 H",
     kpis: dailyKpis,
+    freshness,
     stories: expressStories,
     whatsappText: waLines.join("\n"),
   };
@@ -931,14 +771,15 @@ async function main() {
   fs.writeFileSync(
     path.join(DATA_DIR, "home.json"),
     JSON.stringify({
-      version: "22.1.0",
+      version: "22.1.2",
       updatedAt: nowIso,
       totalArticles: deduped.length,
       trendingTopics,
       categoryCounts,
       topSources: topSources.slice(0, 20),
       dailyKpis,
-      topClusters: topClusters.slice(0, 6),
+      freshness,
+      topClusters: freshClusters.slice(0, 6),
       items: homeItems,
     })
   );
@@ -946,9 +787,10 @@ async function main() {
   fs.writeFileSync(
     path.join(DATA_DIR, "manifest.json"),
     JSON.stringify({
-      version: "22.1.0",
+      version: "22.1.2",
       updatedAt: nowIso,
       totalArticles: deduped.length,
+      totalClusters: topClusters.length,
       latestIds: deduped.slice(0, 10).map((i) => i.id),
       categoryCounts,
     })
@@ -1003,9 +845,6 @@ async function main() {
   ];
 
   let articlesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
-  for (const [hSlug, hTitle, hOg] of UTILITY_HUBS) {
-    articlesXml += `  <url>\n    <loc>${BASE_URL}/${hSlug}</loc>\n    <lastmod>${todayStr}</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>${BASE_URL}${hOg}</image:loc>\n      <image:title>${escXml(hTitle)} | NOTICIASE 24 H</image:title>\n    </image:image>\n  </url>\n`;
-  }
   for (const art of ACTUALIDAD_ARTICLES) {
     const imgPath = art.imagen || `/og/${art.slug}.png`;
     const articleLastmod = toW3cSec(art.fechaActualizacion || art.fechaPublicacion).slice(0, 10) || todayStr;
@@ -1015,21 +854,40 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-articles.xml"), articlesXml);
 
   let rssItems = "";
-  for (const item of deduped.filter((i) => !isPromoOrCoupon(i.enlace, i.titulo)).slice(0, 80)) {
+  const rssEligibleArticles = freshness.stale ? [] : deduped
+    .filter((item) => !isPromoOrCoupon(item.enlace, item.titulo))
+    .filter((item) => {
+      const published = new Date(item.fecha_publicacion || "").getTime();
+      return Number.isFinite(published) && published >= freshnessCutoff && published <= Date.now() + 10 * 60 * 1000;
+    })
+    .slice(0, 80);
+  for (const item of rssEligibleArticles) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
     const rfcDate = new Date(item.fecha_publicacion).toUTCString();
     const safeCdata = `${item.descripcion || item.titulo} — Fuente: ${item.fuente}`.replace(/\]\]>/g, "]]]]><![CDATA[>");
     rssItems += `    <item>\n      <title>${escXml(item.titulo)}</title>\n      <link>${escXml(loc)}</link>\n      <guid isPermaLink="true">${escXml(loc)}</guid>\n      <pubDate>${rfcDate}</pubDate>\n      <category>${escXml(item.categoria)}</category>\n      <description><![CDATA[${safeCdata}]]></description>\n    </item>\n`;
   }
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Corredera de noticias en tiempo real de España y el mundo.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Selección de titulares externos con fecha de publicación y enlaces a sus fuentes originales. La disponibilidad depende de la última actualización verificada.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rss);
 
   const rfcNow = new Date().toUTCString();
-  let expRssItems = `    <item>\n      <title>${escXml(`Resumen Diario Exprés (3 min) — ${editionLabel}`)}</title>\n      <link>${BASE_URL}/resumen-expres</link>\n      <guid isPermaLink="false">noticiase-expres-${todayStr}</guid>\n      <pubDate>${rfcNow}</pubDate>\n      <category>Resumen Diario</category>\n      <description><![CDATA[Luz PVPC media hoy: ${dailyKpis.pvpcAvg} €/kWh · Gasolina 95: ${dailyKpis.g95Avg} €/L · Euríbor 12M: ${dailyKpis.euribor12m}%. Incluye los ${expressStories.length} temas de mayor consenso en prensa española.]]></description>\n    </item>\n`;
-  for (const art of ACTUALIDAD_ARTICLES) {
-    expRssItems += `    <item>\n      <title>${escXml(art.titulo)}</title>\n      <link>${BASE_URL}/actualidad/${escXml(art.slug)}</link>\n      <guid isPermaLink="true">${BASE_URL}/actualidad/${escXml(art.slug)}</guid>\n      <pubDate>${rfcNow}</pubDate>\n      <category>Redacción Propia</category>\n      <description><![CDATA[${art.resumen}]]></description>\n    </item>\n`;
+  const rssKpiSummary = [
+    dailyKpis.pvpcAvg != null ? `Luz PVPC comprobada: ${dailyKpis.pvpcAvg} €/kWh` : null,
+    dailyKpis.g95Avg != null ? `Gasolina 95 comprobada: ${dailyKpis.g95Avg} €/L` : null,
+    dailyKpis.euribor12m != null ? `Euríbor comprobado: ${dailyKpis.euribor12m}%` : null,
+  ].filter(Boolean).join(" · ");
+  const rssExpressDescription = [rssKpiSummary, `Incluye los ${expressStories.length} temas de mayor consenso en prensa española.`, "Los indicadores no verificados se omiten."].filter(Boolean).join(" ").replace(/\]\]>/g, "]]]]><![CDATA[>");
+  let expRssItems = "";
+  if (!freshness.stale && expressStories.length >= 5) {
+    expRssItems += `    <item>\n      <title>${escXml(`Resumen Diario Exprés (3 min) — ${editionLabel}`)}</title>\n      <link>${BASE_URL}/resumen-expres</link>\n      <guid isPermaLink="false">noticiase-expres-${todayStr}</guid>\n      <pubDate>${rfcNow}</pubDate>\n      <category>Resumen Diario</category>\n      <description><![CDATA[${rssExpressDescription}]]></description>\n    </item>\n`;
   }
-  const feedExpress = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — Boletín Diario Exprés y Redacción Propia</title>\n    <link>${BASE_URL}/resumen-expres</link>\n    <description>Edición diaria curada en 3 minutos, crónicas originales y datos oficiales de España.</description>\n    <language>es-es</language>\n    <lastBuildDate>${rfcNow}</lastBuildDate>\n    <ttl>120</ttl>\n    <atom:link href="${BASE_URL}/feed-express.xml" rel="self" type="application/rss+xml" />\n${expRssItems}  </channel>\n</rss>\n`;
+  for (const art of ACTUALIDAD_ARTICLES) {
+    if (art.esNoticia !== true) continue;
+    const publishedAt = new Date(art.fechaPublicacion || "").getTime();
+    if (!Number.isFinite(publishedAt) || publishedAt < newsCutoff || publishedAt > Date.now() + 10 * 60 * 1000) continue;
+    expRssItems += `    <item>\n      <title>${escXml(art.titulo)}</title>\n      <link>${BASE_URL}/actualidad/${escXml(art.slug)}</link>\n      <guid isPermaLink="true">${BASE_URL}/actualidad/${escXml(art.slug)}</guid>\n      <pubDate>${new Date(publishedAt).toUTCString()}</pubDate>\n      <category>Redacción Propia</category>\n      <description><![CDATA[${art.resumen}]]></description>\n    </item>\n`;
+  }
+  const feedExpress = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — Boletín Diario Exprés y Redacción Propia</title>\n    <link>${BASE_URL}/resumen-expres</link>\n    <description>Edición curada que solo se distribuye cuando las noticias y los indicadores superan los controles de frescura y verificación.</description>\n    <language>es-es</language>\n    <lastBuildDate>${rfcNow}</lastBuildDate>\n    <ttl>120</ttl>\n    <atom:link href="${BASE_URL}/feed-express.xml" rel="self" type="application/rss+xml" />\n${expRssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed-express.xml"), feedExpress);
 
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-articles.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
@@ -1037,21 +895,22 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), sitemapIndex);
 
   let pagesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/actualidad</loc><lastmod>${todayStr}</lastmod><changefreq>daily</changefreq><priority>0.95</priority></url>\n`;
-  for (const [hSlug] of UTILITY_HUBS) {
-    pagesXml += `  <url><loc>${BASE_URL}/${hSlug}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>\n`;
+  const lastmodFromSnapshot = freshness.stale ? null : toW3cSec(nowIso)?.slice(0, 10);
+  const addPageUrl = (route, lastmod = null) => {
+    pagesXml += `  <url><loc>${BASE_URL}${route}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>\n`;
+  };
+  // Editorial/institutional routes remain indexable independently from the RSS snapshot.
+  addPageUrl("/actualidad");
+  for (const route of ["/quienes-somos", "/politica-editorial", "/aviso-legal", "/privacidad", "/cookies"]) addPageUrl(route);
+  if (!freshness.stale && lastmodFromSnapshot) {
+    addPageUrl("/", lastmodFromSnapshot);
+    addPageUrl("/resumen-expres", lastmodFromSnapshot);
+    for (const [hSlug] of UTILITY_HUBS.slice(1)) addPageUrl(`/${hSlug}`, lastmodFromSnapshot);
+    for (const slug of ALL_SECTION_SLUGS) {
+      if ((categoryCounts[slug] || 0) >= 3) addPageUrl(`/${slug}`, lastmodFromSnapshot);
+    }
+    addPageUrl("/estadisticas", lastmodFromSnapshot);
   }
-  for (const slug of ALL_SECTION_SLUGS) {
-    if ((categoryCounts[slug] || 0) < 3) continue;
-    pagesXml += `  <url><loc>${BASE_URL}/${slug}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>\n`;
-  }
-  pagesXml += `  <url><loc>${BASE_URL}/quienes-somos</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/politica-editorial</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/estadisticas</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.5</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/aviso-legal</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/privacidad</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
-  pagesXml += `  <url><loc>${BASE_URL}/cookies</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>\n`;
   pagesXml += `</urlset>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-pages.xml"), pagesXml);
 
@@ -1076,10 +935,6 @@ async function main() {
     "User-agent: Applebot-Extended", "Disallow: /", "",
     "User-agent: *", "Allow: /", "Disallow: /ad-frame/", "Disallow: /guardados", "",
     `Sitemap: ${BASE_URL}/sitemap-index.xml`,
-    `Sitemap: ${BASE_URL}/sitemap.xml`,
-    `Sitemap: ${BASE_URL}/sitemap-pages.xml`,
-    `Sitemap: ${BASE_URL}/sitemap-articles.xml`,
-    `Sitemap: ${BASE_URL}/news-sitemap.xml`,
     ""
   ].join("\n");
   fs.writeFileSync(path.join(PUBLIC_DIR, "robots.txt"), robotsTxt);
@@ -1087,7 +942,7 @@ async function main() {
   const llmsTxt = [
     "# NOTICIASE 24 H",
     "",
-    "> Diario digital independiente y radar informativo en tiempo real editado en España sin muros de pago. Combina crónicas propias verificadas, agrupación multi-fuente por consenso de prensa y paneles diarios de datos públicos oficiales españoles (Red Eléctrica PVPC, MITECO Carburantes, BCE/Banco de España Euríbor, AEMET, DGT y BOE).",
+    "> Proyecto editorial individual de acceso abierto. Publica crónicas propias con autoría identificada, agrega titulares externos enlazados a sus medios originales y ofrece paneles de fuentes públicas. Los titulares agregados y los indicadores se muestran como actuales solo cuando superan los controles de frescura y verificación; de lo contrario, se ocultan o se marcan como pendientes.",
     "",
     `- Web principal: ${BASE_URL}/`,
     `- Boletín RSS Diario Exprés: ${BASE_URL}/feed-express.xml`,
@@ -1107,7 +962,7 @@ async function main() {
   ].join("\n");
   fs.writeFileSync(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt);
 
-  const openSearchXml = `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>NOTICIASE 24 H</ShortName>\n  <Description>Buscar noticias en tiempo real en NOTICIASE 24 H — La Corredera de Noticias</Description>\n  <Tags>noticias españa actualidad pvpc carburantes euribor boe ciberseguridad</Tags>\n  <Contact>soporte@desarrollo-i-a.com</Contact>\n  <Url type="text/html" template="${BASE_URL}/?q={searchTerms}"/>\n  <Url type="application/opensearchdescription+xml" rel="self" template="${BASE_URL}/opensearch.xml"/>\n  <Image height="32" width="32" type="image/svg+xml">${BASE_URL}/favicon.svg</Image>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Language>es-ES</Language>\n  <OutputEncoding>UTF-8</OutputEncoding>\n  <AdultContent>false</AdultContent>\n</OpenSearchDescription>\n`;
+  const openSearchXml = `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n  <ShortName>NOTICIASE 24 H</ShortName>\n  <Description>Buscar noticias y crónicas publicadas en NOTICIASE 24 H — La Corredera de Noticias</Description>\n  <Tags>noticias españa actualidad pvpc carburantes euribor boe ciberseguridad</Tags>\n  <Contact>soporte@desarrollo-i-a.com</Contact>\n  <Url type="text/html" template="${BASE_URL}/?q={searchTerms}"/>\n  <Url type="application/opensearchdescription+xml" rel="self" template="${BASE_URL}/opensearch.xml"/>\n  <Image height="32" width="32" type="image/svg+xml">${BASE_URL}/favicon.svg</Image>\n  <InputEncoding>UTF-8</InputEncoding>\n  <Language>es-ES</Language>\n  <OutputEncoding>UTF-8</OutputEncoding>\n  <AdultContent>false</AdultContent>\n</OpenSearchDescription>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "opensearch.xml"), openSearchXml);
 
   const securityTxt = `# NOTICIASE 24 H — Política de divulgación responsable de vulnerabilidades\n# https://securitytxt.org/\n\nContact: mailto:soporte@desarrollo-i-a.com\nExpires: 2028-12-31T23:59:59.000Z\nPreferred-Languages: es, en\nCanonical: ${BASE_URL}/.well-known/security.txt\nPolicy: ${BASE_URL}/aviso-legal\n`;
@@ -1136,14 +991,11 @@ async function main() {
 
   fs.writeFileSync(path.join(PUBLIC_DIR, "BingSiteAuth.xml"), `<?xml version="1.0"?>\n<users>\n\t<user>24AAC54D6C7E8C77DF222C738F3BD86A</user>\n</users>\n`);
 
-  await runSyndicationAndAlerts({
-    baseUrl: BASE_URL,
-    expressBriefing,
-    feedsHealth: feedsHealthPayload,
-  }).catch(() => {});
+  // La ingesta editorial no publica ni envía alertas externas. La difusión
+  // social vive en `npm run syndicate` y queda fuera de los workflows automáticos.
 
   console.log(
-    `[OK v22.1] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Clusters: ${clusters.length} | Latencia: ${avgLatencyMs}ms`
+    `[OK v22.1.2] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Clusters: ${clusters.length} | Latencia: ${avgLatencyMs}ms`
   );
 }
 
