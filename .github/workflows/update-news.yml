@@ -42,11 +42,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout completo de main sin persistir credenciales
+      - name: Checkout completo de main
         uses: actions/checkout@v7
         with:
           ref: main
-          persist-credentials: false
           fetch-depth: 0
 
       - name: Configurar Node.js 22 sin caché persistente
@@ -64,12 +63,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Recopilar y normalizar fuentes RSS/Atom
-        continue-on-error: true
         run: npm run fetch-news
-
-      - name: Actualizar indicadores oficiales disponibles (REE, BCE, BdE y BOE)
-        continue-on-error: true
-        run: npm run fetch-spain
 
       - name: Validar datos, fechas, sitemaps y seguridad
         run: npm run validate-data
@@ -77,11 +71,9 @@ jobs:
       - name: Construir web estática y prerenderizada
         run: npm run build
 
-      - name: Guardar snapshot validado en main con credenciales limitadas al push
+      - name: Guardar snapshot validado en main sin pisar commits concurrentes
         id: save
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -92,23 +84,9 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore(news): actualización automática validada"
-            gh auth setup-git
-            for attempt in 1 2 3; do
-              git fetch origin main
-              if ! git rebase origin/main; then
-                git rebase --abort || true
-                echo "Conflicto al integrar cambios recientes en main; se detiene sin sobrescribir el repositorio." >&2
-                exit 1
-              fi
-              if git push origin HEAD:main; then
-                break
-              fi
-              if [ "$attempt" -eq 3 ]; then
-                echo "No se pudo actualizar main después de tres intentos." >&2
-                exit 1
-              fi
-              git rebase --abort || true
-            done
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -126,8 +104,8 @@ jobs:
           {
             echo "## Noticiase — actualización y publicación"
             echo "- Rama: main"
-            echo "- Fuentes RSS/Atom: intento de actualización; si fallan todas, se conserva el último snapshot válido"
-            echo "- Indicadores oficiales disponibles: intento independiente de actualización mediante fetch-spain"
+            echo "- Fuentes RSS/Atom: actualizadas y validadas"
+            echo "- Datos públicos de España: actualizados por fetch-news cuando las fuentes oficiales responden"
             echo "- Build prerenderizado: correcto"
             echo "- Despliegue Wrangler: solicitado cuando hubo cambios nuevos o ejecución manual"
             echo "- Dominio previsto: $SITE_URL"
