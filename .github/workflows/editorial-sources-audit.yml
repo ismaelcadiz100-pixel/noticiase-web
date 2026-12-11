@@ -1,0 +1,216 @@
+name: Noticiase — auditoría de fuentes editoriales (solo lectura)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noticiase-editorial-sources-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout de main sin persistir credenciales
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Preparar carpeta de diagnóstico
+        run: mkdir -p audit-output/logs
+
+      - name: Configurar Node.js 22.16.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.16.0'
+          package-manager-cache: false
+
+      - name: Instalar dependencias bloqueadas
+        id: install
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee audit-output/logs/npm-ci.log
+
+      - name: Comprobar sintaxis
+        id: syntax
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run check:syntax 2>&1 | tee audit-output/logs/check-syntax.log
+
+      - name: Ejecutar pruebas de regresión
+        id: tests
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:release-gate 2>&1 | tee audit-output/logs/tests.log
+
+      - name: Consultar fuentes RSS y generar snapshot temporal
+        id: fetch
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          SITE_URL: https://noticiase.xyz
+        run: |
+          set -o pipefail
+          npm run fetch-news 2>&1 | tee audit-output/logs/fetch-news.log
+
+      - name: Validar estructura de datos generada
+        id: data
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run validate-data 2>&1 | tee audit-output/logs/validate-data.log
+
+      - name: Evaluar puerta editorial sin detener la recogida de evidencias
+        id: release
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run validate-release 2>&1 | tee audit-output/logs/validate-release.log
+
+      - name: Construir Vite y prerender en el runner (sin publicar)
+        id: build
+        if: always() && steps.install.outcome == 'success' && steps.syntax.outcome == 'success' && steps.data.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee audit-output/logs/build.log
+
+      - name: Crear informe legible de la auditoría
+        if: always()
+        env:
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          FETCH: ${{ steps.fetch.outcome }}
+          DATA: ${{ steps.data.outcome }}
+          RELEASE: ${{ steps.release.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path('.')
+          out = Path('audit-output')
+          statuses = {
+            'npm ci': os.getenv('INSTALL', 'not-run'),
+            'syntax': os.getenv('SYNTAX', 'not-run'),
+            'regression tests': os.getenv('TESTS', 'not-run'),
+            'fetch RSS/Atom': os.getenv('FETCH', 'not-run'),
+            'validate-data': os.getenv('DATA', 'not-run'),
+            'validate-release': os.getenv('RELEASE', 'not-run'),
+            'Vite build': os.getenv('BUILD', 'not-run'),
+          }
+          lines = [
+            '# Noticiase — auditoría de fuentes editoriales', '',
+            f"- Repositorio: `{os.getenv('REPOSITORY', '')}`",
+            f"- Rama: `{os.getenv('BRANCH', '')}`",
+            f"- Commit: `{os.getenv('COMMIT_SHA', '')}`",
+            f"- Ejecución: {os.getenv('RUN_URL', '')}", '',
+            '## Resultado de controles', '', '| Control | Resultado |', '|---|---|',
+          ]
+          lines += [f'| {name} | `{value}` |' for name, value in statuses.items()]
+          lines += ['', '## Snapshot editorial generado en el runner']
+          for rel in ['public/data/meta.json', 'public/data/feeds-health.json']:
+            p = root / rel
+            if p.exists():
+              try:
+                d = json.loads(p.read_text(encoding='utf-8'))
+                if rel.endswith('meta.json'):
+                  f = d.get('freshness') or {}
+                  lines += [
+                    f"- Artículos: {d.get('totalArticles', 'n/d')}",
+                    f"- Fuentes correctas/fallidas/total: {d.get('feedsOk', 'n/d')}/{d.get('feedsFailed', 'n/d')}/{d.get('feedsTotal', 'n/d')}",
+                    f"- Artículos en 48 h: {f.get('freshArticlesCount', 'n/d')}",
+                    f"- Último artículo fresco: {f.get('latestFreshArticleAt', 'n/d')}",
+                    f"- Snapshot actualizado: {d.get('updatedAt', 'n/d')}",
+                  ]
+                else:
+                  feeds = d.get('feeds') or []
+                  failed = [x for x in feeds if x.get('ok') is False]
+                  missing_count = d.get('feedsFailed') is None
+                  lines += [
+                    f"- Registros de salud: {len(feeds)}",
+                    f"- Fallidos según registros: {len(failed)}",
+                    f"- Campo `feedsFailed` presente: {'no' if missing_count else 'sí'}",
+                    f"- Última comprobación: {d.get('checkedAt', 'n/d')}",
+                  ]
+                  if failed:
+                    lines += ['', '### Fuentes fallidas (máximo 50)']
+                    lines += [f"- {x.get('fuente', 'sin nombre')}: {x.get('error', 'sin detalle')}" for x in failed[:50]]
+              except Exception as exc:
+                lines.append(f'- No se pudo leer `{rel}`: {exc}')
+            else:
+              lines.append(f'- No generado: `{rel}`')
+          lines += [
+            '', '## Seguridad y alcance',
+            '- Ejecución manual y de solo lectura respecto al repositorio.',
+            '- No hace commits, push, cambios DNS ni despliegues.',
+            '- La recogida modifica únicamente el espacio temporal del runner.',
+            '- `validate-release` puede fallar: ese resultado se conserva como diagnóstico y no autoriza publicación.',
+          ]
+          (out / 'AUDITORIA-EDITORIAL.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+          (out / 'RESULTADOS.json').write_text(json.dumps({'statuses': statuses}, indent=2) + '\n', encoding='utf-8')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write('\n'.join(lines) + '\n')
+          PY
+          mkdir -p audit-output/snapshot
+          for file in public/data/news.json public/data/meta.json public/data/feeds-health.json public/data/clusters.json public/news-sitemap.xml; do
+            if [ -f "$file" ]; then mkdir -p "audit-output/snapshot/$(dirname "$file")"; cp "$file" "audit-output/snapshot/$file"; fi
+          done
+          if [ -d dist ]; then cp -a dist audit-output/dist; fi
+
+      - name: Subir informe, logs y snapshot temporal
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: noticiase-auditoria-editorial-${{ github.run_number }}
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Resultado final (un fallo editorial no borra el diagnóstico)
+        if: always()
+        env:
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          FETCH: ${{ steps.fetch.outcome }}
+          DATA: ${{ steps.data.outcome }}
+          RELEASE: ${{ steps.release.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+        run: |
+          if [ "${INSTALL:-}" != "success" ] || [ "${SYNTAX:-}" != "success" ] || [ "${TESTS:-}" != "success" ] || [ "${FETCH:-}" != "success" ] || [ "${DATA:-}" != "success" ] || [ "${BUILD:-}" != "success" ]; then
+            echo "NO-GO: falló al menos un control técnico o la recogida de fuentes. El artefacto conserva los diagnósticos." >&2
+            exit 1
+          fi
+          if [ "${RELEASE:-}" != "success" ]; then
+            echo "NO-GO EDITORIAL: fuentes/datos no superan la puerta. El artefacto conserva los diagnósticos." >&2
+            exit 1
+          fi
+          echo "GO técnico y editorial para revisión humana. Esto NO autoriza despliegue."
