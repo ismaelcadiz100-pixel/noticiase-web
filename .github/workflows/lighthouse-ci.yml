@@ -8,16 +8,59 @@ on:
 permissions:
   contents: read
 
+# Evita cancelar una auditoría larga si se dispara otra ejecución manual.
+concurrency:
+  group: noticiase-lighthouse-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   lhci:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    # La configuración actual analiza cuatro rutas con tres pasadas móviles cada una.
+    # El límite anterior de 6 minutos cortaba LHCI a mitad del cuarto grupo.
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Checkout sin persistir credenciales
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           package-manager-cache: false
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - run: npx --yes @lhci/cli@0.14.x autorun
+
+      - name: Instalar dependencias bloqueadas
+        run: npm ci --no-audit --no-fund
+
+      - name: Compilar Vite y prerenderizar
+        run: npm run build
+
+      - name: Ejecutar Lighthouse CI móvil
+        timeout-minutes: 20
+        run: npx --yes @lhci/cli@0.14.x autorun
+
+      - name: Guardar evidencias Lighthouse aunque falle la auditoría
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: noticiase-lighthouse-evidencias-${{ github.run_number }}
+          path: .lighthouseci/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Resumen de ejecución
+        if: always()
+        run: |
+          {
+            echo "## Noticiase — auditoría Core Web Vitals móvil"
+            echo "- Rama: $GITHUB_REF_NAME"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Job timeout: 25 minutos"
+            echo "- Lighthouse CI timeout: 20 minutos"
+            echo "- Rutas: 4; pasadas por ruta: 3 (según .lighthouserc.json)"
+            echo "- Alcance: build y auditoría; sin commits, DNS ni despliegue."
+            echo "- Aviso GitHub token: la integración de comentarios/status de LHCI es opcional; no es requisito para ejecutar Lighthouse."
+          } >> "$GITHUB_STEP_SUMMARY"
