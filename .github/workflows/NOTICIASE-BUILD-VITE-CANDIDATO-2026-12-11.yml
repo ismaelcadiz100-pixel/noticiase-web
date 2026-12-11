@@ -1,0 +1,255 @@
+name: Noticiase — Build Vite de ZIP candidato (sin publicar)
+
+run-name: Build Vite de ${{ inputs.zip_name }} · solo preproducción
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_name:
+        description: "Nombre exacto del ZIP de Noticiase colocado en la raíz de main (solo el nombre, sin carpetas)."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noticiase-vite-candidate-build
+  cancel-in-progress: false
+
+jobs:
+  build-vite:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Descargar main sin persistir credenciales
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Validar el nombre del ZIP candidato
+        id: candidate
+        env:
+          ZIP_NAME: ${{ inputs.zip_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$ZIP_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.[Zz][Ii][Pp]$ ]]; then
+            echo "Indica únicamente el nombre simple de un ZIP; no se permiten rutas." >&2
+            exit 1
+          fi
+          test -f "$ZIP_NAME" || { echo "No existe $ZIP_NAME en la raíz de main." >&2; exit 1; }
+          printf 'file=%s\n' "$ZIP_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Extraer en zona temporal con controles anti-Zip-Slip
+        env:
+          ZIP_FILE: ${{ steps.candidate.outputs.file }}
+        run: |
+          python3 - <<'PY'
+          import os, stat, zipfile, shutil
+          from pathlib import Path, PurePosixPath
+
+          source = Path(os.environ["ZIP_FILE"])
+          temp = Path(os.environ["RUNNER_TEMP"])
+          staging = temp / "noticiase-zip-staging"
+          ready = temp / "noticiase-candidate"
+          for target in (staging, ready):
+              if target.exists():
+                  shutil.rmtree(target)
+              target.mkdir(parents=True)
+
+          max_files = 25000
+          max_total = 500 * 1024 * 1024
+          total = 0
+          with zipfile.ZipFile(source) as archive:
+              members = archive.infolist()
+              if not members or len(members) > max_files:
+                  raise SystemExit("ZIP vacío o con demasiadas entradas.")
+              seen = set()
+              for item in members:
+                  name = item.filename
+                  if (not name or "\\" in name or "\x00" in name
+                      or any(ord(char) < 32 or ord(char) == 127 for char in name)):
+                      raise SystemExit(f"Nombre de entrada no permitido: {name!r}")
+                  path = PurePosixPath(name)
+                  if path.is_absolute() or name.startswith("/") or ".." in path.parts:
+                      raise SystemExit(f"Ruta peligrosa dentro del ZIP: {name!r}")
+                  if path.parts and ":" in path.parts[0]:
+                      raise SystemExit(f"Ruta con unidad no permitida: {name!r}")
+                  mode = item.external_attr >> 16
+                  file_type = stat.S_IFMT(mode)
+                  if file_type == stat.S_IFLNK:
+                      raise SystemExit(f"No se admiten enlaces simbólicos: {name!r}")
+                  if file_type not in (0, stat.S_IFREG, stat.S_IFDIR):
+                      raise SystemExit(f"Tipo de archivo no permitido: {name!r}")
+                  normalized = path.as_posix().rstrip("/").casefold()
+                  if normalized in seen:
+                      raise SystemExit(f"Entrada duplicada (ignorando mayúsculas): {name!r}")
+                  seen.add(normalized)
+                  parts = [part.casefold() for part in path.parts]
+                  env_parts = [part for part in parts if part in {".env", ".dev.vars"}
+                               or part.startswith(".env.") or part.startswith(".dev.vars.")]
+                  if env_parts and not (len(parts) == 1 and parts[0] == ".env.example"):
+                      raise SystemExit(f"El ZIP contiene archivo de entorno/posible secreto: {name!r}")
+                  if len(parts) == 1 and parts[0] == ".env.example":
+                      template = archive.read(item).decode("utf-8", errors="replace")
+                      for line in template.splitlines():
+                          row = line.strip()
+                          if not row or row.startswith("#") or "=" not in row:
+                              continue
+                          key, value = row.split("=", 1)
+                          if any(word in key.upper() for word in ("TOKEN", "PASSWORD", "SECRET", "PRIVATE_KEY", "API_KEY")) and value.strip():
+                              raise SystemExit(".env.example contiene un valor de credencial.")
+                  total += item.file_size
+                  if total > max_total:
+                      raise SystemExit("El ZIP supera 500 MB descomprimidos.")
+                  if item.file_size and item.compress_size == 0:
+                      raise SystemExit(f"Tamaño comprimido inválido: {name!r}")
+                  if item.compress_size and item.file_size / item.compress_size > 1000:
+                      raise SystemExit(f"Ratio de compresión sospechoso: {name!r}")
+                  if item.flag_bits & 0x1:
+                      raise SystemExit(f"No se admiten entradas cifradas: {name!r}")
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit(f"CRC incorrecto en {bad!r}")
+              archive.extractall(staging)
+
+          children = list(staging.iterdir())
+          root = children[0] if len(children) == 1 and children[0].is_dir() else staging
+          required = ["package.json", "package-lock.json", "index.html",
+                      "functions/_middleware.js", "public/_routes.json"]
+          missing = [name for name in required if not (root / name).is_file()]
+          if missing:
+              raise SystemExit("Faltan archivos requeridos: " + ", ".join(missing))
+          shutil.copytree(root, ready, dirs_exist_ok=True,
+                          ignore=shutil.ignore_patterns("node_modules", "dist", ".vite", ".turbo", ".git"))
+          print(f"ZIP validado: {len(members)} entradas, {total} bytes descomprimidos.")
+          print("Fuentes copiadas a una zona temporal aislada; main no se ha modificado.")
+          PY
+
+      - name: Configurar Node.js 22.16.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.16.0"
+          package-manager-cache: false
+
+      - name: Instalar dependencias exactas desde package-lock.json
+        id: install
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: npm ci --no-audit --no-fund
+
+      - name: Verificar sintaxis
+        id: syntax
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: npm run check:syntax
+
+      - name: Validar los datos completos
+        id: data
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: npm run validate-data
+
+      - name: Ejecutar todas las pruebas de regresión
+        id: tests
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: npm run test:release-gate
+
+      - name: Ejecutar el Build Vite y prerender
+        id: build
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: npm run build
+
+      - name: Verificar los artefactos generados
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -s dist/_routes.json
+          test -s dist/robots.txt
+          test -s dist/sitemap-index.xml
+          test -s dist/news-sitemap.xml
+          test -f functions/_middleware.js
+          file_count="$(find dist -type f | wc -l | tr -d ' ')"
+          test "$file_count" -gt 10
+          echo "Archivos generados en dist/: $file_count"
+
+      - name: Evaluar la puerta editorial por separado (no cambia el resultado técnico)
+        id: editorial
+        continue-on-error: true
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        run: npm run validate-release
+
+      - name: Crear informe verificable del build
+        if: always() && steps.build.outcome == 'success'
+        working-directory: ${{ runner.temp }}/noticiase-candidate
+        env:
+          EDITORIAL_OUTCOME: ${{ steps.editorial.outcome }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          {
+            echo "NOTICIASE — INFORME DE BUILD VITE"
+            echo "Fecha UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Commit de la rama usada para lanzar el workflow: $SOURCE_COMMIT"
+            echo "Node: $(node --version)"
+            echo "npm: $(npm --version)"
+            vite_version="$(node -p "require('./package-lock.json').packages?.['node_modules/vite']?.version || 'no determinado'")"
+            echo "Vite solicitado por package-lock: $vite_version"
+            echo "SHA-256 package-lock.json: $(sha256sum package-lock.json | cut -d' ' -f1)"
+            echo "Build Vite + prerender: COMPLETADO"
+            echo "Puerta editorial: ${EDITORIAL_OUTCOME:-no ejecutada}"
+            echo "Publicación: NO REALIZADA"
+            echo "DNS / GitHub / Cloudflare / Vercel: SIN CAMBIOS"
+          } > BUILD-VITE-REPORT.txt
+
+      - name: Subir el artefacto compilado para descargarlo desde Actions
+        if: success() && steps.build.outcome == 'success'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: noticiase-vite-dist-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/noticiase-candidate/dist/
+            ${{ runner.temp }}/noticiase-candidate/BUILD-VITE-REPORT.txt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+
+      - name: Resumen final
+        if: always()
+        env:
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          DATA: ${{ steps.data.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          EDITORIAL: ${{ steps.editorial.outcome }}
+        run: |
+          {
+            echo "## Noticiase — Build Vite de candidato (sin publicar)"
+            echo "| Control | Resultado |"
+            echo "|---|---|"
+            echo "| npm ci | ${INSTALL:-no ejecutado} |"
+            echo "| check:syntax | ${SYNTAX:-no ejecutado} |"
+            echo "| validate-data | ${DATA:-no ejecutado} |"
+            echo "| test:release-gate | ${TESTS:-no ejecutado} |"
+            echo "| npm run build | ${BUILD:-no ejecutado} |"
+            echo "| validate-release editorial | ${EDITORIAL:-no ejecutado} |"
+            echo ""
+            echo "Este flujo es de solo lectura: no hace commits, no cambia DNS y no despliega."
+            echo "Un build técnico correcto no equivale a autorización de publicación."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${BUILD:-}" != "success" ] || [ "${INSTALL:-}" != "success" ] || [ "${SYNTAX:-}" != "success" ] || [ "${DATA:-}" != "success" ] || [ "${TESTS:-}" != "success" ]; then
+            echo "NO-GO técnico: al menos un control técnico obligatorio ha fallado." >&2
+            exit 1
+          fi
+          if [ "${EDITORIAL:-}" != "success" ]; then
+            echo "BUILD TÉCNICO COMPLETADO; PUBLICACIÓN BLOQUEADA por la puerta editorial." 
+          else
+            echo "Build técnico completado y puerta editorial superada. El despliegue sigue sin estar autorizado." 
+          fi
+
+      - name: Limpiar temporales
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/noticiase-zip-staging" "$RUNNER_TEMP/noticiase-candidate"
