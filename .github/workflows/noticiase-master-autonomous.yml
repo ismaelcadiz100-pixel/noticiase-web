@@ -1,0 +1,360 @@
+name: Noticiase — Sistema Maestro (auditoría, Vite y evidencias)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_lighthouse:
+        description: "Ejecutar también Lighthouse móvil (puede tardar hasta 20 minutos)."
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    # Auditoría diaria después de la actualización editorial horaria (minuto 17).
+    - cron: "45 4 * * *"
+
+permissions:
+  contents: read
+
+# No cancelar una auditoría larga si se solicita otra ejecución.
+concurrency:
+  group: noticiase-master-autonomous-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit-build-report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout de main sin persistir credenciales
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Preparar carpeta de evidencias
+        run: mkdir -p audit-output/logs audit-output/snapshot
+
+      - name: Autoverificar permisos y límites del Sistema Maestro
+        id: workflow_safety
+        continue-on-error: true
+        run: node --test .github/workflows/noticiase-master-safety.test.mjs
+
+      - name: Configurar Node.js 22.16.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.16.0"
+          package-manager-cache: false
+
+      - name: Registrar contexto de la auditoría
+        shell: bash
+        run: |
+          {
+            echo "Repositorio: $GITHUB_REPOSITORY"
+            echo "Rama: $GITHUB_REF_NAME"
+            echo "Commit: $GITHUB_SHA"
+            echo "Node: $(node --version)"
+            echo "npm: $(npm --version)"
+            echo "Inicio UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } | tee audit-output/CONTEXTO.txt
+
+      - name: Instalar dependencias exactas del lockfile
+        id: install
+        continue-on-error: true
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          set -o pipefail
+          npm ci --no-audit --no-fund 2>&1 | tee audit-output/logs/npm-ci.log
+
+      - name: Comprobar sintaxis del proyecto
+        id: syntax
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run check:syntax 2>&1 | tee audit-output/logs/check-syntax.log
+
+      - name: Ejecutar todas las pruebas de regresión
+        id: tests
+        if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:release-gate 2>&1 | tee audit-output/logs/tests.log
+
+      - name: Validar el snapshot original de main
+        id: data_before
+        if: always() && steps.install.outcome == 'success' && steps.syntax.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run validate-data 2>&1 | tee audit-output/logs/validate-data-before-fetch.log
+
+      - name: Consultar fuentes RSS y Atom en el runner temporal
+        id: fetch
+        if: always() && steps.install.outcome == 'success' && steps.syntax.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 18
+        shell: bash
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+          VITE_SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+        run: |
+          set -o pipefail
+          npm run fetch-news 2>&1 | tee audit-output/logs/fetch-news.log
+
+      - name: Validar los datos después de consultar las fuentes
+        id: data_after
+        if: always() && steps.fetch.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run validate-data 2>&1 | tee audit-output/logs/validate-data-after-fetch.log
+
+      - name: Evaluar puerta editorial sin ocultar el diagnóstico
+        id: release
+        if: always() && steps.data_after.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run validate-release 2>&1 | tee audit-output/logs/validate-release.log
+
+      - name: Compilar Vite y prerenderizar (sin publicar)
+        id: build
+        if: always() && steps.install.outcome == 'success' && steps.syntax.outcome == 'success' && steps.data_after.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee audit-output/logs/build.log
+
+      - name: Comprobar carpeta dist y generar inventario SHA-256
+        id: dist
+        if: always() && steps.build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          FILES=$(find dist -type f | wc -l | tr -d ' ')
+          HTML=$(find dist -type f -name '*.html' | wc -l | tr -d ' ')
+          echo "Archivos dist: $FILES" | tee audit-output/DIST-RESULTADO.txt
+          echo "Páginas HTML: $HTML" | tee -a audit-output/DIST-RESULTADO.txt
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > audit-output/DIST-SHA256.txt
+          cp -a dist audit-output/dist
+
+      - name: Comprobar web pública, robots, sitemaps y feed
+        id: smoke
+        if: always() && steps.build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 5
+        shell: bash
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+        run: |
+          set -euo pipefail
+          BASE="${SITE_URL%/}"
+          case "$BASE" in https://*) ;; *) echo "SITE_URL debe usar HTTPS." >&2; exit 1 ;; esac
+          mkdir -p audit-output/live
+          failures=0
+          for path in / /robots.txt /sitemap-index.xml /news-sitemap.xml /feed.xml; do
+            safe_name=$(printf '%s' "$path" | tr '/.' '__')
+            target="audit-output/live/${safe_name}.body"
+            code=$(curl --location --silent --show-error --retry 2 --retry-delay 3 --connect-timeout 10 --max-time 35 --output "$target" --write-out '%{http_code}' "$BASE$path" || true)
+            bytes=$(wc -c < "$target" 2>/dev/null || echo 0)
+            printf '%s %s %s bytes\n' "$code" "$path" "$bytes" | tee -a audit-output/live/HTTP-RESULTS.txt
+            if [[ ! "$code" =~ ^2[0-9][0-9]$ ]] || [ "$bytes" -eq 0 ]; then failures=$((failures+1)); fi
+          done
+          if [ "$failures" -gt 0 ]; then
+            echo "Smoke test: $failures endpoint(s) no devolvieron HTTP 2xx con contenido." >&2
+            exit 1
+          fi
+          python3 - <<'PYXML'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path('audit-output/live')
+          for name in ['__sitemap-index_xml.body', '__news-sitemap_xml.body', '__feed_xml.body']:
+              p = root / name
+              ET.parse(p)
+              print(f'XML válido: {name}')
+          PYXML
+          curl --location --silent --show-error --head --max-time 25 "$BASE/" > audit-output/live/HEADERS.txt
+
+      - name: Lighthouse móvil opcional (solo ejecución manual)
+        id: lighthouse
+        if: github.event_name == 'workflow_dispatch' && inputs.run_lighthouse == true && steps.build.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          set -o pipefail
+          npx --yes @lhci/cli@0.14.x autorun 2>&1 | tee audit-output/logs/lighthouse.log
+
+      - name: Recopilar snapshot editorial, informes y estado técnico
+        if: always()
+        env:
+          WORKFLOW_SAFETY: ${{ steps.workflow_safety.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          DATA_BEFORE: ${{ steps.data_before.outcome }}
+          FETCH: ${{ steps.fetch.outcome }}
+          DATA_AFTER: ${{ steps.data_after.outcome }}
+          RELEASE: ${{ steps.release.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          DIST: ${{ steps.dist.outcome }}
+          SMOKE: ${{ steps.smoke.outcome }}
+          LIGHTHOUSE: ${{ steps.lighthouse.outcome }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_LIGHTHOUSE: ${{ inputs.run_lighthouse }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          out = Path('audit-output')
+          out.mkdir(exist_ok=True)
+          statuses = {
+            'autoverificación del workflow': os.getenv('WORKFLOW_SAFETY', 'not-run'),
+            'npm ci': os.getenv('INSTALL', 'not-run'),
+            'check:syntax': os.getenv('SYNTAX', 'not-run'),
+            'test:release-gate': os.getenv('TESTS', 'not-run'),
+            'validate-data (snapshot inicial)': os.getenv('DATA_BEFORE', 'not-run'),
+            'fetch-news (RSS/Atom)': os.getenv('FETCH', 'not-run'),
+            'validate-data (snapshot consultado)': os.getenv('DATA_AFTER', 'not-run'),
+            'validate-release (puerta editorial)': os.getenv('RELEASE', 'not-run'),
+            'npm run build (Vite + prerender)': os.getenv('BUILD', 'not-run'),
+            'verificación dist': os.getenv('DIST', 'not-run'),
+            'web pública y sitemaps': os.getenv('SMOKE', 'not-run'),
+            'Lighthouse móvil': os.getenv('LIGHTHOUSE', 'not-requested'),
+          }
+          lines = [
+            '# Noticiase — Sistema Maestro de Auditoría', '',
+            f"- Repositorio: `{os.getenv('REPOSITORY', '')}`",
+            f"- Rama: `{os.getenv('BRANCH', '')}`",
+            f"- Commit: `{os.getenv('COMMIT_SHA', '')}`",
+            f"- Ejecución: {os.getenv('RUN_URL', '')}",
+            f"- Lighthouse solicitado: `{os.getenv('RUN_LIGHTHOUSE') or 'false'}`", '',
+            '## Resultado de controles', '', '| Control | Resultado |', '|---|---|',
+          ]
+          lines += [f'| {name} | `{value}` |' for name, value in statuses.items()]
+
+          meta_path = Path('public/data/meta.json')
+          health_path = Path('public/data/feeds-health.json')
+          if meta_path.exists():
+            try:
+              meta = json.loads(meta_path.read_text(encoding='utf-8'))
+              freshness = meta.get('freshness') or {}
+              lines += [
+                '', '## Snapshot editorial obtenido en el runner',
+                f"- Artículos: `{meta.get('totalArticles', 'n/d')}`",
+                f"- Feeds correctos/fallidos/total: `{meta.get('feedsOk', 'n/d')}/{meta.get('feedsFailed', 'n/d')}/{meta.get('feedsTotal', 'n/d')}`",
+                f"- Artículos en 48 horas: `{freshness.get('freshArticlesCount', 'n/d')}`",
+                f"- Última noticia fresca: `{freshness.get('latestFreshArticleAt', 'n/d')}`",
+                f"- Actualización declarada: `{meta.get('updatedAt', 'n/d')}`",
+              ]
+            except Exception as exc:
+              lines.append(f'- No se pudo leer meta.json: `{exc}`')
+          else:
+            lines += ['', '## Snapshot editorial', '- No se generó `public/data/meta.json`.']
+
+          if health_path.exists():
+            try:
+              health = json.loads(health_path.read_text(encoding='utf-8'))
+              feeds = health.get('feeds') or []
+              failed = [f for f in feeds if f.get('ok') is False]
+              lines += [
+                f"- Registros de salud: `{len(feeds)}`",
+                f"- Fuentes fallidas según registros: `{len(failed)}`",
+                f"- Campo feedsFailed: `{'presente' if health.get('feedsFailed') is not None else 'ausente'}`",
+                f"- Última comprobación: `{health.get('checkedAt', 'n/d')}`",
+              ]
+              if failed:
+                lines += ['', '### Fuentes fallidas (máximo 40)']
+                lines += [f"- {f.get('fuente', 'sin nombre')}: {f.get('error', 'sin detalle')}" for f in failed[:40]]
+            except Exception as exc:
+              lines.append(f'- No se pudo leer feeds-health.json: `{exc}`')
+          else:
+            lines.append('- No se generó `public/data/feeds-health.json`.')
+
+          lines += [
+            '', '## Seguridad y alcance',
+            '- Ejecución de solo lectura respecto al repositorio GitHub.',
+            '- No hace commits, sin despliegues y sin cambios DNS.',
+            '- `fetch-news` modifica únicamente el checkout efímero del runner; no se hace push.',
+            '- La puerta editorial es independiente del build técnico.',
+            '- Un build correcto no autoriza la publicación.',
+          ]
+          report = '\n'.join(lines) + '\n'
+          (out / 'SISTEMA-MAESTRO-RESULTADO.md').write_text(report, encoding='utf-8')
+          (out / 'RESULTADOS.json').write_text(json.dumps({'statuses': statuses}, indent=2) + '\n', encoding='utf-8')
+          for rel in [
+            'public/data/news.json', 'public/data/meta.json', 'public/data/feeds-health.json',
+            'public/data/clusters.json', 'public/news-sitemap.xml', 'public/sitemap-index.xml',
+            'public/sitemap.xml', 'public/feed.xml', 'public/feed-express.xml'
+          ]:
+            source = Path(rel)
+            if source.is_file():
+              target = out / 'snapshot' / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(source.read_bytes())
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            summary.write(report)
+          PY
+
+      - name: Subir diagnóstico, logs, snapshot y dist
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: noticiase-sistema-maestro-${{ github.run_number }}
+          path: |
+            audit-output/
+            .lighthouseci/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Resultado final y decisión NO-GO/GO técnico-editorial
+        if: always()
+        env:
+          WORKFLOW_SAFETY: ${{ steps.workflow_safety.outcome }}
+          INSTALL: ${{ steps.install.outcome }}
+          SYNTAX: ${{ steps.syntax.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          DATA_AFTER: ${{ steps.data_after.outcome }}
+          FETCH: ${{ steps.fetch.outcome }}
+          RELEASE: ${{ steps.release.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+          DIST: ${{ steps.dist.outcome }}
+          SMOKE: ${{ steps.smoke.outcome }}
+          LIGHTHOUSE: ${{ steps.lighthouse.outcome }}
+          RUN_LIGHTHOUSE: ${{ inputs.run_lighthouse }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=()
+          for item in WORKFLOW_SAFETY INSTALL SYNTAX TESTS FETCH DATA_AFTER BUILD DIST SMOKE RELEASE; do
+            value="${!item:-}"
+            if [ "$value" != "success" ]; then failed+=("$item=$value"); fi
+          done
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$RUN_LIGHTHOUSE" = "true" ] && [ "${LIGHTHOUSE:-}" != "success" ]; then
+            failed+=("LIGHTHOUSE=${LIGHTHOUSE:-not-run}")
+          fi
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "NO-GO: controles pendientes o fallidos: ${failed[*]}" >&2
+            echo "El artefacto conserva los informes y logs. No se ha publicado ni modificado main." >&2
+            exit 1
+          fi
+          echo "GO técnico-editorial de auditoría. Esto NO ejecuta ni autoriza un despliegue."
