@@ -5,14 +5,14 @@
     <link>https://noticiase.xyz/resumen-expres</link>
     <description>Edición curada que solo se distribuye cuando las noticias y los indicadores superan los controles de frescura y verificación.</description>
     <language>es-es</language>
-    <lastBuildDate>Fri, 11 Dec 2026 23:46:42 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:09:50 GMT</lastBuildDate>
     <ttl>120</ttl>
     <atom:link href="https://noticiase.xyz/feed-express.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Resumen Diario Exprés (3 min) — Edición Vespertina · 2026-12-11</title>
+      <title>Resumen Diario Exprés (3 min) — Edición Matinal · 2026-12-12</title>
       <link>https://noticiase.xyz/resumen-expres</link>
-      <guid isPermaLink="false">noticiase-expres-2026-12-11</guid>
-      <pubDate>Fri, 11 Dec 2026 23:46:42 GMT</pubDate>
+      <guid isPermaLink="false">noticiase-expres-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 00:09:50 GMT</pubDate>
       <category>Resumen Diario</category>
       <description><![CDATA[Incluye los 6 temas de mayor consenso en prensa española. Los indicadores no verificados se omiten.]]></description>
     </item>

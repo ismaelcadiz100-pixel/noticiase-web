@@ -1,6 +1,6 @@
 {
   "version": "22.1.2",
-  "updatedAt": "2026-12-11T23:46:39.223Z",
+  "updatedAt": "2026-12-12T00:09:47.209Z",
   "totalClusters": 24,
   "clusters": [
     {
@@ -238,6 +238,60 @@
       ]
     },
     {
+      "clusterId": "cl-5f0d84ab76",
+      "sourceCount": 4,
+      "leadId": "5f0d84ab7675cd",
+      "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
+      "resumen": "Cuando Dick Cavett le preguntó a Marlon Brando qué era lo que le había llevado a interesarse por los derechos de pesca de los pueblos indígenas, el actor contestó que todo había comenzado al leer un libro . En la transcripción de la entrevista de ese día, 12 de junio de 1973…",
+      "categoria": "tecnologia",
+      "imagen": "https://i.blogs.es/0317e5/marlon-brando/1024_2000.jpeg",
+      "fecha_publicacion": "2026-12-11T14:31:21.000Z",
+      "entities": [
+        "Estados Unidos",
+        "Unidos",
+        "Brando",
+        "Mundial"
+      ],
+      "sources": [
+        {
+          "id": "5f0d84ab7675cd",
+          "fuente": "Genbeta",
+          "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
+          "enlace": "https://www.genbeta.com/celebrities/marlon-brando-anos-70-estados-unidos-cuando-escucho-que-este-pais-defiende-libertad-derechos-justicia-para-todos-simplemente-esto-no-cierto-no-eres-blanco",
+          "categoria": "tecnologia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T14:31:21.000Z"
+        },
+        {
+          "id": "3276a8ec08e290",
+          "fuente": "Trendencias",
+          "titulo": "Nació bajo la esclavitud y su reflexión sobre la libertad aparece hoy el pasaporte de Estados Unidos: \" Es la causa de toda la humanidad. Todos nacemos con derecho a ser libres\"",
+          "enlace": "https://www.trendencias.com/feminismo/nacio-esclavitud-su-reflexion-libertad-aparece-hoy-pasaporte-estados-unidos-causa-toda-humanidad-todos-nacemos-derecho-a-ser-libres",
+          "categoria": "moda",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T16:01:23.000Z"
+        },
+        {
+          "id": "16544c49e8452e",
+          "fuente": "Mundo Deportivo",
+          "titulo": "Netflix arrebata a su máximo rival los derechos en Estados Unidos del Mundial 2030 y 2034",
+          "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261211/1004261928/netflix-arrebata-maximo-rival-derechos-mundial-futbol-2030-2034-estados-unidos.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T17:56:35.000Z"
+        },
+        {
+          "id": "1d021fe35f1bdc",
+          "fuente": "Expansión",
+          "titulo": "Volkswagen aplaza su decisión sobre una nueva planta de Audi en Estados Unidos",
+          "enlace": "https://www.expansion.com/empresas/motor/2026/12/11/volkswagen-aplaza-decision-sobre-nueva-planta-audi-estados-unidos.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T11:05:53.000Z"
+        }
+      ]
+    },
+    {
       "clusterId": "cl-6d7e86edc9",
       "sourceCount": 4,
       "leadId": "6d7e86edc9c985",
@@ -381,51 +435,6 @@
       ]
     },
     {
-      "clusterId": "cl-5f0d84ab76",
-      "sourceCount": 3,
-      "leadId": "5f0d84ab7675cd",
-      "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
-      "resumen": "Cuando Dick Cavett le preguntó a Marlon Brando qué era lo que le había llevado a interesarse por los derechos de pesca de los pueblos indígenas, el actor contestó que todo había comenzado al leer un libro . En la transcripción de la entrevista de ese día, 12 de junio de 1973…",
-      "categoria": "tecnologia",
-      "imagen": "https://i.blogs.es/0317e5/marlon-brando/1024_2000.jpeg",
-      "fecha_publicacion": "2026-12-11T14:31:21.000Z",
-      "entities": [
-        "Estados Unidos",
-        "Unidos",
-        "Brando",
-        "Mundial"
-      ],
-      "sources": [
-        {
-          "id": "5f0d84ab7675cd",
-          "fuente": "Genbeta",
-          "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
-          "enlace": "https://www.genbeta.com/celebrities/marlon-brando-anos-70-estados-unidos-cuando-escucho-que-este-pais-defiende-libertad-derechos-justicia-para-todos-simplemente-esto-no-cierto-no-eres-blanco",
-          "categoria": "tecnologia",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T14:31:21.000Z"
-        },
-        {
-          "id": "3276a8ec08e290",
-          "fuente": "Trendencias",
-          "titulo": "Nació bajo la esclavitud y su reflexión sobre la libertad aparece hoy el pasaporte de Estados Unidos: \" Es la causa de toda la humanidad. Todos nacemos con derecho a ser libres\"",
-          "enlace": "https://www.trendencias.com/feminismo/nacio-esclavitud-su-reflexion-libertad-aparece-hoy-pasaporte-estados-unidos-causa-toda-humanidad-todos-nacemos-derecho-a-ser-libres",
-          "categoria": "moda",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T16:01:23.000Z"
-        },
-        {
-          "id": "16544c49e8452e",
-          "fuente": "Mundo Deportivo",
-          "titulo": "Netflix arrebata a su máximo rival los derechos en Estados Unidos del Mundial 2030 y 2034",
-          "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261211/1004261928/netflix-arrebata-maximo-rival-derechos-mundial-futbol-2030-2034-estados-unidos.html",
-          "categoria": "deportes",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T17:56:35.000Z"
-        }
-      ]
-    },
-    {
       "clusterId": "cl-7e70af82f5",
       "sourceCount": 3,
       "leadId": "7e70af82f54349",
@@ -514,6 +523,42 @@
       ]
     },
     {
+      "clusterId": "cl-e358d13cea",
+      "sourceCount": 2,
+      "leadId": "e358d13cead1f3",
+      "titulo": "Why some Sikhs say Modi isn’t welcome in Canada",
+      "resumen": "Indian PM Narendra Modi is visiting Canada, but activists say he’s not welcome after the 2023 killing of a Sikh leader.",
+      "categoria": "internacional",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-11T23:49:15.000Z",
+      "entities": [
+        "Modi",
+        "Sikhs",
+        "Canada",
+        "Prime Minister"
+      ],
+      "sources": [
+        {
+          "id": "e358d13cead1f3",
+          "fuente": "Al Jazeera",
+          "titulo": "Why some Sikhs say Modi isn’t welcome in Canada",
+          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/11/why-some-sikhs-say-modi-isnt-welcome-in-canada?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-11T23:49:15.000Z"
+        },
+        {
+          "id": "54b9f874ea49f8",
+          "fuente": "The New York Times",
+          "titulo": "Narenda Modi, India’s Prime Minister, Visits Canada and the U.S.: What to Know",
+          "enlace": "https://www.nytimes.com/2026/12/11/world/asia/modi-canada-india-g20.html",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-11T20:48:57.000Z"
+        }
+      ]
+    },
+    {
       "clusterId": "cl-78db24791c",
       "sourceCount": 2,
       "leadId": "78db24791c00de",
@@ -546,6 +591,40 @@
           "categoria": "internacional",
           "lang": "en",
           "fecha_publicacion": "2026-12-11T20:01:36.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-b8fa4ccdc9",
+      "sourceCount": 2,
+      "leadId": "b8fa4ccdc9ff5a",
+      "titulo": "Puigdemont vuelve a Catalunya nueve años después sin haber definido su futuro político",
+      "resumen": "El expresident vuelve este sábado a Catalunya; durante casi una década ha retenido la batuta de su espacio político a distancia y ha sido un actor político de primer orden",
+      "categoria": "politica",
+      "imagen": "https://www.lavanguardia.com/files/og_thumbnail/files/fp/uploads/2026/12/11/6b1c738806d6b.r_d.668-349-0.jpeg",
+      "fecha_publicacion": "2026-12-11T23:05:00.000Z",
+      "entities": [
+        "Catalunya",
+        "Waterloo"
+      ],
+      "sources": [
+        {
+          "id": "b8fa4ccdc9ff5a",
+          "fuente": "La Vanguardia",
+          "titulo": "Puigdemont vuelve a Catalunya nueve años después sin haber definido su futuro político",
+          "enlace": "https://www.lavanguardia.com/politica/20261212/11706366/puigdemont-nueve-anos.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T23:05:00.000Z"
+        },
+        {
+          "id": "678275559602d6",
+          "fuente": "Expansión",
+          "titulo": "Puigdemont deja Waterloo y apela a la confrontación en su regreso a Catalunya",
+          "enlace": "https://www.expansion.com/catalunya/2026/12/11/puigdemont-deja-waterloo-apela-confrontacion-regreso-catalunya.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T19:24:08.000Z"
         }
       ]
     },
@@ -727,42 +806,6 @@
       ]
     },
     {
-      "clusterId": "cl-54b9f874ea",
-      "sourceCount": 2,
-      "leadId": "54b9f874ea49f8",
-      "titulo": "Narenda Modi, India’s Prime Minister, Visits Canada and the U.S.: What to Know",
-      "resumen": "Prime Minister Narendra Modi aims to try to calm India’s sometimes turbulent relationships with two big Western allies.",
-      "categoria": "internacional",
-      "imagen": "https://static01.nyt.com/images/2026/12/11/multimedia/11int-modi-canada-U.S.-vcmj/11int-modi-canada-U.S.-vcmj-mediumSquareAt3X.jpg",
-      "fecha_publicacion": "2026-12-11T20:48:57.000Z",
-      "entities": [
-        "Modi",
-        "Prime Minister",
-        "Minister Visits",
-        "Visits Canada"
-      ],
-      "sources": [
-        {
-          "id": "54b9f874ea49f8",
-          "fuente": "The New York Times",
-          "titulo": "Narenda Modi, India’s Prime Minister, Visits Canada and the U.S.: What to Know",
-          "enlace": "https://www.nytimes.com/2026/12/11/world/asia/modi-canada-india-g20.html",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T20:48:57.000Z"
-        },
-        {
-          "id": "0614659acac7e1",
-          "fuente": "Al Jazeera",
-          "titulo": "Why India’s Modi visit to Canada is dividing the diaspora",
-          "enlace": "https://www.aljazeera.com/news/2026/12/11/why-indias-modi-visit-to-canada-is-dividing-the-diaspora?traffic_source=rss",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T20:58:33.000Z"
-        }
-      ]
-    },
-    {
       "clusterId": "cl-15470b4b45",
       "sourceCount": 2,
       "leadId": "15470b4b454e09",
@@ -772,9 +815,7 @@
       "imagen": "https://images.euronews.com/articles/stories/10/03/12/87/696x392_cmsv2_0df26097-f446-5216-a4e3-c6aa3500ee85-10031287.jpg",
       "fecha_publicacion": "2026-12-11T20:32:39.000Z",
       "entities": [
-        "Milwaukee",
-        "Milwaukee Islamic",
-        "Islamic"
+        "Milwaukee"
       ],
       "sources": [
         {
@@ -787,13 +828,13 @@
           "fecha_publicacion": "2026-12-11T20:32:39.000Z"
         },
         {
-          "id": "831f9e5793fae2",
+          "id": "dea95c7ba57f0b",
           "fuente": "Al Jazeera",
-          "titulo": "At least one killed in shooting at Milwaukee Islamic centre",
-          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/11/at-least-one-killed-in-shooting-at-milwaukee-islamic-centre?traffic_source=rss",
+          "titulo": "Scene inside mosque moments after Milwaukee shooter stopped",
+          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/11/aje-onl-nf_moments-after-milwaukee-shooter-taken-down-_3-111226?traffic_source=rss",
           "categoria": "internacional",
           "lang": "en",
-          "fecha_publicacion": "2026-12-11T23:04:02.000Z"
+          "fecha_publicacion": "2026-12-11T23:38:40.000Z"
         }
       ]
     },
@@ -970,42 +1011,6 @@
           "categoria": "internacional",
           "lang": "es",
           "fecha_publicacion": "2026-12-11T11:12:58.000Z"
-        }
-      ]
-    },
-    {
-      "clusterId": "cl-e35d37b019",
-      "sourceCount": 2,
-      "leadId": "e35d37b01920a7",
-      "titulo": "La oposición a Moreno pide la dimisión de su número dos por \"tapar\" la denuncia sexual contra el alcalde de Algeciras",
-      "resumen": "María Jesús Montero señala que Feijoo y Montero \"deberán asumir sus responsabilidades políticas y, en su caso, judiciales\" si se demuestra que taparon la denuncia interna de una senadora popular por un presunto tocamiento no consentido. \"Las prácticas mafiosas del PP son…",
-      "categoria": "politica",
-      "imagen": "https://static.eldiario.es/clip/4cca3173-6736-4463-aad1-3f81e7fb809f_16-9-discover-aspect-ratio_default_0_x1008y532.jpg",
-      "fecha_publicacion": "2026-12-11T18:18:09.000Z",
-      "entities": [
-        "Moreno",
-        "Algeciras",
-        "PP",
-        "Landaluce"
-      ],
-      "sources": [
-        {
-          "id": "e35d37b01920a7",
-          "fuente": "elDiario.es",
-          "titulo": "La oposición a Moreno pide la dimisión de su número dos por \"tapar\" la denuncia sexual contra el alcalde de Algeciras",
-          "enlace": "https://www.eldiario.es/andalucia/oposicion-moreno-pide-dimision-numero-tapar-denuncia-sexual-alcalde-algeciras_1_13730940.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T18:18:09.000Z"
-        },
-        {
-          "id": "2dc2c7f0f7fb2d",
-          "fuente": "El País",
-          "titulo": "Audio | La oferta del PP andaluz a Landaluce ante una acusación por agresión sexual: “Tengo una opción para cargarme el procedimiento”",
-          "enlace": "https://elpais.com/espana/2026-12-11/audio-la-oferta-del-pp-andaluz-a-landaluce-ante-una-acusacion-por-agresion-sexual-tengo-una-opcion-para-cargarme-el-procedimiento.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T15:40:36.000Z"
         }
       ]
     }

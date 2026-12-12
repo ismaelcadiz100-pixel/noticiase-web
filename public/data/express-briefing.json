@@ -1,7 +1,7 @@
 {
   "version": "22.1.2",
-  "edition": "Edición Vespertina · 2026-12-11",
-  "updatedAt": "2026-12-11T23:46:39.223Z",
+  "edition": "Edición Matinal · 2026-12-12",
+  "updatedAt": "2026-12-12T00:09:47.209Z",
   "readingTime": "3 min",
   "author": "Ismael Recio Romero · Redacción NOTICIASE 24 H",
   "kpis": {
@@ -26,10 +26,10 @@
   },
   "freshness": {
     "windowHours": 48,
-    "freshArticlesCount": 1152,
-    "latestFreshArticleAt": "2026-12-11T23:40:04.000Z",
+    "freshArticlesCount": 1182,
+    "latestFreshArticleAt": "2026-12-12T00:03:18.000Z",
     "stale": false,
-    "lastCheckedAt": "2026-12-11T23:46:39.223Z"
+    "lastCheckedAt": "2026-12-12T00:09:47.209Z"
   },
   "stories": [
     {
@@ -158,6 +158,37 @@
     },
     {
       "rank": 5,
+      "clusterId": "cl-5f0d84ab76",
+      "sourceCount": 4,
+      "leadId": "5f0d84ab7675cd",
+      "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
+      "resumen": "Cuando Dick Cavett le preguntó a Marlon Brando qué era lo que le había llevado a interesarse por los derechos de pesca de los pueblos indígenas, el actor contestó que todo había comenzado al leer un libro . En la transcripción de la entrevista de ese día, 12 de junio de 1973…",
+      "categoria": "tecnologia",
+      "sources": [
+        {
+          "fuente": "Genbeta",
+          "enlace": "https://www.genbeta.com/celebrities/marlon-brando-anos-70-estados-unidos-cuando-escucho-que-este-pais-defiende-libertad-derechos-justicia-para-todos-simplemente-esto-no-cierto-no-eres-blanco",
+          "id": "5f0d84ab7675cd"
+        },
+        {
+          "fuente": "Trendencias",
+          "enlace": "https://www.trendencias.com/feminismo/nacio-esclavitud-su-reflexion-libertad-aparece-hoy-pasaporte-estados-unidos-causa-toda-humanidad-todos-nacemos-derecho-a-ser-libres",
+          "id": "3276a8ec08e290"
+        },
+        {
+          "fuente": "Mundo Deportivo",
+          "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261211/1004261928/netflix-arrebata-maximo-rival-derechos-mundial-futbol-2030-2034-estados-unidos.html",
+          "id": "16544c49e8452e"
+        },
+        {
+          "fuente": "Expansión",
+          "enlace": "https://www.expansion.com/empresas/motor/2026/12/11/volkswagen-aplaza-decision-sobre-nueva-planta-audi-estados-unidos.html",
+          "id": "1d021fe35f1bdc"
+        }
+      ]
+    },
+    {
+      "rank": 6,
       "clusterId": "cl-6d7e86edc9",
       "sourceCount": 4,
       "leadId": "6d7e86edc9c985",
@@ -186,33 +217,7 @@
           "id": "0299bd39e40a73"
         }
       ]
-    },
-    {
-      "rank": 6,
-      "clusterId": "cl-33fc4fff7c",
-      "sourceCount": 3,
-      "leadId": "33fc4fff7c8545",
-      "titulo": "Inés Fernández-Ordóñez, la primera directora de la RAE: \"Mis acciones se examinarán con una lupa más potente\"",
-      "resumen": "Recién elegida como sucesora de Muñoz Machado, la filóloga explica sus prioridades al frente de la Academia. Es la primera mujer en el cargo en los 313 años de historia de la institución. Más información: Inés Fernández-Ordóñez se convierte en la primera mujer directora de la…",
-      "categoria": "politica",
-      "sources": [
-        {
-          "fuente": "El Español",
-          "enlace": "https://www.elespanol.com/el-cultural/letras/20261211/ines-fernandez-ordonez-primera-directora-rae-acciones-examinaran-lupa-potente/1003744491635_0.html",
-          "id": "33fc4fff7c8545"
-        },
-        {
-          "fuente": "El Mundo Cultura",
-          "enlace": "https://www.elmundo.es/cultura/literatura/2026/12/11/6b1c1d8921efa0520e8b45d2.html",
-          "id": "467fce42fd3ad6"
-        },
-        {
-          "fuente": "El País Cultura",
-          "enlace": "https://elpais.com/cultura/2026-12-11/rae-ni-antigua-ni-barbuda.html",
-          "id": "c307db25a11205"
-        }
-      ]
     }
   ],
-  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 Edición Vespertina · 2026-12-11\n\nℹ️ Indicadores oficiales: pendientes de comprobación automática; no se muestran cifras guardadas.\n\n🔥 *CONSENSO EN PRENSA ESPAÑOLA:*\n1. Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC _(5 medios)_\n2. Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\" _(5 medios)_\n3. Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin _(4 medios)_\n4. La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco _(4 medios)_\n5. La Junta Electoral rechaza por unanimidad el recurso de Vox y PP para repetir las elecciones en Melilla _(4 medios)_\n\n👉 Lectura abierta: https://noticiase.xyz/resumen-expres"
+  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 Edición Matinal · 2026-12-12\n\nℹ️ Indicadores oficiales: pendientes de comprobación automática; no se muestran cifras guardadas.\n\n🔥 *CONSENSO EN PRENSA ESPAÑOLA:*\n1. Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC _(5 medios)_\n2. Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\" _(5 medios)_\n3. Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin _(4 medios)_\n4. La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco _(4 medios)_\n5. Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco” _(4 medios)_\n\n👉 Lectura abierta: https://noticiase.xyz/resumen-expres"
 }
