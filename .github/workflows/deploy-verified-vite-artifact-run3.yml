@@ -1,6 +1,6 @@
-name: NOTICIASE — publicación manual del artefacto Vite verificado
+name: "NOTICIASE — publicación manual verificada del Build Vite #3"
 
-run-name: NOTICIASE producción · artefacto Vite #3 · ${{ inputs.approve_production }}
+run-name: "NOTICIASE producción · Build Vite #3 · ${{ inputs.approve_production }}"
 
 on:
   workflow_dispatch:
@@ -35,7 +35,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Verificar formato Git, build #2 y ZIP exacto en el commit compilado
+      - name: "Verificar formato Git, Build Vite #3 y ZIP exacto en el commit compilado"
         id: provenance
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,6 +43,7 @@ jobs:
           EXPECTED_CANDIDATE_SHA: "629cb15037a7742a79233f288e5bbaa53b2c376987160a4a0c23c268486c53fc"
           EXPECTED_LOCK_SHA: "a7a418c1b2394601754b21681383b16ccdbbe63068572829d5e42cf2b052c044"
           BUILD_WORKFLOW: "NOTICIASE-BUILD-VITE-CANDIDATO-2026-12-11.yml"
+          EXPECTED_BUILD_RUN_NUMBER: "3"
           CANDIDATE_FILE: "NOTICIASE-CANDIDATO-CONTINUIDAD-CORREGIDO-2026-12-12.zip"
         shell: bash
         run: |
@@ -70,8 +71,9 @@ jobs:
           run_id="$(jq -r \
             --arg sha "$BUILD_SOURCE_SHA" \
             --arg candidate "$CANDIDATE_FILE" \
+            --argjson expected_number "$EXPECTED_BUILD_RUN_NUMBER" \
             '[.[] | select(
-              .number == 3 and
+              .number == $expected_number and
               .conclusion == "success" and
               .headSha == $sha and
               .event == "workflow_dispatch" and
@@ -80,10 +82,10 @@ jobs:
             )] | sort_by(.createdAt) | last | .databaseId // empty' \
             "$RUNNER_TEMP/noticiase-build-runs.json")"
           [[ -n "$run_id" ]] || {
-            echo "No se encuentra Build Vite #2 correcto (éxito, main, SHA y nombre exacto de candidato)." >&2; exit 1;
+            echo "No se encuentra Build Vite #3 correcto (éxito, main, SHA y nombre exacto de candidato)." >&2; exit 1;
           }
 
-          # El ZIP debe ser idéntico tanto en el main actual como en el commit que compiló el build #2.
+          # El ZIP debe ser idéntico tanto en el main actual como en el commit que compiló el Build Vite #3.
           test -s "$CANDIDATE_FILE"
           current_zip_sha="$(sha256sum "$CANDIDATE_FILE" | cut -d' ' -f1)"
           [[ "$current_zip_sha" == "$EXPECTED_CANDIDATE_SHA" ]] || {
@@ -97,7 +99,7 @@ jobs:
 
           # El workflow que produjo el build y los archivos funcionales no pueden haber cambiado desde entonces.
           git diff --quiet "$BUILD_SOURCE_SHA" "$GITHUB_SHA" -- ".github/workflows/$BUILD_WORKFLOW" || {
-            echo "El workflow que produjo el build cambió desde Vite #2." >&2; exit 1;
+            echo "El workflow que produjo el build cambió desde Vite #3." >&2; exit 1;
           }
           git diff --name-only -z "$BUILD_SOURCE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/noticiase-changed-paths.bin"
           python3 - "$RUNNER_TEMP/noticiase-changed-paths.bin" <<'PYCHANGES'
@@ -115,10 +117,11 @@ jobs:
           [[ "$lock_sha" == "$EXPECTED_LOCK_SHA" ]] || { echo "El lockfile del commit de build no coincide." >&2; exit 1; }
 
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "build_run_number=$EXPECTED_BUILD_RUN_NUMBER" >> "$GITHUB_OUTPUT"
           echo "build_sha=$BUILD_SOURCE_SHA" >> "$GITHUB_OUTPUT"
           echo "candidate_sha=$source_zip_sha" >> "$GITHUB_OUTPUT"
           echo "git_object_format=$object_format" >> "$GITHUB_OUTPUT"
-          echo "Build #2, rama, SHA, formato Git, ZIP exacto y código funcional verificados."
+          echo "Build #3, rama, SHA, formato Git, ZIP exacto y código funcional verificados."
 
       - name: Checkout de las Pages Functions del commit exacto del build
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
@@ -128,7 +131,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Descargar el artefacto inmutable del build Vite #2
+      - name: "Descargar el artefacto inmutable del Build Vite #3"
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ steps.provenance.outputs.run_id }}
@@ -275,11 +278,12 @@ jobs:
         shell: bash
         run: |
           {
-            echo "## NOTICIASE — publicación manual verificada"
+            echo "## NOTICIASE — publicación manual verificada del Build Vite #3"
             echo "- Cloudflare Pages: noticiase-web"
             echo "- Rama de Pages: main (producción)"
             echo "- Commit de origen del build: $BUILD_SOURCE_SHA ($GIT_FORMAT)"
             echo "- SHA-256 del ZIP candidato: $CANDIDATE_SHA"
+            echo "- Ejecución de build: #3"
             echo "- Artefacto: noticiase-vite-dist-3"
             echo "- Smoke tests: HTTP 200 en portada, robots y sitemap index"
             echo "- Reversión: Cloudflare Pages > Deployments > seleccionar el despliegue anterior > Rollback"
