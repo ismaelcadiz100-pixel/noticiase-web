@@ -161,9 +161,11 @@ export function Header({
 
       {tickerLoop.length > 0 && !prefs.tickerHidden && (
         <div
-          className="overflow-hidden flex items-center h-8 border-b"
+          role="region"
+          aria-label="Corredera de titulares recientes de NOTICIASE 24 H"
+          aria-live="off"
+          className="overflow-hidden flex items-center h-11 border-b"
           style={{ backgroundColor: "#071020", borderColor: "#1b2e4d" }}
-          aria-label="Corredera de titulares en directo de NOTICIASE 24 H"
         >
           <div className="shrink-0 h-full px-2 sm:px-2.5 bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap">
             <span
@@ -176,8 +178,9 @@ export function Header({
             <button
               type="button"
               onClick={toggleTickerPaused}
-              className="ml-0.5 p-1 rounded-xs hover:bg-black/20 cursor-pointer"
+              className="ml-0.5 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xs hover:bg-black/20 cursor-pointer"
               aria-label={prefs.tickerPaused ? "Reanudar corredera" : "Pausar corredera"}
+              aria-pressed={prefs.tickerPaused}
               title={prefs.tickerPaused ? "Reanudar corredera" : "Pausar corredera"}
             >
               {prefs.tickerPaused ? <Play className="w-3 h-3 fill-white" /> : <Pause className="w-3 h-3 fill-white" />}
@@ -185,7 +188,7 @@ export function Header({
             <button
               type="button"
               onClick={toggleTickerHidden}
-              className="p-1 rounded-xs hover:bg-black/20 cursor-pointer"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xs hover:bg-black/20 cursor-pointer"
               aria-label="Ocultar corredera"
               title="Ocultar corredera"
             >
@@ -196,12 +199,15 @@ export function Header({
           <div className="overflow-hidden flex-1">
             <div className={`flex whitespace-nowrap animate-ticker ${prefs.tickerPaused ? "is-paused" : ""}`}>
               {tickerLoop.map((item, idx) => {
+                const isDecorativeDuplicate = idx >= tickerLoop.length / 2;
                 const sec = SECTION_MAP[item.categoria];
                 const urgent = item.urgencia === "alta";
                 return (
                   <Link
                     key={`${item.id}-${idx}`}
                     to={`/noticia/${item.id}`}
+                    aria-hidden={isDecorativeDuplicate ? "true" : undefined}
+                    tabIndex={isDecorativeDuplicate ? -1 : undefined}
                     className="font-mono text-[11px] text-[#cfe0f8] hover:text-white px-4 sm:px-5 inline-flex items-center gap-2"
                   >
                     <span
@@ -278,9 +284,11 @@ export function Header({
               <button
                 type="button"
                 onClick={() => setSectionsDrawerOpen(true)}
-                className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-md border flex items-center justify-center shrink-0 cursor-pointer"
+                className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-md border flex items-center justify-center shrink-0 cursor-pointer"
                 style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
                 aria-label="Abrir menú de secciones"
+                aria-expanded={sectionsDrawerOpen}
+                aria-controls="noticiase-mobile-drawer"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -511,7 +519,7 @@ export function Header({
             <Link
               to="/resumen-expres"
               aria-current={pathname === "/resumen-expres" ? "page" : undefined}
-              className="shrink-0 flex items-center gap-1 px-2.5 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
+              className="shrink-0 flex items-center gap-1 px-2.5 py-2 min-h-[44px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
               style={{ borderBottomColor: pathname === "/resumen-expres" ? "var(--brand-accent)" : "transparent" }}
             >
               <span>⚡ Resumen 3m</span>
@@ -519,18 +527,18 @@ export function Header({
             <Link
               to="/servicios"
               aria-current={pathname === "/servicios" ? "page" : undefined}
-              className="shrink-0 flex items-center gap-1 px-2.5 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold"
+              className="shrink-0 flex items-center gap-1 px-2.5 py-2 min-h-[44px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold"
               style={{
                 borderBottomColor: ["/servicios", "/luz-hoy", "/carburantes", "/euribor-hoy", "/boe-hoy"].includes(pathname) ? "#0284c7" : "transparent",
                 color: "#0284c7",
               }}
             >
-              <span>🇪🇸 Datos Hoy</span>
+              <span>🇪🇸 Datos públicos</span>
             </Link>
             <Link
               to="/actualidad"
               aria-current={pathname.startsWith("/actualidad") ? "page" : undefined}
-              className="shrink-0 flex items-center gap-1.5 px-2.5 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
+              className="shrink-0 flex items-center gap-1.5 px-2.5 py-2 min-h-[44px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors font-bold text-brand"
               style={{ borderBottomColor: pathname.startsWith("/actualidad") ? "var(--brand-accent)" : "transparent" }}
             >
               <span>★ Propia</span>
@@ -542,7 +550,7 @@ export function Header({
                   key={sec.slug}
                   to={`/${sec.slug}`}
                   aria-current={active ? "page" : undefined}
-                  className="shrink-0 flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors"
+                  className="shrink-0 flex items-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[44px] font-mono text-[11px] uppercase tracking-wider whitespace-nowrap border-b-2 transition-colors"
                   style={{
                     borderBottomColor: active ? sec.accent : "transparent",
                     color: active ? sec.accent : "var(--text-secondary)",
@@ -558,7 +566,7 @@ export function Header({
               href="/feed.xml"
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 flex items-center gap-1 px-3 py-2 min-h-[40px] font-mono text-[11px] text-[#f97316] uppercase tracking-wider whitespace-nowrap"
+              className="shrink-0 flex items-center gap-1 px-3 py-2 min-h-[44px] font-mono text-[11px] text-[#f97316] uppercase tracking-wider whitespace-nowrap"
             >
               <Radio className="w-3.5 h-3.5" aria-hidden="true" /> RSS
             </a>
