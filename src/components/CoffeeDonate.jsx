@@ -1,8 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { Coffee, Heart, Star, Download, Radio, Share2, Check, X } from "lucide-react";
 import { SITE_CONFIG, getPayPalDonateUrl } from "../config/site.js";
 
 export function CoffeeDonateInline({ compact = false }) {
+  const reactId = useId().replace(/:/g, "");
+  const donateContainerId = `donate-button-container-${reactId}`;
+  const donateButtonId = `donate-button-${reactId}`;
   const [pwaPrompt, setPwaPrompt] = useState(
     () => (typeof window !== "undefined" ? window.__noticiasePwaPrompt || null : null)
   );
@@ -51,7 +54,7 @@ export function CoffeeDonateInline({ compact = false }) {
       if (navigator.share) {
         await navigator.share({
           title: "NOTICIASE 24 H · La Corredera de Noticias",
-          text: "Noticias en tiempo real de España y el mundo en 26 secciones sin muros de pago.",
+          text: "Noticias de España y el mundo mediante fuentes identificadas, acceso abierto.",
           url: shareUrl,
         });
         return;
@@ -64,30 +67,44 @@ export function CoffeeDonateInline({ compact = false }) {
     } catch {}
   }
 
-  const donateHref = getPayPalDonateUrl();
-  const stripeHref = (SITE_CONFIG.stripeDonateUrl || "").trim();
+  const donationsEnabled = SITE_CONFIG.paypalDonationsEnabled === true;
+  const donateHref = donationsEnabled ? getPayPalDonateUrl() : null;
 
   if (compact) {
     return (
-      <a
-        href={stripeHref || donateHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
-        className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] shrink-0 whitespace-nowrap rounded-md font-mono text-[11px] font-bold uppercase tracking-wider bg-[#0070ba] text-white hover:brightness-105 transition-all shadow-xs"
-        aria-label="Apoyar con un café"
-      >
-        <Coffee className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span className="sm:hidden">Café</span>
-        <span className="hidden sm:inline">Donar Café</span>
-      </a>
+      <>
+        {donationsEnabled ? (
+          <a
+            href={donateHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] shrink-0 whitespace-nowrap rounded-md font-mono text-[11px] font-bold uppercase tracking-wider bg-[#0070ba] text-white hover:brightness-105 transition-all shadow-xs"
+            aria-label="Aportación voluntaria; comprueba el importe y las condiciones en PayPal antes de confirmar"
+          >
+            <Coffee className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Apoyar NOTICIASE</span>
+          </a>
+        ) : (
+          <span
+            role="status"
+            aria-disabled="true"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] shrink-0 whitespace-nowrap rounded-md border font-mono text-[11px] font-bold uppercase tracking-wider"
+            style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+          >
+            <Coffee className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Apoyo temporalmente pausado</span>
+          </span>
+        )}
+      </>
     );
   }
 
   return (
     <section
-      id="donate-button-container"
-      aria-label="Instalar aplicación, seguir en Google y donar para un café"
+      id={donateContainerId}
+      data-donate-container="true"
+      aria-label="Instalar aplicación, seguir y compartir NOTICIASE"
       className="rounded-xl border p-5 sm:p-6 my-6 space-y-4"
       style={{
         backgroundColor: "var(--bg-surface)",
@@ -102,13 +119,13 @@ export function CoffeeDonateInline({ compact = false }) {
           </div>
           <div>
             <p className="font-mono text-[10px] uppercase tracking-widest font-bold text-[#0070ba] flex items-center gap-1">
-              <Heart className="w-3 h-3" aria-hidden="true" /> NOTICIASE 24 H · Lectura abierta, App y Café Voluntario
+              <Heart className="w-3 h-3" aria-hidden="true" /> NOTICIASE 24 H · Lectura abierta y proyecto independiente
             </p>
             <h3 className="font-display text-2xl sm:text-3xl tracking-wide leading-tight mt-0.5">
-              ¿Te resulta útil NOTICIASE 24 H? Apoya el proyecto o instala la App
+              ¿Te resulta útil NOTICIASE 24 H? Instala la App y comparte el proyecto
             </h3>
             <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
-              Portal gratuito sin muros de pago. Puedes apoyar voluntariamente el proyecto mediante PayPal; el importe disponible se mostrará en el propio servicio antes de confirmar la aportación.
+              Portal gratuito sin muros de pago. La opción de aportaciones está temporalmente pausada; puedes seguir leyendo, suscribirte al RSS y compartir el proyecto gratuitamente.
             </p>
           </div>
         </div>
@@ -182,30 +199,32 @@ export function CoffeeDonateInline({ compact = false }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {stripeHref && (
+            {donationsEnabled ? (
               <a
-                href={stripeHref}
+                id={donateButtonId}
+                href={donateHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#635bff] text-white hover:brightness-105 active:scale-95 transition-all shadow-xs"
+                data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#ffc439] text-[#003087] hover:brightness-95 active:scale-95 transition-all shadow-xs"
+                title="PayPal - Forma segura de apoyar NOTICIASE"
+                aria-label="Aportación voluntaria a Noticiase mediante PayPal; verifica el importe antes de confirmar"
               >
                 <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Tarjeta / Bizum · aportar</span>
+                <span>Apoyar NOTICIASE con PayPal</span>
               </a>
+            ) : (
+              <span
+                id={donateButtonId}
+                role="status"
+                aria-disabled="true"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+              >
+                <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Aportaciones temporalmente pausadas</span>
+              </span>
             )}
-            <a
-              id="donate-button"
-              href={donateHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#ffc439] text-[#003087] hover:brightness-95 active:scale-95 transition-all shadow-xs"
-              title="PayPal - Forma segura de apoyar NOTICIASE"
-              aria-label="Apoyar Noticiase mediante PayPal"
-            >
-              <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Apoyar mediante PayPal</span>
-            </a>
           </div>
         </div>
       </div>

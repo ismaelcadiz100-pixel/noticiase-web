@@ -2,10 +2,10 @@ export const SECTIONS = [
   {
     slug: "ultima-hora",
     label: "Última Hora",
-    subtitle: "Noticias en tiempo real de España y el mundo",
+    subtitle: "Noticias de actualidad de España y el mundo",
     accent: "#f0b44a",
     icon: "Zap",
-    seoTitle: "Última Hora — Noticias en Tiempo Real | NOTICIASE 24 H",
+    seoTitle: "Última Hora — Noticias de actualidad | NOTICIASE 24 H",
     seoDesc: "Selección de titulares de actualidad procedentes de fuentes identificadas, con actualización periódica y enlaces al medio original.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
@@ -88,7 +88,7 @@ export const SECTIONS = [
     accent: "#0ea5e9",
     icon: "Globe",
     seoTitle: "Internacional — Noticias del Mundo | NOTICIASE 24 H",
-    seoDesc: "Noticias internacionales en tiempo real de Europa, América, Asia y Oriente Medio.",
+    seoDesc: "Selección de noticias internacionales de Europa, América, Asia y Oriente Medio, con enlaces a las fuentes originales.",
     subcats: [
       { id: "all", label: "Todo", keys: [] },
       { id: "eur", label: "Europa", keys: ["europa", "francia", "alemania", "italia", "reino unido", "ucrania"] },

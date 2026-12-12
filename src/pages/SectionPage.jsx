@@ -12,14 +12,13 @@ import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchSectionNews, fetchMeta } from "../lib/newsApi.js";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
+import { evaluateNewsSnapshotFreshness, filterFreshNewsItems } from "../lib/newsFreshness.js";
 import { matchesKeyword } from "../lib/textUtils.js";
 
 const PAGE_SIZE = 24;
 const DATE_FILTERS = [
-  { id: "all", label: "Todas" },
+  { id: "all", label: "Últimas 48 h" },
   { id: "24h", label: "24 h" },
-  { id: "7d", label: "7 días" },
-  { id: "30d", label: "30 días" },
 ];
 
 export default function SectionPage({ slug }) {
@@ -28,6 +27,8 @@ export default function SectionPage({ slug }) {
 
   const [items, setItems] = useState([]);
   const [meta, setMeta] = useState(null);
+  const [dataFresh, setDataFresh] = useState(false);
+  const [loadedSlug, setLoadedSlug] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [subcat, setSubcat] = useState("all");
@@ -57,17 +58,30 @@ export default function SectionPage({ slug }) {
   const load = useCallback(
     async ({ force = false, signal } = {}) => {
       try {
+        setItems([]);
+        setDataFresh(false);
+        setLoadedSlug(null);
+        setMeta((current) => ({ ...(current || {}), freshness: { ...(current?.freshness || {}), stale: true } }));
         if (force) setRefreshing(true);
-        else setLoading(true);
+        setLoading(true);
         const [sectionData, metaObj] = await Promise.all([
           fetchSectionNews(slug, { force, signal }),
           fetchMeta({ force, signal }).catch(() => null),
         ]);
         if (signal?.aborted) return;
-        setItems(sectionData);
-        if (metaObj) setMeta(metaObj);
+        const freshness = evaluateNewsSnapshotFreshness(metaObj);
+        setDataFresh(freshness.fresh);
+        setLoadedSlug(slug);
+        setItems(freshness.fresh ? filterFreshNewsItems(sectionData) : []);
+        if (metaObj) setMeta({ ...metaObj, freshness: { ...(metaObj.freshness || {}), stale: !freshness.fresh } });
+        else setMeta({ freshness: { stale: true } });
       } catch {
-        if (!signal?.aborted) setItems([]);
+        if (!signal?.aborted) {
+          setItems([]);
+          setDataFresh(false);
+          setLoadedSlug(slug);
+          setMeta((current) => ({ ...(current || {}), freshness: { ...(current?.freshness || {}), stale: true } }));
+        }
       } finally {
         if (!signal?.aborted) {
           setLoading(false);
@@ -84,6 +98,10 @@ export default function SectionPage({ slug }) {
     return () => ctrl.abort();
   }, [load]);
 
+  const sectionIsLoaded = loadedSlug === slug;
+  const currentItems = sectionIsLoaded ? items : [];
+  const currentSectionFresh = sectionIsLoaded && dataFresh;
+
   useEffect(() => {
     if (!config) return;
     applySectionSEO({
@@ -91,38 +109,34 @@ export default function SectionPage({ slug }) {
       description: config.seoDesc,
       path: `/${config.slug}`,
       section: config.label,
-      count: items.length,
+      count: currentItems.length,
+      noindex: !currentSectionFresh || currentItems.length === 0,
     });
-  }, [config, items.length]);
+  }, [config, currentItems.length, currentSectionFresh]);
 
   const availableSources = useMemo(() => {
     const counts = new Map();
-    for (const item of items) {
+    for (const item of currentItems) {
       if (!item.fuente || prefs.mutedSources.includes(item.fuente)) continue;
       counts.set(item.fuente, (counts.get(item.fuente) || 0) + 1);
     }
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1])
       .slice(0, 12);
-  }, [items, prefs.mutedSources]);
+  }, [currentItems, prefs.mutedSources]);
 
   const filtered = useMemo(() => {
     const now = Date.now();
     const readSet = prefs.hideRead && prefs.readIds.length ? new Set(prefs.readIds) : null;
 
-    let list = items.filter((item) => {
+    let list = currentItems.filter((item) => {
       if (prefs.mutedSources.includes(item.fuente)) return false;
       if (readSet && readSet.has(item.id)) return false;
       if (langFilter !== "all" && (item.lang || "es") !== langFilter) return false;
       if (sourceFilter !== "all" && item.fuente !== sourceFilter) return false;
       if (dateFilter !== "all") {
         const ts = new Date(item.fecha_publicacion).getTime();
-        const maxAge =
-          dateFilter === "24h"
-            ? 86400000
-            : dateFilter === "7d"
-              ? 7 * 86400000
-              : 30 * 86400000;
+        const maxAge = dateFilter === "24h" ? 24 * 60 * 60 * 1000 : 48 * 60 * 60 * 1000;
         if (Number.isNaN(ts) || now - ts > maxAge) return false;
       }
       if (subcat !== "all") {
@@ -140,7 +154,7 @@ export default function SectionPage({ slug }) {
     }
     return list;
   }, [
-    items,
+    currentItems,
     prefs.mutedSources,
     prefs.hideRead,
     prefs.readIds,
@@ -179,7 +193,7 @@ export default function SectionPage({ slug }) {
         onRefresh={() => load({ force: true })}
         refreshing={refreshing}
         meta={meta}
-        tickerItems={items.slice(0, 10)}
+        tickerItems={currentItems.slice(0, 10)}
       />
 
       <section
@@ -201,7 +215,7 @@ export default function SectionPage({ slug }) {
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[10px] font-bold uppercase tracking-widest mb-1 whitespace-nowrap" style={{ color: config.accent }}>
-                  NOTICIASE 24 H · SECCIÓN EN DIRECTO
+                  {currentSectionFresh ? "NOTICIASE 24 H · ACTUALIDAD VERIFICADA" : "NOTICIASE 24 H · CONTENIDO EN PAUSA"}
                 </p>
                 <h1 className="font-display text-3xl sm:text-5xl leading-none tracking-wide break-words">
                   {config.label.toUpperCase()}
@@ -372,6 +386,13 @@ export default function SectionPage({ slug }) {
 
       <main id="contenido-principal" className="flex-1 layout-shell py-6">
         <AdSlot variant="horizontal" placementId={`sec-${slug}-top`} />
+        {!loading && !currentSectionFresh && (
+          <div role="status" className="mb-4 rounded-lg border p-4 text-sm" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)" }}>
+            <strong>Actualidad de esta sección temporalmente en pausa.</strong>
+            <p className="mt-1">El último conjunto de titulares no ha superado los controles de antigüedad y verificación. Por transparencia, no mostramos artículos almacenados como si fueran actuales. Puedes consultar los medios originales o volver cuando se complete una actualización validada.</p>
+            <a className="inline-block mt-2 text-brand underline" href="https://news.google.com/" target="_blank" rel="noopener noreferrer">Consultar otras fuentes de actualidad</a>
+          </div>
+        )}
         {loading ? (
           <div className={gridColsClass}>
             {Array.from({ length: 6 }).map((_, i) => (
@@ -388,7 +409,7 @@ export default function SectionPage({ slug }) {
             style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
           >
             <p className="font-mono text-sm mb-3" style={{ color: "var(--text-secondary)" }}>
-              No hay noticias en {config.label} para los filtros seleccionados.
+              {currentSectionFresh ? `No hay noticias en ${config.label} para los filtros seleccionados.` : `Los titulares de ${config.label} están temporalmente ocultos mientras se verifican y renuevan las fuentes.`}
             </p>
             <div className="flex justify-center gap-2 flex-wrap">
               {(hasActiveFilter || prefs.hideRead) && (

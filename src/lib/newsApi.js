@@ -1,3 +1,5 @@
+import { filterFreshClusters, filterFreshNewsItems } from "./newsFreshness.js";
+
 const memoryCache = new Map();
 const CACHE_TTL_MS = 2 * 60 * 1000;
 
@@ -80,17 +82,22 @@ export async function fetchArticleById(id, opts) {
     fetchAllNews(opts),
     fetchClusters(opts).catch(() => []),
   ]);
-  const article = all.find((item) => item.id === id) || null;
+  const recentItems = filterFreshNewsItems(all);
+  const article = recentItems.find((item) => item.id === id) || null;
   if (!article) {
     return { article: null, related: [], prevArticle: null, nextArticle: null, cluster: null };
   }
 
-  const cluster = article.clusterId
+  const rawCluster = article.clusterId
     ? clusters.find((c) => c.clusterId === article.clusterId) || null
+    : null;
+  const recentIds = new Set(recentItems.map((item) => item.id));
+  const cluster = rawCluster
+    ? filterFreshClusters([rawCluster], recentIds)[0] || null
     : null;
 
   const artLang = article.lang || "es";
-  const sameScope = all.filter(
+  const sameScope = recentItems.filter(
     (item) => item.categoria === article.categoria && (item.lang || "es") === artLang
   );
   const scopeIdx = sameScope.findIndex((item) => item.id === id);

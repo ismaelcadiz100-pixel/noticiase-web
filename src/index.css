@@ -226,7 +226,7 @@ html[data-motion="reduce"] *::after {
 
 /* Hoja de impresión limpia */
 @media print {
-  header, footer, nav[aria-label="Navegación rápida móvil"], aside[aria-label="Espacio publicitario"], #donate-button-container {
+  header, footer, nav[aria-label="Navegación rápida móvil"], aside[aria-label="Espacio publicitario"], [data-donate-container="true"] {
     display: none !important;
   }
   html, body {

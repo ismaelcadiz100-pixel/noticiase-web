@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { SITE_CONFIG } from "../config/site.js";
+import { initRumTelemetry, stopRumTelemetry } from "../lib/rum.js";
 
 const STORAGE_KEY = "noticiase-consent-v4";
 const MAX_CONSENT_AGE_MS = 730 * 24 * 60 * 60 * 1000; // 24 meses maximo (Guia Cookies AEPD)
@@ -58,8 +59,13 @@ export function ConsentProvider({ children }) {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
-    if (consent?.analytics === true) loadGoogleAnalytics();
-    else revokeGoogleAnalytics();
+    if (consent?.analytics === true) {
+      loadGoogleAnalytics();
+      return initRumTelemetry();
+    }
+    revokeGoogleAnalytics();
+    stopRumTelemetry();
+    return undefined;
   }, [consent]);
 
   const persist = useCallback((next) => {

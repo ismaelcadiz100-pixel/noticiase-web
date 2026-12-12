@@ -6,6 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
 import { SECTIONS } from "../src/config/sections.js";
+import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
+import { evaluateNewsSnapshotFreshness } from "../src/lib/newsFreshness.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -49,9 +51,10 @@ function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "w
     .replace(/<meta\s+name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${esc(desc)}" />`)
     .replace(/<meta\s+name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${esc(fullImg)}" />`);
 
-  if (noindex) {
-    out = out.replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />');
-  }
+  out = out.replace(
+    /<meta\s+name="robots"[^>]*>/i,
+    `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}" />`
+  );
 
   if (jsonLd) {
     const ldScript = `\n    <script id="seo-prerender-ld" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\u003c")}</script>`;
@@ -88,10 +91,10 @@ function renderNavHtml() {
     <a href="/resumen-expres">Resumen Diario 3 min</a> ·
     <a href="/actualidad">Redacción Propia</a> ·
     <a href="/servicios">Datos Oficiales España</a> ·
-    <a href="/luz-hoy">Precio Luz PVPC</a> ·
-    <a href="/carburantes">Gasolina Hoy</a> ·
-    <a href="/euribor-hoy">Euríbor Hoy</a> ·
-    <a href="/boe-hoy">BOE Hoy</a> ·
+    <a href="/luz-hoy">Panel PVPC</a> ·
+    <a href="/carburantes">Panel de carburantes</a> ·
+    <a href="/euribor-hoy">Panel Euríbor</a> ·
+    <a href="/boe-hoy">Panel BOE</a> ·
     <a href="/quienes-somos">Quiénes Somos</a>
   </nav></header>`;
 }
@@ -104,12 +107,17 @@ function main() {
   }
   const shellHtml = fs.readFileSync(shellPath, "utf8");
   const homeData = readJsonSafe("data/home.json", { items: [], topClusters: [] });
+  const metaData = readJsonSafe("data/meta.json", {});
+  const newsFreshness = evaluateNewsSnapshotFreshness(metaData);
+  const newsIsFresh = newsFreshness.fresh;
   const utilities = readJsonSafe("data/spain/utilities.json", {});
+  const utilityFreshness = getSpainUtilityFreshness(utilities?.sourceStatus);
   const express = readJsonSafe("data/express-briefing.json", { stories: [] });
+  const pendingOfficialData = (label, url) => `<p role="status">Los datos guardados de ${esc(label)} no han superado una comprobación automática reciente. Se ocultan para no presentarlos como actuales. <a href="${esc(url)}">Consultar fuente oficial</a>.</p>`;
 
   let count = 0;
 
-  const clusterHtml = (homeData.topClusters || [])
+  const clusterHtml = (newsIsFresh ? (homeData.topClusters || []) : [])
     .slice(0, 6)
     .map(
       (c) =>
@@ -124,23 +132,24 @@ function main() {
   writeRoute(
     "/",
     buildPageHtml(shellHtml, {
-      title: "NOTICIASE 24 H — Noticias de España, Consenso de Prensa y Datos Oficiales al Minuto",
-      desc: "Diario digital abierto 24 H en España: consenso multi-fuente en tiempo real, crónicas propias y paneles oficiales de luz PVPC, carburantes, Euríbor, AEMET y BOE.",
+      title: "NOTICIASE 24 H — Noticias de España, Consenso de Prensa y Fuentes Públicas",
+      desc: "Diario digital abierto con cobertura multi-fuente, crónicas propias y acceso a fuentes públicas. Los datos oficiales se muestran como actuales solo tras una comprobación satisfactoria.",
       routePath: "/",
       ogImage: "/og/portada.png",
+      noindex: !newsIsFresh,
       bodyHtml: `${renderNavHtml()}<main id="contenido-principal">
-        <h1>NOTICIASE 24 H — La Corredera de Noticias y Datos Oficiales de España</h1>
-        <p>Información verificada en tiempo real, cobertura comparada multi-fuente y utilidades públicas diarias sin muros de pago.</p>
-        <section><h2>Datos Oficiales de España Hoy</h2>
+        <h1>NOTICIASE 24 H — La Corredera de Noticias y Fuentes Públicas de España</h1>
+        <p>Información contrastada, cobertura comparada multi-fuente y utilidades públicas con controles de vigencia y transparencia.</p>
+        <section><h2>Panel de fuentes oficiales</h2>
           <ul>
-            <li><a href="/luz-hoy">Precio medio Luz PVPC hoy:</a> ${esc(utilities?.pvpc?.avgEurKwh ?? "0.1466")} €/kWh (mínimo ${esc(utilities?.pvpc?.minHour ?? "03-04")} h: ${esc(utilities?.pvpc?.minEurKwh ?? "0.0945")} €/kWh)</li>
-            <li><a href="/carburantes">Carburantes España (MITECO):</a> Gasolina 95 ${esc(utilities?.carburantes?.nationalAvgG95 ?? "1.494")} €/L · Diésel A ${esc(utilities?.carburantes?.nationalAvgDieselA ?? "1.403")} €/L</li>
-            <li><a href="/euribor-hoy">Euríbor 12 meses y BCE:</a> ${esc(utilities?.euriborFx?.euribor12m ?? "2.462")}% · 1 € = ${esc(utilities?.euriborFx?.fx?.USD ?? "1.0568")} USD</li>
-            <li><a href="/boe-hoy">Sumario Oficial del BOE:</a> Edición n.º ${esc(utilities?.boe?.issueNumber ?? "296")}</li>
+            <li><a href="/luz-hoy">Precio PVPC de Red Eléctrica:</a> ${utilityFreshness.pvpc ? `${esc(utilities?.pvpc?.avgEurKwh)} €/kWh · mínimo ${esc(utilities?.pvpc?.minHour)} h` : "Pendiente de verificación automática"}</li>
+            <li><a href="/carburantes">Carburantes (MITECO):</a> ${utilityFreshness.carburantes ? `Gasolina 95 ${esc(utilities?.carburantes?.nationalAvgG95)} €/L · Diésel A ${esc(utilities?.carburantes?.nationalAvgDieselA)} €/L` : "Pendiente de verificación automática"}</li>
+            <li><a href="/euribor-hoy">Euríbor y divisas:</a> ${utilityFreshness.euribor ? `${esc(utilities?.euriborFx?.euribor12m)}% · 1 € = ${esc(utilities?.euriborFx?.fx?.USD)} USD` : "Pendiente de verificación automática"}</li>
+            <li><a href="/boe-hoy">Sumario oficial del BOE:</a> ${utilityFreshness.boe ? `Edición n.º ${esc(utilities?.boe?.issueNumber)}` : "Pendiente de verificación automática"}</li>
           </ul>
         </section>
         <section><h2>NOTICIASE 24 H · Redacción Propia y Guías Verificadas</h2>${capaBHtml}</section>
-        <section><h2>Temas de Mayor Consenso en Prensa Española</h2>${clusterHtml}</section>
+        <section><h2>Temas de Mayor Consenso en Prensa Española</h2>${newsIsFresh ? clusterHtml : pendingOfficialData("la actualidad multi-fuente", "https://news.google.com/")}</section>
         <section><h2>Directorio de las 26 Secciones</h2><p>${secLinks}</p></section>
       </main>`,
     })
@@ -205,10 +214,9 @@ function main() {
           image: [artImg],
           author: { "@type": "Person", name: art.autor, jobTitle: art.cargoAutor, url: `${BASE_URL}/quienes-somos` },
           publisher: {
-            "@type": "NewsMediaOrganization",
-            name: "NOTICIASE",
-            url: BASE_URL,
-            logo: { "@type": "ImageObject", url: `${BASE_URL}/icons/logo-rrm-1000.png` },
+            "@type": "Person",
+            name: "Ismael Recio Romero",
+            url: `${BASE_URL}/quienes-somos`,
           },
         },
         bodyHtml: artBody,
@@ -217,78 +225,93 @@ function main() {
     count++;
   }
 
-  const expStoriesHtml = (express.stories || [])
+  const expStoriesHtml = (newsIsFresh ? (express.stories || []) : [])
     .map((s) => `<article><h2>${s.rank}. ${esc(s.titulo)} (${s.sourceCount} medios)</h2><p>${esc(s.resumen)}</p></article>`)
     .join("");
   writeRoute(
     "/resumen-expres",
     buildPageHtml(shellHtml, {
       title: "Resumen Diario Exprés en 3 Minutos — Consenso y Datos Hoy | NOTICIASE 24 H",
-      desc: "Las 6 noticias de mayor consenso en la prensa española hoy junto al precio oficial de la luz PVPC, carburantes y Euríbor en 3 minutos.",
+      desc: "Las noticias de mayor consenso en la prensa española y enlaces a los paneles de fuentes oficiales, que muestran sus estados de verificación.",
       routePath: "/resumen-expres",
       ogImage: "/og/resumen-expres.png",
       ogType: "article",
+      noindex: !newsIsFresh,
       bodyHtml: `${renderNavHtml()}<main id="contenido-principal">
         <h1>NOTICIASE 24 H · Resumen Diario Exprés (Lectura en 3 minutos)</h1>
         <p>${esc(express.edition || "Edición diaria verificada")} · Por ${esc(express.author || "Ismael Recio Romero")}</p>
-        ${expStoriesHtml}
+        ${newsIsFresh ? expStoriesHtml : pendingOfficialData("el resumen de actualidad", "https://news.google.com/")}
       </main>`,
     })
   );
   count++;
 
-  const pvpcTable = `<table><thead><tr><th>Franja Horaria</th><th>Precio PVPC (€/kWh)</th></tr></thead><tbody>${(utilities?.pvpc?.hours || [])
-    .map((h) => `<tr><td>${esc(h.hour)} h</td><td>${esc(h.eurKwh)} €/kWh</td></tr>`)
-    .join("")}</tbody></table>`;
+  const pvpcTable = utilityFreshness.pvpc
+    ? `<table><thead><tr><th>Franja Horaria</th><th>Precio PVPC (€/kWh)</th></tr></thead><tbody>${(utilities?.pvpc?.hours || [])
+      .map((h) => `<tr><td>${esc(h.hour)} h</td><td>${esc(h.eurKwh)} €/kWh</td></tr>`)
+      .join("")}</tbody></table>`
+    : pendingOfficialData("PVPC de Red Eléctrica", "https://www.esios.ree.es/");
 
-  const fuelTable = `<table><thead><tr><th>Provincia</th><th>Gasolina 95 (€/L)</th><th>Diésel A (€/L)</th><th>Previsión</th></tr></thead><tbody>${(utilities?.carburantes?.provinces || [])
-    .map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.g95)} €/L</td><td>${esc(p.diesel)} €/L</td><td>${esc(p.sky)} (${p.tempMin}º/${p.tempMax}º)</td></tr>`)
-    .join("")}</tbody></table>`;
+  const fuelTable = utilityFreshness.carburantes
+    ? `<table><thead><tr><th>Provincia</th><th>Gasolina 95 (€/L)</th><th>Diésel A (€/L)</th><th>Tiempo</th></tr></thead><tbody>${(utilities?.carburantes?.provinces || [])
+      .map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.g95)} €/L</td><td>${esc(p.diesel)} €/L</td><td>${utilityFreshness.aemet ? `${esc(p.sky)} (${esc(p.tempMin)}º/${esc(p.tempMax)}º)` : "Meteorología pendiente de verificación"}</td></tr>`)
+      .join("")}</tbody></table>`
+    : pendingOfficialData("carburantes", "https://geoportalgasolineras.es/geoportal-instalaciones/Inicio");
 
-  const boeList = `<ul>${(utilities?.boe?.highlights || [])
-    .map((b) => `<li><strong>${esc(b.section)} (${esc(b.department)}):</strong> <a href="${esc(b.url)}">${esc(b.title)}</a></li>`)
-    .join("")}</ul>`;
+  const boeList = utilityFreshness.boe
+    ? `<ul>${(utilities?.boe?.highlights || [])
+      .map((b) => `<li><strong>${esc(b.section)} (${esc(b.department)}):</strong> <a href="${esc(b.url)}">${esc(b.title)}</a></li>`)
+      .join("")}</ul>`
+    : pendingOfficialData("sumario del BOE", "https://www.boe.es/");
+
+  const euriborSummary = utilityFreshness.euribor
+    ? `<p>Última consulta comprobada: Euríbor 12M <strong>${esc(utilities?.euriborFx?.euribor12m)}%</strong> · divisas: 1 EUR = ${esc(utilities?.euriborFx?.fx?.USD)} USD / ${esc(utilities?.euriborFx?.fx?.GBP)} GBP.</p>`
+    : pendingOfficialData("Euríbor y divisas", "https://www.bde.es/");
 
   const hubs = [
     {
       path: "/servicios",
-      title: "Datos Oficiales de España Hoy: Luz PVPC, Gasolina, Euríbor, Tiempo y BOE | NOTICIASE 24 H",
-      desc: "Panel diario gratuito de utilidad pública en España con datos oficiales de Red Eléctrica, MITECO, BCE, Banco de España, AEMET, DGT y BOE.",
+      title: "Datos Públicos de España: PVPC, Carburantes, Euríbor y BOE | NOTICIASE 24 H",
+      desc: "Panel de fuentes públicas de España. Cada bloque indica si sus datos oficiales han superado una comprobación automática reciente.",
       og: "/og/servicios-espana.png",
       h1: "Datos Oficiales y Edición Hiperlocal de España",
-      body: `<p>${esc(utilities?.disclaimer)}</p><h2>Precio de la Luz PVPC Hoy</h2>${pvpcTable}<h2>Carburantes y Tiempo por Provincia</h2>${fuelTable}<h2>Sumario del BOE Hoy</h2>${boeList}`,
+      body: `<p>${esc(utilities?.disclaimer)}</p><h2>Precios PVPC de Red Eléctrica</h2>${pvpcTable}<h2>Carburantes y meteorología por provincia</h2>${fuelTable}<h2>Euríbor y divisas</h2>${euriborSummary}<h2>Sumario del BOE</h2>${boeList}<h2>Incidencias de tráfico DGT</h2>${utilityFreshness.dgt ? "Datos de tráfico verificados en la última comprobación." : pendingOfficialData("incidencias de tráfico DGT", "https://nap.dgt.es/es/dataset") }<h2>Predicción meteorológica AEMET</h2>${utilityFreshness.aemet ? "Datos meteorológicos verificados en la última comprobación." : pendingOfficialData("meteorología AEMET", "https://www.aemet.es/")}`,
     },
     {
       path: "/luz-hoy",
-      title: "Precio de la Luz Hoy Hora a Hora (Tarifa PVPC Red Eléctrica) | NOTICIASE 24 H",
-      desc: `Consulta el precio oficial de la luz PVPC hoy en España: media ${utilities?.pvpc?.avgEurKwh ?? "0.1466"} €/kWh, hora más barata (${utilities?.pvpc?.minHour ?? "03-04"} h) y tabla completa de 24 horas.`,
+      title: "Datos PVPC de Red Eléctrica y Verificación de Precios | NOTICIASE 24 H",
+      desc: "Últimos precios PVPC publicados por Red Eléctrica REData. Los datos se muestran solo tras una comprobación automática satisfactoria.",
       og: "/og/como-ahorrar-factura-luz-pvpc-2026.png",
-      h1: "Precio de la Luz PVPC Hoy Hora a Hora en España",
-      body: `<p>Fuente oficial: Red Eléctrica (REData · CC-BY-4.0). Media hoy: <strong>${esc(utilities?.pvpc?.avgEurKwh)} €/kWh</strong> · Mínimo: <strong>${esc(utilities?.pvpc?.minHour)} h (${esc(utilities?.pvpc?.minEurKwh)} €/kWh)</strong> · Máximo: <strong>${esc(utilities?.pvpc?.maxHour)} h (${esc(utilities?.pvpc?.maxEurKwh)} €/kWh)</strong>.</p>${pvpcTable}`,
+      h1: "Datos PVPC de Red Eléctrica",
+      body: utilityFreshness.pvpc
+        ? `<p>Fuente oficial: Red Eléctrica (REData · CC-BY-4.0). Precio medio comprobado: <strong>${esc(utilities?.pvpc?.avgEurKwh)} €/kWh</strong> · Mínimo: <strong>${esc(utilities?.pvpc?.minHour)} h (${esc(utilities?.pvpc?.minEurKwh)} €/kWh)</strong> · Máximo: <strong>${esc(utilities?.pvpc?.maxHour)} h (${esc(utilities?.pvpc?.maxEurKwh)} €/kWh)</strong>.</p>${pvpcTable}`
+        : pvpcTable,
     },
     {
       path: "/carburantes",
-      title: "Precio de Gasolina 95 y Diésel Hoy por Provincia en España (MITECO) | NOTICIASE 24 H",
-      desc: `Precios medios oficiales de carburantes hoy en las provincias españolas (Geoportal MITECO): Gasolina 95 a ${utilities?.carburantes?.nationalAvgG95 ?? "1.494"} €/L y Diésel A a ${utilities?.carburantes?.nationalAvgDieselA ?? "1.403"} €/L.`,
+      title: "Datos de Carburantes por Provincia — Fuente MITECO | NOTICIASE 24 H",
+      desc: "Acceso a los precios oficiales del Geoportal MITECO. Los valores solo se muestran cuando su actualización está verificada.",
       og: "/og/mapa-carburantes-baratos-espana-miteco.png",
-      h1: "Precio de Gasolina 95 y Diésel Hoy en España por Provincia",
-      body: `<p>Fuente oficial: Geoportal de Hidrocarburos MITECO. Media nacional hoy: Gasolina 95 <strong>${esc(utilities?.carburantes?.nationalAvgG95)} €/L</strong> · Gasóleo A <strong>${esc(utilities?.carburantes?.nationalAvgDieselA)} €/L</strong>.</p>${fuelTable}`,
+      h1: "Datos de Gasolina y Diésel por Provincia",
+      body: utilityFreshness.carburantes
+        ? `<p>Fuente oficial: Geoportal de Hidrocarburos MITECO. Última extracción comprobada: Gasolina 95 <strong>${esc(utilities?.carburantes?.nationalAvgG95)} €/L</strong> · Gasóleo A <strong>${esc(utilities?.carburantes?.nationalAvgDieselA)} €/L</strong>.</p>${fuelTable}`
+        : fuelTable,
     },
     {
       path: "/euribor-hoy",
-      title: "Euríbor Hoy, Divisas BCE y Simulador de Revisión de Hipoteca | NOTICIASE 24 H",
-      desc: `Consulta el Euríbor a 12 meses (${utilities?.euriborFx?.euribor12m ?? "2.462"}%), tipos oficiales de divisas del Banco Central Europeo y calcula cuánto cambia tu cuota hipotecaria.`,
+      title: "Euríbor y Divisas Oficiales BCE/Banco de España | NOTICIASE 24 H",
+      desc: "Consulta las últimas series del Banco de España y del Banco Central Europeo. La vigencia de los datos se indica junto al panel.",
       og: "/og/euribor-hipotecas-espana-guia-revision.png",
-      h1: "Euríbor Hoy, Tipos de Cambio BCE y Calculadora Hipotecaria",
-      body: `<p>Fuente oficial: Banco Central Europeo y Banco de España. Euríbor 12M: <strong>${esc(utilities?.euriborFx?.euribor12m)}%</strong> · Euríbor 3M: <strong>${esc(utilities?.euriborFx?.euribor3m)}%</strong> · Cambio oficial: 1 EUR = ${esc(utilities?.euriborFx?.fx?.USD)} USD / ${esc(utilities?.euriborFx?.fx?.GBP)} GBP.</p>`,
+      h1: "Euríbor, Tipos de Cambio BCE y Calculadora Hipotecaria",
+      body: euriborSummary,
     },
     {
       path: "/boe-hoy",
-      title: "Claves del BOE Hoy: Leyes, Ayudas, Becas y Oposiciones | NOTICIASE 24 H",
-      desc: "Resumen claro y enlaces directos al sumario oficial de hoy del Boletín Oficial del Estado (disposiciones generales, oposiciones y ayudas).",
+      title: "Sumario y Publicaciones del Boletín Oficial del Estado | NOTICIASE 24 H",
+      desc: "Resumen y enlaces directos al sumario oficial del Boletín Oficial del Estado, indicando el estado de su última comprobación.",
       og: "/og/servicios-espana.png",
-      h1: `Claves del Boletín Oficial del Estado (BOE n.º ${utilities?.boe?.issueNumber ?? "Hoy"})`,
-      body: `<p>Fuente oficial: Agencia Estatal BOE Datos Abiertos.</p>${boeList}`,
+      h1: utilityFreshness.boe ? `Sumario del BOE · Edición n.º ${utilities?.boe?.issueNumber}` : "Sumario del Boletín Oficial del Estado",
+      body: boeList,
     },
   ];
 
@@ -300,6 +323,12 @@ function main() {
         desc: h.desc,
         routePath: h.path,
         ogImage: h.og,
+        noindex: h.path === "/servicios"
+          ? !Object.values(utilityFreshness).some(Boolean)
+          : h.path === "/luz-hoy" ? !utilityFreshness.pvpc
+          : h.path === "/carburantes" ? !utilityFreshness.carburantes
+          : h.path === "/euribor-hoy" ? !utilityFreshness.euribor
+          : h.path === "/boe-hoy" ? !utilityFreshness.boe : false,
         bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>${esc(h.h1)}</h1>${h.body}</main>`,
       })
     );
@@ -329,7 +358,7 @@ function main() {
   }
 
   for (const sec of SECTIONS) {
-    const secItems = readJsonSafe(`data/sections/${sec.slug}.json`, []).slice(0, 18);
+    const secItems = newsIsFresh ? readJsonSafe(`data/sections/${sec.slug}.json`, []).slice(0, 18) : [];
     const listHtml = secItems.map((it) => `<li><strong>${esc(it.fuente)}:</strong> ${esc(it.titulo)}</li>`).join("");
     writeRoute(
       `/${sec.slug}`,
@@ -338,8 +367,8 @@ function main() {
         desc: sec.seoDesc,
         routePath: `/${sec.slug}`,
         ogImage: "/og/portada.png",
-        noindex: secItems.length < 3,
-        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>NOTICIASE 24 H · ${esc(sec.label)}</h1><p>${esc(sec.subtitle)}</p><ul>${listHtml}</ul></main>`,
+        noindex: !newsIsFresh || secItems.length < 3,
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>NOTICIASE 24 H · ${esc(sec.label)}</h1><p>${esc(sec.subtitle)}</p>${newsIsFresh ? `<ul>${listHtml}</ul>` : pendingOfficialData(`la sección ${sec.label}`, "https://news.google.com/")}</main>`,
       })
     );
     count++;

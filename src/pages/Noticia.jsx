@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { Link, useParams } from "react-router";
 import {
   ChevronLeft, ChevronRight, ExternalLink, Calendar, Clock, Copy, Check,
@@ -13,6 +13,7 @@ import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
 import { applyArticleSEO } from "../lib/seo.js";
+import { evaluateNewsSnapshotFreshness } from "../lib/newsFreshness.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 import {
   extractHostname,
@@ -73,6 +74,7 @@ export default function Noticia() {
   const [nextArticle, setNextArticle] = useState(null);
   const [cluster, setCluster] = useState(null);
   const [meta, setMeta] = useState(null);
+  const [snapshotUnavailable, setSnapshotUnavailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [imgBroken, setImgBroken] = useState(false);
@@ -83,7 +85,7 @@ export default function Noticia() {
     return () => speakerRef.current?.stop();
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
     setImgBroken(false);
     speakerRef.current?.stop();
@@ -91,26 +93,50 @@ export default function Noticia() {
 
     async function load() {
       setLoading(true);
+      setArticle(null);
+      setRelated([]);
+      setPrevArticle(null);
+      setNextArticle(null);
+      setCluster(null);
+      setSnapshotUnavailable(false);
+      applyArticleSEO(null);
       try {
         const [res, m] = await Promise.all([
           fetchArticleById(id, { signal: ctrl.signal }),
-          fetchMeta({ signal: ctrl.signal }).catch(() => null),
+          fetchMeta({ signal: ctrl.signal }),
         ]);
         if (ctrl.signal.aborted) return;
 
-        const resolved = res.article || bookmarksRef.current.find((b) => b.id === id) || null;
+        const freshness = evaluateNewsSnapshotFreshness(m);
+        setMeta({ ...m, freshness: { ...(m.freshness || {}), stale: !freshness.fresh } });
+        if (!freshness.fresh) {
+          setSnapshotUnavailable(true);
+          setArticle(null);
+          setRelated([]);
+          setPrevArticle(null);
+          setNextArticle(null);
+          setCluster(null);
+          applyArticleSEO(null);
+          return;
+        }
+
+        const resolved = res.article || null;
         setArticle(resolved);
         setRelated(res.related || []);
         setPrevArticle(res.prevArticle || null);
         setNextArticle(res.nextArticle || null);
-        if (m) setMeta(m);
+        setCluster(res.cluster || null);
         applyArticleSEO(resolved);
         if (resolved) markRead(resolved.id);
       } catch {
         if (!ctrl.signal.aborted) {
-          const fallbackSaved = bookmarksRef.current.find((b) => b.id === id) || null;
-          setArticle(fallbackSaved);
-          applyArticleSEO(fallbackSaved);
+          setSnapshotUnavailable(true);
+          setArticle(null);
+          setRelated([]);
+          setPrevArticle(null);
+          setNextArticle(null);
+          setCluster(null);
+          applyArticleSEO(null);
         }
       } finally {
         if (!ctrl.signal.aborted) setLoading(false);
@@ -183,7 +209,9 @@ export default function Noticia() {
           >
             <p className="font-display text-6xl text-brand">404</p>
             <p className="mt-2 font-mono text-sm" style={{ color: "var(--text-secondary)" }}>
-              Esta noticia ya no se encuentra en el archivo reciente o la dirección es incorrecta.
+              {snapshotUnavailable
+                ? "La lectura de noticias agregadas está temporalmente en pausa porque no se ha podido verificar que el conjunto de datos sea reciente. Vuelve a intentarlo más tarde."
+                : "Esta noticia ya no se encuentra en el archivo reciente o la dirección es incorrecta."}
             </p>
             <Link
               to="/"

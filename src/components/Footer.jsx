@@ -29,7 +29,7 @@ export function Footer() {
               NOTICIASE <span className="text-brand">24 H</span>
             </div>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] mt-0.5" style={{ color: "var(--text-muted)" }}>
-              La Corredera de Noticias en Tiempo Real · Abierto 24 Horas
+              La Corredera de Noticias · Acceso abierto
             </p>
           </div>
         </Link>
@@ -70,10 +70,10 @@ export function Footer() {
             <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-bold text-brand hover:underline">
               <Newspaper className="w-3.5 h-3.5" aria-hidden="true" /> Redacción Propia
             </Link>
-            <Link to="/luz-hoy" className="hover:underline">Precio Luz PVPC Hoy</Link>
-            <Link to="/carburantes" className="hover:underline">Gasolina y Diésel Hoy</Link>
+            <Link to="/luz-hoy" className="hover:underline">Panel PVPC</Link>
+            <Link to="/carburantes" className="hover:underline">Panel de carburantes</Link>
             <Link to="/euribor-hoy" className="hover:underline">Euríbor y Simulador</Link>
-            <Link to="/boe-hoy" className="hover:underline">Claves del BOE Hoy</Link>
+            <Link to="/boe-hoy" className="hover:underline">Panel BOE</Link>
             {SECTIONS.slice(0, 3).map((s) => (
               <Link key={s.slug} to={`/${s.slug}`} className="hover:underline">
                 {s.label}

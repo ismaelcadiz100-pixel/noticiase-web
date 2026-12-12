@@ -64,10 +64,9 @@ export default function Actualidad() {
           url: `${SITE_CONFIG.baseUrl}/quienes-somos`,
         },
         publisher: {
-          "@type": "NewsMediaOrganization",
-          name: SITE_CONFIG.name,
-          url: SITE_CONFIG.baseUrl,
-          logo: { "@type": "ImageObject", url: `${SITE_CONFIG.baseUrl}/icons/logo-rrm-1000.png` },
+          "@type": "Person",
+          name: SITE_CONFIG.owner,
+          url: `${SITE_CONFIG.baseUrl}/quienes-somos`,
         },
       });
       return () => {

@@ -22,6 +22,7 @@ import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
 import { ensureOgCards } from "./generate-og.mjs";
 import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
+import { filterFreshClusters } from "../src/lib/newsFreshness.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -719,10 +720,7 @@ async function main() {
   };
 
   const freshArticleIds = new Set(freshArticles.map((item) => item.id));
-  const freshClusters = freshness.stale ? [] : topClusters.filter((cluster) =>
-    cluster.leadId && freshArticleIds.has(cluster.leadId)
-      || (cluster.sources || []).some((source) => freshArticleIds.has(source.id))
-  );
+  const freshClusters = freshness.stale ? [] : filterFreshClusters(topClusters, freshArticleIds);
   const expressStories = freshClusters.slice(0, 6).map((cl, idx) => ({
     rank: idx + 1,
     clusterId: cl.clusterId,
@@ -995,7 +993,7 @@ async function main() {
   // social vive en `npm run syndicate` y queda fuera de los workflows automáticos.
 
   console.log(
-    `[OK v22.1.2] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Clusters: ${clusters.length} | Latencia: ${avgLatencyMs}ms`
+    `[OK v22.1.2] Feeds: ${okFeeds}/${FEEDS.length} | Nuevas: ${newCount} | Total: ${deduped.length} | Clusters detectados: ${clusters.length} | publicados en datos: ${topClusters.length} | Latencia: ${avgLatencyMs}ms`
   );
 }
 

@@ -93,7 +93,7 @@ export const NewsCard = memo(function NewsCard({
                   onClick={() => setQuickViewArticle(item)}
                   aria-label="Vista rápida"
                   title="Vista rápida"
-                  className="p-2 rounded-md border cursor-pointer hover:opacity-80"
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-md border cursor-pointer hover:opacity-80"
                   style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
                 >
                   <Eye className="w-4 h-4" />
@@ -102,7 +102,8 @@ export const NewsCard = memo(function NewsCard({
                   type="button"
                   onClick={() => toggleBookmark(item)}
                   aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
-                  className="p-2 rounded-md border cursor-pointer"
+                  aria-pressed={saved}
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-md border cursor-pointer"
                   style={{
                     borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
                     color: saved ? "var(--brand-accent)" : "var(--text-muted)",
@@ -205,7 +206,7 @@ export const NewsCard = memo(function NewsCard({
                   onClick={() => setQuickViewArticle(item)}
                   aria-label="Vista rápida"
                   title="Vista rápida"
-                  className="p-1.5 rounded-md border cursor-pointer hover:opacity-80"
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-md border cursor-pointer hover:opacity-80"
                   style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
                 >
                   <Eye className="w-3.5 h-3.5" />
@@ -214,7 +215,8 @@ export const NewsCard = memo(function NewsCard({
                   type="button"
                   onClick={() => toggleBookmark(item)}
                   aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
-                  className="p-1.5 rounded-md border cursor-pointer"
+                  aria-pressed={saved}
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-md border cursor-pointer"
                   style={{
                     borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
                     color: saved ? "var(--brand-accent)" : "var(--text-muted)",
@@ -295,7 +297,7 @@ export const NewsCard = memo(function NewsCard({
             onClick={() => setQuickViewArticle(item)}
             aria-label="Vista rápida"
             title="Vista rápida"
-            className="p-2 rounded-md border cursor-pointer hover:opacity-80"
+            className="p-2 min-w-[44px] min-h-[44px] rounded-md border cursor-pointer hover:opacity-80"
             style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
           >
             <Eye className="w-4 h-4" />
@@ -304,7 +306,8 @@ export const NewsCard = memo(function NewsCard({
             type="button"
             onClick={() => toggleBookmark(item)}
             aria-label={saved ? "Quitar de guardados" : "Guardar noticia"}
-            className="p-2 rounded-md border cursor-pointer"
+                  aria-pressed={saved}
+            className="p-2 min-w-[44px] min-h-[44px] rounded-md border cursor-pointer"
             style={{
               borderColor: saved ? "var(--brand-accent)" : "var(--border-subtle)",
               color: saved ? "var(--brand-accent)" : "var(--text-muted)",
@@ -420,7 +423,7 @@ export const NewsCard = memo(function NewsCard({
               onClick={() => setQuickViewArticle(item)}
               aria-label="Vista rápida"
               title="Vista rápida"
-              className="p-1.5 rounded-sm cursor-pointer hover:opacity-80"
+              className="p-2 min-w-[44px] min-h-[44px] rounded-sm cursor-pointer hover:opacity-80"
               style={{ color: "var(--text-muted)" }}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -429,7 +432,8 @@ export const NewsCard = memo(function NewsCard({
               type="button"
               onClick={() => toggleBookmark(item)}
               aria-label={saved ? "Quitar de guardados" : "Guardar para leer luego"}
-              className="p-1.5 rounded-sm cursor-pointer hover:opacity-80"
+              aria-pressed={saved}
+              className="p-2 min-w-[44px] min-h-[44px] rounded-sm cursor-pointer hover:opacity-80"
               style={{ color: saved ? "var(--brand-accent)" : "var(--text-muted)" }}
             >
               <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-current" : ""}`} />

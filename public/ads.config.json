@@ -1,6 +1,9 @@
 {
-  "enabled": true,
+  "provider": "Adsterra",
+  "enabled": false,
   "publisherId": "3508032",
+  "codeStatus": "pending-live-dashboard-verification",
+  "requiresDashboardRefreshCheck": true,
   "requireAepdConsent": true,
   "lazyRootMargin": "400px",
   "forbiddenFormats": [
@@ -13,35 +16,33 @@
     "midFeedDesktop": {
       "label": "Publicidad",
       "format": "banner_728x90",
+      "adUnitId": "32807890",
       "width": 728,
       "height": 90,
       "minHeightPx": 90,
       "minViewportWidth": 768,
-      "adsterraKey": "a5d9d86f73d3843ddf14e2eb337175f6",
-      "scriptSrc": "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6",
-      "fallbackSrc": "https://www.highperformanceformat.com/a5d9d86f73d3843ddf14e2eb337175f6/invoke.js"
+      "adsterraKey": "afc8086bd991ab9ef3d69a0faae3cb24"
     },
     "sidebarCard": {
       "label": "Publicidad",
       "format": "banner_300x250",
+      "adUnitId": "32807889",
       "width": 300,
       "height": 250,
       "minHeightPx": 250,
       "minViewportWidth": 300,
-      "adsterraKey": "41bc725c1d40dbcdb00d834ca6919d56",
-      "scriptSrc": "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56",
-      "fallbackSrc": "https://www.highperformanceformat.com/41bc725c1d40dbcdb00d834ca6919d56/invoke.js"
+      "adsterraKey": "fbe59034e3030f9dbb4cb9766669f95e"
     },
     "midFeedMobile": {
       "label": "Publicidad",
       "format": "banner_320x50",
+      "adUnitId": "32807891",
       "width": 320,
       "height": 50,
       "minHeightPx": 50,
       "maxViewportWidth": 767,
-      "adsterraKey": "b5a67d69e7b0a28f8b306f5ff93ae7eb",
-      "scriptSrc": "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb",
-      "fallbackSrc": "https://www.highperformanceformat.com/b5a67d69e7b0a28f8b306f5ff93ae7eb/invoke.js"
+      "adsterraKey": "54afa5d62d64a69d47f69221d1cd8f0a"
     }
-  }
+  },
+  "disabledReason": "Publicidad desactivada por defecto. Los identificadores y claves se han transcrito de los datos facilitados por el titular, pero no se ha verificado la aprobación del dominio, la correspondencia final de cada unidad ni los requisitos de consentimiento y ads.txt en el panel. No se envían solicitudes al proveedor mientras enabled=false."
 }

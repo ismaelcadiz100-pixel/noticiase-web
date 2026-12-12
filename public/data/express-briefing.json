@@ -1,7 +1,7 @@
 {
-  "version": "22.1.2",
-  "edition": "Edición Matinal · 2026-12-12",
-  "updatedAt": "2026-12-12T00:09:47.209Z",
+  "version": "21.0.0",
+  "edition": "Snapshot histórico caducado · última actualización 2026-12-09T12:00:00Z",
+  "updatedAt": "2026-12-09T12:00:00Z",
   "readingTime": "3 min",
   "author": "Ismael Recio Romero · Redacción NOTICIASE 24 H",
   "kpis": {
@@ -16,208 +16,20 @@
     "verified": {
       "pvpc": false,
       "carburantes": false,
-      "aemet": false,
-      "dgt": false,
       "euribor": false,
       "fxBce": false,
       "euriborBde": false,
       "boe": false
     }
   },
+  "stories": [],
+  "whatsappText": "📰 NOTICIASE 24 H · RESUMEN EXPRÉS\\nÚltima actualización registrada: 2026-12-09T12:00:00Z.\\nEDICIÓN CADUCADA: no se comparten noticias ni indicadores antiguos como actuales.\\nEl boletín volverá a estar disponible cuando se complete una actualización reciente y supere los controles de calidad.",
+  "status": "stale_snapshot_hidden_until_regeneration",
   "freshness": {
     "windowHours": 48,
-    "freshArticlesCount": 1182,
-    "latestFreshArticleAt": "2026-12-12T00:03:18.000Z",
-    "stale": false,
-    "lastCheckedAt": "2026-12-12T00:09:47.209Z"
-  },
-  "stories": [
-    {
-      "rank": 1,
-      "clusterId": "cl-828a6228f7",
-      "sourceCount": 5,
-      "leadId": "828a6228f7087e",
-      "titulo": "Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC",
-      "resumen": "Al menos cuatro personas han muerto al explotar un automóvil en una de las zonas más céntricas de la capital ucraniana, según han informado las autoridades, mientras la Fiscalía califica lo ocurrido de \"acto terrorista\" La guerra secreta que libran Ucrania y Rusia lejos del…",
-      "categoria": "politica",
-      "sources": [
-        {
-          "fuente": "elDiario.es",
-          "enlace": "https://www.eldiario.es/internacional/coche-bomba-mata-general-ucraniano-centro-kiev-bbc_1_13730210.html",
-          "id": "828a6228f7087e"
-        },
-        {
-          "fuente": "El Español",
-          "enlace": "https://www.elespanol.com/mundo/europa/20261211/terror-centro-kiev-muertos-explosion-coche-bomba/1003744490764_0.html",
-          "id": "d5492eccfeec70"
-        },
-        {
-          "fuente": "El País Internacional",
-          "enlace": "https://elpais.com/internacional/2026-12-11/varios-muertos-al-explotar-un-coche-en-el-centro-de-kiev-en-un-acto-terrorista.html",
-          "id": "3fd8992c53b626"
-        },
-        {
-          "fuente": "El Mundo Internacional",
-          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1bdac221efa0dc7e8b4594.html",
-          "id": "dae41e102c84f9"
-        }
-      ]
-    },
-    {
-      "rank": 2,
-      "clusterId": "cl-bc5e6ca511",
-      "sourceCount": 5,
-      "leadId": "bc5e6ca5114700",
-      "titulo": "Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\"",
-      "resumen": "El Gobierno en funciones solicita al Consejo de la UE que posponga la votación \"siguiendo el mismo principio que aplicó a la votación del Presupuesto\". Más información: La negativa de Sánchez a representar la postura de Feijóo en la UE bloquea el presupuesto europeo e indigna a…",
-      "categoria": "politica",
-      "sources": [
-        {
-          "fuente": "El Español",
-          "enlace": "https://www.elespanol.com/espana/politica/20261211/feijoo-exige-sanchez-oponga-levantar-sanciones-ue-delcy-estrecha-relacion/1003744491124_0.html",
-          "id": "bc5e6ca5114700"
-        },
-        {
-          "fuente": "elDiario.es",
-          "enlace": "https://www.eldiario.es/politica/feijoo-pide-sanchez-vete-plan-europeo-levantar-sanciones-delcy-rodriguez_1_13730079.html",
-          "id": "8be1a97888aa30"
-        },
-        {
-          "fuente": "La Vanguardia",
-          "enlace": "https://www.lavanguardia.com/politica/20261211/11706087/feijoo-exige-sanchez-rechace-levanten-sanciones-delcy-rodriguez-ue.html",
-          "id": "a68f232d90901c"
-        },
-        {
-          "fuente": "El Mundo",
-          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1c78c5fdddff90038b457a.html",
-          "id": "1c2e0638f561d3"
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "clusterId": "cl-104cb3508d",
-      "sourceCount": 4,
-      "leadId": "104cb3508d07c1",
-      "titulo": "Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin",
-      "resumen": "El presidente de EEUU anuncia \"un alto el fuego festivo desde el 31 de diciembre hasta el 2 de enero, y de nuevo desde el 6 hasta el 8 de enero, comenzando cada alto el fuego un minuto después de la medianoche\" Una tregua de varios días por Navidad en Ucrania. Es lo que ha…",
-      "categoria": "politica",
-      "sources": [
-        {
-          "fuente": "elDiario.es",
-          "enlace": "https://www.eldiario.es/internacional/trump-anuncia-dias-alto-fuego-ucrania-durante-navidad-hablar-putin_1_13731099.html",
-          "id": "104cb3508d07c1"
-        },
-        {
-          "fuente": "El Mundo Internacional",
-          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1c3be8e85ece10038b45a5.html",
-          "id": "9bdc41dfb31c81"
-        },
-        {
-          "fuente": "La Vanguardia Internacional",
-          "enlace": "https://www.lavanguardia.com/internacional/20261211/11706026/nuevo-ataque-masivo-contra-ucrania-despues-de-que-putin-insistiese-en-sus-planes-militares.html",
-          "id": "3062614ec6b858"
-        },
-        {
-          "fuente": "El País Internacional",
-          "enlace": "https://elpais.com/internacional/2026-12-11/trump-asegura-que-putin-ha-accedido-a-una-tregua-de-navidad-en-ucrania.html",
-          "id": "f2ca87a0e0f59f"
-        }
-      ]
-    },
-    {
-      "rank": 4,
-      "clusterId": "cl-cc29dafa6b",
-      "sourceCount": 4,
-      "leadId": "cc29dafa6b0590",
-      "titulo": "La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco",
-      "resumen": "El tribunal considera que si no paraliza este trámite, el proceso que se sigue ante la jurisdicción civil para cerrar esa fundación podría acabar con ella antes de que se pronuncie Víctimas del franquismo acusan a Ester Muñoz de “blanquear la dictadura” al querer derogar la ley…",
-      "categoria": "politica",
-      "sources": [
-        {
-          "fuente": "elDiario.es",
-          "enlace": "https://www.eldiario.es/sociedad/audiencia-nacional-suspende-orden-cultura-impulsaba-extincion-fundacion-nacional-francisco-franco_1_13730878.html",
-          "id": "cc29dafa6b0590"
-        },
-        {
-          "fuente": "El Mundo",
-          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1c2e0021efa099108b45b5.html",
-          "id": "5476377db86eb4"
-        },
-        {
-          "fuente": "El País",
-          "enlace": "https://elpais.com/espana/2026-12-11/la-audiencia-nacional-da-la-razon-a-la-fundacion-franco-y-suspende-la-ejecucion-del-procedimiento-previo-para-instar-a-su-extincion.html",
-          "id": "d95006da8c53b9"
-        },
-        {
-          "fuente": "La Vanguardia",
-          "enlace": "https://www.lavanguardia.com/politica/20261211/11706342/audiencia-nacional-suspende-cautetelarmente-extincion-fundacion-franco.html",
-          "id": "fe87b390140b91"
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "clusterId": "cl-5f0d84ab76",
-      "sourceCount": 4,
-      "leadId": "5f0d84ab7675cd",
-      "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
-      "resumen": "Cuando Dick Cavett le preguntó a Marlon Brando qué era lo que le había llevado a interesarse por los derechos de pesca de los pueblos indígenas, el actor contestó que todo había comenzado al leer un libro . En la transcripción de la entrevista de ese día, 12 de junio de 1973…",
-      "categoria": "tecnologia",
-      "sources": [
-        {
-          "fuente": "Genbeta",
-          "enlace": "https://www.genbeta.com/celebrities/marlon-brando-anos-70-estados-unidos-cuando-escucho-que-este-pais-defiende-libertad-derechos-justicia-para-todos-simplemente-esto-no-cierto-no-eres-blanco",
-          "id": "5f0d84ab7675cd"
-        },
-        {
-          "fuente": "Trendencias",
-          "enlace": "https://www.trendencias.com/feminismo/nacio-esclavitud-su-reflexion-libertad-aparece-hoy-pasaporte-estados-unidos-causa-toda-humanidad-todos-nacemos-derecho-a-ser-libres",
-          "id": "3276a8ec08e290"
-        },
-        {
-          "fuente": "Mundo Deportivo",
-          "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261211/1004261928/netflix-arrebata-maximo-rival-derechos-mundial-futbol-2030-2034-estados-unidos.html",
-          "id": "16544c49e8452e"
-        },
-        {
-          "fuente": "Expansión",
-          "enlace": "https://www.expansion.com/empresas/motor/2026/12/11/volkswagen-aplaza-decision-sobre-nueva-planta-audi-estados-unidos.html",
-          "id": "1d021fe35f1bdc"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "clusterId": "cl-6d7e86edc9",
-      "sourceCount": 4,
-      "leadId": "6d7e86edc9c985",
-      "titulo": "La Junta Electoral rechaza por unanimidad el recurso de Vox y PP para repetir las elecciones en Melilla",
-      "resumen": "El organismo electoral ha desestimado otras reclamaciones sobre el voto exterior porque se presentaron fuera del plazo legal Los letrados de la Junta Electoral Central proponen rechazar el recurso de Vox y PP para repetir las elecciones en Melilla La Junta Electoral Central…",
-      "categoria": "politica",
-      "sources": [
-        {
-          "fuente": "elDiario.es",
-          "enlace": "https://www.eldiario.es/politica/junta-electoral-rechaza-unanimidad-recurso-vox-pp-repetir-elecciones-melilla_1_13730201.html",
-          "id": "6d7e86edc9c985"
-        },
-        {
-          "fuente": "El Español",
-          "enlace": "https://www.elespanol.com/espana/politica/20261211/junta-electoral-abre-segundo-expediente-intxaurrondo-criticas-feijoo-ultimo-dia-campana/1003744491226_0.html",
-          "id": "f031d0e19199ae"
-        },
-        {
-          "fuente": "La Vanguardia",
-          "enlace": "https://www.lavanguardia.com/politica/20261211/11706225/jec-expedienta-nuevo-intxaurrondo-poner-silla-vacia-feijoo.html",
-          "id": "311ac90a5538f7"
-        },
-        {
-          "fuente": "El Mundo",
-          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1bee83fc6c83034e8b456e.html",
-          "id": "0299bd39e40a73"
-        }
-      ]
-    }
-  ],
-  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 Edición Matinal · 2026-12-12\n\nℹ️ Indicadores oficiales: pendientes de comprobación automática; no se muestran cifras guardadas.\n\n🔥 *CONSENSO EN PRENSA ESPAÑOLA:*\n1. Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC _(5 medios)_\n2. Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\" _(5 medios)_\n3. Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin _(4 medios)_\n4. La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco _(4 medios)_\n5. Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco” _(4 medios)_\n\n👉 Lectura abierta: https://noticiase.xyz/resumen-expres"
+    "freshArticlesCount": 0,
+    "latestFreshArticleAt": null,
+    "stale": true,
+    "lastCheckedAt": null
+  }
 }

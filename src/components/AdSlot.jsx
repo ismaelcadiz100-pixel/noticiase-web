@@ -1,27 +1,9 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useConsent } from "../context/ConsentContext.jsx";
+import { resolveAdSlot } from "../lib/adConfig.js";
 
-const ADSTERRA_UNITS = {
-  desktopHorizontal: {
-    width: 728,
-    height: 90,
-    key: "a5d9d86f73d3843ddf14e2eb337175f6",
-    scriptSrc: "https://bauval.org/22/a5d9d86f73d3843ddf14e2eb337175f6",
-  },
-  mobileHorizontal: {
-    width: 320,
-    height: 50,
-    key: "b5a67d69e7b0a28f8b306f5ff93ae7eb",
-    scriptSrc: "https://bauval.org/22/b5a67d69e7b0a28f8b306f5ff93ae7eb",
-  },
-  rectangle: {
-    width: 300,
-    height: 250,
-    key: "41bc725c1d40dbcdb00d834ca6919d56",
-    scriptSrc: "https://bauval.org/22/41bc725c1d40dbcdb00d834ca6919d56",
-  },
-};
+const ADS_ENABLED = import.meta.env?.VITE_ADS_ENABLED === "true";
 
 export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad" }) {
   const { consent, openPreferences } = useConsent();
@@ -30,48 +12,89 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
   );
   const [inView, setInView] = useState(false);
   const [blockedFallback, setBlockedFallback] = useState(false);
+  const [adsConfig, setAdsConfig] = useState(null);
+  const [configStatus, setConfigStatus] = useState("idle");
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (typeof window === "undefined") return undefined;
     const onResize = () => setIsDesktop(window.innerWidth >= 768);
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  // No se consulta la configuración ni se contacta con terceros antes del opt-in publicitario.
   useEffect(() => {
-    if (!containerRef.current) return;
-    const obs = new IntersectionObserver(
+    if (!ADS_ENABLED || consent?.ads !== true) {
+      setAdsConfig(null);
+      setConfigStatus("idle");
+      setBlockedFallback(false);
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    setConfigStatus("loading");
+    setAdsConfig(null);
+    setBlockedFallback(false);
+
+    fetch("/ads.config.json", {
+      cache: "no-store",
+      credentials: "same-origin",
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("No se pudo leer la configuración publicitaria.");
+        return response.json();
+      })
+      .then((config) => {
+        if (controller.signal.aborted) return;
+        setAdsConfig(config);
+        setConfigStatus("ready");
+      })
+      .catch((error) => {
+        if (controller.signal.aborted || error?.name === "AbortError") return;
+        setAdsConfig(null);
+        setConfigStatus("error");
+      });
+
+    return () => controller.abort();
+  }, [consent?.ads]);
+
+  useEffect(() => {
+    const target = containerRef.current;
+    if (!target) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
+        if (entries.some((entry) => entry.isIntersecting)) {
           setInView(true);
-          obs.disconnect();
+          observer.disconnect();
         }
       },
       { rootMargin: "300px" }
     );
-    obs.observe(containerRef.current);
-    return () => obs.disconnect();
+    observer.observe(target);
+    return () => observer.disconnect();
   }, [placementId, slotKey]);
 
+  const isRectangle = useMemo(
+    () => variant === "rectangle" || variant === "infeedCard" || variant === "sidebar" || slotKey === "sidebarCard",
+    [variant, slotKey]
+  );
+  const unit = resolveAdSlot(adsConfig, {
+    consentGranted: consent?.ads === true,
+    isDesktop,
+    isRectangle,
+  });
+
+  // Fail closed: no call to the ad provider while disabled or without explicit consent.
+  if (!ADS_ENABLED) return null;
   if (slotKey === "midFeedDesktop" && !isDesktop) return null;
   if (slotKey === "midFeedMobile" && isDesktop) return null;
-
-  // Respeto estricto AEPD: cero peticiones antes o en caso de rechazo
   if (consent !== null && consent?.ads !== true) return null;
-
-  const isRect =
-    variant === "rectangle" ||
-    variant === "infeedCard" ||
-    variant === "sidebar" ||
-    slotKey === "sidebarCard";
-
-  const unit = isRect
-    ? ADSTERRA_UNITS.rectangle
-    : isDesktop
-      ? ADSTERRA_UNITS.desktopHorizontal
-      : ADSTERRA_UNITS.mobileHorizontal;
-
-  const frameUrl = `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&id=${encodeURIComponent(placementId || slotKey || "slot")}`;
 
   const wrapperClass =
     variant === "infeedCard"
@@ -82,15 +105,17 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
           ? "border-b py-2.5 px-3 flex flex-col items-center justify-center overflow-hidden"
           : "my-5 rounded-xl border py-2.5 px-3 flex flex-col items-center justify-center overflow-hidden";
 
+  const showFallback = blockedFallback || configStatus === "error" || (configStatus === "ready" && !unit);
+  const frameUrl = unit
+    ? `/ad-frame/?key=${unit.key}&w=${unit.width}&h=${unit.height}&id=${encodeURIComponent(placementId || slotKey || "slot")}`
+    : "";
+
   return (
     <aside
       ref={containerRef}
       aria-label="Espacio publicitario"
       className={wrapperClass}
-      style={{
-        backgroundColor: "var(--bg-surface)",
-        borderColor: "var(--border-subtle)",
-      }}
+      style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
     >
       <span
         className="font-mono text-[9px] uppercase tracking-widest mb-1 select-none"
@@ -108,19 +133,23 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
         >
           Configurar cookies para ver publicidad
         </button>
-      ) : blockedFallback ? (
+      ) : showFallback ? (
         <Link
           to="/actualidad"
           className="flex items-center justify-center text-center px-3 font-mono text-[11px] hover:underline"
           style={{
-            width: `${unit.width}px`,
+            width: "300px",
             maxWidth: "100%",
-            height: `${unit.height}px`,
+            minHeight: "90px",
             color: "var(--text-secondary)",
           }}
         >
-          NOTICIASE 24 H · Lee nuestras crónicas y guías de Redacción Propia sin muros de pago →
+          NOTICIASE 24 H · Sigue leyendo nuestras noticias y guías de acceso abierto →
         </Link>
+      ) : !unit ? (
+        <span className="font-mono text-[11px] py-2" style={{ color: "var(--text-muted)" }} role="status">
+          Preparando espacio publicitario…
+        </span>
       ) : (
         <div
           style={{
@@ -143,13 +172,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
               sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
               referrerPolicy="strict-origin-when-cross-origin"
               onError={() => setBlockedFallback(true)}
-              style={{
-                border: 0,
-                width: "100%",
-                height: `${unit.height}px`,
-                display: "block",
-                overflow: "hidden",
-              }}
+              style={{ border: 0, width: "100%", height: `${unit.height}px`, display: "block", overflow: "hidden" }}
             />
           )}
         </div>

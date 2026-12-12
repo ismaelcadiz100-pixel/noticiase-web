@@ -1,50 +1,50 @@
-# NOTICIASE v22.1 — La Corredera de Noticias
+# NOTICIASE — candidata mejorada para validación
 
-Aplicación React 19 + Vite 6 preparada para producción en `https://noticiase.xyz`, manteniendo Cloudflare Pages como alojamiento inicial, GitHub como repositorio y Vercel como registrador del dominio.
+**Estado: NO-GO PARA PRODUCCIÓN.** Esta entrega incluye correcciones del flujo de noticias, accesibilidad, seguridad, SEO y configuración de monetización, pero el snapshot editorial incorporado no supera `npm run validate-release` y el build Vite no se pudo ejecutar en este entorno.
 
-## Estado de esta versión
+## Cambios destacados
 
-Esta entrega sanea aspectos de seguridad, consentimiento, fechas RSS, sitemaps, dominio canónico y automatización. **No ha cambiado DNS, cuentas externas ni el despliegue de producción.** El dominio personalizado y el certificado deben activarse desde las cuentas de Vercel y Cloudflare siguiendo `GUIA-PUESTA-EN-MARCHA-V22.md`.
+- Una sola regla de actualidad de 48 horas para portada, secciones, fichas, recomendaciones y clústeres.
+- No se muestran titulares antiguos como si fueran actuales; se conserva `noindex` cuando la fuente de actualidad está obsoleta.
+- Los clústeres requieren noticia principal reciente y al menos dos fuentes recientes.
+- Se corrige el doble bloque de donación en ciertos diseños de portada y se generan identificadores de componente únicos.
+- Adsterra se actualiza con los tres slots e IDs comunicados por el usuario; sigue completamente desactivada hasta verificación en el panel y consentimiento publicitario.
+- PayPal conserva el botón alojado `8TS2PD4ND9BSC`; «Donar 1 € para un café ☕» se expresa como referencia voluntaria, no como importe alojado ya verificado.
+- Se retira un alias PayPal de respaldo que no era necesario exponer en el cliente.
+- CSP de scripts endurecida, con hash para el pequeño script anti-flash.
 
-## Requisitos
+## Resultados reproducibles
 
-- Node.js 22
-- npm
-- Repositorio GitHub con Actions habilitado
-- Proyecto Cloudflare Pages ya existente para el despliegue
+- `npm run check:syntax`: correcto.
+- `npm run validate-data`: correcto; 1.780 artículos y 24 clústeres estructuralmente válidos.
+- `npm run test:all`: 101/101 pruebas de proyecto y 5/5 de seguridad del Sistema Maestro.
+- `npm run validate-release`: bloqueado por salud de feeds discordante, timestamps/frescura incoherentes y cero artículos verificables en 48 horas (mínimo cinco).
+- `npm run build:preview`: no ejecutable en el entorno de revisión porque no estaba instalado Vite (`vite: not found`). No se afirma que exista un build correcto.
 
-## Desarrollo y comprobaciones
+Consulta `AUDITORIA-FINAL-MEJORA-MAXIMA-2026-12-12.md` para los hallazgos completos, estado de Adsterra/PayPal y pasos de cierre.
+
+## Ejecución local
+
+Con Node.js 20 o superior:
 
 ```bash
-npm ci
+npm ci --no-audit --no-fund
 npm run check:syntax
 npm run validate-data
+npm run test:all
+npm run validate-release
 npm run build
 ```
 
-## Automatización incluida
+El build normal ejecuta la puerta editorial antes de Vite. No eliminar ni saltarse `prebuild:release` para forzar la compilación de producción.
 
-- `.github/workflows/quality-check.yml`: validación y build en PR y `main`.
-- `.github/workflows/update-news.yml`: recopilación horaria de feeds, validación, build, despliegue opcional a Pages y notificación IndexNow tras un despliegue correcto. Si configuras variables y secretos sociales, genera también la difusión diaria prevista en los scripts.
-- Si faltan los secretos/variables de Cloudflare, el workflow valida y compila, pero no despliega.
+## Infraestructura conocida
 
-Configura en GitHub Actions las variables `SITE_URL`, `CLOUDFLARE_ACCOUNT_ID` y `CF_PROJECT_NAME`, y el secreto `CLOUDFLARE_API_TOKEN`. No incluyas credenciales en el repositorio.
+- Dominio canónico: `https://noticiase.xyz`.
+- Repositorio indicado: `ismaelcadiz100-pixel/noticiase-web`, rama `main`.
+- Producción indicada: Cloudflare Pages, proyecto `noticiase-web`, salida `dist/`, Pages Functions en `functions/`.
+- No se han realizado commits ni despliegues desde esta revisión.
 
-## Publicidad y privacidad
+## Precaución
 
-La analítica y la publicidad parten desactivadas hasta que el visitante elija. Las decisiones se guardan bajo una nueva clave de consentimiento para volver a preguntar a quienes tenían guardada la versión anterior. Los anuncios se aíslan en un iframe sin `allow-same-origin`. La compatibilidad final con Adsterra debe probarse después del despliegue.
-
-## HTTPS
-
-El código configura HSTS y recursos canónicos HTTPS, pero eso **no emite por sí mismo el certificado ni activa la redirección HTTP**. Hay que vincular el dominio a Pages, esperar el certificado de Cloudflare y activar `Always Use HTTPS`. No activar la redirección canónica a partir de `pages.dev` hasta que el dominio nuevo funcione correctamente.
-
-Consulta `CAMBIOS-V22.md`, `GUIA-PUESTA-EN-MARCHA-V22.md` y `ROADMAP-AUTONOMIA-V22.md` antes de desplegar. El snapshot RSS incluido es heredado de v21 y se refrescará en la primera ejecución correcta del workflow; no se ha hecho pasar por una captura en directo.
-
-## DNS recomendado sin coste adicional
-
-Consulta `DNS-OPTIMIZACION-GRATUITA.md`: Cloudflare DNS Free será el DNS autoritativo del dominio y Quad9 Secure (`dns.quad9.net`) seguirá siendo el DNS privado del Blackview. Los nameservers de Cloudflare son específicos de la zona y deben copiarse desde tu propia cuenta; este paquete no inventa ni fija esos valores.
-
-
-## Cloudflare y GitHub
-
-Consulta `GUIA-CLOUDFLARE-GITHUB.md`. Los nameservers son configuración del registrador y no se incrustan en el código ni en el ZIP.
+No importar este ZIP en `main` ni desplegarlo mientras `validate-release` falle. La integración Git de Cloudflare puede desplegar automáticamente al recibir cambios en la rama de producción. Mantener Adsterra desactivada y no modificar DNS ni la seguridad avanzada de la cuenta.

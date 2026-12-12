@@ -13,12 +13,14 @@ import { AdSlot } from "../components/AdSlot.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
-import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta, fetchClusters } from "../lib/newsApi.js";
+import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta } from "../lib/newsApi.js";
 import { searchNewsFuzzy, indexNewsInWorker, searchNewsWorkerIds } from "../lib/searchEngine.js";
 import { SpainUtilitiesStrip } from "../components/SpainUtilitiesStrip.jsx";
 import { MultiSourceClusterFeed } from "../components/MultiSourceClusterFeed.jsx";
 import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
 import { applyHomeSEO } from "../lib/seo.js";
+import { evaluateNewsSnapshotFreshness, filterFreshNewsItems, MIN_FRESH_ARTICLES } from "../lib/newsFreshness.js";
+import { shouldRenderTrailingDonate } from "../lib/homeLayout.js";
 import {
   extractYouTubeId,
   foldAccents,
@@ -29,7 +31,7 @@ import {
 
 const PAGE_SIZE = 24;
 const TIME_WINDOWS = [
-  { id: "all", label: "Todas" },
+  { id: "all", label: "48 h" },
   { id: "1h", label: "1 h", ms: 60 * 60 * 1000 },
   { id: "6h", label: "6 h", ms: 6 * 60 * 60 * 1000 },
   { id: "24h", label: "24 h", ms: 24 * 60 * 60 * 1000 },
@@ -55,6 +57,7 @@ export default function Home() {
   const [dailyKpis, setDailyKpis] = useState(null);
   const [workerSearchIds, setWorkerSearchIds] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [snapshotStale, setSnapshotStale] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [hasNewUpdate, setHasNewUpdate] = useState(false);
   const [tab, setTab] = useState("portada");
@@ -72,8 +75,8 @@ export default function Home() {
   const knownUpdatedAt = useRef(null);
 
   useEffect(() => {
-    applyHomeSEO();
-  }, []);
+    applyHomeSEO({ noindex: snapshotStale });
+  }, [snapshotStale]);
 
   useEffect(() => {
     setLangFilter(prefs.defaultLang || "all");
@@ -105,20 +108,36 @@ export default function Home() {
     };
   }, [news, query]);
 
-  useEffect(() => {
-    if (clusters.length === 0) {
-      fetchClusters().then((c) => {
-        if (Array.isArray(c) && c.length > 0) setClusters(c);
-      }).catch(() => {});
-    }
-  }, [clusters.length]);
-
   const loadData = useCallback(async ({ force = false, signal } = {}) => {
     try {
       if (force) setRefreshing(true);
       const homeObj = await fetchHomeData({ force, signal });
       if (signal?.aborted) return;
-      const fastItems = Array.isArray(homeObj?.items) ? homeObj.items : [];
+      const freshness = evaluateNewsSnapshotFreshness(homeObj);
+      if (!freshness.fresh) {
+        setSnapshotStale(true);
+        setNews([]);
+        setClusters([]);
+        setDailyKpis(null);
+        setMeta({ ...(homeObj || {}), freshness: { ...(homeObj?.freshness || {}), stale: true } });
+        knownUpdatedAt.current = homeObj?.updatedAt || null;
+        setLoading(false);
+        setHasNewUpdate(false);
+        return;
+      }
+      setSnapshotStale(false);
+      const fastItems = filterFreshNewsItems(homeObj?.items);
+      if (fastItems.length < MIN_FRESH_ARTICLES) {
+        setSnapshotStale(true);
+        setNews([]);
+        setClusters([]);
+        setDailyKpis(null);
+        setMeta({ ...(homeObj || {}), freshness: { ...(homeObj?.freshness || {}), stale: true } });
+        knownUpdatedAt.current = homeObj?.updatedAt || null;
+        setLoading(false);
+        setHasNewUpdate(false);
+        return;
+      }
       setNews(fastItems);
       if (Array.isArray(homeObj?.topClusters)) setClusters(homeObj.topClusters);
       if (homeObj?.dailyKpis) setDailyKpis(homeObj.dailyKpis);
@@ -139,9 +158,11 @@ export default function Home() {
 
       fetchAllNews({ force, signal })
         .then((fullItems) => {
-          if (!signal?.aborted && Array.isArray(fullItems) && fullItems.length >= fastItems.length) {
-            setNews(fullItems);
-            indexNewsInWorker(fullItems);
+          const recentFullItems = filterFreshNewsItems(fullItems);
+          if (!signal?.aborted && recentFullItems.length >= fastItems.length
+            && recentFullItems.length >= MIN_FRESH_ARTICLES) {
+            setNews(recentFullItems);
+            indexNewsInWorker(recentFullItems);
           }
         })
         .catch(() => {});
@@ -631,6 +652,18 @@ export default function Home() {
       </div>
 
       <main id="contenido-principal" className="flex-1 layout-shell py-5 sm:py-6">
+        {!query && (snapshotStale || meta?.freshness?.stale === true) && (
+          <div
+            role="status"
+            className="mb-4 flex items-start gap-2 rounded-lg border p-3 text-xs"
+            style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)" }}
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <p>
+              <strong>Actualidad pendiente de renovación.</strong> El conjunto de noticias no ha superado los controles de antigüedad y frescura. No se muestran artículos almacenados como si fueran actuales; el contenido volverá cuando se genere un snapshot reciente y validado.
+            </p>
+          </div>
+        )}
         {!query && <SpainUtilitiesStrip dailyKpis={dailyKpis} />}
         {!loading && activeNews.length >= 5 && (
           <AudioBriefingBar items={activeNews.slice(0, 5)} />
@@ -860,23 +893,36 @@ export default function Home() {
             style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
           >
             <p className="font-mono text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
-              No hay noticias que coincidan con este filtro.
+              {snapshotStale
+                ? "La portada está temporalmente sin titulares verificables. No mostramos noticias antiguas como si fueran actuales."
+                : "No hay noticias que coincidan con este filtro."}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setTab("portada");
-                setOnlyWithPhoto(false);
-                setTimeWindow("all");
-                setSourceFilter("all");
-                setLangFilter(prefs.defaultLang || "all");
-                if (prefs.hideRead) setHideRead(false);
-                handleClearSearch();
-              }}
-              className="px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
-            >
-              Ver toda la portada
-            </button>
+            {snapshotStale ? (
+              <button
+                type="button"
+                onClick={() => loadData({ force: true })}
+                disabled={refreshing}
+                className="px-5 py-2.5 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer disabled:opacity-60"
+              >
+                {refreshing ? "Comprobando…" : "Volver a comprobar actualidad"}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setTab("portada");
+                  setOnlyWithPhoto(false);
+                  setTimeWindow("all");
+                  setSourceFilter("all");
+                  setLangFilter(prefs.defaultLang || "all");
+                  if (prefs.hideRead) setHideRead(false);
+                  handleClearSearch();
+                }}
+                className="px-5 py-2.5 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
+              >
+                Ver toda la portada
+              </button>
+            )}
           </div>
         ) : prefs.density === "compact" ? (
           <div
@@ -939,7 +985,7 @@ export default function Home() {
           </div>
         )}
 
-        {feedItems.length <= 14 && <CoffeeDonateInline />}
+        {shouldRenderTrailingDonate(prefs.density, feedItems.length) && <CoffeeDonateInline />}
         <AdSlot variant="horizontal" placementId="home-mid-sections" />
 
         {!query && (

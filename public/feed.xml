@@ -5,9 +5,337 @@
     <link>https://noticiase.xyz/</link>
     <description>Selección de titulares externos con fecha de publicación y enlaces a sus fuentes originales. La disponibilidad depende de la última actualización verificada.</description>
     <language>es-es</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:09:50 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 02:37:16 GMT</lastBuildDate>
     <ttl>60</ttl>
     <atom:link href="https://noticiase.xyz/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How drones could help monitor livestock</title>
+      <link>https://noticiase.xyz/noticia/891db3d7ced2e0</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/891db3d7ced2e0</guid>
+      <pubDate>Sat, 12 Dec 2026 02:20:04 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[Keeping track of every animal in a large flock of sheep can be challenging, particularly when the animals graze across extensive or difficult-to-access areas. Drones could make this task easier by providing an aerial overview of the flock, helping farmers count their animals… — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>Indian Prime Minister Modi Holds Rally in Toronto, Drawing Thousands</title>
+      <link>https://noticiase.xyz/noticia/c92a2727e9e603</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/c92a2727e9e603</guid>
+      <pubDate>Sat, 12 Dec 2026 02:13:21 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Prime Minister Narendra Modi of India began his first bilateral trip to Canada since 2015 with a rally that drew thousands. On Saturday, he will seek a trade deal in Ottawa. — Fuente: The New York Times]]></description>
+    </item>
+    <item>
+      <title>Chinese Probe Collects Sample From Rocky Asteroid — So What&apos;s Next?</title>
+      <link>https://noticiase.xyz/noticia/d7ebe7bda091f1</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d7ebe7bda091f1</guid>
+      <pubDate>Sat, 12 Dec 2026 02:05:59 GMT</pubDate>
+      <category>espacio</category>
+      <description><![CDATA[China has become the third nation to collect samples from an asteroid, thanks to the Tianwen-2 spacecraft's rendezvous with a space rock called Kamoʻoalewa — but there's much, much more to come. — Fuente: Universe Today]]></description>
+    </item>
+    <item>
+      <title>Ryanair confirms data breach affecting 500,000 customers</title>
+      <link>https://noticiase.xyz/noticia/bf8c7a588dd320</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/bf8c7a588dd320</guid>
+      <pubDate>Sat, 12 Dec 2026 02:05:27 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Irish airline claims no payment details exposed, as other businesses report similar cyberattack incidents. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>I tried to lower my biological age by 10 years in 10 weeks - here&apos;s how</title>
+      <link>https://noticiase.xyz/noticia/cb9f78366bd061</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cb9f78366bd061</guid>
+      <pubDate>Sat, 12 Dec 2026 02:03:00 GMT</pubDate>
+      <category>salud</category>
+      <description><![CDATA[Join the BBC's Chloe Hayward as she finds out if she can hack the ageing process. — Fuente: BBC Salud]]></description>
+    </item>
+    <item>
+      <title>Comedy can help break down misconceptions about disabled young people who are Neet</title>
+      <link>https://noticiase.xyz/noticia/f0682e085ee5d7</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/f0682e085ee5d7</guid>
+      <pubDate>Sat, 12 Dec 2026 02:00:01 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[A significant number of young people in the U.K. are currently not in education, employment or training (Neet). The problem is even more severe for young disabled people. — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>El capón de Vilalba, el producto gallego que protagoniza una de las ferias gastronómicas más singulares el 21 de diciembre</title>
+      <link>https://noticiase.xyz/noticia/affe415b3861cb</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/affe415b3861cb</guid>
+      <pubDate>Sat, 12 Dec 2026 02:00:00 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La alimentación resulta determinante: el maíz tiene un papel destacado y, en la fase final de engorde, se emplea el llamado amoado, una mezcla tradicional de maíz triturado con patatas cocidas y, en ocasiones, castañas — Fuente: El Confidencial]]></description>
+    </item>
+    <item>
+      <title>Gonzalo Bernardos, economista: &quot;Mis amigos se compraron una casa antes de casarse, yo fui el único que no se la compró&quot;</title>
+      <link>https://noticiase.xyz/noticia/12239e48684daf</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/12239e48684daf</guid>
+      <pubDate>Sat, 12 Dec 2026 02:00:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[El profesor universitario recuerda cómo decidió esperar a que se abaratara el precio del dinero antes de adquirir su vivienda, mientras su entorno firmaba hipotecas con intereses elevados — Fuente: El Confidencial Economía]]></description>
+    </item>
+    <item>
+      <title>Harry, Meghan, Altman: What we know about the global passport data exposure</title>
+      <link>https://noticiase.xyz/noticia/cb757d343cedfb</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cb757d343cedfb</guid>
+      <pubDate>Sat, 12 Dec 2026 01:41:48 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Eaton Zveare says security flaws in six countries exposed millions of records, including those of Prince Harry and Modi. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Be Ready&apos;s slow uptake: Why do only 30% of Britons have an emergency stockpile?</title>
+      <link>https://noticiase.xyz/noticia/1c9527eba37b5e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/1c9527eba37b5e</guid>
+      <pubDate>Sat, 12 Dec 2026 01:40:03 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[Earlier this year, a U.K. government survey of more than 10,000 people found that half believed a severe storm causing major disruption was likely to affect their area within the next two years. — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>Eyewitness recounts surviving the Milwaukee mosque shooting</title>
+      <link>https://noticiase.xyz/noticia/081c2dd9a57c3b</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/081c2dd9a57c3b</guid>
+      <pubDate>Sat, 12 Dec 2026 01:35:57 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[A witness recounts the attack at the Milwaukee Islamic Dawah Center, describing how rapid gunfire interrupted his prayer — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Argentina quiere préstamos con bitcoin, pero una cláusula genera controversia y debate</title>
+      <link>https://noticiase.xyz/noticia/80e8085e422965</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/80e8085e422965</guid>
+      <pubDate>Sat, 12 Dec 2026 01:35:34 GMT</pubDate>
+      <category>criptomonedas</category>
+      <description><![CDATA[No se trata solo de pedir préstamos con BTC: la discusión apunta a quién tendría el control de esos fondos ante un impago. La nota Argentina quiere préstamos con bitcoin, pero una cláusula genera controversia y debate se publicó primero en CriptoNoticias - Noticias de Bitcoin… — Fuente: CriptoNoticias]]></description>
+    </item>
+    <item>
+      <title>One person killed in &apos;targeted attack on Muslim community&apos; at Milwaukee mosque</title>
+      <link>https://noticiase.xyz/noticia/965922785f8872</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/965922785f8872</guid>
+      <pubDate>Sat, 12 Dec 2026 01:25:30 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[The 19-year-old suspect, who was fatally shot by an armed individual, wore body armour with a swastika on it. — Fuente: BBC News]]></description>
+    </item>
+    <item>
+      <title>AI method separates main melodies from complex music recordings</title>
+      <link>https://noticiase.xyz/noticia/3518eaa4f36838</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3518eaa4f36838</guid>
+      <pubDate>Sat, 12 Dec 2026 01:20:04 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[Researchers have developed a new AI method that could improve the identification of the main melody in a complex musical recording and so improve automated music transcription, music analysis and copyright identification. Details are discussed in the International Journal of… — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>Brasil pone «en jaque» a exchanges que esperan autorización para operar</title>
+      <link>https://noticiase.xyz/noticia/28253d3ed3a86a</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/28253d3ed3a86a</guid>
+      <pubDate>Sat, 12 Dec 2026 01:16:11 GMT</pubDate>
+      <category>criptomonedas</category>
+      <description><![CDATA[La regulación podría cambiar el mapa de las criptomonedas en Brasil y dejar a los usuarios con menos alternativas para operar. La nota Brasil pone «en jaque» a exchanges que esperan autorización para operar se publicó primero en CriptoNoticias - Noticias de Bitcoin, Ethereum y… — Fuente: CriptoNoticias]]></description>
+    </item>
+    <item>
+      <title>What comes next for the Space Development Agency</title>
+      <link>https://noticiase.xyz/noticia/0fa2b2652b8ae9</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/0fa2b2652b8ae9</guid>
+      <pubDate>Sat, 12 Dec 2026 01:10:18 GMT</pubDate>
+      <category>espacio</category>
+      <description><![CDATA[In this episode of Space Minds at Spacepower in Orlando, SpaceNews’ Mike Gruss sits down with GP Sandhoo, the director of the Space Development Agency and the U.S. Space Force […] — Fuente: SpaceNews]]></description>
+    </item>
+    <item>
+      <title>Universal free school meals unlikely to affect academic achievement but could improve attendance</title>
+      <link>https://noticiase.xyz/noticia/e30b6c77f242d5</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/e30b6c77f242d5</guid>
+      <pubDate>Sat, 12 Dec 2026 01:00:04 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[Providing free school meals to all elementary school pupils could improve attendance and bring wider benefits for pupils, families and schools, but is unlikely to raise academic achievement, UCL research finds. — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>Japan: Cosplayers bring iconic characters to life at Tokyo Comic Con</title>
+      <link>https://noticiase.xyz/noticia/a81dbcc7a91f21</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/a81dbcc7a91f21</guid>
+      <pubDate>Sat, 12 Dec 2026 00:47:26 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Hollywood stars and cosplayers have descended on Chiba for Tokyo Comic Con's 10th anniversary. This year's edition boasts a record celebrity line-up, anime concerts and 3D-printed cosplay figurines. — Fuente: Euronews]]></description>
+    </item>
+    <item>
+      <title>Little learners. Many voices. Study explores how different speakers affect word learning in preschoolers</title>
+      <link>https://noticiase.xyz/noticia/725e6ddb2ef33f</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/725e6ddb2ef33f</guid>
+      <pubDate>Sat, 12 Dec 2026 00:40:01 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[Words sound different each time they're spoken. We hear speech from multiple people of different ages and from a wide range of backgrounds. Even the same words said by the same person can sound different from one instance to the next: The speaker's pitch might subtly shift, or… — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>Argentina quiere que acciones y bonos nazcan en blockchain sin pasar por Caja de Valores</title>
+      <link>https://noticiase.xyz/noticia/8f3b1e5f655156</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/8f3b1e5f655156</guid>
+      <pubDate>Sat, 12 Dec 2026 00:39:46 GMT</pubDate>
+      <category>criptomonedas</category>
+      <description><![CDATA[Hasta ahora, la tokenización dependía de títulos emitidos en el sistema tradicional. La reforma busca cambiar esa condición. La nota Argentina quiere que acciones y bonos nazcan en blockchain sin pasar por Caja de Valores se publicó primero en CriptoNoticias - Noticias de… — Fuente: CriptoNoticias]]></description>
+    </item>
+    <item>
+      <title>La Policía sigue la pista desde Marruecos a un dinamizador de la invasión a Ceuta presente también en chats de la ruta canaria</title>
+      <link>https://noticiase.xyz/noticia/fd7f670730db2e</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/fd7f670730db2e</guid>
+      <pubDate>Sat, 12 Dec 2026 00:22:40 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La Comisaría General de Extranjería y Fronteras (Cenif) de la Policía Nacional sigue el rastro a un dinamizador de grupos vinculados a la invasión a Ceuta de los días 30 y 31 de julio que figura también en chats de la ruta canaria y de la vía de Brasil. Los investigadores han… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Melilla revisará el censo para desempadronar a los que están en situación irregular</title>
+      <link>https://noticiase.xyz/noticia/49831ace8f0ae5</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/49831ace8f0ae5</guid>
+      <pubDate>Sat, 12 Dec 2026 00:22:33 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Melilla reforzará la revisión del padrón municipal para detectar posibles casos fraudulentos de personas que, tal como destapó ABC la semana pasada, usan una residencia ficticia en la ciudad para cobrar ayudas tanto de ámbito estatal como autonómico. El objetivo de la ciudad… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Puigdemont vuelve a una Cataluña sin mayoría independentista y con el soberanismo fragmentado</title>
+      <link>https://noticiase.xyz/noticia/6507a32e7d7017</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/6507a32e7d7017</guid>
+      <pubDate>Sat, 12 Dec 2026 00:22:19 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Carles Puigdemont vuelve hoy a España sin la deseada independencia de Cataluña y con la pírrica victoria de no haber sido juzgado por los delitos que cometió -a tenor de lo dictado por el Tribunal Supremo-, gracias a una ley de Amnistía que el PP ha prometido derogar. Se fue… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Del boicot al Papa a cantar para Puigdemont: los coristas convertidos en héroes del independentismo</title>
+      <link>https://noticiase.xyz/noticia/4fcbc52fe46d80</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/4fcbc52fe46d80</guid>
+      <pubDate>Sat, 12 Dec 2026 00:22:13 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[No pudieron cantar ante el Papa, pero lo harán ante Carles Puigdemont . Los coristas que el pasado 10 de junio protagonizaron uno de los episodios más insólitos de la visita de León XIV a Barcelona, al descubrirse entre sus partituras esteladas e instrucciones para convertir el… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Puigdemont pone punto final a su &apos;erasmus&apos; belga sin el reconocimiento europeo que buscaba al independentismo</title>
+      <link>https://noticiase.xyz/noticia/4688a6712ac15c</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/4688a6712ac15c</guid>
+      <pubDate>Sat, 12 Dec 2026 00:21:58 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Cuando Carles Puigdemont abandonó España en octubre de 2017, tras la declaración unilateral de independencia aprobada por el Parlament, su marcha a Bélgica pretendía ser algo más que una forma de evitar la acción de la justicia española. El 'erasmus' belga del líder… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Un político marroquí anexionista entre los asaltantes de Ceuta</title>
+      <link>https://noticiase.xyz/noticia/d42bf3a55e42bf</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/d42bf3a55e42bf</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:39 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Un informe policial localiza a Al Shaer en la frontera junto a mando a de Rabat Leer — Fuente: El Mundo]]></description>
+    </item>
+    <item>
+      <title>Derrocar el castrismo o llegar a la Casa Blanca: el calendario enfrenta los dos grandes sueños de Marco Rubio</title>
+      <link>https://noticiase.xyz/noticia/679bb905b769fe</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/679bb905b769fe</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:39 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[El secretario de Estado estadounidense se debate entre apurar el cerco para forzar la caída del régimen de La Habana o dejar el cargo a principios de 2027 para lanzar su candidatura presidencial, en una operación lastrada por la falta de un sucesor claro y el riesgo de una… — Fuente: El Mundo Internacional]]></description>
+    </item>
+    <item>
+      <title>La fiebre de las baterías desata una carrera de 4.400 millones en España: los proyectos listos para construir duplican su precio en dos años</title>
+      <link>https://noticiase.xyz/noticia/614cd58198c6db</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/614cd58198c6db</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:37 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[El megavatio de almacenamiento listo para construir se llega a vender a 120.000 euros, más del doble que hace dos años. Los primeros en conectarse recuperarán su inversión en apenas dos años, pero las más rezagadas podrían tardar hasta veinte Leer — Fuente: El Mundo Economía]]></description>
+    </item>
+    <item>
+      <title>Feijóo acelera su agenda internacional: contactos con Milei, Meloni y Burnham</title>
+      <link>https://noticiase.xyz/noticia/f90c8461dfa5aa</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/f90c8461dfa5aa</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:34 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Alberto Núñez Feijóo empieza a mover ficha con la vista puesta en la Presidencia del Gobierno. La negociación con Vox se mantiene en un secretismo absoluto . Ha habido varias reuniones presenciales entre las delegaciones –el jueves por la tarde se celebró otra– y aunque no… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>El aplazamiento del Consejo a petición de Sánchez descabalga todo el calendario político de la UE</title>
+      <link>https://noticiase.xyz/noticia/e564be16fc8d44</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/e564be16fc8d44</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:28 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[La decisión de Pedro Sánchez de negarse a coordinar una posición conjunta con Alberto Núñez Feijoo, que ha llevado a aplazar la discusión sobre los presupuestos europeos , ha provocado un contratiempo monumental para la política comunitaria. Fuentes bien informadas han… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>La tapada del PSOE</title>
+      <link>https://noticiase.xyz/noticia/788cd74ea44f83</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/788cd74ea44f83</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:21 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Decía Josep Piqué que «la geografía siempre está y el futuro siempre vuelve». Una afirmación que encaja a la perfección con el futuro que se abre en el PSOE tras el 'shock' postraumático del 29N. Caído el mantra de que no habría catarsis con resultado digno, la precipitación de… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>La derrota de Sánchez provoca la desbandada del Consejo de Ministros</title>
+      <link>https://noticiase.xyz/noticia/376ddaf776a44b</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/376ddaf776a44b</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:15 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Son semanas de cambio de ciclo político en España. También en los 22 ministerios que diseñó Pedro Sánchez para contentar a sus socios de Gobierno, ocupados al cierre de la legislatura por 21 titulares al asumir Carlos Cuerpo dos carteras. Las cajas de mudanza llevan días… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Open floor plans are on the outs—new research explains why that&apos;s a good thing</title>
+      <link>https://noticiase.xyz/noticia/909a409cbd2e31</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/909a409cbd2e31</guid>
+      <pubDate>Sat, 12 Dec 2026 00:20:01 GMT</pubDate>
+      <category>ciencia</category>
+      <description><![CDATA[In the 1940s, pioneering kidney disease researcher Edith Farnsworth commissioned renowned modernist architect Ludwig Mies van der Rohe to design her Plano, Illinois, home. Mies ended up building one large, undivided living space with floor-to-ceiling windows, rather than a… — Fuente: Phys.org]]></description>
+    </item>
+    <item>
+      <title>Israel después de Netanyahu</title>
+      <link>https://noticiase.xyz/noticia/ce22b83aed7475</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/ce22b83aed7475</guid>
+      <pubDate>Sat, 12 Dec 2026 00:19:59 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Su salida del poder cierra una era marcada por la polarización personalista y el desgaste internacional tras las guerras en Gaza e Irán, pero deja intactos los grandes dilemas internos y regionales Leer — Fuente: El Mundo Internacional]]></description>
+    </item>
+    <item>
+      <title>El &apos;alumbrado&apos; navideño en la casa de Mary Carmen, Vicente o Rafael: «La gente viene a ver nuestro espectáculo de 13.000 luces»</title>
+      <link>https://noticiase.xyz/noticia/5c0bb87c3d1c32</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/5c0bb87c3d1c32</guid>
+      <pubDate>Sat, 12 Dec 2026 00:14:52 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[En Madrid, para empaparse del espíritu navideño no hace falta visitar la Gran Vía, Sol o el mercadillo de la plaza de España. La Navidad también se vive lejos del centro de la capital. Ni siquiera hacen falta grandes instalaciones para transformar una calle en un espectáculo de… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Cae Jang Joe, Cabeza de Serpiente, el mayor traficante de personas de Asia</title>
+      <link>https://noticiase.xyz/noticia/c933ccb9e269cf</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/c933ccb9e269cf</guid>
+      <pubDate>Sat, 12 Dec 2026 00:14:33 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Todo comenzó con una cantidad inusitada de vietnamitas (aunque también había chinos) que llegaban al aeropuerto de Barajas y a otros principales de España con una documentación falsa y que se correspondía con países de Asia. El goteo era incesante y los agentes de la Brigada… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Dos reinas, una misión, diez años después</title>
+      <link>https://noticiase.xyz/noticia/db48bee2fae370</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/db48bee2fae370</guid>
+      <pubDate>Sat, 12 Dec 2026 00:14:09 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[Fue al terminar el acto cuando llegó una imagen potente que resumía mejor que cualquier discurso los cuarenta años de la Fundación de Ayuda contra la Drogadicción: Doña Letizia tomó del brazo a Doña Sofía tras hablar en un corrillo con el grupo de adolescentes encargados de la… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Así es el Landtrek de Iturri: el todoterreno militar que renueva la flota del Ejército de Tierra</title>
+      <link>https://noticiase.xyz/noticia/f3b778a15e27d0</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/f3b778a15e27d0</guid>
+      <pubDate>Sat, 12 Dec 2026 00:13:20 GMT</pubDate>
+      <category>politica</category>
+      <description><![CDATA[El Ejército de Tierra avanza a paso ligero en la renovación de su flota de vehículos. La última medida ha sido la formalización de un contrato para la adquisición de 120 todoterrenos Iturri Landtrek por un total de 6,2 millones de euros, según publicó el Boletín Oficial del… — Fuente: ABC]]></description>
+    </item>
+    <item>
+      <title>Police: Milwaukee shooting a ‘targeted attack on Muslim community’</title>
+      <link>https://noticiase.xyz/noticia/b6262b59cfef21</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b6262b59cfef21</guid>
+      <pubDate>Sat, 12 Dec 2026 00:12:08 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[A gunman killed one person at a mosque in Milwaukee in what police described as a targeted attack on Muslims. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Outdated &apos;no water&apos; advice for surgery patients scrapped by NHS</title>
+      <link>https://noticiase.xyz/noticia/07c9c5932364f8</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/07c9c5932364f8</guid>
+      <pubDate>Sat, 12 Dec 2026 00:11:39 GMT</pubDate>
+      <category>salud</category>
+      <description><![CDATA[Rather than stopping all fluid intake two hours before surgery, most patients will now be allowed to sip water right up to going under the knife, say new guidelines. — Fuente: BBC Salud]]></description>
+    </item>
+    <item>
+      <title>Zoox co-founder’s newest project is a shape-shifting delivery robot</title>
+      <link>https://noticiase.xyz/noticia/6913132630c2d3</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/6913132630c2d3</guid>
+      <pubDate>Sat, 12 Dec 2026 00:11:21 GMT</pubDate>
+      <category>tecnologia</category>
+      <description><![CDATA[Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers. — Fuente: TechCrunch]]></description>
+    </item>
     <item>
       <title>DJ Nano : «En mis inicios siempre quedaba en las máquinas recreativas antes de pinchar»</title>
       <link>https://noticiase.xyz/noticia/2bc85d7549cc89</link>
@@ -23,6 +351,14 @@
       <pubDate>Sat, 12 Dec 2026 00:02:13 GMT</pubDate>
       <category>internacional</category>
       <description><![CDATA[Alejandro Betancourt, a billionaire, made his wealth working with Venezuela’s government — and then conspired against it. Now his deal gives the U.S. access to Venezuela’s riches. — Fuente: The New York Times]]></description>
+    </item>
+    <item>
+      <title>Somali military helicopter crash kills 13</title>
+      <link>https://noticiase.xyz/noticia/ca7441712d1232</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/ca7441712d1232</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:40 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Defence Ministry says aircraft crashed returning to Mogadishu from Baidoa, where military is fighting rebel forces. — Fuente: Al Jazeera]]></description>
     </item>
     <item>
       <title>Gen Z has its own age divide—here&apos;s why it matters for employers</title>
@@ -41,6 +377,22 @@
       <description><![CDATA[El especialista explica cómo regular la calefacción y aprovechar mejor el aislamiento de la vivienda para reducir el gasto energético durante el invierno — Fuente: El Confidencial Economía]]></description>
     </item>
     <item>
+      <title>Iran war live: Houthi missiles target Riyadh as Yemen fighting escalates</title>
+      <link>https://noticiase.xyz/noticia/675976db12b0d8</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/675976db12b0d8</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <category>internacional</category>
+      <description><![CDATA[Houthi ballistic missiles are downed near Riyadh while fighting rises in Yemen and pressure tightens on besieged Taiz. — Fuente: Al Jazeera]]></description>
+    </item>
+    <item>
+      <title>Subida de sueldo a los funcionarios: 1.800 euros más de media en 2027</title>
+      <link>https://noticiase.xyz/noticia/3cac90ba2a719f</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/3cac90ba2a719f</guid>
+      <pubDate>Fri, 11 Dec 2026 23:57:29 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Subida de sueldo a los funcionarios: 1.800 euros más de media en 2027 — Fuente: Expansión]]></description>
+    </item>
+    <item>
       <title>Here’s How the United States Is Ruling Venezuela</title>
       <link>https://noticiase.xyz/noticia/a934efb1271a57</link>
       <guid isPermaLink="true">https://noticiase.xyz/noticia/a934efb1271a57</guid>
@@ -55,6 +407,14 @@
       <pubDate>Fri, 11 Dec 2026 23:53:13 GMT</pubDate>
       <category>criptomonedas</category>
       <description><![CDATA[Pagar en comercios tradicionales con activos digitales gana terreno, pero las stablecoins dominan las transacciones. La nota Las tarjetas de criptomonedas ya mueven más de USD 1.000 millones al mes se publicó primero en CriptoNoticias - Noticias de Bitcoin, Ethereum y… — Fuente: CriptoNoticias]]></description>
+    </item>
+    <item>
+      <title>La rentabilidad de los bonos que gobierna el mundo</title>
+      <link>https://noticiase.xyz/noticia/6704349173cb4d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/6704349173cb4d</guid>
+      <pubDate>Fri, 11 Dec 2026 23:50:30 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[La rentabilidad de los bonos que gobierna el mundo — Fuente: Expansión]]></description>
     </item>
     <item>
       <title>Why some Sikhs say Modi isn’t welcome in Canada</title>
@@ -105,12 +465,28 @@
       <description><![CDATA[¿Será Vox solidario con las iraníes y las afganas aun sin reconocer la violencia de género? — Fuente: La Vanguardia]]></description>
     </item>
     <item>
+      <title>Herederos del imperio tecnológico mundial</title>
+      <link>https://noticiase.xyz/noticia/690cb630cd5090</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/690cb630cd5090</guid>
+      <pubDate>Fri, 11 Dec 2026 23:28:57 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Herederos del imperio tecnológico mundial — Fuente: Expansión]]></description>
+    </item>
+    <item>
       <title>Cordina ends year with win on Fury-Joshua undercard</title>
       <link>https://noticiase.xyz/noticia/6109d41a8463c3</link>
       <guid isPermaLink="true">https://noticiase.xyz/noticia/6109d41a8463c3</guid>
       <pubDate>Fri, 11 Dec 2026 23:28:29 GMT</pubDate>
       <category>deportes</category>
       <description><![CDATA[Former super-featherweight world champion Joe Cordina was given the win by all three judges to see off dangerous Mexican Mauricio Lara. — Fuente: BBC Sport]]></description>
+    </item>
+    <item>
+      <title>Valores para ganar con la subida de tipos</title>
+      <link>https://noticiase.xyz/noticia/ff296f25c53275</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/ff296f25c53275</guid>
+      <pubDate>Fri, 11 Dec 2026 23:27:52 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[La política más restrictiva de la Fed y el BCE allana el camino alcista para la banca y obliga a ser más selectivos con las tecnológicas. A priri representan la cara y la cruz de los grandes sectores a los que les impacta la subida de tipos. — Fuente: Expansión]]></description>
     </item>
     <item>
       <title>Al menos dos muertos y un herido en un tiroteo en un centro islámico de Milwaukee: el autor de los disparos también habría fallecido</title>
@@ -225,428 +601,52 @@
       <description><![CDATA[Han pasado dos semanas desde las elecciones y muchos representantes de la izquierda siguen defendiendo que su derrota ha estado causada por el voto no informado. — Fuente: Expansión]]></description>
     </item>
     <item>
+      <title>De Madrid a Tenerife, los rituales de spa para hacer una pausa en diciembre</title>
+      <link>https://noticiase.xyz/noticia/27ffe437ea8dd1</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/27ffe437ea8dd1</guid>
+      <pubDate>Fri, 11 Dec 2026 23:17:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Las comidas de empresa y los compromisos de fin de año dejan poco tiempo para descansar. Hoteles y centros de bienestar proponen masajes, rituales de spa y estancias centradas en el sueño para hacer una pausa en diciembre. — Fuente: Expansión]]></description>
+    </item>
+    <item>
+      <title>Canva busca una segunda oportunidad para su IA tras el fracaso de su estrategia</title>
+      <link>https://noticiase.xyz/noticia/cd38efc1944c5d</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/cd38efc1944c5d</guid>
+      <pubDate>Fri, 11 Dec 2026 23:16:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[La empresa australiana lanza una inteligencia artificial unificada y agéntica para intentar remontar tras los problemas con su propuesta previa. — Fuente: Expansión]]></description>
+    </item>
+    <item>
+      <title>De la mercería de Alcorcón de su madre a fundar Algo Bonito, una cadena de moda con 35 tiendas</title>
+      <link>https://noticiase.xyz/noticia/b9a416b639fdd7</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/b9a416b639fdd7</guid>
+      <pubDate>Fri, 11 Dec 2026 23:16:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Algo Bonito ha abierto su primera tienda en Portugal y suma 35 establecimientos entre España, Andorra y el mercado luso. Su fundador, Marcos Fernández, explica cómo hizo crecer la marca de moda femenina desde su primer local en Majadahonda. — Fuente: Expansión]]></description>
+    </item>
+    <item>
+      <title>Las espadas siguen en alto</title>
+      <link>https://noticiase.xyz/noticia/440cb07d988669</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/440cb07d988669</guid>
+      <pubDate>Fri, 11 Dec 2026 23:15:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Las bolsas ponen a prueba sus soportes mientras el bitcoin busca suelo tras el desplome. — Fuente: Expansión]]></description>
+    </item>
+    <item>
+      <title>Grandes empresas de EEUU se oponen a la tokenización de sus acciones</title>
+      <link>https://noticiase.xyz/noticia/6a833739d04928</link>
+      <guid isPermaLink="true">https://noticiase.xyz/noticia/6a833739d04928</guid>
+      <pubDate>Fri, 11 Dec 2026 23:14:00 GMT</pubDate>
+      <category>economia</category>
+      <description><![CDATA[Cerca de 70 grandes compañías han rechazado que la plataforma de OKX con la Bolsa de Nueva York tokenice sus acciones. Esta plataforma cuenta con 113 activos tokenizados. — Fuente: Expansión]]></description>
+    </item>
+    <item>
       <title>Google’s SynthID Detector is checking for C2PA metadata now</title>
       <link>https://noticiase.xyz/noticia/bf81f85f80fb01</link>
       <guid isPermaLink="true">https://noticiase.xyz/noticia/bf81f85f80fb01</guid>
       <pubDate>Fri, 11 Dec 2026 23:13:05 GMT</pubDate>
       <category>tecnologia</category>
       <description><![CDATA[Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach that can indicate if an upload was made or edited with… — Fuente: The Verge]]></description>
-    </item>
-    <item>
-      <title>Cayetana Álvarez de Toledo aterriza en Caracas: &quot;La libertad se abre paso en Venezuela, falta esa fase final&quot;</title>
-      <link>https://noticiase.xyz/noticia/1de265e09076b3</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/1de265e09076b3</guid>
-      <pubDate>Fri, 11 Dec 2026 23:10:41 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[La número 2 de la lista popular por Madrid participará este sábado en un acto junto a la líder democrática, María Corina Machado Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>Inmersión en plena naturaleza sin alejarnos mucho de Madrid</title>
-      <link>https://noticiase.xyz/noticia/53beb4508e1283</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/53beb4508e1283</guid>
-      <pubDate>Fri, 11 Dec 2026 23:07:55 GMT</pubDate>
-      <category>viajes</category>
-      <description><![CDATA[El Puente de la Marmota, el Soto de Viñuelas, el Monte de El Pardo o el arroyo Bodonal, algunos de los espacios naturales que podemos descubrir a través de las Rutas Medioambientales de Tres Cantos. Leer — Fuente: El Mundo Viajes]]></description>
-    </item>
-    <item>
-      <title>La escapada más desconocida de Castilla-La Mancha: cañones, pueblos colgados y uno de los mejores cielos de España</title>
-      <link>https://noticiase.xyz/noticia/d472d33e7000bc</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/d472d33e7000bc</guid>
-      <pubDate>Fri, 11 Dec 2026 23:07:53 GMT</pubDate>
-      <category>viajes</category>
-      <description><![CDATA[Albacete es la primera provincia española certificada en su totalidad como destino Starlight, que acredita los cielos nocturnos más limpios y estrellados. Un filón para soñadores y astroturistas. Lo comprobamos en La Manchuela. Leer — Fuente: El Mundo Viajes]]></description>
-    </item>
-    <item>
-      <title>Los delitos suben un 3,2% en Madrid por el aumento de las estafas, los homicidios y las agresiones sexuales pese al descenso de los robos</title>
-      <link>https://noticiase.xyz/noticia/3e89f3c1cafc0a</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/3e89f3c1cafc0a</guid>
-      <pubDate>Fri, 11 Dec 2026 23:06:11 GMT</pubDate>
-      <category>sucesos</category>
-      <description><![CDATA[Los criminólogos señalan que la cuestión no es si hay más o menos delitos, sino frente a qué amenazas son hoy más vulnerables los ciudadanos Leer — Fuente: El Mundo Sucesos]]></description>
-    </item>
-    <item>
-      <title>Puigdemont vuelve a Catalunya nueve años después sin haber definido su futuro político</title>
-      <link>https://noticiase.xyz/noticia/b8fa4ccdc9ff5a</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/b8fa4ccdc9ff5a</guid>
-      <pubDate>Fri, 11 Dec 2026 23:05:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El expresident vuelve este sábado a Catalunya; durante casi una década ha retenido la batuta de su espacio político a distancia y ha sido un actor político de primer orden — Fuente: La Vanguardia]]></description>
-    </item>
-    <item>
-      <title>Las primeras horas de Puigdemont en Catalunya: En coche oficial al Parlament y visita a Amer</title>
-      <link>https://noticiase.xyz/noticia/af43e8c416811c</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/af43e8c416811c</guid>
-      <pubDate>Fri, 11 Dec 2026 23:05:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El expresident cogerá un vuelo directo de Bruselas a Barcelona a primera hora y tendrá una recepción institucional en el Parlament al mediodía, donde habrá también una manifestación — Fuente: La Vanguardia]]></description>
-    </item>
-    <item>
-      <title>¿Y ahora qué? Los deberes del expresident</title>
-      <link>https://noticiase.xyz/noticia/8a4230cec61024</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/8a4230cec61024</guid>
-      <pubDate>Fri, 11 Dec 2026 23:05:00 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El presidente del Parlament se quitará hoy la pequeña flor amarilla que luce en la solapa y se la entregará a Carles Puigdemont. Es el gesto íntimo con el que Josep Rull quería recibir al expresident en su retorno a la Cámara catalana nueve años después. El 27 de octubre del… — Fuente: La Vanguardia]]></description>
-    </item>
-    <item>
-      <title>At least one killed in shooting at Milwaukee Islamic centre</title>
-      <link>https://noticiase.xyz/noticia/831f9e5793fae2</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/831f9e5793fae2</guid>
-      <pubDate>Fri, 11 Dec 2026 23:04:02 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[At least one person has been killed in a shooting at the Islamic Dawah Center in Milwaukee, Wisconsin. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>España en la mirada exterior</title>
-      <link>https://noticiase.xyz/noticia/9b9b25e9168610</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/9b9b25e9168610</guid>
-      <pubDate>Fri, 11 Dec 2026 23:01:42 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Muchos miraban a nuestro país desde las urnas que les esperan. Repasar lo que se escribió fuera sobre la campaña y las primeras reacciones al voto trasciende la taxidermia Leer — Fuente: El Mundo Internacional]]></description>
-    </item>
-    <item>
-      <title>Carrier Snails Actively Choose What to Collect, a New Study Suggests</title>
-      <link>https://noticiase.xyz/noticia/b93c085e2c6b3b</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/b93c085e2c6b3b</guid>
-      <pubDate>Fri, 11 Dec 2026 23:01:38 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Some marine gastropods carefully choose what to affix to their shells, it turns out. What does that say about our own collecting instincts? — Fuente: The New York Times]]></description>
-    </item>
-    <item>
-      <title>Día Internacional del Lince Ibérico 2026: los atropellos amenazan una recuperación histórica</title>
-      <link>https://noticiase.xyz/noticia/e5dc7fd45254a4</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/e5dc7fd45254a4</guid>
-      <pubDate>Fri, 11 Dec 2026 23:01:00 GMT</pubDate>
-      <category>ecosistema</category>
-      <description><![CDATA[Día del Lince Ibérico, 12 de diciembre: la especie, que bajó a poco más de un centenar de ejemplares en los 90, es Vulnerable desde 2024 para la UICN — Fuente: Ecoticias]]></description>
-    </item>
-    <item>
-      <title>I watched my son suffocate in a hospital bed as a tumour blocked his airway - the NHS needs to change</title>
-      <link>https://noticiase.xyz/noticia/aedb25b1bea954</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/aedb25b1bea954</guid>
-      <pubDate>Fri, 11 Dec 2026 23:00:08 GMT</pubDate>
-      <category>salud</category>
-      <description><![CDATA[Michael died aged 26 after a scan showing the tumour blocking his airway was not analysed quickly enough. — Fuente: BBC Salud]]></description>
-    </item>
-    <item>
-      <title>Christmas ads: In an AI age, big brands are promoting the human touch to signal authenticity</title>
-      <link>https://noticiase.xyz/noticia/e4026d13b2d514</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/e4026d13b2d514</guid>
-      <pubDate>Fri, 11 Dec 2026 23:00:02 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[This Christmas, fashion house Prada's festive campaign makes clear its commitment to creative human endeavor in its title—"Drawing Prada: Animated by Hand." — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>El mayor cambio para las stablecoins en EE. UU. ya está en marcha, pero falta una pieza</title>
-      <link>https://noticiase.xyz/noticia/f1dcf1eab1c518</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/f1dcf1eab1c518</guid>
-      <pubDate>Fri, 11 Dec 2026 22:54:58 GMT</pubDate>
-      <category>criptomonedas</category>
-      <description><![CDATA[La medida abre una puerta para Wall Street, pero deja sin resolver cuánto les costará a los bancos tener criptomonedas. La nota El mayor cambio para las stablecoins en EE. UU. ya está en marcha, pero falta una pieza se publicó primero en CriptoNoticias - Noticias de Bitcoin… — Fuente: CriptoNoticias]]></description>
-    </item>
-    <item>
-      <title>Littler sweeps past Kist to start Worlds title defence</title>
-      <link>https://noticiase.xyz/noticia/c1fcb7b913b9a1</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/c1fcb7b913b9a1</guid>
-      <pubDate>Fri, 11 Dec 2026 22:52:14 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Luke Littler starts his PDC World Championship title defence with a comfortable 3-0 victory over Christian Kist. — Fuente: BBC Sport]]></description>
-    </item>
-    <item>
-      <title>Fully electric cars just outsold ICE cars in China over 12 months</title>
-      <link>https://noticiase.xyz/noticia/94427b2f7a2afd</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/94427b2f7a2afd</guid>
-      <pubDate>Fri, 11 Dec 2026 22:48:30 GMT</pubDate>
-      <category>renovables</category>
-      <description><![CDATA[For the first time in China , fully electric cars outsold gas cars, diesels, and conventional hybrids combined over a full 12 months. And in November alone, more than half of the new cars sold in the world’s biggest auto market were fully electric. more… — Fuente: Electrek]]></description>
-    </item>
-    <item>
-      <title>3-3: Partido de infarto del Albacete Balompié en Almería</title>
-      <link>https://noticiase.xyz/noticia/69da35be32d2e9</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/69da35be32d2e9</guid>
-      <pubDate>Fri, 11 Dec 2026 22:46:36 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[En el encuentro que abría la jornada decimo octava de Segunda división hubo un equitativo y justo empate entre la UD Almería y el Albacete Balompié en una noche de mucho frío en la ciudad andaluza. El punto conseguido por la escuadra manchega tiene un gran valor ya que fue… — Fuente: ABC]]></description>
-    </item>
-    <item>
-      <title>Eisenkot estrena el poder en un Israel fracturado mientras Netanyahu agita la calle para volver</title>
-      <link>https://noticiase.xyz/noticia/d70c08a322a71f</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/d70c08a322a71f</guid>
-      <pubDate>Fri, 11 Dec 2026 22:46:12 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[En su primer día, el nuevo primer ministro israelí llama a la concordia nacional, habla con Trump y homenajea a su hijo caído en Gaza, mientras su antecesor convoca protestas en Tel Aviv Leer — Fuente: El Mundo Internacional]]></description>
-    </item>
-    <item>
-      <title>Divers uncover submerged parts of a Bronze Age settlement off the coast of Israel</title>
-      <link>https://noticiase.xyz/noticia/b77e5bc7781a52</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/b77e5bc7781a52</guid>
-      <pubDate>Fri, 11 Dec 2026 22:40:04 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[For thousands of years, the remains of an ancient Bronze Age settlement have been hidden beneath the waters of the Mediterranean off the coast of Israel. Now, thanks in part to the shifting sands of the seabed, archaeologists are getting a clearer picture of what was once a… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Individuals make the difference: How animal behavior shapes nature</title>
-      <link>https://noticiase.xyz/noticia/5a3d28db9fd055</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/5a3d28db9fd055</guid>
-      <pubDate>Fri, 11 Dec 2026 22:40:02 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[A new article led by Senckenberg researchers and the Swiss Ornithological Institute shows how individual behavioral differences among animals of the same species influence ecological processes. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>El gobierno de Delcy Rodríguez responde ante los &quot;condicionamientos externos&quot; de Feijóo</title>
-      <link>https://noticiase.xyz/noticia/1c2e0638f561d3</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/1c2e0638f561d3</guid>
-      <pubDate>Fri, 11 Dec 2026 22:27:19 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA["Venezuela continuará apostando por el cultivo fecundo de sus relaciones internacionales", aseguró el canciller Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>Zelensky condemns &apos;insane&apos; Russian strike on bus as attacks kill 29 in Ukraine</title>
-      <link>https://noticiase.xyz/noticia/72478cf7fc76db</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/72478cf7fc76db</guid>
-      <pubDate>Fri, 11 Dec 2026 22:21:56 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[At least 25 are killed in strikes on buses in one city, after three senior Ukrainian military figures die in a car explosion in Kyiv — Fuente: BBC News]]></description>
-    </item>
-    <item>
-      <title>There&apos;s a cat overpopulation crisis in America. Housing feral cats in barns could help</title>
-      <link>https://noticiase.xyz/noticia/6e86017927abe5</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/6e86017927abe5</guid>
-      <pubDate>Fri, 11 Dec 2026 22:20:04 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Just over an hour outside New York City, visitors to a farm can see Larry, Moe and Curly, the resident pigs, along with donkeys Franklin and Regina and many chickens. — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>0-0: Al Sevilla le falta un puntito de decisión en Elche</title>
-      <link>https://noticiase.xyz/noticia/37c6806c96c8cf</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/37c6806c96c8cf</guid>
-      <pubDate>Fri, 11 Dec 2026 22:19:38 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[El Sevilla, que llegaba de una racha espectacular con goles (10 en dos partidos) y resultados, sacó un punto de su visita al Elche en un partido en el que pesaron las piernas. El equipo de Luis García Plaza, que suma otra jornada más sin perder , mantiene su quinta plaza en la… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires</title>
-      <link>https://noticiase.xyz/noticia/50366b7f7c561a</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/50366b7f7c561a</guid>
-      <pubDate>Fri, 11 Dec 2026 22:08:16 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Putin and Zelensky held separate calls with Trump to discuss a planned prisoner swap and ceasefire proposals. — Fuente: BBC News]]></description>
-    </item>
-    <item>
-      <title>Archaeologists Uncover Rare Details Inside Ancient Nubian Church</title>
-      <link>https://noticiase.xyz/noticia/32b726aa66496f</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/32b726aa66496f</guid>
-      <pubDate>Fri, 11 Dec 2026 22:04:53 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Researchers say the medieval church on the banks of the River Nile in Sudan was most likely bigger than the White House, further evidence of the importance of Christianity in northeastern Africa. — Fuente: The New York Times]]></description>
-    </item>
-    <item>
-      <title>El Partizan ahoga al Barcelona y acaba con 16 años de derrotas</title>
-      <link>https://noticiase.xyz/noticia/5f1c3d25875526</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/5f1c3d25875526</guid>
-      <pubDate>Fri, 11 Dec 2026 22:03:50 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[El equipo de Sekulic acumula ya cinco jornadas seguidas sin alegrías en la Euroliga — Fuente: El País Deportes]]></description>
-    </item>
-    <item>
-      <title>Former France and Spurs keeper Lloris retires at 39</title>
-      <link>https://noticiase.xyz/noticia/93c08a599d2df7</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/93c08a599d2df7</guid>
-      <pubDate>Fri, 11 Dec 2026 22:03:32 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Former France and Tottenham goalkeeper Hugo Lloris announces his retirement from playing aged 39. — Fuente: BBC Sport]]></description>
-    </item>
-    <item>
-      <title>Northampton seize victory at Stade in Champions Cup</title>
-      <link>https://noticiase.xyz/noticia/0c2c22903b7360</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/0c2c22903b7360</guid>
-      <pubDate>Fri, 11 Dec 2026 22:01:45 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Northampton close in on the knockout stages of the Champions Cup as young guns Archie McParland and James Pater shine in a hard-fought victory away to Stade Francais in Paris. — Fuente: BBC Sport]]></description>
-    </item>
-    <item>
-      <title>Hiddleston hat-trick helps Glasgow to Champions Cup win over Pau</title>
-      <link>https://noticiase.xyz/noticia/db5651fbbb87bf</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/db5651fbbb87bf</guid>
-      <pubDate>Fri, 11 Dec 2026 22:01:36 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Gregor Hiddleston grabs a hat-trick of tries as Glasgow Warriors secure a bonus-point win over French Top 14 leaders Pau in the Champions Cup. — Fuente: BBC Sport]]></description>
-    </item>
-    <item>
-      <title>El pequeño Vaticano a dos horas de Madrid: el pueblo de Ciudad Real perfecto para una escapada de invierno sin masificaciones</title>
-      <link>https://noticiase.xyz/noticia/01feeb57e454e8</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/01feeb57e454e8</guid>
-      <pubDate>Fri, 11 Dec 2026 22:01:22 GMT</pubDate>
-      <category>gastronomia</category>
-      <description><![CDATA[Castilla-La Mancha, con sus vastos campos de trigo, molinos de viento y horizontes interminables, es una región que invita a los viajeros a descubrir sus secretos mejor guardados . Esta tierra, inmortalizada por Miguel de Cervantes en Don Quijote de la Mancha , ofrece una… — Fuente: Directo al Paladar]]></description>
-    </item>
-    <item>
-      <title>Next-generation ALMA Band 6 receiver achieves first light</title>
-      <link>https://noticiase.xyz/noticia/5098c6db5915c0</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/5098c6db5915c0</guid>
-      <pubDate>Fri, 11 Dec 2026 22:00:04 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[The state-of-the-art Band 6 Version 2 receiver for the Atacama Large Millimeter/submillimeter Array (ALMA) has achieved first light. For the first time, the prototype detected radio signals from the sky on an ALMA antenna. The successful test marks a milestone for ALMA's… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Gordon bromea con la velocidad de Lamine y destaca la personalidad de Rodri y Gavi</title>
-      <link>https://noticiase.xyz/noticia/46bc520cfd17ac</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/46bc520cfd17ac</guid>
-      <pubDate>Fri, 11 Dec 2026 22:00:03 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Anthony Gordon (25 años) empieza a dejarse ver en el día a día del FC Barcelona y, durante un acto de Adidas, una de las marcas que le patrocinan, dejó algunas declaraciones curiosas sobre sus nuevos compañeros. El extremo inglés habló de la convivencia en el vestuario… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>Short selling predicts future returns for both family and nonfamily firms, study finds</title>
-      <link>https://noticiase.xyz/noticia/8b66d656b9157e</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/8b66d656b9157e</guid>
-      <pubDate>Fri, 11 Dec 2026 22:00:01 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[During a tense scene between rivals in "The Godfather," Don Vito Corleone scolds his eldest son, Sonny, "Never tell anybody outside the Family what you're thinking again." That mindset is also prevalent in many family firms. The same dynamic has been cited for years as a… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Outside Modi rally in Canada, Sikh protesters demand accountability</title>
-      <link>https://noticiase.xyz/noticia/3fdd747ea7a0d5</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/3fdd747ea7a0d5</guid>
-      <pubDate>Fri, 11 Dec 2026 21:57:05 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[As the Indian leader's supporters welcome renewed ties, Sikh activists claim Canada is prioritising trade over safety. — Fuente: Al Jazeera]]></description>
-    </item>
-    <item>
-      <title>Toyota’s bigger electric SUV gets up to $6,500 off in some places</title>
-      <link>https://noticiase.xyz/noticia/33fe4bdce4fe27</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/33fe4bdce4fe27</guid>
-      <pubDate>Fri, 11 Dec 2026 21:55:49 GMT</pubDate>
-      <category>renovables</category>
-      <description><![CDATA[Toyota is sweetening the deal on its larger bZ Woodland, with discounts reaching up to $6,500 in some areas. more… — Fuente: Electrek]]></description>
-    </item>
-    <item>
-      <title>El alivio del IVA en Venezuela oculta el cerco bancario sobre USDT</title>
-      <link>https://noticiase.xyz/noticia/b5735328c4a41c</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/b5735328c4a41c</guid>
-      <pubDate>Fri, 11 Dec 2026 21:55:21 GMT</pubDate>
-      <category>criptomonedas</category>
-      <description><![CDATA[SENIAT y SUDEBAN interconectan datos financieros y pueden confundir tu capital rotado con ganancia. Aplica cinco respaldos contables para protegerte. La nota El alivio del IVA en Venezuela oculta el cerco bancario sobre USDT se publicó primero en CriptoNoticias - Noticias de… — Fuente: CriptoNoticias]]></description>
-    </item>
-    <item>
-      <title>El enfrentamiento entre Sánchez y Feijóo deja en un limbo las sanciones a 68 jerarcas chavistas</title>
-      <link>https://noticiase.xyz/noticia/7beed8522056bb</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/7beed8522056bb</guid>
-      <pubDate>Fri, 11 Dec 2026 21:53:55 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>Feijóo lleva al límite su veto a absolver a Delcy Rodríguez en la UE: &quot;Sánchez quería salvarla, pero lo hemos pillado&quot;</title>
-      <link>https://noticiase.xyz/noticia/40e7a927aca78f</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/40e7a927aca78f</guid>
-      <pubDate>Fri, 11 Dec 2026 21:53:08 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[El líder del PP, dispuesto a una ofensiva hasta el final contra la mandataria venezolana aunque se quede solo en Bruselas Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>El trauma de las renovaciones fallidas con Almunia y Rubalcaba revive en el PSOE tras Sánchez</title>
-      <link>https://noticiase.xyz/noticia/47faff4b23e0b2</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/47faff4b23e0b2</guid>
-      <pubDate>Fri, 11 Dec 2026 21:52:57 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Los sucesores de Felipe González y Zapatero son los únicos secretarios generales del partido desde la Transición que no han llegado a La Moncloa Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>&apos;Juicio&apos; a Maíllo en IU con sus peores números en el Congreso y sin representación en el feudo andaluz</title>
-      <link>https://noticiase.xyz/noticia/2151c03a7e2dd4</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/2151c03a7e2dd4</guid>
-      <pubDate>Fri, 11 Dec 2026 21:52:51 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[La formación busca respuestas y un plan ante su peor representación en el Congreso Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>De Santi a Emilio: vuelve el hombre</title>
-      <link>https://noticiase.xyz/noticia/177088e0fc48f8</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/177088e0fc48f8</guid>
-      <pubDate>Fri, 11 Dec 2026 21:52:38 GMT</pubDate>
-      <category>politica</category>
-      <description><![CDATA[Abascal modera su testosterona, mientras Delgado reivindica una izquierda que vuelve a hablar de la virilidad Leer — Fuente: El Mundo]]></description>
-    </item>
-    <item>
-      <title>La radical idea de Ucrania para armar a su ejército: dejar que los soldados compren sus propias armas</title>
-      <link>https://noticiase.xyz/noticia/0c71d688a1aa69</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/0c71d688a1aa69</guid>
-      <pubDate>Fri, 11 Dec 2026 21:49:47 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Kiev desarrolló un sistema descentralizado por pura necesidad, pero sus críticos advierten que deja la puerta abierta a los abusos Leer — Fuente: El Mundo Internacional]]></description>
-    </item>
-    <item>
-      <title>Idaho turns to solar + storage to ease a looming power shortfall</title>
-      <link>https://noticiase.xyz/noticia/813801f0c695e7</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/813801f0c695e7</guid>
-      <pubDate>Fri, 11 Dec 2026 21:48:01 GMT</pubDate>
-      <category>renovables</category>
-      <description><![CDATA[Idaho Power expects a power shortfall in 2028, and it’s lining up a 200-megawatt (MW) solar farm and 100 MW of battery storage to help close the gap. Developer rPlus Energies expects to break ground on the Bluebird Energy Center in Ada County (where Boise is) in early 2027. more… — Fuente: Electrek]]></description>
-    </item>
-    <item>
-      <title>La caída de Joe Jang, el &apos;cabeza de serpiente&apos; de Usera que traficaba con inmigrantes disfrazado de empleado de Iberia</title>
-      <link>https://noticiase.xyz/noticia/7b3d95edc502d6</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/7b3d95edc502d6</guid>
-      <pubDate>Fri, 11 Dec 2026 21:47:53 GMT</pubDate>
-      <category>sucesos</category>
-      <description><![CDATA[Cobraba 30.000 euros a viajeros de China y Vietnam por introducirlos ilegalmente en Estados Unidos y Reino Unido, usando España como parada Leer — Fuente: El Mundo Sucesos]]></description>
-    </item>
-    <item>
-      <title>Ledger confirma fallas en siete aplicaciones adicionales de sus dispositivos</title>
-      <link>https://noticiase.xyz/noticia/0bc0fd10776962</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/0bc0fd10776962</guid>
-      <pubDate>Fri, 11 Dec 2026 21:46:05 GMT</pubDate>
-      <category>criptomonedas</category>
-      <description><![CDATA[Actualizar los dispositivos no será suficiente para todos: algunos usuarios deberán mover sus fondos. La nota Ledger confirma fallas en siete aplicaciones adicionales de sus dispositivos se publicó primero en CriptoNoticias - Noticias de Bitcoin, Ethereum y criptomonedas . — Fuente: CriptoNoticias]]></description>
-    </item>
-    <item>
-      <title>83-76: El infierno de Belgrado se traga al Barça</title>
-      <link>https://noticiase.xyz/noticia/9e40ae753e5f0f</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/9e40ae753e5f0f</guid>
-      <pubDate>Fri, 11 Dec 2026 21:43:35 GMT</pubDate>
-      <category>deportes</category>
-      <description><![CDATA[Casi 17 años después, el Partizan volvió a imponerse al Barça (83-76). El infierno serbio se le atragantó al conjunto azulgrana, que no pudo contener al equipo de Joan Peñarroya tras sufrir un apagón en el tercer cuarto. Justin Robinson trató de tirar del carro, pero Carlik… — Fuente: Mundo Deportivo]]></description>
-    </item>
-    <item>
-      <title>El fulgurante ascenso del liberal David Lisnard, que ya supera a Marine Le Pen ante un posible duelo para El Elíseo</title>
-      <link>https://noticiase.xyz/noticia/026da12d297169</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/026da12d297169</guid>
-      <pubDate>Fri, 11 Dec 2026 21:43:12 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[Un sondeo otorga al alcalde de Cannes el 53% en intención de voto, frente al 47% a la líder de la ultraderecha si ambos se disputaran la segunda ronda para la Presidencia gala Leer — Fuente: El Mundo Internacional]]></description>
-    </item>
-    <item>
-      <title>Newly identified Zanzibar tree hyrax already at risk of extinction</title>
-      <link>https://noticiase.xyz/noticia/31be7666ef0254</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/31be7666ef0254</guid>
-      <pubDate>Fri, 11 Dec 2026 21:40:06 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[A new study published in Annales Zoologici Fennici suggests that the Zanzibar tree hyrax is a distinct species rather than a subspecies of the eastern tree hyrax. This small relative of elephants is threatened with extinction, and researchers say immediate action is needed to… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>Hello, Earth, goodbye, Earth. The Europa Clipper&apos;s parting shots of our planet</title>
-      <link>https://noticiase.xyz/noticia/57c7f64e80b0b4</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/57c7f64e80b0b4</guid>
-      <pubDate>Fri, 11 Dec 2026 21:40:02 GMT</pubDate>
-      <category>ciencia</category>
-      <description><![CDATA[Earth is a spacecraft instrument technician's dream. We understand our planet's properties so well that there's no better place to test and calibrate spacecraft instruments. Many spacecraft take advantage of this fact, and NASA's Europa Clipper is the most recent mission to do… — Fuente: Phys.org]]></description>
-    </item>
-    <item>
-      <title>What to Know About the U.S. Blockade of Cuba</title>
-      <link>https://noticiase.xyz/noticia/9843fc45de88bb</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/9843fc45de88bb</guid>
-      <pubDate>Fri, 11 Dec 2026 21:37:04 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[The Trump administration has cut off oil imports for nearly a year, worsening a humanitarian crisis. — Fuente: The New York Times]]></description>
-    </item>
-    <item>
-      <title>Punch the Monkey, Who Went Viral With His Stuffed Orangutan, Dies From Parasitic Infection</title>
-      <link>https://noticiase.xyz/noticia/bd3ded1a19efae</link>
-      <guid isPermaLink="true">https://noticiase.xyz/noticia/bd3ded1a19efae</guid>
-      <pubDate>Fri, 11 Dec 2026 21:35:46 GMT</pubDate>
-      <category>internacional</category>
-      <description><![CDATA[The endearing macaque had been suffering from a parasitic infection, zoo officials in Japan said. He was 16 months old. — Fuente: The New York Times]]></description>
     </item>
   </channel>
 </rss>

@@ -9,6 +9,7 @@ import { SECTIONS } from "../config/sections.js";
 import { fetchMeta } from "../lib/newsApi.js";
 import { getLiveVitals } from "../lib/rum.js";
 import { applySectionSEO } from "../lib/seo.js";
+import { useConsent } from "../context/ConsentContext.jsx";
 import { foldAccents, formatDateLong, includesNormalized } from "../lib/textUtils.js";
 
 export default function Estadisticas() {
@@ -17,6 +18,8 @@ export default function Estadisticas() {
   const [healthFilter, setHealthFilter] = useState("all"); // "all" | "ok" | "err"
   const [feedQuery, setFeedQuery] = useState("");
   const [vitals, setVitals] = useState(() => getLiveVitals());
+  const { consent, openPreferences } = useConsent();
+  const rumAllowed = consent?.analytics === true;
 
   useEffect(() => {
     const sync = () => setVitals(getLiveVitals());
@@ -31,7 +34,7 @@ export default function Estadisticas() {
   useEffect(() => {
     applySectionSEO({
       title: "Estadísticas y Salud del Motor Autónomo | NOTICIASE 24 H",
-      description: "Transparencia, salud de fuentes RSS y métricas reales en tiempo real de NOTICIASE.",
+      description: "Transparencia editorial, estado registrado de fuentes RSS y métricas de rendimiento disponibles.",
       path: "/estadisticas",
       section: "Estadísticas",
     });
@@ -66,7 +69,7 @@ export default function Estadisticas() {
 
       <main id="contenido-principal" className="flex-1 layout-shell py-8">
         <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand mb-1 whitespace-nowrap">
-          NOTICIASE 24 H · MOTOR AUTÓNOMO EN TIEMPO REAL
+          NOTICIASE 24 H · ESTADO DEL SISTEMA
         </p>
         <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">
           PANEL DE TRANSPARENCIA Y SALUD AUTÓNOMA
@@ -100,32 +103,38 @@ export default function Estadisticas() {
           ))}
         </div>
 
-                {/* Telemetría Real Core Web Vitals sin cookies (LCP, INP + LoAF, CLS, TTFB) */}
+        {/* Medición RUM opcional: solo se inicia tras aceptar analítica. */}
         <div
           className="rounded-xl border p-5 mb-6"
           style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
         >
           <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
             <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
-              Core Web Vitals en Vivo (Tu Dispositivo · RUM 0 % Cookies)
+              Rendimiento de este dispositivo (RUM opcional)
             </h2>
             <span className="font-mono text-[10px]" style={{ color: "var(--text-muted)" }}>
-              Umbrales Google P75: LCP ≤ 2500 ms · INP ≤ 200 ms · CLS ≤ 0.1
+              {rumAllowed ? "Muestreo RUM del 20 %; envío solo mientras aceptas analítica." : "Medición desactivada hasta aceptar analítica."}
             </span>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
             {[
-              ["LCP (Pintado Mayor)", vitals.LCP ? `${vitals.LCP.value} ms` : "Midiendo…", vitals.LCP?.rating],
-              ["INP (Interacción)", vitals.INP ? `${vitals.INP.value} ms` : "Interactúa…", vitals.INP?.rating],
-              ["CLS (Estabilidad)", vitals.CLS && typeof vitals.CLS === "object" ? String(vitals.CLS.value) : "0.0000", vitals.CLS?.rating || "good"],
-              ["TTFB (Respuesta Edge)", vitals.TTFB ? `${vitals.TTFB.value} ms` : "Midiendo…", vitals.TTFB?.rating],
+              ["LCP (Pintado Mayor)", rumAllowed ? (vitals.LCP ? `${vitals.LCP.value} ms` : "Midiendo…") : "Desactivado", vitals.LCP?.rating],
+              ["INP (Interacción)", rumAllowed ? (vitals.INP ? `${vitals.INP.value} ms` : "Interactúa…") : "Desactivado", vitals.INP?.rating],
+              ["CLS (Estabilidad)", rumAllowed ? (vitals.CLS && typeof vitals.CLS === "object" ? String(vitals.CLS.value) : "0.0000") : "Desactivado", rumAllowed ? (vitals.CLS?.rating || "good") : undefined],
+              ["TTFB (Respuesta Edge)", rumAllowed ? (vitals.TTFB ? `${vitals.TTFB.value} ms` : "Midiendo…") : "Desactivado", vitals.TTFB?.rating],
             ].map(([lbl, val, rating]) => (
               <div key={lbl} className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
                 <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>{lbl}</span>
                 <strong
                   className="text-base"
                   style={{
-                    color: rating === "poor" ? "#ef4444" : rating === "needs-improvement" ? "#f59e0b" : "#16a34a",
+                    color: !rumAllowed
+                      ? "var(--text-muted)"
+                      : rating === "poor"
+                        ? "#ef4444"
+                        : rating === "needs-improvement"
+                          ? "#f59e0b"
+                          : "#16a34a",
                   }}
                 >
                   {val}
@@ -133,6 +142,16 @@ export default function Estadisticas() {
               </div>
             ))}
           </div>
+          {!rumAllowed && (
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="mt-3 text-xs underline font-mono"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Revisar preferencias de analítica
+            </button>
+          )}
         </div>
 
         {/* Enlaces directos de verificación técnica SEO y Sindicación */}

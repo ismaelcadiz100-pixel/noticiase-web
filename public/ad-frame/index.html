@@ -32,40 +32,57 @@
 <body>
   <div id="ad-root">
     <script>
-    (function () {
+    (async function () {
       "use strict";
       var params = new URLSearchParams(window.location.search);
       var key = (params.get("key") || "").trim();
-      var width = Math.max(120, Math.min(1200, Number(params.get("w")) || 300));
-      var height = Math.max(40, Math.min(600, Number(params.get("h")) || 250));
+      var requestedWidth = Number(params.get("w"));
+      var requestedHeight = Number(params.get("h"));
       var root = document.getElementById("ad-root");
-      if (!/^[a-f0-9]{32}$/i.test(key) || !root) return;
+      if (!/^[a-f0-9]{32}$/i.test(key) || !root
+        || !Number.isInteger(requestedWidth) || !Number.isInteger(requestedHeight)) return;
 
+      // Doble bloqueo: configuración explícita + consentimiento guardado en el mismo origen.
+      function hasValidAdsConsent() {
+        try {
+          var raw = window.localStorage.getItem("noticiase-consent-v4");
+          if (!raw) return false;
+          var consent = JSON.parse(raw);
+          var updatedAt = new Date(consent?.updatedAt || "").getTime();
+          var age = Date.now() - updatedAt;
+          var maxAge = 730 * 24 * 60 * 60 * 1000;
+          return consent?.ads === true && Number.isFinite(updatedAt) && age >= 0 && age <= maxAge;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Conocer una key o visitar directamente el iframe nunca equivale a consentir.
+      try {
+        var response = await fetch("/ads.config.json", { cache: "no-store", credentials: "same-origin" });
+        if (!response.ok) return;
+        var config = await response.json();
+        if (config?.provider !== "Adsterra" || config?.enabled !== true || config?.requireAepdConsent !== true || !hasValidAdsConsent()) return;
+        var allowedSlot = Object.values(config.slots || {}).find(function (slot) {
+          return slot && slot.adsterraKey === key;
+        });
+        if (!allowedSlot
+          || Number(allowedSlot.width) !== requestedWidth
+          || Number(allowedSlot.height) !== requestedHeight) return;
+      } catch (_) {
+        return;
+      }
+
+      var width = requestedWidth;
+      var height = requestedHeight;
       root.style.width = width + "px";
       root.style.height = height + "px";
       window.atOptions = { key: key, format: "iframe", height: height, width: width, params: {} };
-
-      // El endpoint principal y el fallback se construyen aquí; no aceptar URLs arbitrarias desde query string.
-      var primary = "https://bauval.org/22/" + key;
-      var fallback = "https://www.highperformanceformat.com/" + key + "/invoke.js";
-
-      function hasCreative() {
-        return Boolean(root.querySelector("iframe, img, canvas, ins, a, [id]"));
-      }
-      function inject(url, done) {
-        var script = document.createElement("script");
-        script.async = true;
-        script.src = url;
-        script.setAttribute("data-cfasync", "false");
-        script.onload = function () { window.setTimeout(done, 1000); };
-        script.onerror = done;
-        root.appendChild(script);
-      }
-      inject(primary, function () {
-        if (hasCreative()) return;
-        window.atOptions = { key: key, format: "iframe", height: height, width: width, params: {} };
-        inject(fallback, function () {});
-      });
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://bauval.org/22/" + key;
+      script.setAttribute("data-cfasync", "false");
+      root.appendChild(script);
     })();
   </script>
   </div>

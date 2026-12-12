@@ -177,7 +177,13 @@ export async function runSyndicationAndAlerts({ baseUrl, expressBriefing, feedsH
 
   const targetUrl = `${baseUrl}/resumen-expres?utm_source=social&utm_medium=auto&utm_campaign=expres`;
   const title = `NOTICIASE 24 H · ${expressBriefing.edition || "Resumen Diario Exprés"}`;
-  const desc = `Luz PVPC hoy ${expressBriefing.kpis?.pvpcAvg} €/kWh · Gasolina 95 ${expressBriefing.kpis?.g95Avg} €/L · Euríbor ${expressBriefing.kpis?.euribor12m}% y las claves de consenso en prensa.`;
+  const kpis = expressBriefing.kpis || {};
+  const verifiedFacts = [
+    kpis.pvpcAvg != null ? `PVPC comprobado ${kpis.pvpcAvg} €/kWh` : null,
+    kpis.g95Avg != null ? `Gasolina 95 comprobada ${kpis.g95Avg} €/L` : null,
+    kpis.euribor12m != null ? `Euríbor comprobado ${kpis.euribor12m}%` : null,
+  ].filter(Boolean);
+  const desc = `${verifiedFacts.length ? `${verifiedFacts.join(" · ")} · ` : "Indicadores oficiales pendientes de comprobación · "}claves de consenso en prensa española.`;
   const localOgPath = path.join(ROOT, "public/og/resumen-expres.png");
 
   let anySent = false;

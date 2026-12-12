@@ -1,71 +1,8 @@
 {
   "version": "22.1.2",
-  "updatedAt": "2026-12-12T00:09:47.209Z",
+  "updatedAt": "2026-12-12T02:37:13.993Z",
   "totalClusters": 24,
   "clusters": [
-    {
-      "clusterId": "cl-828a6228f7",
-      "sourceCount": 5,
-      "leadId": "828a6228f7087e",
-      "titulo": "Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC",
-      "resumen": "Al menos cuatro personas han muerto al explotar un automóvil en una de las zonas más céntricas de la capital ucraniana, según han informado las autoridades, mientras la Fiscalía califica lo ocurrido de \"acto terrorista\" La guerra secreta que libran Ucrania y Rusia lejos del…",
-      "categoria": "politica",
-      "imagen": "https://static.eldiario.es/clip/475e29e2-23f0-4347-9e03-1d4bfa9b6e6e_16-9-discover-aspect-ratio_default_0.jpg",
-      "fecha_publicacion": "2026-12-11T12:56:13.000Z",
-      "entities": [
-        "Kiev",
-        "BBC",
-        "Serguí Sirchenko",
-        "Sirchenko"
-      ],
-      "sources": [
-        {
-          "id": "828a6228f7087e",
-          "fuente": "elDiario.es",
-          "titulo": "Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC",
-          "enlace": "https://www.eldiario.es/internacional/coche-bomba-mata-general-ucraniano-centro-kiev-bbc_1_13730210.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T12:56:13.000Z"
-        },
-        {
-          "id": "d5492eccfeec70",
-          "fuente": "El Español",
-          "titulo": "Un atentado con un coche bomba mata a un general ucraniano y a otros dos altos cargos militares en Kiev",
-          "enlace": "https://www.elespanol.com/mundo/europa/20261211/terror-centro-kiev-muertos-explosion-coche-bomba/1003744490764_0.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T10:39:52.000Z"
-        },
-        {
-          "id": "3fd8992c53b626",
-          "fuente": "El País Internacional",
-          "titulo": "Tres militares ucranios muertos al explotar un coche en el centro de Kiev en un “acto terrorista”",
-          "enlace": "https://elpais.com/internacional/2026-12-11/varios-muertos-al-explotar-un-coche-en-el-centro-de-kiev-en-un-acto-terrorista.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T17:57:49.000Z"
-        },
-        {
-          "id": "dae41e102c84f9",
-          "fuente": "El Mundo Internacional",
-          "titulo": "El general de brigada Serguí Sirchenko, entre los cuatro muertos en un \"ataque terrorista\" con coche bomba en el centro de Kiev",
-          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1bdac221efa0dc7e8b4594.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T19:06:16.000Z"
-        },
-        {
-          "id": "8566137b826476",
-          "fuente": "La Vanguardia",
-          "titulo": "Cuatro muertos, incluidos un general y dos altos oficiales, en un coche bomba en el centro de Kyiv",
-          "enlace": "https://www.lavanguardia.com/internacional/20261211/11705958/al-menos-cuatro-muertos-al-explotar-un-coche-en-el-centro-de-kyiv.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T10:58:52.000Z"
-        }
-      ]
-    },
     {
       "clusterId": "cl-bc5e6ca511",
       "sourceCount": 5,
@@ -238,60 +175,6 @@
       ]
     },
     {
-      "clusterId": "cl-5f0d84ab76",
-      "sourceCount": 4,
-      "leadId": "5f0d84ab7675cd",
-      "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
-      "resumen": "Cuando Dick Cavett le preguntó a Marlon Brando qué era lo que le había llevado a interesarse por los derechos de pesca de los pueblos indígenas, el actor contestó que todo había comenzado al leer un libro . En la transcripción de la entrevista de ese día, 12 de junio de 1973…",
-      "categoria": "tecnologia",
-      "imagen": "https://i.blogs.es/0317e5/marlon-brando/1024_2000.jpeg",
-      "fecha_publicacion": "2026-12-11T14:31:21.000Z",
-      "entities": [
-        "Estados Unidos",
-        "Unidos",
-        "Brando",
-        "Mundial"
-      ],
-      "sources": [
-        {
-          "id": "5f0d84ab7675cd",
-          "fuente": "Genbeta",
-          "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
-          "enlace": "https://www.genbeta.com/celebrities/marlon-brando-anos-70-estados-unidos-cuando-escucho-que-este-pais-defiende-libertad-derechos-justicia-para-todos-simplemente-esto-no-cierto-no-eres-blanco",
-          "categoria": "tecnologia",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T14:31:21.000Z"
-        },
-        {
-          "id": "3276a8ec08e290",
-          "fuente": "Trendencias",
-          "titulo": "Nació bajo la esclavitud y su reflexión sobre la libertad aparece hoy el pasaporte de Estados Unidos: \" Es la causa de toda la humanidad. Todos nacemos con derecho a ser libres\"",
-          "enlace": "https://www.trendencias.com/feminismo/nacio-esclavitud-su-reflexion-libertad-aparece-hoy-pasaporte-estados-unidos-causa-toda-humanidad-todos-nacemos-derecho-a-ser-libres",
-          "categoria": "moda",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T16:01:23.000Z"
-        },
-        {
-          "id": "16544c49e8452e",
-          "fuente": "Mundo Deportivo",
-          "titulo": "Netflix arrebata a su máximo rival los derechos en Estados Unidos del Mundial 2030 y 2034",
-          "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261211/1004261928/netflix-arrebata-maximo-rival-derechos-mundial-futbol-2030-2034-estados-unidos.html",
-          "categoria": "deportes",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T17:56:35.000Z"
-        },
-        {
-          "id": "1d021fe35f1bdc",
-          "fuente": "Expansión",
-          "titulo": "Volkswagen aplaza su decisión sobre una nueva planta de Audi en Estados Unidos",
-          "enlace": "https://www.expansion.com/empresas/motor/2026/12/11/volkswagen-aplaza-decision-sobre-nueva-planta-audi-estados-unidos.html",
-          "categoria": "economia",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T11:05:53.000Z"
-        }
-      ]
-    },
-    {
       "clusterId": "cl-6d7e86edc9",
       "sourceCount": 4,
       "leadId": "6d7e86edc9c985",
@@ -346,47 +229,45 @@
       ]
     },
     {
-      "clusterId": "cl-33fc4fff7c",
+      "clusterId": "cl-15470b4b45",
       "sourceCount": 3,
-      "leadId": "33fc4fff7c8545",
-      "titulo": "Inés Fernández-Ordóñez, la primera directora de la RAE: \"Mis acciones se examinarán con una lupa más potente\"",
-      "resumen": "Recién elegida como sucesora de Muñoz Machado, la filóloga explica sus prioridades al frente de la Academia. Es la primera mujer en el cargo en los 313 años de historia de la institución. Más información: Inés Fernández-Ordóñez se convierte en la primera mujer directora de la…",
-      "categoria": "politica",
-      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11422754.jpg?p=c:2565:1444:nowe:0:498/w:1706/h:960&h=fhDUtaTW",
-      "fecha_publicacion": "2026-12-11T17:34:37.000Z",
+      "leadId": "15470b4b454e09",
+      "titulo": "Two dead, including suspected gunman, in Milwaukee mosque shooting",
+      "resumen": "Two people, including the suspected attacker, died in a shooting at Milwaukee’s Islamic Dawa Center on Friday, a law enforcement official told the Associated Press on condition of anonymity.",
+      "categoria": "internacional",
+      "imagen": "https://images.euronews.com/articles/stories/10/03/12/87/696x392_cmsv2_0df26097-f446-5216-a4e3-c6aa3500ee85-10031287.jpg",
+      "fecha_publicacion": "2026-12-11T20:32:39.000Z",
       "entities": [
-        "RAE",
-        "Mis",
-        "Sería",
-        "Academia"
+        "Milwaukee",
+        "Muslim"
       ],
       "sources": [
         {
-          "id": "33fc4fff7c8545",
-          "fuente": "El Español",
-          "titulo": "Inés Fernández-Ordóñez, la primera directora de la RAE: \"Mis acciones se examinarán con una lupa más potente\"",
-          "enlace": "https://www.elespanol.com/el-cultural/letras/20261211/ines-fernandez-ordonez-primera-directora-rae-acciones-examinaran-lupa-potente/1003744491635_0.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T17:34:37.000Z"
+          "id": "15470b4b454e09",
+          "fuente": "Euronews",
+          "titulo": "Two dead, including suspected gunman, in Milwaukee mosque shooting",
+          "enlace": "https://www.euronews.com/2026/12/11/multiple-victims-feared-in-milwaukee-islamic-centre-shooting",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-11T20:32:39.000Z"
         },
         {
-          "id": "467fce42fd3ad6",
-          "fuente": "El Mundo Cultura",
-          "titulo": "Inés Fernández-Ordóñez, directora electa de la RAE: \"Sería un éxito si consigo la paz en la Academia\"",
-          "enlace": "https://www.elmundo.es/cultura/literatura/2026/12/11/6b1c1d8921efa0520e8b45d2.html",
-          "categoria": "cultura",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T17:35:40.000Z"
+          "id": "081c2dd9a57c3b",
+          "fuente": "Al Jazeera",
+          "titulo": "Eyewitness recounts surviving the Milwaukee mosque shooting",
+          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/12/aje-onl-nf_eyewitness-milwaukee-mosque-shooting-111226?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T01:35:57.000Z"
         },
         {
-          "id": "c307db25a11205",
-          "fuente": "El País Cultura",
-          "titulo": "RAE, ni antigua ni barbuda",
-          "enlace": "https://elpais.com/cultura/2026-12-11/rae-ni-antigua-ni-barbuda.html",
-          "categoria": "cultura",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T11:32:50.000Z"
+          "id": "965922785f8872",
+          "fuente": "BBC News",
+          "titulo": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+          "enlace": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T01:25:30.000Z"
         }
       ]
     },
@@ -435,6 +316,51 @@
       ]
     },
     {
+      "clusterId": "cl-5f0d84ab76",
+      "sourceCount": 3,
+      "leadId": "5f0d84ab7675cd",
+      "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
+      "resumen": "Cuando Dick Cavett le preguntó a Marlon Brando qué era lo que le había llevado a interesarse por los derechos de pesca de los pueblos indígenas, el actor contestó que todo había comenzado al leer un libro . En la transcripción de la entrevista de ese día, 12 de junio de 1973…",
+      "categoria": "tecnologia",
+      "imagen": "https://i.blogs.es/0317e5/marlon-brando/1024_2000.jpeg",
+      "fecha_publicacion": "2026-12-11T14:31:21.000Z",
+      "entities": [
+        "Estados Unidos",
+        "Unidos",
+        "Brando",
+        "Mundial"
+      ],
+      "sources": [
+        {
+          "id": "5f0d84ab7675cd",
+          "fuente": "Genbeta",
+          "titulo": "Marlon Brando, en los años 70, sobre Estados Unidos: “Cuando escucho que este país defiende la libertad, los derechos y la justicia para todos, simplemente esto no es cierto si no eres blanco”",
+          "enlace": "https://www.genbeta.com/celebrities/marlon-brando-anos-70-estados-unidos-cuando-escucho-que-este-pais-defiende-libertad-derechos-justicia-para-todos-simplemente-esto-no-cierto-no-eres-blanco",
+          "categoria": "tecnologia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T14:31:21.000Z"
+        },
+        {
+          "id": "3276a8ec08e290",
+          "fuente": "Trendencias",
+          "titulo": "Nació bajo la esclavitud y su reflexión sobre la libertad aparece hoy el pasaporte de Estados Unidos: \" Es la causa de toda la humanidad. Todos nacemos con derecho a ser libres\"",
+          "enlace": "https://www.trendencias.com/feminismo/nacio-esclavitud-su-reflexion-libertad-aparece-hoy-pasaporte-estados-unidos-causa-toda-humanidad-todos-nacemos-derecho-a-ser-libres",
+          "categoria": "moda",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T16:01:23.000Z"
+        },
+        {
+          "id": "16544c49e8452e",
+          "fuente": "Mundo Deportivo",
+          "titulo": "Netflix arrebata a su máximo rival los derechos en Estados Unidos del Mundial 2030 y 2034",
+          "enlace": "https://www.mundodeportivo.com/futbol/mundial/20261211/1004261928/netflix-arrebata-maximo-rival-derechos-mundial-futbol-2030-2034-estados-unidos.html",
+          "categoria": "deportes",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T17:56:35.000Z"
+        }
+      ]
+    },
+    {
       "clusterId": "cl-7e70af82f5",
       "sourceCount": 3,
       "leadId": "7e70af82f54349",
@@ -479,46 +405,81 @@
       ]
     },
     {
-      "clusterId": "cl-88f3ae6288",
+      "clusterId": "cl-828a6228f7",
       "sourceCount": 3,
-      "leadId": "88f3ae6288b242",
-      "titulo": "Qué podemos esperar del nuevo Gobierno de Eisenkot en Israel",
-      "resumen": "Será difícil empeorar los registros de Benjamin Netanyahu, pero no por ello deberíamos caer en la tentación de considerar a Eisenkot como una “paloma” favorable a la solución de los dos Estados que vaya a poner fin al genocidio en la Franja de Gaza o al 'apartheid' en…",
+      "leadId": "828a6228f7087e",
+      "titulo": "Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC",
+      "resumen": "Al menos cuatro personas han muerto al explotar un automóvil en una de las zonas más céntricas de la capital ucraniana, según han informado las autoridades, mientras la Fiscalía califica lo ocurrido de \"acto terrorista\" La guerra secreta que libran Ucrania y Rusia lejos del…",
       "categoria": "politica",
-      "imagen": "https://static.eldiario.es/clip/2bba0755-7f48-4e1e-b65d-3816367aa9c9_16-9-discover-aspect-ratio_default_0_x791y320.jpg",
-      "fecha_publicacion": "2026-12-11T11:16:10.000Z",
+      "imagen": "https://static.eldiario.es/clip/475e29e2-23f0-4347-9e03-1d4bfa9b6e6e_16-9-discover-aspect-ratio_default_0.jpg",
+      "fecha_publicacion": "2026-12-11T12:56:13.000Z",
       "entities": [
-        "Eisenkot",
-        "Israel",
-        "Gadi Eisenkot"
+        "Kiev",
+        "BBC",
+        "Serguí Sirchenko",
+        "Sirchenko"
       ],
       "sources": [
         {
-          "id": "88f3ae6288b242",
+          "id": "828a6228f7087e",
           "fuente": "elDiario.es",
-          "titulo": "Qué podemos esperar del nuevo Gobierno de Eisenkot en Israel",
-          "enlace": "https://www.eldiario.es/internacional/esperar-nuevo-gobierno-eisenkot-israel_129_13728635.html",
+          "titulo": "Un coche bomba mata a un general ucraniano en el centro de Kiev, según la BBC",
+          "enlace": "https://www.eldiario.es/internacional/coche-bomba-mata-general-ucraniano-centro-kiev-bbc_1_13730210.html",
           "categoria": "politica",
           "lang": "es",
-          "fecha_publicacion": "2026-12-11T11:16:10.000Z"
+          "fecha_publicacion": "2026-12-11T12:56:13.000Z"
         },
         {
-          "id": "a39e902ef75f58",
-          "fuente": "Expansión",
-          "titulo": "La próxima prueba para Gadi Eisenkot: ‘recomponer’ Israel",
-          "enlace": "https://www.expansion.com/economia/financial-times/2026/12/11/proxima-prueba-gadi-eisenkot-recomponer-israel.html",
-          "categoria": "economia",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T14:32:01.000Z"
-        },
-        {
-          "id": "69af1e2a1001a6",
-          "fuente": "Al Jazeera",
-          "titulo": "Can Gadi Eisenkot deliver political change in Israel?",
-          "enlace": "https://www.aljazeera.com/video/inside-story/2026/12/11/can-gadi-eisenkot-deliver-political-change-in-israel?traffic_source=rss",
+          "id": "3fd8992c53b626",
+          "fuente": "El País Internacional",
+          "titulo": "Tres militares ucranios muertos al explotar un coche en el centro de Kiev en un “acto terrorista”",
+          "enlace": "https://elpais.com/internacional/2026-12-11/varios-muertos-al-explotar-un-coche-en-el-centro-de-kiev-en-un-acto-terrorista.html",
           "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T20:31:19.000Z"
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T17:57:49.000Z"
+        },
+        {
+          "id": "dae41e102c84f9",
+          "fuente": "El Mundo Internacional",
+          "titulo": "El general de brigada Serguí Sirchenko, entre los cuatro muertos en un \"ataque terrorista\" con coche bomba en el centro de Kiev",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1bdac221efa0dc7e8b4594.html",
+          "categoria": "internacional",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T19:06:16.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-ce22b83aed",
+      "sourceCount": 2,
+      "leadId": "ce22b83aed7475",
+      "titulo": "Israel después de Netanyahu",
+      "resumen": "Su salida del poder cierra una era marcada por la polarización personalista y el desgaste internacional tras las guerras en Gaza e Irán, pero deja intactos los grandes dilemas internos y regionales Leer",
+      "categoria": "internacional",
+      "imagen": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/11/17970150333065.jpg",
+      "fecha_publicacion": "2026-12-12T00:19:59.000Z",
+      "entities": [
+        "Netanyahu",
+        "Israel"
+      ],
+      "sources": [
+        {
+          "id": "ce22b83aed7475",
+          "fuente": "El Mundo Internacional",
+          "titulo": "Israel después de Netanyahu",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/12/6b1c4510e4d4d8f8188b457a.html",
+          "categoria": "internacional",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-12T00:19:59.000Z"
+        },
+        {
+          "id": "f7259140eb096d",
+          "fuente": "El País Internacional",
+          "titulo": "Europa celebra la salida de Netanyahu y aspira a relanzar sus relaciones con Israel",
+          "enlace": "https://elpais.com/internacional/2026-12-11/europa-celebra-la-salida-de-netanyahu-y-aspira-a-relanzar-sus-relaciones-con-israel.html",
+          "categoria": "internacional",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T15:48:04.000Z"
         }
       ]
     },
@@ -806,35 +767,35 @@
       ]
     },
     {
-      "clusterId": "cl-15470b4b45",
+      "clusterId": "cl-341e385445",
       "sourceCount": 2,
-      "leadId": "15470b4b454e09",
-      "titulo": "Two dead, including suspected gunman, in Milwaukee mosque shooting",
-      "resumen": "Two people, including the suspected attacker, died in a shooting at Milwaukee’s Islamic Dawa Center on Friday, a law enforcement official told the Associated Press on condition of anonymity.",
-      "categoria": "internacional",
-      "imagen": "https://images.euronews.com/articles/stories/10/03/12/87/696x392_cmsv2_0df26097-f446-5216-a4e3-c6aa3500ee85-10031287.jpg",
-      "fecha_publicacion": "2026-12-11T20:32:39.000Z",
+      "leadId": "341e3854456af8",
+      "titulo": "Medio millón de clientes de Ryanair afectados por una filtración de datos personales",
+      "resumen": "La compañía precisó que la información incluye los nombres, los datos de contacto y los números de referencia de las reservas de los clientes, pero que no había afectado a sus datos de pago Leer",
+      "categoria": "economia",
+      "imagen": "https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2026/12/11/17970210950532.jpg",
+      "fecha_publicacion": "2026-12-11T20:32:52.000Z",
       "entities": [
-        "Milwaukee"
+        "Ryanair"
       ],
       "sources": [
         {
-          "id": "15470b4b454e09",
-          "fuente": "Euronews",
-          "titulo": "Two dead, including suspected gunman, in Milwaukee mosque shooting",
-          "enlace": "https://www.euronews.com/2026/12/11/multiple-victims-feared-in-milwaukee-islamic-centre-shooting",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T20:32:39.000Z"
+          "id": "341e3854456af8",
+          "fuente": "El Mundo Economía",
+          "titulo": "Medio millón de clientes de Ryanair afectados por una filtración de datos personales",
+          "enlace": "https://www.elmundo.es/economia/2026/12/11/6b1c5de7fc6c83d0398b4584.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T20:32:52.000Z"
         },
         {
-          "id": "dea95c7ba57f0b",
-          "fuente": "Al Jazeera",
-          "titulo": "Scene inside mosque moments after Milwaukee shooter stopped",
-          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/11/aje-onl-nf_moments-after-milwaukee-shooter-taken-down-_3-111226?traffic_source=rss",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T23:38:40.000Z"
+          "id": "273564ae994fbd",
+          "fuente": "Expansión",
+          "titulo": "Ryanair sufre una filtración de datos que afecta a 500.000 clientes",
+          "enlace": "https://www.expansion.com/empresas/transporte/2026/12/11/ryanair-sufre-filtracion-datos-afecta-500-000-clientes.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T20:53:09.000Z"
         }
       ]
     },
@@ -911,6 +872,37 @@
       ]
     },
     {
+      "clusterId": "cl-1b26112c14",
+      "sourceCount": 2,
+      "leadId": "1b26112c146fc3",
+      "titulo": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "resumen": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. [...]",
+      "categoria": "ccn-cert",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-11T20:16:48.000Z",
+      "entities": [],
+      "sources": [
+        {
+          "id": "1b26112c146fc3",
+          "fuente": "BleepingComputer",
+          "titulo": "Ryanair data breach at payment provider impacts 500,000 passengers",
+          "enlace": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+          "categoria": "ccn-cert",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-11T20:16:48.000Z"
+        },
+        {
+          "id": "bf8c7a588dd320",
+          "fuente": "Al Jazeera",
+          "titulo": "Ryanair confirms data breach affecting 500,000 customers",
+          "enlace": "https://www.aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T02:05:27.000Z"
+        }
+      ]
+    },
+    {
       "clusterId": "cl-647746a510",
       "sourceCount": 2,
       "leadId": "647746a5107c02",
@@ -976,41 +968,6 @@
           "categoria": "economia",
           "lang": "es",
           "fecha_publicacion": "2026-12-11T13:25:06.000Z"
-        }
-      ]
-    },
-    {
-      "clusterId": "cl-d8b3f957e3",
-      "sourceCount": 2,
-      "leadId": "d8b3f957e39971",
-      "titulo": "Lecornu supera dos mociones de censura gracias al apoyo de Le Pen y encarrila la aprobación del Presupuesto",
-      "resumen": "El primer ministro francés logra el visto bueno a la primera parte de las cuentas públicas y anuncia que recurrirá a otro decreto para que el resto vea la luz",
-      "categoria": "internacional",
-      "imagen": "https://imagenes.elpais.com/resizer/v2/PEZGBBJCCRN7ROR6JURROXVLOY.jpg?auth=143043b3eedd1e609d554a5e892bdfde35194a6f8129cf10664f596b7ff55b57",
-      "fecha_publicacion": "2026-12-11T18:29:57.000Z",
-      "entities": [
-        "Pen",
-        "Presupuesto",
-        "Lecornu"
-      ],
-      "sources": [
-        {
-          "id": "d8b3f957e39971",
-          "fuente": "El País Internacional",
-          "titulo": "Lecornu supera dos mociones de censura gracias al apoyo de Le Pen y encarrila la aprobación del Presupuesto",
-          "enlace": "https://elpais.com/internacional/2026-12-11/lecornu-supera-dos-mociones-de-censura-gracias-al-apoyo-de-marine-le-pen.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T18:29:57.000Z"
-        },
-        {
-          "id": "789e4efbde35ff",
-          "fuente": "El Mundo Internacional",
-          "titulo": "Sébastian Lecornu sobrevive a una doble moción de censura gracias a la abstención de Le Pen",
-          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1bd11ae85ece54168b45a3.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T11:12:58.000Z"
         }
       ]
     }

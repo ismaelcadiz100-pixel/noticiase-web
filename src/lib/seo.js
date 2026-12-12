@@ -57,10 +57,10 @@ function safeIso(dateStr) {
   return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
 }
 
-export function applyHomeSEO() {
-  clearDynamicSEO(false);
-  const title = `${BRAND} — Noticias de España, Consenso de Prensa y Datos Oficiales al Minuto`;
-  const desc = "Diario digital abierto 24 H en España: consenso multi-fuente en tiempo real, crónicas propias y paneles oficiales de luz PVPC, carburantes, Euríbor, AEMET y BOE.";
+export function applyHomeSEO({ noindex = false } = {}) {
+  clearDynamicSEO(noindex);
+  const title = `${BRAND} — Noticias de España, Consenso de Prensa y Fuentes Públicas`;
+  const desc = "Proyecto editorial individual de acceso abierto: crónicas propias, titulares externos enlazados a sus fuentes y paneles públicos que muestran su estado de verificación.";
   document.title = title;
   setMeta("description", desc);
   setCanonical(`${BASE_URL}/`);
@@ -137,7 +137,6 @@ export function applyArticleSEO(article) {
   setMeta("og:url", url, "property");
   setMeta("og:image", DEFAULT_OG_IMAGE, "property");
   setMeta("article:published_time", iso, "property");
-  setMeta("article:author", article.fuente || SITE, "property");
   setMeta("article:section", article.categoria || "Noticias", "property");
   setMeta("twitter:title", title);
   setMeta("twitter:description", desc);

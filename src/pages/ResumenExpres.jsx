@@ -21,11 +21,20 @@ export default function ResumenExpres() {
   const [ttsState, setTtsState] = useState("idle");
   const speakerRef = useRef(null);
 
+  const briefingUpdatedAtMs = Date.parse(briefing?.updatedAt || "");
+  const briefingAgeMs = Date.now() - briefingUpdatedAtMs;
+  const checkedAtMs = Date.parse(briefing?.freshness?.lastCheckedAt || "");
+  const checkedAgeMs = Date.now() - checkedAtMs;
+  const briefingFresh = Number.isFinite(briefingUpdatedAtMs) && briefingAgeMs >= -5 * 60 * 1000 && briefingAgeMs <= 6 * 60 * 60 * 1000
+    && Number.isFinite(checkedAtMs) && checkedAgeMs >= -5 * 60 * 1000 && checkedAgeMs <= 6 * 60 * 60 * 1000
+    && briefing?.freshness?.stale === false && Number(briefing?.freshness?.freshArticlesCount) >= 5
+    && Array.isArray(briefing?.stories) && briefing.stories.length >= 5;
+
   useEffect(() => {
     window.scrollTo(0, 0);
     applySectionSEO({
-      title: "Resumen Diario Exprés en 3 Minutos — Consenso y Datos Hoy | NOTICIASE 24 H",
-      description: "Las 6 noticias de mayor consenso en la prensa española hoy junto al precio oficial de la luz PVPC, carburantes y Euríbor en 3 minutos.",
+      title: "Resumen Diario Exprés en 3 Minutos — Consenso en Prensa y Fuentes Oficiales | NOTICIASE 24 H",
+      description: "Las noticias de mayor consenso en la prensa española y un panel de indicadores oficiales que solo muestra cifras tras superar una comprobación automática reciente.",
       path: "/resumen-expres",
       section: "Resumen Diario Exprés",
       ogImage: "/og/resumen-expres.png",
@@ -45,11 +54,17 @@ export default function ResumenExpres() {
   }, []);
 
   function handleSpeak() {
-    if (!briefing || !isTtsSupported()) return;
+    if (!briefing || !briefingFresh || !isTtsSupported()) return;
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
     else {
-      const intro = `Resumen Diario Exprés de NOTICIASE 24 H. ${briefing.edition}. Precio medio de la luz hoy: ${briefing.kpis?.pvpcAvg} euros por kilovatio hora. Gasolina 95: ${briefing.kpis?.g95Avg} euros por litro. Euríbor a 12 meses: ${briefing.kpis?.euribor12m} por ciento.`;
+      const kpis = briefing.kpis || {};
+      const verifiedFigures = [
+        kpis.pvpcAvg != null ? `Precio medio PVPC comprobado: ${kpis.pvpcAvg} euros por kilovatio hora` : null,
+        kpis.g95Avg != null ? `Gasolina 95 comprobada: ${kpis.g95Avg} euros por litro` : null,
+        kpis.euribor12m != null ? `Euríbor a doce meses comprobado: ${kpis.euribor12m} por ciento` : null,
+      ].filter(Boolean).join(". ");
+      const intro = `Resumen Diario Exprés de NOTICIASE 24 H. ${briefing.edition}. ${verifiedFigures || "Los indicadores oficiales están pendientes de comprobación automática y no se comunican cifras almacenadas."}.`;
       const body = (briefing.stories || [])
         .map((s) => `Tema ${s.rank}, confirmado por ${s.sourceCount} medios: ${s.titulo}. ${s.resumen}`)
         .join(" ");
@@ -58,7 +73,7 @@ export default function ResumenExpres() {
   }
 
   async function handleCopyWhatsApp() {
-    if (!briefing?.whatsappText) return;
+    if (!briefingFresh || !briefing?.whatsappText) return;
     try {
       await navigator.clipboard.writeText(briefing.whatsappText);
       setCopiedWa(true);
@@ -93,11 +108,11 @@ export default function ResumenExpres() {
             NOTICIASE 24 H · RESUMEN DIARIO EXPRÉS
           </h1>
           <p className="text-sm sm:text-base" style={{ color: "var(--text-secondary)" }}>
-            {briefing?.edition || "Síntesis verificada de hoy"} · {briefing?.author || "Redacción NOTICIASE 24 H"}. Las historias con mayor consenso entre cabeceras españolas y los indicadores oficiales del día en una sola página sin ruido.
+            {briefingFresh ? briefing?.edition : "Edición caducada · pendiente de renovación"} · {briefing?.author || "Redacción NOTICIASE 24 H"}. Las historias con mayor consenso entre cabeceras españolas; los indicadores oficiales solo se incluyen cuando superan una comprobación automática reciente.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-2">
-            {isTtsSupported() && (
+            {isTtsSupported() && briefingFresh && (
               <>
                 <button
                   type="button"
@@ -136,6 +151,8 @@ export default function ResumenExpres() {
             <button
               type="button"
               onClick={handleCopyWhatsApp}
+              disabled={!briefingFresh}
+              title={!briefingFresh ? "Edición caducada; espera una nueva actualización validada" : undefined}
               className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold cursor-pointer hover:opacity-85"
               style={{ borderColor: "#25D366", color: "#25D366" }}
             >
@@ -158,11 +175,17 @@ export default function ResumenExpres() {
 
         <SpainUtilitiesStrip dailyKpis={briefing?.kpis} />
 
+        {!loading && briefing && !briefingFresh && (
+          <div role="status" className="rounded-xl border p-4 text-sm" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>
+            <strong>Edición no vigente.</strong> El último resumen guardado supera la ventana de seis horas o no contiene datos suficientes. No se muestran sus noticias, no se reproduce su audio ni se comparte su texto hasta generar una edición reciente y validada.
+          </div>
+        )}
+
         {loading ? (
           <div className="h-64 rounded-xl border animate-pulse" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }} />
         ) : (
           <div className="space-y-4">
-            {(briefing?.stories || []).map((st) => (
+            {(briefingFresh ? briefing?.stories || [] : []).map((st) => (
               <article
                 key={st.clusterId}
                 className="rounded-xl border p-5 space-y-3"

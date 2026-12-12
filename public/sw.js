@@ -5,9 +5,7 @@
  */
 const BUILD_HASH = "__SW_BUILD_HASH__";
 const SHELL_CACHE = `noticiase-shell-${BUILD_HASH}`;
-const DATA_CACHE = `noticiase-data-${BUILD_HASH}`;
-const FONT_CACHE = `noticiase-fonts-${BUILD_HASH}`;
-const SHELL_URLS = ["/manifest.webmanifest", "/favicon.svg", "/icons/icon-192.png", "/apple-touch-icon.png"];
+const SHELL_URLS = ["/offline.html", "/manifest.webmanifest", "/favicon.svg", "/icons/icon-192.png", "/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -20,7 +18,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const valid = new Set([SHELL_CACHE, DATA_CACHE, FONT_CACHE]);
+  const valid = new Set([SHELL_CACHE]);
   event.waitUntil(
     caches
       .keys()
@@ -34,55 +32,23 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(
-      caches.open(FONT_CACHE).then((cache) =>
-        cache.match(request).then((cached) => {
-          const network = fetch(request)
-            .then((res) => {
-              if (res.ok) cache.put(request, res.clone());
-              return res;
-            })
-            .catch(() => cached);
-          return cached || network;
-        })
-      )
-    );
-    return;
-  }
-
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/ad-frame") || url.pathname.startsWith("/api/") || url.pathname.startsWith("/og/")) return;
   if (/\.(xml|txt|ico|webmanifest)$/i.test(url.pathname)) return;
   if (url.pathname.startsWith("/google") && url.pathname.endsWith(".html")) return;
 
   if (url.pathname.startsWith("/data/")) {
-    const canonicalKey = new Request(url.origin + url.pathname);
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(DATA_CACHE).then((c) => c.put(canonicalKey, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.open(DATA_CACHE).then((c) => c.match(canonicalKey)))
-    );
+    // News/data endpoints are network-first but never fall back to stale cached
+    // editorial snapshots: stale fallback could misrepresent old headlines as current.
+    event.respondWith(fetch(request, { cache: "no-store" }));
     return;
   }
 
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request, { cache: "no-store" })
-        .then((res) => {
-          if (res.ok && url.pathname === "/") {
-            const copy = res.clone();
-            caches.open(SHELL_CACHE).then((c) => c.put("/", copy));
-          }
-          return res;
-        })
-        .catch(() => caches.open(SHELL_CACHE).then((c) => c.match("/")))
+        .then((res) => res)
+        .catch(() => caches.open(SHELL_CACHE).then((c) => c.match("/offline.html")))
     );
     return;
   }

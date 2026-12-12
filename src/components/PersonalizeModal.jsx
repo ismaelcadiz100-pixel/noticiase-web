@@ -504,9 +504,9 @@ export function PersonalizeModal() {
                   style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
                 >
                   <div>
-                    <p className="font-mono text-xs font-bold">Mostrar barra superior de Corredera en directo</p>
+                    <p className="font-mono text-xs font-bold">Mostrar barra superior de titulares recientes</p>
                     <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-                      Teletipo continuo con los últimos titulares urgentes en la parte superior.
+                      Teletipo con titulares recientes cuando hay datos editoriales verificados.
                     </p>
                   </div>
                   <input

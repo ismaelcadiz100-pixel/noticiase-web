@@ -1,8 +1,7 @@
 /**
- * Telemetria RUM sin cookies de Core Web Vitals (LCP, INP + atribucion LoAF, CLS, TTFB):
- * - Cero cookies, cero localStorage, cero huella digital (cumplimiento AEPD).
- * - Guarda lectura instantanea en memoria (window.__noticiaseVitals) para mostrarla en /estadisticas.
- * - Muestreo del 20% enviado por navigator.sendBeacon('/api/rum') hacia Cloudflare Workers Analytics Engine.
+ * RUM de Core Web Vitals con consentimiento explícito de analítica.
+ * No observa métricas ni emite beacons antes de que la persona acepte analítica.
+ * Si retira el consentimiento, desconecta observadores y elimina el estado en memoria.
  */
 
 const vitalsStore = {
@@ -12,6 +11,8 @@ const vitalsStore = {
   TTFB: null,
   loafScript: "",
 };
+
+let activeCleanup = null;
 
 function rateMetric(name, val) {
   if (name === "LCP") return val <= 2500 ? "good" : val <= 4000 ? "needs-improvement" : "poor";
@@ -35,17 +36,41 @@ export function getLiveVitals() {
   return { ...vitalsStore };
 }
 
+/**
+ * Detiene completamente RUM. Esta función también se usa al retirar el
+ * consentimiento de analítica para que no queden observers ni sendBeacon activos.
+ */
+export function stopRumTelemetry() {
+  if (activeCleanup) {
+    const cleanup = activeCleanup;
+    activeCleanup = null;
+    cleanup();
+  }
+  if (typeof window !== "undefined") {
+    window.__noticiaseRumInitialized = false;
+    delete window.__noticiaseVitals;
+  }
+  vitalsStore.LCP = null;
+  vitalsStore.INP = null;
+  vitalsStore.CLS = 0;
+  vitalsStore.TTFB = null;
+  vitalsStore.loafScript = "";
+}
+
+/** Inicializa telemetría solo desde la rama de consentimiento analítico aceptado. */
 export function initRumTelemetry() {
-  if (typeof window === "undefined" || typeof PerformanceObserver === "undefined") return;
-  if (window.__noticiaseRumInitialized) return;
+  if (typeof window === "undefined" || typeof PerformanceObserver === "undefined") return undefined;
+  if (window.__noticiaseRumInitialized) return () => stopRumTelemetry();
+
   window.__noticiaseRumInitialized = true;
   window.__noticiaseVitals = { ...vitalsStore };
-
   const sampled = Math.random() < 0.2;
   const sent = new Set();
+  const observers = [];
+  let active = true;
 
   function beacon(name) {
-    if (!sampled || sent.has(name) || !vitalsStore[name]) return;
+    if (!active || !sampled || sent.has(name) || !vitalsStore[name]) return;
     sent.add(name);
     try {
       const payload = JSON.stringify({
@@ -59,6 +84,14 @@ export function initRumTelemetry() {
     } catch {}
   }
 
+  function observe(type, options, callback) {
+    try {
+      const observer = new PerformanceObserver(callback);
+      observer.observe({ type, ...options });
+      observers.push(observer);
+    } catch {}
+  }
+
   // TTFB
   try {
     const nav = performance.getEntriesByType("navigation")?.[0];
@@ -68,65 +101,65 @@ export function initRumTelemetry() {
   } catch {}
 
   // LCP
-  try {
-    const lcpObs = new PerformanceObserver((list) => {
-      const entries = list.getEntries();
-      const last = entries[entries.length - 1];
-      if (last) {
-        const target = last.element?.tagName ? last.element.tagName.toLowerCase() : "element";
-        emitVital("LCP", last.startTime, target);
-      }
-    });
-    lcpObs.observe({ type: "largest-contentful-paint", buffered: true });
-  } catch {}
+  observe("largest-contentful-paint", { buffered: true }, (list) => {
+    const entries = list.getEntries();
+    const last = entries[entries.length - 1];
+    if (last) {
+      const target = last.element?.tagName ? last.element.tagName.toLowerCase() : "element";
+      emitVital("LCP", last.startTime, target);
+    }
+  });
 
   // CLS (session window)
-  try {
-    let clsValue = 0;
-    const clsObs = new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        if (!entry.hadRecentInput) {
-          clsValue += entry.value;
-          emitVital("CLS", clsValue);
-        }
+  let clsValue = 0;
+  observe("layout-shift", { buffered: true }, (list) => {
+    for (const entry of list.getEntries()) {
+      if (!entry.hadRecentInput) {
+        clsValue += entry.value;
+        emitVital("CLS", clsValue);
       }
-    });
-    clsObs.observe({ type: "layout-shift", buffered: true });
-  } catch {}
+    }
+  });
 
   // Long Animation Frames (LoAF) attribution for INP
-  try {
-    if (PerformanceObserver.supportedEntryTypes?.includes("long-animation-frame")) {
-      const loafObs = new PerformanceObserver((list) => {
-        for (const entry of list.getEntries()) {
-          const s = entry.scripts?.[0];
-          if (s?.sourceURL) {
-            vitalsStore.loafScript = s.sourceURL.split("/").pop().slice(0, 80);
-          }
-        }
-      });
-      loafObs.observe({ type: "long-animation-frame", buffered: true });
-    }
-  } catch {}
-
-  // INP (max interaction duration approximation)
-  try {
-    let maxInp = 0;
-    const inpObs = new PerformanceObserver((list) => {
+  if (PerformanceObserver.supportedEntryTypes?.includes("long-animation-frame")) {
+    observe("long-animation-frame", { buffered: true }, (list) => {
       for (const entry of list.getEntries()) {
-        if (entry.interactionId && entry.duration > maxInp) {
-          maxInp = entry.duration;
-          const target = entry.target?.tagName ? entry.target.tagName.toLowerCase() : entry.name;
-          emitVital("INP", maxInp, target);
+        const script = entry.scripts?.[0];
+        if (script?.sourceURL) {
+          vitalsStore.loafScript = script.sourceURL.split("/").pop().slice(0, 80);
         }
       }
     });
-    inpObs.observe({ type: "event", durationThreshold: 40, buffered: true });
-  } catch {}
+  }
 
-  document.addEventListener("visibilitychange", () => {
+  // INP (máxima duración de interacción observada)
+  let maxInp = 0;
+  observe("event", { durationThreshold: 40, buffered: true }, (list) => {
+    for (const entry of list.getEntries()) {
+      if (entry.interactionId && entry.duration > maxInp) {
+        maxInp = entry.duration;
+        const target = entry.target?.tagName ? entry.target.tagName.toLowerCase() : entry.name;
+        emitVital("INP", maxInp, target);
+      }
+    }
+  });
+
+  const onVisibilityChange = () => {
     if (document.visibilityState === "hidden") {
       ["LCP", "INP", "CLS", "TTFB"].forEach(beacon);
     }
-  });
+  };
+  document.addEventListener("visibilitychange", onVisibilityChange);
+
+  const cleanup = () => {
+    if (!active) return;
+    active = false;
+    for (const observer of observers) observer.disconnect();
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    if (window.__noticiaseRumInitialized) window.__noticiaseRumInitialized = false;
+    delete window.__noticiaseVitals;
+  };
+  activeCleanup = cleanup;
+  return cleanup;
 }

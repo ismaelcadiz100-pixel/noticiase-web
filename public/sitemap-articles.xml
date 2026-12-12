@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://noticiase.xyz/actualidad/guia-ciberseguridad-espana-2026</loc>
     <lastmod>2026-12-09</lastmod>
@@ -8,7 +7,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://noticiase.xyz/og/guia-ciberseguridad-espana-2026.png</image:loc>
-      <image:title>Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el phishing</image:title>
+      <image:title>Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el</image:title>
     </image:image>
   </url>
   <url>
@@ -38,7 +37,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://noticiase.xyz/og/mapa-carburantes-baratos-espana-miteco.png</image:loc>
-      <image:title>Precios de gasolina y diésel en España: cómo localizar las estaciones más económicas por provincia con datos oficiales MITECO</image:title>
+      <image:title>Precios de gasolina y diésel en España: cómo localizar las estaciones más económicas por provincia con datos oficiales M</image:title>
     </image:image>
   </url>
   <url>

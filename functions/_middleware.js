@@ -1,8 +1,8 @@
 /**
- * Cloudflare Pages Edge Middleware v22.1 (Doble Capa SEO + RUM sin cookies + Prerender SSG)
+ * Cloudflare Pages Edge Middleware v22.1.2 (Doble Capa SEO + RUM con consentimiento + Prerender SSG)
  */
 const DEFAULT_ORIGIN = "https://noticiase.xyz";
-const LEGACY_PAGES_HOST = "noticiase.pages.dev";
+const LEGACY_PAGES_HOSTS = new Set(["noticiase.pages.dev", "noticiase-web.pages.dev"]);
 const CANONICAL_HOST = "noticiase.xyz";
 
 const ALLOWED_GSC_FILES = {
@@ -30,7 +30,7 @@ function applySecurityHeaders(baseHeaders, cacheControl, extraRobots = "") {
   h.set("X-Permitted-Cross-Domain-Policies", "none");
   h.set("Strict-Transport-Security", "max-age=31536000");
   h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
-  h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://news.google.com https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://news.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://cloudflareinsights.com https: wss:; frame-src 'self' https://news.google.com https://accounts.google.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com https://buy.stripe.com https://news.google.com; frame-ancestors 'self';");
+  h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'sha256-I685e7TzqK1MzhGzgTh7y2QODHuZghEvXY5OMaoP0iI=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://cloudflareinsights.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';");
   if (extraRobots) h.set("X-Robots-Tag", extraRobots);
   return h;
 }
@@ -79,25 +79,50 @@ export async function onRequest(context) {
   const url = new URL(request.url);
 
   if (url.pathname === "/api/rum") {
-    if (request.method === "POST") {
-      try {
-        const body = await request.json();
-        const name = String(body?.name || "").slice(0, 12);
+    if (request.method !== "POST") {
+      return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
+    }
+    const origin = request.headers.get("Origin");
+    if (!origin || origin !== url.origin) {
+      return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+    }
+    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    if (contentLength > 2048) {
+      return new Response(null, { status: 413, headers: { "Cache-Control": "no-store" } });
+    }
+    try {
+      const raw = await request.text();
+      if (raw.length <= 2048) {
+        const body = JSON.parse(raw);
+        const allowedNames = new Set(["LCP", "INP", "CLS", "TTFB"]);
+        const allowedRatings = new Set(["good", "needs-improvement", "poor"]);
+        const name = String(body?.name || "");
         const val = Number(body?.value);
-        if (name && Number.isFinite(val) && env?.RUM_ANALYTICS?.writeDataPoint) {
+        const pathValue = String(body?.path || "/");
+        const rating = String(body?.rating || "");
+        const attribution = String(body?.attribution || "").replace(/[\r\n\0]/g, " ").slice(0, 160);
+        const metricRanges = { LCP: [0, 120000], INP: [0, 120000], CLS: [0, 10], TTFB: [0, 120000] };
+        const [minValue, maxValue] = metricRanges[name] || [1, 0];
+        const expectedRating = name === "CLS"
+          ? (val <= 0.1 ? "good" : val <= 0.25 ? "needs-improvement" : "poor")
+          : name === "LCP"
+            ? (val <= 2500 ? "good" : val <= 4000 ? "needs-improvement" : "poor")
+            : name === "INP"
+              ? (val <= 200 ? "good" : val <= 500 ? "needs-improvement" : "poor")
+              : (val <= 800 ? "good" : val <= 1800 ? "needs-improvement" : "poor");
+        const pathIsSafe = pathValue.startsWith("/") && !pathValue.startsWith("//")
+          && !pathValue.includes("..") && !/[\r\n\0]/.test(pathValue);
+        if (allowedNames.has(name) && Number.isFinite(val) && val >= minValue && val <= maxValue
+          && pathIsSafe && allowedRatings.has(rating) && rating === expectedRating
+          && env?.RUM_ANALYTICS?.writeDataPoint) {
           env.RUM_ANALYTICS.writeDataPoint({
             indexes: [name],
-            blobs: [
-              String(body?.path || "/").slice(0, 120),
-              String(body?.rating || "good").slice(0, 20),
-              String(body?.attribution || "").slice(0, 160),
-              String(request.cf?.country || "ES"),
-            ],
+            blobs: [pathValue.slice(0, 120), rating, attribution, String(request.cf?.country || "ES").slice(0, 2)],
             doubles: [val],
           });
         }
-      } catch {}
-    }
+      }
+    } catch {}
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
 
@@ -119,16 +144,33 @@ export async function onRequest(context) {
     }
   }
 
-  if (request.method !== "GET") return next();
+  if (request.method !== "GET" && request.method !== "HEAD") return next();
 
   const ORIGIN = url.origin || DEFAULT_ORIGIN;
   const canonicalOrigin = (env?.SITE_URL || DEFAULT_ORIGIN).replace(/\/+$/, "");
   const DEFAULT_IMG = `${canonicalOrigin}/og/portada.png`;
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
 
+  // No simular un ads.txt válido con el fallback HTML de la SPA. Hasta disponer
+  // de la línea oficial del vendedor, devolver 404 explícito y no indexable.
+  if (pathname === "/ads.txt") {
+    const asset = await env.ASSETS.fetch(new URL("/ads.txt", ORIGIN));
+    const contentType = asset.headers.get("content-type") || "";
+    if (asset.ok && /text\/plain/i.test(contentType)) return asset;
+    return new Response(request.method === "HEAD" ? null : "Not Found\n", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
   // Activar solo tras validar el dominio, DNS y certificado HTTPS en producción.
   if (url.protocol === "https:" && env?.NOTICIASE_CANONICAL_REDIRECT === "true" &&
-      (url.hostname === LEGACY_PAGES_HOST || url.hostname === `www.${CANONICAL_HOST}`)) {
+      (LEGACY_PAGES_HOSTS.has(url.hostname) || url.hostname === `www.${CANONICAL_HOST}`)) {
     return Response.redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`, 301);
   }
 
@@ -157,13 +199,47 @@ export async function onRequest(context) {
     if (!indexRes.ok) return next();
 
     let article = null;
+    let freshnessIsValid = false;
     try {
-      const dataRes = await env.ASSETS.fetch(new URL("/data/news.json", ORIGIN));
-      if (dataRes.ok) {
-        const items = await dataRes.json();
-        article = Array.isArray(items) ? items.find((item) => item.id === id) : null;
+      const [dataRes, metaRes] = await Promise.all([
+        env.ASSETS.fetch(new URL("/data/news.json", ORIGIN)),
+        env.ASSETS.fetch(new URL("/data/meta.json", ORIGIN)),
+      ]);
+      if (dataRes.ok && metaRes.ok) {
+        const [items, meta] = await Promise.all([dataRes.json(), metaRes.json()]);
+        const now = Date.now();
+        const stamp = (value) => Date.parse(value || "");
+        const updated = stamp(meta?.updatedAt);
+        const checked = stamp(meta?.freshness?.lastCheckedAt);
+        const latest = stamp(meta?.freshness?.latestFreshArticleAt);
+        const freshCount = Number(meta?.freshness?.freshArticlesCount);
+        freshnessIsValid = meta?.freshness?.stale === false
+          && Number.isInteger(freshCount) && freshCount >= 5
+          && Number.isFinite(updated) && now - updated >= -300000 && now - updated <= 21600000
+          && Number.isFinite(checked) && now - checked >= -300000 && now - checked <= 21600000
+          && Number.isFinite(latest) && now - latest >= -600000 && now - latest <= 172800000;
+        if (freshnessIsValid && Array.isArray(items)) {
+          article = items.find((item) => item.id === id) || null;
+          const published = stamp(article?.fecha_publicacion);
+          if (!Number.isFinite(published) || published < now - 172800000 || published > now + 600000) article = null;
+        }
       }
     } catch {}
+
+    if (!freshnessIsValid) {
+      const staleHtml = injectHeadAndBody(await indexRes.text(), {
+        title: "Archivo de titulares temporalmente en pausa | NOTICIASE 24 H",
+        desc: "Los extractos de titulares externos permanecen ocultos hasta que se complete una actualización reciente y validada.",
+        url: `${canonicalOrigin}/`,
+        img: DEFAULT_IMG,
+        robots: "noindex, nofollow",
+        bodyHtml: `<main style="padding:2rem;max-width:720px;margin:0 auto;"><h1>Archivo temporalmente en pausa</h1><p>El snapshot editorial no ha superado los controles de frescura. No mostramos extractos antiguos como si fueran actuales.</p><p><a href="/">Volver a NOTICIASE</a></p></main>`,
+      });
+      return new Response(staleHtml, {
+        status: 503,
+        headers: applySecurityHeaders(indexRes.headers, "no-store", "noindex, nofollow"),
+      });
+    }
 
     if (!article) {
       const html404 = injectHeadAndBody(await indexRes.text(), {

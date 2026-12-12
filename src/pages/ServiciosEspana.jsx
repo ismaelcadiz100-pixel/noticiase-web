@@ -7,42 +7,43 @@ import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchSpainUtilities } from "../lib/newsApi.js";
 import { applySectionSEO } from "../lib/seo.js";
+import { getSpainUtilityFreshness } from "../lib/sourceFreshness.js";
 
 const HUB_SEO = {
   all: {
     path: "/servicios",
-    title: "Datos Oficiales de España Hoy: Luz PVPC, Gasolina, Euríbor, Tiempo y BOE | NOTICIASE 24 H",
-    desc: "Panel diario gratuito de utilidad pública en España con datos oficiales de Red Eléctrica, MITECO, BCE, Banco de España, AEMET, DGT y BOE.",
+    title: "Datos Públicos de España: PVPC, Carburantes, Euríbor y BOE | NOTICIASE 24 H",
+    desc: "Panel de fuentes públicas de España. Cada bloque indica si sus datos oficiales han superado una comprobación automática reciente.",
     og: "/og/servicios-espana.png",
     h1: "DATOS OFICIALES Y EDICIÓN HIPERLOCAL DE ESPAÑA",
   },
   luz: {
     path: "/luz-hoy",
-    title: "Precio de la Luz Hoy Hora a Hora (Tarifa PVPC Red Eléctrica) | NOTICIASE 24 H",
-    desc: "Consulta el precio oficial de la luz PVPC hoy en España hora a hora (Red Eléctrica REData), franja más barata y consejos de ahorro.",
+    title: "Precios PVPC de Red Eléctrica y Verificación de Datos | NOTICIASE 24 H",
+    desc: "Consulta los últimos datos PVPC disponibles de Red Eléctrica REData, con indicación de su comprobación y vigencia.",
     og: "/og/como-ahorrar-factura-luz-pvpc-2026.png",
-    h1: "PRECIO DE LA LUZ PVPC HOY HORA A HORA EN ESPAÑA",
+    h1: "PRECIO PVPC DE RED ELÉCTRICA Y ESTADO DE VERIFICACIÓN",
   },
   carburantes: {
     path: "/carburantes",
-    title: "Precio de Gasolina 95 y Diésel Hoy por Provincia en España (MITECO) | NOTICIASE 24 H",
-    desc: "Precios medios oficiales de Gasolina 95 y Gasóleo A hoy en las provincias españolas con datos del Geoportal MITECO y previsión meteorológica.",
+    title: "Datos de Carburantes por Provincia — Fuente MITECO | NOTICIASE 24 H",
+    desc: "Acceso a los precios oficiales de carburantes del Geoportal MITECO. Los valores solo se muestran cuando su actualización está verificada.",
     og: "/og/mapa-carburantes-baratos-espana-miteco.png",
-    h1: "PRECIO DE GASOLINA 95 Y DIÉSEL HOY POR PROVINCIA",
+    h1: "PRECIOS DE GASOLINA 95 Y DIÉSEL POR PROVINCIA",
   },
   euribor: {
     path: "/euribor-hoy",
-    title: "Euríbor Hoy, Divisas BCE y Simulador de Revisión de Hipoteca | NOTICIASE 24 H",
-    desc: "Consulta el Euríbor oficial a 12 meses, tipos de cambio del Banco Central Europeo y calcula al instante la cuota de tu hipoteca en España.",
+    title: "Euríbor, Divisas BCE y Simulador Hipotecario | NOTICIASE 24 H",
+    desc: "Consulta las últimas series verificadas del Banco de España y del Banco Central Europeo y utiliza el simulador hipotecario cuando estén disponibles.",
     og: "/og/euribor-hipotecas-espana-guia-revision.png",
-    h1: "EURÍBOR HOY, DIVISAS BCE Y SIMULADOR HIPOTECARIO",
+    h1: "EURÍBOR, DIVISAS BCE Y SIMULADOR HIPOTECARIO",
   },
   boe: {
     path: "/boe-hoy",
-    title: "Claves del BOE Hoy: Leyes, Ayudas, Becas y Oposiciones | NOTICIASE 24 H",
-    desc: "Resumen diario del Boletín Oficial del Estado (BOE Datos Abiertos) e incidencias interurbanas de carreteras DGT en España.",
+    title: "Sumario y Publicaciones del Boletín Oficial del Estado | NOTICIASE 24 H",
+    desc: "Consulta el sumario oficial del BOE y el estado de verificación de las fuentes públicas de movilidad.",
     og: "/og/servicios-espana.png",
-    h1: "SUMARIO DEL BOE HOY Y ESTADO DE CARRETERAS DGT",
+    h1: "SUMARIO DEL BOE Y ESTADO DE CARRETERAS DGT",
   },
 };
 
@@ -74,13 +75,16 @@ export default function ServiciosEspana({ initialTab = "all" }) {
     return () => ctrl.abort();
   }, []);
 
-  const provinces = util?.carburantes?.provinces || [];
-  const activeProv = provinces.find((p) => p.slug === prefs.provinceSlug) || provinces[0];
+  const freshness = getSpainUtilityFreshness(util?.sourceStatus);
+  const provinces = (freshness.carburantes || freshness.aemet) ? (util?.carburantes?.provinces || []) : [];
+  const activeProv = provinces.find((p) => p.slug === prefs.provinceSlug) || provinces[0] || null;
 
-  const euribor12m = util?.euriborFx?.euribor12m ?? 2.462;
-  const euriborPrev = util?.euriborFx?.euriborPrevYear ?? 3.679;
+  const euribor12m = freshness.euribor ? util?.euriborFx?.euribor12m : null;
+  const euriborPrev = freshness.euribor ? util?.euriborFx?.euriborPrevYear : null;
+  const fxRates = freshness.fxBce ? (util?.euriborFx?.fx || {}) : {};
 
   const mortgageCalc = useMemo(() => {
+    if (!freshness.euribor || !Number.isFinite(Number(euribor12m)) || !Number.isFinite(Number(euriborPrev))) return null;
     function calcMonthly(principal, yrs, annualRatePct) {
       const n = Math.max(12, yrs * 12);
       const r = Math.max(0.0001, annualRatePct / 100 / 12);
@@ -95,9 +99,9 @@ export default function ServiciosEspana({ initialTab = "all" }) {
       diffMonth: diffMonth.toFixed(2),
       diffYear: (diffMonth * 12).toFixed(2),
     };
-  }, [capital, years, spread, euribor12m, euriborPrev]);
+  }, [capital, years, spread, euribor12m, euriborPrev, freshness.euribor]);
 
-  const hours = util?.pvpc?.hours || [];
+  const hours = freshness.pvpc ? (util?.pvpc?.hours || []) : [];
   const maxPvpc = Math.max(0.25, ...hours.map((h) => h.eurKwh));
 
   const showLuz = initialTab === "all" || initialTab === "luz";
@@ -121,10 +125,10 @@ export default function ServiciosEspana({ initialTab = "all" }) {
           <div className="flex flex-wrap gap-2 font-mono text-xs">
             {[
               { id: "all", to: "/servicios", label: "Todo España" },
-              { id: "luz", to: "/luz-hoy", label: "⚡ Luz PVPC 24h" },
+              { id: "luz", to: "/luz-hoy", label: "⚡ Panel PVPC" },
               { id: "carburantes", to: "/carburantes", label: "⛽ Gasolina y Tiempo" },
-              { id: "euribor", to: "/euribor-hoy", label: "🏦 Euríbor e Hipoteca" },
-              { id: "boe", to: "/boe-hoy", label: "📜 BOE y Tráfico DGT" },
+              { id: "euribor", to: "/euribor-hoy", label: "🏦 Euríbor e hipoteca" },
+              { id: "boe", to: "/boe-hoy", label: "📜 BOE y tráfico" },
             ].map((t) => {
               const active = initialTab === t.id;
               return (
@@ -169,9 +173,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               </select>
             </div>
             <div className="font-mono text-xs flex flex-wrap items-center gap-3">
-              <span>🌡️ <strong>{activeProv.tempMin}º / {activeProv.tempMax}ºC</strong> ({activeProv.sky})</span>
-              <span>⛽ G95: <strong>{activeProv.g95.toFixed(3)} €/L</strong></span>
-              <span>Diésel: <strong>{activeProv.diesel.toFixed(3)} €/L</strong></span>
+              {freshness.aemet ? <span>🌡️ <strong>{activeProv.tempMin}º / {activeProv.tempMax}ºC</strong> ({activeProv.sky})</span> : <span>🌡️ Meteorología pendiente de verificación</span>}
+              {freshness.carburantes ? <><span>⛽ G95: <strong>{Number(activeProv.g95).toFixed(3)} €/L</strong></span><span>Diésel: <strong>{Number(activeProv.diesel).toFixed(3)} €/L</strong></span></> : <span>⛽ Precios de carburantes pendientes de verificación</span>}
             </div>
           </div>
         )}
@@ -185,7 +188,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-2xl sm:text-3xl tracking-wide flex items-center gap-2">
-                  <Zap className="w-6 h-6 text-[#059669]" aria-hidden="true" /> PRECIO DE LA LUZ PVPC HOY (24 HORAS)
+                  <Zap className="w-6 h-6 text-[#059669]" aria-hidden="true" /> PRECIO DE LA LUZ PVPC (24 HORAS)
                 </h2>
                 <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
                   Fuente oficial: {util?.pvpc?.source || "Red Eléctrica (REData · CC-BY-4.0)"} · {util?.pvpc?.bestWindow}
@@ -196,22 +199,23 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-              <div className="p-3.5 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
-                <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Hora más barata hoy</span>
-                <strong className="text-lg text-[#059669]">{util?.pvpc?.minHour} h · {util?.pvpc?.minEurKwh} €/kWh</strong>
+            {freshness.pvpc ? <>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                <div className="p-3.5 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                  <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Hora más barata comprobada</span>
+                  <strong className="text-lg text-[#059669]">{util?.pvpc?.minHour} h · {util?.pvpc?.minEurKwh} €/kWh</strong>
+                </div>
+                <div className="p-3.5 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                  <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Precio medio diario</span>
+                  <strong className="text-lg text-[#0284c7]">{util?.pvpc?.avgEurKwh} €/kWh</strong>
+                </div>
+                <div className="p-3.5 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                  <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Hora pico más cara</span>
+                  <strong className="text-lg text-[#c8102e]">{util?.pvpc?.maxHour} h · {util?.pvpc?.maxEurKwh} €/kWh</strong>
+                </div>
               </div>
-              <div className="p-3.5 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
-                <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Precio medio diario</span>
-                <strong className="text-lg text-[#0284c7]">{util?.pvpc?.avgEurKwh} €/kWh</strong>
-              </div>
-              <div className="p-3.5 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
-                <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Hora pico más cara</span>
-                <strong className="text-lg text-[#c8102e]">{util?.pvpc?.maxHour} h · {util?.pvpc?.maxEurKwh} €/kWh</strong>
-              </div>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 font-mono text-xs">
               {hours.map((h) => {
                 const ratio = Math.round((h.eurKwh / maxPvpc) * 100);
                 const tone = h.eurKwh <= 0.115 ? "#059669" : h.eurKwh >= 0.19 ? "#c8102e" : "#d97706";
@@ -231,7 +235,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                   </div>
                 );
               })}
-            </div>
+              </div>
+            </> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>Los precios PVPC guardados no han superado una comprobación automática reciente. Se ocultan hasta recibir datos actuales de Red Eléctrica REData.</p>}
           </section>
         )}
 
@@ -244,7 +249,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="font-display text-2xl sm:text-3xl tracking-wide flex items-center gap-2">
-                  <Landmark className="w-6 h-6 text-[#0284c7]" aria-hidden="true" /> EURÍBOR HOY, DIVISAS BCE Y SIMULADOR HIPOTECARIO
+                  <Landmark className="w-6 h-6 text-[#0284c7]" aria-hidden="true" /> EURÍBOR, DIVISAS BCE Y SIMULADOR HIPOTECARIO
                 </h2>
                 <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
                   {util?.euriborFx?.source} · {util?.euriborFx?.note}
@@ -255,20 +260,20 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-xs">
+            {freshness.euribor ? <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 font-mono text-xs">
               <div className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
                 <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Euríbor 12M</span>
                 <strong className="text-base text-[#0284c7]">{euribor12m} %</strong>
               </div>
-              {Object.entries(util?.euriborFx?.fx || { USD: 1.0568, GBP: 0.8294, CHF: 0.9285, JPY: 158.42 }).map(([cur, val]) => (
+              {Object.entries(fxRates).map(([cur, val]) => (
                 <div key={cur} className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
                   <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>1 EUR / {cur}</span>
                   <strong className="text-base">{val}</strong>
                 </div>
               ))}
-            </div>
+            </div> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>Los últimos valores guardados del Banco de España y del BCE no están comprobados recientemente. Se ocultan y no se usan en la calculadora hasta confirmar ambas fuentes.</p>}
 
-            <div className="p-4 rounded-xl border space-y-4" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+            {freshness.euribor && mortgageCalc ? <div className="p-4 rounded-xl border space-y-4" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
               <p className="font-mono text-xs font-bold uppercase tracking-wider">
                 Calculadora instantánea de revisión anual de hipoteca (100 % local en tu navegador)
               </p>
@@ -319,7 +324,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                   Variación: {mortgageCalc.diffMonth} €/mes ({mortgageCalc.diffYear} €/año)
                 </span>
               </div>
-            </div>
+            </div> : null}
           </section>
         )}
 
@@ -335,7 +340,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                   <Car className="w-6 h-6 text-[#7c3aed]" aria-hidden="true" /> CARBURANTES (MITECO) Y TIEMPO POR PROVINCIA
                 </h2>
                 <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-                  Media España hoy: Gasolina 95 <strong>{util?.carburantes?.nationalAvgG95} €/L</strong> · Gasóleo A <strong>{util?.carburantes?.nationalAvgDieselA} €/L</strong> · GLP <strong>{util?.carburantes?.nationalAvgGLP} €/L</strong>
+                  {freshness.carburantes ? <>Última extracción oficial comprobada: Gasolina 95 <strong>{util?.carburantes?.nationalAvgG95} €/L</strong> · Gasóleo A <strong>{util?.carburantes?.nationalAvgDieselA} €/L</strong> · GLP <strong>{util?.carburantes?.nationalAvgGLP} €/L</strong></> : "Los precios almacenados no tienen una comprobación automática reciente y se ocultan."}
                 </p>
               </div>
               <Link to="/actualidad/mapa-carburantes-baratos-espana-miteco" className="font-mono text-xs font-bold text-[#7c3aed] hover:underline">
@@ -343,7 +348,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               </Link>
             </div>
 
-            <div className="overflow-x-auto">
+            {freshness.carburantes ? <div className="overflow-x-auto">
               <table className="w-full text-left font-mono text-xs border-collapse">
                 <thead>
                   <tr className="border-b" style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}>
@@ -364,21 +369,22 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                         style={{ backgroundColor: selected ? "color-mix(in srgb, #7c3aed 12%, transparent)" : "transparent" }}
                       >
                         <td className="py-2.5 pr-3 font-bold">{p.name}</td>
-                        <td className="py-2.5 px-3 text-[#7c3aed] font-bold">{p.g95.toFixed(3)} €/L</td>
-                        <td className="py-2.5 px-3">{p.diesel.toFixed(3)} €/L</td>
+                        <td className="py-2.5 px-3 text-[#7c3aed] font-bold">{Number(p.g95).toFixed(3)} €/L</td>
+                        <td className="py-2.5 px-3">{Number(p.diesel).toFixed(3)} €/L</td>
                         <td className="py-2.5 pl-3" style={{ color: "var(--text-secondary)" }}>
-                          {p.sky} ({p.tempMin}º / {p.tempMax}ºC)
+                          {freshness.aemet ? `${p.sky} (${p.tempMin}º / ${p.tempMax}ºC)` : "Meteorología pendiente de verificación"}
                         </td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
-            </div>
+            </div> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>La conexión automática al Geoportal de Hidrocarburos MITECO aún no ha superado una comprobación. Consulta el <a className="underline" href="https://geoportalgasolineras.es/geoportal-instalaciones/Inicio" target="_blank" rel="noopener noreferrer">Geoportal oficial</a> para precios vigentes.</p>}
+            {!freshness.aemet && <p className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>La meteorología provincial no está verificada. Consulta <a className="underline" href="https://www.aemet.es/" target="_blank" rel="noopener noreferrer">AEMET</a>.</p>}
           </section>
         )}
 
-        {/* 4. Sumario BOE Hoy e Incidencias DGT (con nota legal de cobertura) */}
+        {/* 4. Sumario BOE e Incidencias DGT (con nota legal de cobertura) */}
         {showBoe && (
           <section
             className="rounded-xl border p-5 sm:p-6 space-y-5"
@@ -386,14 +392,14 @@ export default function ServiciosEspana({ initialTab = "all" }) {
           >
             <div>
               <h2 className="font-display text-2xl sm:text-3xl tracking-wide flex items-center gap-2">
-                <BookOpen className="w-6 h-6 text-[#d97706]" aria-hidden="true" /> CLAVES DEL BOE HOY (EDICIÓN N.º {util?.boe?.issueNumber || "296"})
+                <BookOpen className="w-6 h-6 text-[#d97706]" aria-hidden="true" /> CLAVES DEL BOLETÍN OFICIAL DEL ESTADO{freshness.boe && util?.boe?.issueNumber ? ` · EDICIÓN N.º ${util.boe.issueNumber}` : ""}
               </h2>
               <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
                 Fuente: {util?.boe?.source}
               </p>
             </div>
 
-            <div className="space-y-3">
+            {freshness.boe ? <div className="space-y-3">
               {(util?.boe?.highlights || []).map((item, idx) => (
                 <article
                   key={idx}
@@ -414,7 +420,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                   </a>
                 </article>
               ))}
-            </div>
+            </div> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>El sumario guardado no ha superado una comprobación automática reciente. Consulta el <a className="underline" href="https://www.boe.es/" target="_blank" rel="noopener noreferrer">Boletín Oficial del Estado</a>.</p>}
 
             <div className="pt-4 border-t space-y-3" style={{ borderColor: "var(--border-subtle)" }}>
               <h3 className="font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
@@ -422,21 +428,25 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               </h3>
               <p className="font-mono text-[11px] flex items-start gap-1.5" style={{ color: "var(--text-muted)" }}>
                 <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{util?.dgt?.coverageExclusion}</span>
+                <span>{freshness.dgt ? util?.dgt?.coverageExclusion : "La conexión automática al Punto de Acceso Nacional aún no está verificada. No se muestran incidencias almacenadas como si fueran actuales."}</span>
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
-                {(util?.dgt?.activeSummary || []).map((inc, idx) => (
-                  <div key={idx} className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
-                    <div className="flex items-center justify-between mb-1">
-                      <strong>{inc.road} · {inc.province}</strong>
-                      <span className="px-2 py-0.5 rounded-xs bg-[#d97706]/20 text-[#d97706] font-bold text-[10px] uppercase">
-                        {inc.level}
-                      </span>
+              {freshness.dgt ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
+                  {(util?.dgt?.activeSummary || []).map((inc, idx) => (
+                    <div key={idx} className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                      <div className="flex items-center justify-between mb-1">
+                        <strong>{inc.road} · {inc.province}</strong>
+                        <span className="px-2 py-0.5 rounded-xs bg-[#d97706]/20 text-[#d97706] font-bold text-[10px] uppercase">{inc.level}</span>
+                      </div>
+                      <p style={{ color: "var(--text-secondary)" }}>{inc.detail}</p>
                     </div>
-                    <p style={{ color: "var(--text-secondary)" }}>{inc.detail}</p>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+                  Consulta el <a className="underline" href="https://nap.dgt.es/es/dataset" target="_blank" rel="noopener noreferrer">Punto de Acceso Nacional de Tráfico y Movilidad</a> para incidencias actuales.
+                </p>
+              )}
             </div>
           </section>
         )}

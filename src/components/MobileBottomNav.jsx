@@ -21,6 +21,7 @@ export function MobileBottomNav() {
       <div className="grid grid-cols-5 max-w-lg mx-auto">
         <Link
           to="/"
+          aria-current={pathname === "/" ? "page" : undefined}
           className={itemClass}
           style={{
             color: pathname === "/" ? "var(--brand-accent)" : "var(--text-secondary)",
@@ -34,6 +35,7 @@ export function MobileBottomNav() {
 
         <Link
           to="/ultima-hora"
+          aria-current={pathname === "/ultima-hora" ? "page" : undefined}
           className={itemClass}
           style={{
             color: pathname === "/ultima-hora" ? "#f0b44a" : "var(--text-secondary)",
@@ -47,6 +49,7 @@ export function MobileBottomNav() {
 
         <Link
           to="/actualidad"
+          aria-current={pathname.startsWith("/actualidad") ? "page" : undefined}
           className={itemClass}
           style={{
             color: pathname.startsWith("/actualidad") ? "var(--brand-accent)" : "var(--text-secondary)",
@@ -60,6 +63,7 @@ export function MobileBottomNav() {
 
         <Link
           to="/guardados"
+          aria-current={pathname === "/guardados" ? "page" : undefined}
           className={itemClass}
           style={{
             color: pathname === "/guardados" ? "var(--brand-accent)" : "var(--text-secondary)",

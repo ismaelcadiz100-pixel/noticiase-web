@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { useConsent } from "../context/ConsentContext.jsx";
@@ -7,6 +7,9 @@ export function CookieConsent() {
   const { consent, acceptAll, rejectAll, saveCustom, showModal, setShowModal } = useConsent();
   const [analytics, setAnalytics] = useState(false);
   const [ads, setAds] = useState(false);
+  const dialogRef = useRef(null);
+  const rejectRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     if (consent) {
@@ -15,16 +18,47 @@ export function CookieConsent() {
     }
   }, [consent, showModal]);
 
-  useEffect(() => {
-    if (!showModal) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setShowModal(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [showModal, setShowModal]);
-
   const visible = consent === null || showModal;
+
+  useEffect(() => {
+    if (!visible) {
+      previousFocusRef.current?.focus?.();
+      previousFocusRef.current = null;
+      return;
+    }
+    if (!previousFocusRef.current) previousFocusRef.current = document.activeElement;
+    const focusTarget = rejectRef.current || dialogRef.current;
+    focusTarget?.focus?.();
+
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        if (consent !== null && showModal) setShowModal(false);
+        event.preventDefault();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...(dialogRef.current?.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      ) || [])].filter((el) => el.getAttribute("aria-hidden") !== "true");
+      if (!focusable.length) {
+        event.preventDefault();
+        dialogRef.current?.focus?.();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [visible, consent, showModal, setShowModal]);
+
   if (!visible) return null;
 
   return (
@@ -32,7 +66,10 @@ export function CookieConsent() {
       role="dialog"
       aria-modal="true"
       aria-label="Configuración de privacidad y cookies"
-      className="fixed inset-x-0 bottom-0 z-[80] p-3 sm:p-5 pb-safe bg-black/55 backdrop-blur-xs"
+      aria-describedby="cookie-consent-description"
+      tabIndex={-1}
+      ref={dialogRef}
+      className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:p-5 pb-safe bg-black/55 backdrop-blur-xs"
     >
       <div
         className="max-w-3xl max-h-[88dvh] overflow-y-auto mx-auto rounded-xl border shadow-2xl p-4 sm:p-5"
@@ -61,7 +98,7 @@ export function CookieConsent() {
           )}
         </div>
 
-        <p className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
+        <p id="cookie-consent-description" className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
           Las cookies técnicas permiten las funciones esenciales y no requieren esta elección. Solo activaremos
           <strong> analítica</strong> y <strong>publicidad</strong> si las aceptas. Puedes rechazar ambas o elegirlas
           por separado; cambiar tu decisión después es posible desde la configuración de cookies.{" "}
@@ -84,7 +121,7 @@ export function CookieConsent() {
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span>
-                <strong>Analítica (Google Analytics)</strong> — Medición de audiencia mediante Google Analytics.
+                <strong>Analítica y rendimiento (Google Analytics 4 + Web Vitals)</strong> — Medición de audiencia y métricas técnicas de rendimiento; solo se activa con tu elección expresa.
               </span>
               <input
                 type="checkbox"
@@ -109,6 +146,7 @@ export function CookieConsent() {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
           <button
+            ref={rejectRef}
             type="button"
             onClick={rejectAll}
             className="flex-1 px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-85 cursor-pointer"

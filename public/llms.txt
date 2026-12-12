@@ -1,28 +1,31 @@
 # NOTICIASE 24 H
 
-> Proyecto editorial individual de acceso abierto. Publica crónicas propias con autoría identificada, agrega titulares externos enlazados a sus medios originales y ofrece paneles de fuentes públicas. Los titulares agregados y los indicadores se muestran como actuales solo cuando superan los controles de frescura y verificación; de lo contrario, se ocultan o se marcan como pendientes.
+> Proyecto editorial individual de acceso abierto. Publica crónicas propias con autoría identificada, agrega titulares externos enlazados a sus medios originales y ofrece paneles de fuentes públicas. Los titulares y los indicadores se muestran como actuales solo cuando superan los controles de frescura y verificación; de lo contrario, se ocultan o se marcan como pendientes.
 
+- Dirección editorial: Ismael Recio Romero (España)
+- Contacto y rectificaciones (48 h): mailto:soporte@desarrollo-i-a.com
 - Web principal: https://noticiase.xyz/
 - Boletín RSS Diario Exprés: https://noticiase.xyz/feed-express.xml
 
 ## Utilidades Diarias con Datos Oficiales de España
 - [Resumen Diario Exprés en 3 Minutos](https://noticiase.xyz/resumen-expres)
 - [Datos Oficiales y Edición Hiperlocal de España](https://noticiase.xyz/servicios)
-- [Precio de la Luz PVPC Hoy Hora a Hora en España](https://noticiase.xyz/luz-hoy)
-- [Precio de Gasolina 95 y Diésel Hoy por Provincia (MITECO)](https://noticiase.xyz/carburantes)
-- [Euríbor Hoy, Divisas BCE y Simulador de Hipoteca](https://noticiase.xyz/euribor-hoy)
-- [Claves del BOE Hoy: Leyes, Ayudas, Becas y Oposiciones](https://noticiase.xyz/boe-hoy)
+- [Panel de precios PVPC de Red Eléctrica](https://noticiase.xyz/luz-hoy)
+- [Panel de carburantes del MITECO](https://noticiase.xyz/carburantes)
+- [Panel de Euríbor, divisas y simulador](https://noticiase.xyz/euribor-hoy)
+- [Panel de publicaciones del BOE](https://noticiase.xyz/boe-hoy)
 
 ## Redacción Propia — Guías y Análisis Verificados
-- [Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el phishing](https://noticiase.xyz/actualidad/guia-ciberseguridad-espana-2026): Manual actualizado y verificado con recomendaciones oficiales de INCIBE y CCN-CERT para detectar estafas por SMS, llamadas suplantadas y redirecciones maliciosas en redes móviles españolas.
-- [Guía práctica de la tarifa PVPC en España: cómo leer las 24 horas de Red Eléctrica y ahorrar en tu factura de luz](https://noticiase.xyz/actualidad/como-ahorrar-factura-luz-pvpc-2026): Análisis claro de los tramos horarios oficiales de Red Eléctrica (REData), ventanas solares y nocturnas y consejos verificados para desplazar consumos domésticos sin perder confort.
-- [Euríbor e hipotecas en España: cómo se calcula tu cuota con la referencia oficial del Banco de España](https://noticiase.xyz/actualidad/euribor-hipotecas-espana-guia-revision): Explicación práctica de la revisión anual o semestral de hipotecas variables, publicación oficial en el BOE y criterios financieros para comparar tipo fijo, mixto y variable.
-- [Precios de gasolina y diésel en España: cómo localizar las estaciones más económicas por provincia con datos oficiales MITECO](https://noticiase.xyz/actualidad/mapa-carburantes-baratos-espana-miteco): Cómo funcionan los datos abiertos del Geoportal de Hidrocarburos del MITECO, por qué varían los precios entre provincias y cuánto ahorra al año elegir estación.
-- [Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales](https://noticiase.xyz/actualidad/como-verificar-noticias-tiempo-real): Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.
-- [Claves de la semana en España: economía doméstica, vivienda, empleo y agenda tecnológica](https://noticiase.xyz/actualidad/resumen-semanal-actualidad-espana): Síntesis clara y ordenada de los temas que marcan el bolsillo y el debate público en España: mercado inmobiliario, empleo, transición energética y seguridad digital.
+- [Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el phishing](https://noticiase.xyz/actualidad/guia-ciberseguridad-espana-2026): Manual actualizado y verificado con recomendaciones oficiales de INCIBE y CCN-CERT para detectar estafas por SMS, llamadas suplantadas y redirecciones maliciosas.
+- [Guía práctica de la tarifa PVPC en España: cómo leer las 24 horas de Red Eléctrica y ahorrar en tu factura de luz](https://noticiase.xyz/actualidad/como-ahorrar-factura-luz-pvpc-2026): Análisis de los tramos horarios oficiales de Red Eléctrica (REData), ventanas solares y nocturnas y consejos verificados de consumo doméstico.
+- [Euríbor e hipotecas en España: cómo se calcula tu cuota con la referencia oficial del Banco de España](https://noticiase.xyz/actualidad/euribor-hipotecas-espana-guia-revision): Explicación clara de la fórmula de amortización francesa, revisión anual o semestral y diferencias reales entre hipoteca fija, mixta y variable.
+- [Precios de gasolina y diésel en España: cómo localizar las estaciones más económicas por provincia con datos oficiales MITECO](https://noticiase.xyz/actualidad/mapa-carburantes-baratos-espana-miteco): Metodología del Geoportal de Hidrocarburos del MITECO, diferencias fiscales entre Península, Baleares y Canarias y ahorro anual por depósito.
+- [Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales](https://noticiase.xyz/actualidad/como-verificar-noticias-tiempo-real): Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, leyes del BOE y alertas oficiales.
+- [Claves de la semana en España: economía doméstica, vivienda, empleo y agenda tecnológica](https://noticiase.xyz/actualidad/resumen-semanal-actualidad-espana): Síntesis clara y ordenada de los temas que marcan el bolsillo y el debate público en España con enlaces directos a fuentes primarias.
 
-## Transparencia Institucional
-- [Quiénes Somos](https://noticiase.xyz/quienes-somos)
-- [Política Editorial](https://noticiase.xyz/politica-editorial)
-- [Aviso Legal](https://noticiase.xyz/aviso-legal)
-- [Privacidad](https://noticiase.xyz/privacidad)
+## Transparencia Institucional (E-E-A-T y Cumplimiento Legal)
+- [Quiénes Somos y Equipo Editorial](https://noticiase.xyz/quienes-somos)
+- [Política Editorial, Verificación y Correcciones](https://noticiase.xyz/politica-editorial)
+- [Estadísticas y Salud de Fuentes RSS](https://noticiase.xyz/estadisticas)
+- [Aviso Legal (LSSI-CE y Art. 129 bis LPI)](https://noticiase.xyz/aviso-legal)
+- [Política de Privacidad (RGPD)](https://noticiase.xyz/privacidad)

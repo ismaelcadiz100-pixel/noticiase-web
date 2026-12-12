@@ -30,21 +30,18 @@ export const SITE_CONFIG = {
   blueskyProfileUrl: "",
 
   // Integración PayPal existente: la cantidad fija de 1 EUR solo puede confirmarse en el panel alojado del proveedor.
-  paypalEmail: "ismaelcadiz100@gmail.com",
-  paypalMeUser: "Ismael726102",
   paypalHostedButtonId: "8TS2PD4ND9BSC",
+  // Bloqueo seguro: no habilitar cobros desde esta candidata. La gestión requiere un titular que cumpla las condiciones legales de PayPal.
+  paypalDonationsEnabled: false,
+  paypalSuggestedAmount: 1,
+  paypalCurrency: "EUR",
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
-  stripeDonateUrl: "",
 };
 
 export function getPayPalDonateUrl() {
   const btnId = (SITE_CONFIG.paypalHostedButtonId || "").trim();
-  if (btnId) {
+  if (/^[A-Z0-9]{8,20}$/i.test(btnId)) {
     return `https://www.paypal.com/donate/?hosted_button_id=${encodeURIComponent(btnId)}`;
   }
-  const user = (SITE_CONFIG.paypalMeUser || "").trim();
-  if (user) {
-    return `https://www.paypal.me/${encodeURIComponent(user)}`;
-  }
-  return `https://www.paypal.com/donate/?business=${encodeURIComponent(SITE_CONFIG.paypalEmail)}&currency_code=EUR&item_name=${encodeURIComponent("Un café para NOTICIASE 24 H")}`;
+  return "https://www.paypal.com/donate/";
 }

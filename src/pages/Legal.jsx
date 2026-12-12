@@ -22,7 +22,7 @@ const PAGE_META = {
   cookies: {
     title: "Política de Cookies (AEPD) | NOTICIASE 24 H",
     h1: "POLÍTICA DE COOKIES Y ALMACENAMIENTO LOCAL",
-    desc: "Uso de almacenamiento técnico local, analítica anónima y publicidad sujeta a consentimiento previo AEPD.",
+    desc: "Uso de almacenamiento técnico local, analítica y publicidad sujetas a consentimiento previo AEPD.",
     path: "/cookies",
   },
   "quienes-somos": {
@@ -131,7 +131,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             4. Privacidad, suscripción voluntaria y derechos RGPD
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
-            NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura y noticias guardadas se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>). Si decides suscribirte a la newsletter mediante <strong>Google Reader Revenue Manager</strong> o realizar una aportación voluntaria («Invítame a un café») mediante <strong>PayPal</strong> o <strong>Stripe</strong>, dichas plataformas tratan los datos bajo sus respectivas garantías de seguridad cifrada y conforme al RGPD.
+            NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura y noticias guardadas se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>). La función de aportaciones mediante <strong>PayPal</strong> está temporalmente desactivada en esta versión: no se muestra un enlace de cobro ni se inicia ningún pago desde NOTICIASE. El identificador del botón alojado se conserva únicamente como referencia técnica y no acredita por sí mismo el importe, la moneda ni la periodicidad. Cualquier futura reactivación deberá ser gestionada por un titular legalmente elegible y mostrar con claridad las condiciones confirmadas por PayPal. NOTICIASE no incorpora actualmente una suscripción de pago ni ofrece cobros activos.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a{" "}
@@ -148,7 +148,7 @@ export default function Legal({ mode = "aviso-legal" }) {
               <strong>Almacenamiento técnico necesario (exento):</strong> conserva en tu dispositivo tema de lectura, tamaño de letra, secciones favoritas, medios silenciados y noticias guardadas offline.
             </li>
             <li>
-              <strong>Analítica (Google Analytics 4) y espacios publicitarios:</strong> permanecen bloqueados de forma física hasta que pulsas «Aceptar todo» o los activas expresamente en el panel de configuración. Tu elección caduca automáticamente a los 24 meses como máximo y puedes modificarla o revocarla en cualquier momento.
+              <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. El endpoint se ejecuta en la infraestructura Cloudflare del sitio. El tratamiento, la información de privacidad, los plazos de conservación, los encargados y las transferencias deben revisarse antes de producción. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas. Los espacios publicitarios están separados y requieren que aceptes su categoría propia. Tu elección caduca automáticamente a los 24 meses como máximo y puedes modificarla o revocarla en cualquier momento.
             </li>
           </ul>
           <button

@@ -16,7 +16,7 @@ async function safeFetchText(url, { timeoutMs = 6500, headers = {} } = {}) {
     const res = await fetch(url, {
       signal: ctrl.signal,
       headers: {
-        "User-Agent": "Noticiase24H-OpenData/21.0 (+https://noticiase.xyz/aviso-legal)",
+        "User-Agent": "Noticiase24H-OpenData/22.1.2 (+https://noticiase.xyz/aviso-legal)",
         ...headers,
       },
     });
@@ -64,29 +64,57 @@ async function fetchReePvpc(todayStr) {
 
 async function fetchEcbAndBde(prev) {
   const out = { ...(prev || {}) };
+  const sourceStatus = { fxBce: null, euriborBde: null };
+
   try {
     const xml = await safeFetchText("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml");
-    const timeMatch = xml.match(/time=['"]([0-9-]{10})['"]/i);
+    const timeMatch = xml.match(/\btime=['"]([0-9-]{10})['"]/i);
     if (timeMatch) out.date = timeMatch[1];
     const fx = { ...(out.fx || {}) };
-    for (const cur of ["USD", "GBP", "CHF", "JPY"]) {
-      const m = xml.match(new RegExp(`currency=['"]${cur}['"]\s+rate=['"]([0-9.]+)['"]`, "i"));
-      if (m) fx[cur] = Number(m[1]);
+    let found = 0;
+    for (const cube of xml.matchAll(/<Cube\b([^>]*)\/?>/gi)) {
+      const attrs = cube[1] || "";
+      const currency = attrs.match(/\bcurrency=['"]([A-Z]{3})['"]/i)?.[1]?.toUpperCase();
+      const rateText = attrs.match(/\brate=['"]([0-9]+(?:\.[0-9]+)?)['"]/i)?.[1];
+      if (currency && ["USD", "GBP", "CHF", "JPY"].includes(currency) && rateText) {
+        const rate = Number(rateText);
+        if (Number.isFinite(rate) && rate > 0) {
+          fx[currency] = rate;
+          found++;
+        }
+      }
     }
+    if (!found) throw new Error("El XML del BCE no contenía divisas reconocidas.");
     out.fx = fx;
-  } catch {}
+    sourceStatus.fxBce = { ok: true, checkedAt: new Date().toISOString(), sourceDate: out.date || null };
+  } catch (error) {
+    sourceStatus.fxBce = { ok: false, checkedAt: new Date().toISOString(), error: String(error?.message || error).slice(0, 140) };
+  }
 
   try {
     const csv = await safeFetchText("https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/ti_1_7.csv");
     const lines = csv.trim().split(/\r?\n/).filter((l) => /^\d{4}|^[A-Z]{3}/i.test(l.trim()));
-    if (lines.length > 0) {
-      const last = lines[lines.length - 1].split(/[;,]/);
-      const nums = last.map((c) => Number(String(c).replace(",", "."))).filter((n) => Number.isFinite(n) && n > 0 && n < 15);
-      if (nums.length > 0) out.euribor12m = Number(nums[0].toFixed(3));
+    let parsedValue = null;
+    for (const line of lines.slice().reverse()) {
+      // El CSV español suele usar punto y coma como separador y coma decimal.
+      // No dividir por ambas marcas a la vez: 2,451 no puede convertirse en 2.
+      const separator = line.includes(";") ? ";" : ",";
+      const cells = line.split(separator).slice(1);
+      const nums = cells
+        .map((cell) => String(cell).trim().replace(/\s/g, "").replace(",", "."))
+        .filter((cell) => /^\d+(?:\.\d+)?$/.test(cell))
+        .map(Number)
+        .filter((n) => Number.isFinite(n) && n > 0 && n < 15);
+      if (nums.length) { parsedValue = Number(nums[nums.length - 1].toFixed(3)); break; }
     }
-  } catch {}
+    if (parsedValue === null) throw new Error("No se pudo extraer el Euríbor 12M del CSV del Banco de España.");
+    out.euribor12m = parsedValue;
+    sourceStatus.euriborBde = { ok: true, checkedAt: new Date().toISOString() };
+  } catch (error) {
+    sourceStatus.euriborBde = { ok: false, checkedAt: new Date().toISOString(), error: String(error?.message || error).slice(0, 140) };
+  }
 
-  return out;
+  return { data: out, sourceStatus };
 }
 
 async function fetchBoeSummary() {
@@ -159,28 +187,69 @@ export async function refreshSpainUtilities() {
   fs.mkdirSync(path.dirname(TARGET_FILE), { recursive: true });
   let current = {};
   if (fs.existsSync(TARGET_FILE)) {
-    try {
-      current = JSON.parse(fs.readFileSync(TARGET_FILE, "utf8"));
-    } catch {}
+    try { current = JSON.parse(fs.readFileSync(TARGET_FILE, "utf8")); } catch {}
   }
 
   const nowIso = new Date().toISOString();
   const todayStr = nowIso.slice(0, 10);
-
   const [pvpcRes, ecbRes, boeRes] = await Promise.allSettled([
     fetchReePvpc(todayStr),
     fetchEcbAndBde(current.euriborFx),
     fetchBoeSummary(),
   ]);
-
   const aemetWarn = checkAemetKeyExpiryAlert();
 
+  const sourceStatus = { ...(current.sourceStatus || {}) };
+  const statusFromResult = (result, previous, hasValue) => {
+    const ok = result.status === "fulfilled" && Boolean(hasValue(result.value));
+    return {
+      automated: true,
+      ok,
+      checkedAt: nowIso,
+      lastSuccessAt: ok ? nowIso : previous?.lastSuccessAt || null,
+      lastDataDate: ok ? (result.value?.date || previous?.lastDataDate || null) : (previous?.lastDataDate || null),
+      ...(result.status === "rejected" ? { error: String(result.reason?.message || result.reason).slice(0, 140) } : {}),
+      ...(result.status === "fulfilled" && !ok ? { error: "La fuente no devolvió datos utilizables; se conserva el valor anterior." } : {}),
+    };
+  };
+
+  sourceStatus.pvpc = statusFromResult(pvpcRes, sourceStatus.pvpc, (v) => v && Array.isArray(v.hours) && v.hours.length > 0);
+  const ecbData = ecbRes.status === "fulfilled" && ecbRes.value ? ecbRes.value : { data: current.euriborFx, sourceStatus: {} };
+  sourceStatus.fxBce = {
+    automated: true,
+    ...(ecbData.sourceStatus?.fxBce || { ok: false, checkedAt: nowIso, error: String(ecbRes.reason?.message || "No se pudo consultar el BCE.").slice(0, 140) }),
+    lastSuccessAt: ecbData.sourceStatus?.fxBce?.ok ? nowIso : sourceStatus.fxBce?.lastSuccessAt || null,
+    lastDataDate: ecbData.sourceStatus?.fxBce?.ok ? (ecbData.sourceStatus.fxBce.sourceDate || null) : sourceStatus.fxBce?.lastDataDate || null,
+  };
+  sourceStatus.euriborBde = {
+    automated: true,
+    ...(ecbData.sourceStatus?.euriborBde || { ok: false, checkedAt: nowIso, error: String(ecbRes.reason?.message || "No se pudo consultar el Banco de España.").slice(0, 140) }),
+    lastSuccessAt: ecbData.sourceStatus?.euriborBde?.ok ? nowIso : sourceStatus.euriborBde?.lastSuccessAt || null,
+    lastDataDate: sourceStatus.euriborBde?.lastDataDate || null,
+  };
+  sourceStatus.boe = statusFromResult(boeRes, sourceStatus.boe, (v) => v && Array.isArray(v.highlights) && v.highlights.length > 0);
+  // Estas secciones no tienen aún una tarea de extracción activa en este conector.
+  for (const key of ["carburantes", "dgt", "aemet"]) {
+    sourceStatus[key] = {
+      automated: false,
+      ok: null,
+      checkedAt: nowIso,
+      lastDataDate: current[key]?.date || current[key]?.updatedAt || null,
+      note: "Sin actualización automática configurada; se conserva el último dato disponible.",
+    };
+  }
+
+  const successfulRefresh = [sourceStatus.pvpc, sourceStatus.fxBce, sourceStatus.euriborBde, sourceStatus.boe]
+    .some((s) => s?.ok === true);
   const updated = {
     ...current,
-    version: "22.1.0",
-    updatedAt: nowIso,
+    version: "22.1.2",
+    // updatedAt solo cambia cuando al menos una fuente oficial devuelve datos válidos.
+    updatedAt: successfulRefresh ? nowIso : (current.updatedAt || null),
+    lastCheckedAt: nowIso,
+    sourceStatus,
     pvpc: pvpcRes.status === "fulfilled" && pvpcRes.value ? pvpcRes.value : current.pvpc,
-    euriborFx: ecbRes.status === "fulfilled" && ecbRes.value ? ecbRes.value : current.euriborFx,
+    euriborFx: ecbData.data || current.euriborFx,
     boe: boeRes.status === "fulfilled" && boeRes.value ? boeRes.value : current.boe,
     aemet: {
       ...(current.aemet || {}),
