@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
-  <ShortName>NOTICIASE</ShortName>
-  <Description>Buscar noticias en tiempo real en NOTICIASE — La Corredera de Noticias</Description>
-  <Tags>noticias españa actualidad ciberseguridad deportes economia ciencia tecnologia</Tags>
+  <ShortName>NOTICIASE 24 H</ShortName>
+  <Description>Buscar noticias y crónicas publicadas en NOTICIASE 24 H — La Corredera de Noticias</Description>
+  <Tags>noticias españa actualidad pvpc carburantes euribor boe ciberseguridad</Tags>
   <Contact>soporte@desarrollo-i-a.com</Contact>
   <Url type="text/html" template="https://noticiase.xyz/?q={searchTerms}"/>
   <Url type="application/opensearchdescription+xml" rel="self" template="https://noticiase.xyz/opensearch.xml"/>

@@ -1,4 +1,4 @@
-# NOTICIASE — Política de divulgación responsable de vulnerabilidades
+# NOTICIASE 24 H — Política de divulgación responsable de vulnerabilidades
 # https://securitytxt.org/
 
 Contact: mailto:soporte@desarrollo-i-a.com

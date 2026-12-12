@@ -1,6 +1,6 @@
 {
   "version": "22.1.2",
-  "updatedAt": "2026-12-12T02:37:13.993Z",
+  "updatedAt": "2026-12-12T04:18:52.598Z",
   "totalClusters": 24,
   "clusters": [
     {
@@ -63,60 +63,6 @@
           "categoria": "internacional",
           "lang": "es",
           "fecha_publicacion": "2026-12-11T19:15:36.000Z"
-        }
-      ]
-    },
-    {
-      "clusterId": "cl-104cb3508d",
-      "sourceCount": 4,
-      "leadId": "104cb3508d07c1",
-      "titulo": "Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin",
-      "resumen": "El presidente de EEUU anuncia \"un alto el fuego festivo desde el 31 de diciembre hasta el 2 de enero, y de nuevo desde el 6 hasta el 8 de enero, comenzando cada alto el fuego un minuto después de la medianoche\" Una tregua de varios días por Navidad en Ucrania. Es lo que ha…",
-      "categoria": "politica",
-      "imagen": "https://static.eldiario.es/clip/9fb6afb6-13a5-4e47-b6a5-6e350e12a618_16-9-discover-aspect-ratio_default_0_x1071y434.jpg",
-      "fecha_publicacion": "2026-12-11T17:15:58.000Z",
-      "entities": [
-        "Ucrania",
-        "Navidad",
-        "Putin",
-        "Rusia"
-      ],
-      "sources": [
-        {
-          "id": "104cb3508d07c1",
-          "fuente": "elDiario.es",
-          "titulo": "Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin",
-          "enlace": "https://www.eldiario.es/internacional/trump-anuncia-dias-alto-fuego-ucrania-durante-navidad-hablar-putin_1_13731099.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T17:15:58.000Z"
-        },
-        {
-          "id": "9bdc41dfb31c81",
-          "fuente": "El Mundo Internacional",
-          "titulo": "Trump anuncia dos treguas navideñas entre Rusia y Ucrania y un intercambio de 3.400 prisioneros",
-          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1c3be8e85ece10038b45a5.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T20:55:16.000Z"
-        },
-        {
-          "id": "3062614ec6b858",
-          "fuente": "La Vanguardia Internacional",
-          "titulo": "Nuevo ataque “masivo” contra Ucrania después de que Putin insistiese en sus planes militares",
-          "enlace": "https://www.lavanguardia.com/internacional/20261211/11706026/nuevo-ataque-masivo-contra-ucrania-despues-de-que-putin-insistiese-en-sus-planes-militares.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T11:40:22.000Z"
-        },
-        {
-          "id": "f2ca87a0e0f59f",
-          "fuente": "El País Internacional",
-          "titulo": "Trump anuncia una tregua entre Rusia y Ucrania por Navidad",
-          "enlace": "https://elpais.com/internacional/2026-12-11/trump-asegura-que-putin-ha-accedido-a-una-tregua-de-navidad-en-ucrania.html",
-          "categoria": "internacional",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T20:22:33.000Z"
         }
       ]
     },
@@ -229,6 +175,50 @@
       ]
     },
     {
+      "clusterId": "cl-ef946266e6",
+      "sourceCount": 3,
+      "leadId": "ef946266e67871",
+      "titulo": "El vicepresidente de Cosco en España participó en un \"sistema corrupto\" para colocar a narcoestibadores, según el juez",
+      "resumen": "El Centro Portuario de Empleo defiende la \"presunción de inocencia\" y la \"integridad\" de su equipo directivo y de los procedimientos de acceso a la estiba. Más información : El juez decreta prisión provisional para el vicepresidente de Cosco en España y dos líderes de la estiba",
+      "categoria": "politica",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/11422905.jpg?p=g:fp:0.52:0.42/w:1706/h:960&h=lEu8l4fb",
+      "fecha_publicacion": "2026-12-12T04:00:00.000Z",
+      "entities": [
+        "Cosco",
+        "Puerto",
+        "Valencia"
+      ],
+      "sources": [
+        {
+          "id": "ef946266e67871",
+          "fuente": "El Español",
+          "titulo": "El vicepresidente de Cosco en España participó en un \"sistema corrupto\" para colocar a narcoestibadores, según el juez",
+          "enlace": "https://www.elespanol.com/valencia/20261212/vicepresidente-cosco-espana-participo-sistema-corrupto-colocar-narcoestibadores-juez/1003744491879_0.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-12T04:00:00.000Z"
+        },
+        {
+          "id": "7df329b156b0cc",
+          "fuente": "Expansión",
+          "titulo": "Prisión para el vicepresidente de Cosco en España por introducir a narcos en el Puerto de Valencia",
+          "enlace": "https://www.expansion.com/valencia/2026/12/11/prision-vicepresidente-cosco-espana-introducir-narcos-puerto-valencia.html",
+          "categoria": "economia",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T16:12:29.000Z"
+        },
+        {
+          "id": "4c6cb6180f3d1e",
+          "fuente": "La Vanguardia Sucesos",
+          "titulo": "Prisión para cuatro de los detenidos por introducir narcos en el puerto de València",
+          "enlace": "https://www.lavanguardia.com/local/valencia/20261211/11706291/prision-cuatro-detenidos-introducir-narcos-puerto-valencia.html",
+          "categoria": "sucesos",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T16:08:42.000Z"
+        }
+      ]
+    },
+    {
       "clusterId": "cl-15470b4b45",
       "sourceCount": 3,
       "leadId": "15470b4b454e09",
@@ -252,15 +242,6 @@
           "fecha_publicacion": "2026-12-11T20:32:39.000Z"
         },
         {
-          "id": "081c2dd9a57c3b",
-          "fuente": "Al Jazeera",
-          "titulo": "Eyewitness recounts surviving the Milwaukee mosque shooting",
-          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/12/aje-onl-nf_eyewitness-milwaukee-mosque-shooting-111226?traffic_source=rss",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-12T01:35:57.000Z"
-        },
-        {
           "id": "965922785f8872",
           "fuente": "BBC News",
           "titulo": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
@@ -268,50 +249,105 @@
           "categoria": "internacional",
           "lang": "en",
           "fecha_publicacion": "2026-12-12T01:25:30.000Z"
+        },
+        {
+          "id": "f542e3231e38d7",
+          "fuente": "Al Jazeera",
+          "titulo": "Milwaukee mosque shooting: What to know about gunman",
+          "enlace": "https://www.aljazeera.com/news/2026/12/12/milwaukee-mosque-shooting-what-to-know-about-gunman?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T03:41:25.000Z"
         }
       ]
     },
     {
-      "clusterId": "cl-063a39d6c1",
+      "clusterId": "cl-154eb5976e",
       "sourceCount": 3,
-      "leadId": "063a39d6c18ee5",
-      "titulo": "El juez decreta prisión provisional para el vicepresidente de Cosco en España y dos líderes de la estiba",
-      "resumen": "El magistrado adopta la medida para cuatro de los detenidos que han pasado a disposición judicial, entre ellos el gerente del Centro Portuario de Empleo. Más información : El juez apunta a que un directivo de la estiba y del grupo Cosco recibió pagos por los enchufes de la red…",
+      "leadId": "154eb5976e1609",
+      "titulo": "Carmen Iglesias deja la dirección de la Real Academia de la Historia tras 12 años al frente de la institución",
+      "resumen": "La exdirectora ha explicado que sus años al frente de la academia \"han sido suficientes para llevar adelante los proyectos\" que había planeado. Más información: Inés Fernández-Ordóñez, la filóloga medievalista que escucha a la España vaciada, hace historia en la RAE",
       "categoria": "politica",
-      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/7804488.jpg?p=w:1706/h:960&h=5eFlMpCq",
-      "fecha_publicacion": "2026-12-11T15:36:52.000Z",
+      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/7053569.jpg?p=w:1706/h:960&h=UqGfMbC5",
+      "fecha_publicacion": "2026-12-11T20:22:16.000Z",
       "entities": [
-        "Cosco",
-        "Puerto",
-        "Valencia"
+        "Academia",
+        "Iglesias",
+        "Real Academia",
+        "Historia"
       ],
       "sources": [
         {
-          "id": "063a39d6c18ee5",
+          "id": "154eb5976e1609",
           "fuente": "El Español",
-          "titulo": "El juez decreta prisión provisional para el vicepresidente de Cosco en España y dos líderes de la estiba",
-          "enlace": "https://www.elespanol.com/valencia/20261211/juez-decreta-prision-provisional-vicepresidente-cosco-espana-lideres-estiba/1003744491528_0.html",
+          "titulo": "Carmen Iglesias deja la dirección de la Real Academia de la Historia tras 12 años al frente de la institución",
+          "enlace": "https://www.elespanol.com/el-cultural/historia/20261211/carmen-iglesias-deja-direccion-real-academia-historia-anos-frente-institucion/1003744492024_0.html",
           "categoria": "politica",
           "lang": "es",
-          "fecha_publicacion": "2026-12-11T15:36:52.000Z"
+          "fecha_publicacion": "2026-12-11T20:22:16.000Z"
         },
         {
-          "id": "7df329b156b0cc",
-          "fuente": "Expansión",
-          "titulo": "Prisión para el vicepresidente de Cosco en España por introducir a narcos en el Puerto de Valencia",
-          "enlace": "https://www.expansion.com/valencia/2026/12/11/prision-vicepresidente-cosco-espana-introducir-narcos-puerto-valencia.html",
-          "categoria": "economia",
+          "id": "69d8e464fde087",
+          "fuente": "El Confidencial",
+          "titulo": "La Real Academia y Cajasol se alían para la gran exposición sobre la Generación del 27",
+          "enlace": "https://www.elconfidencial.com/espana/andalucia/2026-12-12/la-real-academia-y-cajasol-se-alian-para-la-gran-exposicion-sobre-la-generacion-del-27_4481426/",
+          "categoria": "politica",
           "lang": "es",
-          "fecha_publicacion": "2026-12-11T16:12:29.000Z"
+          "fecha_publicacion": "2026-12-12T04:00:00.000Z"
         },
         {
-          "id": "4c6cb6180f3d1e",
-          "fuente": "La Vanguardia Sucesos",
-          "titulo": "Prisión para cuatro de los detenidos por introducir narcos en el puerto de València",
-          "enlace": "https://www.lavanguardia.com/local/valencia/20261211/11706291/prision-cuatro-detenidos-introducir-narcos-puerto-valencia.html",
-          "categoria": "sucesos",
+          "id": "02d3f850f15850",
+          "fuente": "El País Cultura",
+          "titulo": "Carmen Iglesias abandona la dirección de la Academia de Historia tras 12 años en el puesto",
+          "enlace": "https://elpais.com/cultura/2026-12-11/carmen-iglesias-abandona-la-direccion-de-la-academia-de-historia-tras-12-anos-en-el-puesto.html",
+          "categoria": "cultura",
           "lang": "es",
-          "fecha_publicacion": "2026-12-11T16:08:42.000Z"
+          "fecha_publicacion": "2026-12-11T20:40:06.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-104cb3508d",
+      "sourceCount": 3,
+      "leadId": "104cb3508d07c1",
+      "titulo": "Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin",
+      "resumen": "El presidente de EEUU anuncia \"un alto el fuego festivo desde el 31 de diciembre hasta el 2 de enero, y de nuevo desde el 6 hasta el 8 de enero, comenzando cada alto el fuego un minuto después de la medianoche\" Una tregua de varios días por Navidad en Ucrania. Es lo que ha…",
+      "categoria": "politica",
+      "imagen": "https://static.eldiario.es/clip/9fb6afb6-13a5-4e47-b6a5-6e350e12a618_16-9-discover-aspect-ratio_default_0_x1071y434.jpg",
+      "fecha_publicacion": "2026-12-11T17:15:58.000Z",
+      "entities": [
+        "Ucrania",
+        "Navidad",
+        "Rusia",
+        "Putin"
+      ],
+      "sources": [
+        {
+          "id": "104cb3508d07c1",
+          "fuente": "elDiario.es",
+          "titulo": "Trump anuncia varios días de alto el fuego en Ucrania durante la Navidad tras hablar con Putin",
+          "enlace": "https://www.eldiario.es/internacional/trump-anuncia-dias-alto-fuego-ucrania-durante-navidad-hablar-putin_1_13731099.html",
+          "categoria": "politica",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T17:15:58.000Z"
+        },
+        {
+          "id": "9bdc41dfb31c81",
+          "fuente": "El Mundo Internacional",
+          "titulo": "Trump anuncia dos treguas navideñas entre Rusia y Ucrania y un intercambio de 3.400 prisioneros",
+          "enlace": "https://www.elmundo.es/internacional/2026/12/11/6b1c3be8e85ece10038b45a5.html",
+          "categoria": "internacional",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T20:55:16.000Z"
+        },
+        {
+          "id": "f2ca87a0e0f59f",
+          "fuente": "El País Internacional",
+          "titulo": "Trump anuncia una tregua entre Rusia y Ucrania por Navidad",
+          "enlace": "https://elpais.com/internacional/2026-12-11/trump-asegura-que-putin-ha-accedido-a-una-tregua-de-navidad-en-ucrania.html",
+          "categoria": "internacional",
+          "lang": "es",
+          "fecha_publicacion": "2026-12-11T20:22:33.000Z"
         }
       ]
     },
@@ -450,6 +486,113 @@
       ]
     },
     {
+      "clusterId": "cl-4d8b5d0338",
+      "sourceCount": 2,
+      "leadId": "4d8b5d0338dec4",
+      "titulo": "Russia, Ukraine agree to Trump-mediated holiday ceasefires",
+      "resumen": "US President Donald Trump says Russia has agreed to two holiday ceasefires. Ukraine has backed the proposals.",
+      "categoria": "internacional",
+      "imagen": "",
+      "fecha_publicacion": "2026-12-12T04:05:40.000Z",
+      "entities": [
+        "Ukraine",
+        "Russia",
+        "Christmas",
+        "New Year"
+      ],
+      "sources": [
+        {
+          "id": "4d8b5d0338dec4",
+          "fuente": "Al Jazeera",
+          "titulo": "Russia, Ukraine agree to Trump-mediated holiday ceasefires",
+          "enlace": "https://www.aljazeera.com/video/newsfeed/2026/12/12/russia-ukraine-agree-to-trump-mediated-holiday-ceasefires?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T04:05:40.000Z"
+        },
+        {
+          "id": "50366b7f7c561a",
+          "fuente": "BBC News",
+          "titulo": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+          "enlace": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-11T22:08:16.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-abe1606004",
+      "sourceCount": 2,
+      "leadId": "abe16060044b5a",
+      "titulo": "Joshua outpoints Fury as anticlimactic showdown ends in jeers",
+      "resumen": "Anthony Joshua outpoints a subdued Tyson Fury to become a three-time heavyweight world champion on an anticlimactic night in Cardiff.",
+      "categoria": "deportes",
+      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4840/live/6dbc4020-f5dc-11f1-ad62-0be69b23788b.jpg",
+      "fecha_publicacion": "2026-12-12T03:32:28.000Z",
+      "entities": [
+        "Fury",
+        "Joshua",
+        "Tyson Fury"
+      ],
+      "sources": [
+        {
+          "id": "abe16060044b5a",
+          "fuente": "BBC Sport",
+          "titulo": "Joshua outpoints Fury as anticlimactic showdown ends in jeers",
+          "enlace": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo?at_medium=RSS&at_campaign=rss",
+          "categoria": "deportes",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T03:32:28.000Z"
+        },
+        {
+          "id": "0fe9127f93f8c9",
+          "fuente": "Al Jazeera",
+          "titulo": "Anthony Joshua defeats Tyson Fury by decision in a heavyweight boxing fight",
+          "enlace": "https://www.aljazeera.com/sports/2026/12/12/anthony-joshua-defeats-tyson-fury-by-decision-in-a-heavyweight-boxing-fight?traffic_source=rss",
+          "categoria": "internacional",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T03:37:10.000Z"
+        }
+      ]
+    },
+    {
+      "clusterId": "cl-07614399db",
+      "sourceCount": 2,
+      "leadId": "07614399db8219",
+      "titulo": "Roman's detailed view of a changing galaxy",
+      "resumen": "The Nancy Grace Roman Space Telescope's (NGRST) first images earned all the enthusiasm they generated when they were released earlier this week. The colorful and stunning images of the Orion Nebula and the Carina Nebula Complex ignited our brains' wonder centers. However, one…",
+      "categoria": "ciencia",
+      "imagen": "https://scx1.b-cdn.net/csz/news/tmb/2026/fornax-a-ngc-1316-and.jpg",
+      "fecha_publicacion": "2026-12-12T03:20:03.000Z",
+      "entities": [
+        "Roman",
+        "Detailed View",
+        "View",
+        "Changing Galaxy"
+      ],
+      "sources": [
+        {
+          "id": "07614399db8219",
+          "fuente": "Phys.org",
+          "titulo": "Roman's detailed view of a changing galaxy",
+          "enlace": "https://phys.org/news/2026-12-roman-view-galaxy.html",
+          "categoria": "ciencia",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-12T03:20:03.000Z"
+        },
+        {
+          "id": "e0d9ac7f36e71c",
+          "fuente": "Universe Today",
+          "titulo": "The Roman's Detailed View of a Changing Galaxy",
+          "enlace": "https://www.universetoday.com/articles/the-romans-detailed-view-of-a-changing-galaxy",
+          "categoria": "espacio",
+          "lang": "en",
+          "fecha_publicacion": "2026-12-11T17:09:18.000Z"
+        }
+      ]
+    },
+    {
       "clusterId": "cl-ce22b83aed",
       "sourceCount": 2,
       "leadId": "ce22b83aed7475",
@@ -520,42 +663,6 @@
       ]
     },
     {
-      "clusterId": "cl-78db24791c",
-      "sourceCount": 2,
-      "leadId": "78db24791c00de",
-      "titulo": "What time are the ringwalks? All you need to know about Fury v Joshua",
-      "resumen": "All you need to know about the WBA 'super' heavyweight world-title fight between Tyson Fury and Anthony Joshua in Cardiff.",
-      "categoria": "deportes",
-      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7e76/live/406cd0d0-e727-11f1-914b-6d226d813a52.jpg",
-      "fecha_publicacion": "2026-12-11T23:38:52.000Z",
-      "entities": [
-        "Fury",
-        "Joshua",
-        "All",
-        "Anthony Joshua"
-      ],
-      "sources": [
-        {
-          "id": "78db24791c00de",
-          "fuente": "BBC Sport",
-          "titulo": "What time are the ringwalks? All you need to know about Fury v Joshua",
-          "enlace": "https://www.bbc.co.uk/sport/boxing/articles/c83vg55exrgxo?at_medium=RSS&at_campaign=rss",
-          "categoria": "deportes",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T23:38:52.000Z"
-        },
-        {
-          "id": "1751607246cf2f",
-          "fuente": "Al Jazeera",
-          "titulo": "Tyson Fury vs Anthony Joshua LIVE: WBA Heavyweight boxing title fight",
-          "enlace": "https://www.aljazeera.com/sports/liveblog/2026/12/11/tyson-fury-vs-anthony-joshua-live-heavyweight-boxing-bout?traffic_source=rss",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T20:01:36.000Z"
-        }
-      ]
-    },
-    {
       "clusterId": "cl-b8fa4ccdc9",
       "sourceCount": 2,
       "leadId": "b8fa4ccdc9ff5a",
@@ -621,42 +728,6 @@
           "categoria": "internacional",
           "lang": "en",
           "fecha_publicacion": "2026-12-11T21:15:44.000Z"
-        }
-      ]
-    },
-    {
-      "clusterId": "cl-50366b7f7c",
-      "sourceCount": 2,
-      "leadId": "50366b7f7c561a",
-      "titulo": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
-      "resumen": "Putin and Zelensky held separate calls with Trump to discuss a planned prisoner swap and ceasefire proposals.",
-      "categoria": "internacional",
-      "imagen": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1695/live/1d56ed30-f59e-11f1-9963-4b3a7197140e.jpg",
-      "fecha_publicacion": "2026-12-11T22:08:16.000Z",
-      "entities": [
-        "Russia",
-        "Christmas",
-        "New Year",
-        "Year"
-      ],
-      "sources": [
-        {
-          "id": "50366b7f7c561a",
-          "fuente": "BBC News",
-          "titulo": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
-          "enlace": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&at_campaign=rss",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T22:08:16.000Z"
-        },
-        {
-          "id": "bdc567bd746ac2",
-          "fuente": "Al Jazeera",
-          "titulo": "Putin and Zelenskyy support proposal for Russia-Ukraine holiday ceasefire",
-          "enlace": "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire?traffic_source=rss",
-          "categoria": "internacional",
-          "lang": "en",
-          "fecha_publicacion": "2026-12-11T21:26:44.000Z"
         }
       ]
     },
@@ -836,42 +907,6 @@
       ]
     },
     {
-      "clusterId": "cl-154eb5976e",
-      "sourceCount": 2,
-      "leadId": "154eb5976e1609",
-      "titulo": "Carmen Iglesias deja la dirección de la Real Academia de la Historia tras 12 años al frente de la institución",
-      "resumen": "La exdirectora ha explicado que sus años al frente de la academia \"han sido suficientes para llevar adelante los proyectos\" que había planeado. Más información: Inés Fernández-Ordóñez, la filóloga medievalista que escucha a la España vaciada, hace historia en la RAE",
-      "categoria": "politica",
-      "imagen": "https://s3.elespanol.com/k/imgp/cms/elespanol/7053569.jpg?p=w:1706/h:960&h=UqGfMbC5",
-      "fecha_publicacion": "2026-12-11T20:22:16.000Z",
-      "entities": [
-        "Iglesias",
-        "Academia",
-        "Historia",
-        "Real Academia"
-      ],
-      "sources": [
-        {
-          "id": "154eb5976e1609",
-          "fuente": "El Español",
-          "titulo": "Carmen Iglesias deja la dirección de la Real Academia de la Historia tras 12 años al frente de la institución",
-          "enlace": "https://www.elespanol.com/el-cultural/historia/20261211/carmen-iglesias-deja-direccion-real-academia-historia-anos-frente-institucion/1003744492024_0.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T20:22:16.000Z"
-        },
-        {
-          "id": "02d3f850f15850",
-          "fuente": "El País Cultura",
-          "titulo": "Carmen Iglesias abandona la dirección de la Academia de Historia tras 12 años en el puesto",
-          "enlace": "https://elpais.com/cultura/2026-12-11/carmen-iglesias-abandona-la-direccion-de-la-academia-de-historia-tras-12-anos-en-el-puesto.html",
-          "categoria": "cultura",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T20:40:06.000Z"
-        }
-      ]
-    },
-    {
       "clusterId": "cl-1b26112c14",
       "sourceCount": 2,
       "leadId": "1b26112c146fc3",
@@ -899,42 +934,6 @@
           "categoria": "internacional",
           "lang": "en",
           "fecha_publicacion": "2026-12-12T02:05:27.000Z"
-        }
-      ]
-    },
-    {
-      "clusterId": "cl-647746a510",
-      "sourceCount": 2,
-      "leadId": "647746a5107c02",
-      "titulo": "Paisaje y 40 años de Toledo como 'Ciudad Patrimonio de la Humanidad'",
-      "resumen": "El pasado 26 de noviembre de 2026 se cumplieron 40 años de la declaración de Toledo como 'Ciudad Patrimonio de la Humanidad' por la Unesco, un motivo de orgullo para todos, de prestigio y de atracción turística que beneficia a la economía de la ciudad. Evidentemente, nadie…",
-      "categoria": "politica",
-      "imagen": "",
-      "fecha_publicacion": "2026-12-11T20:08:07.000Z",
-      "entities": [
-        "Patrimonio",
-        "Humanidad",
-        "Toledo",
-        "Ciudad Patrimonio"
-      ],
-      "sources": [
-        {
-          "id": "647746a5107c02",
-          "fuente": "ABC",
-          "titulo": "Paisaje y 40 años de Toledo como 'Ciudad Patrimonio de la Humanidad'",
-          "enlace": "https://www.abc.es/espana/castilla-la-mancha/toledo/antonio-zarate-paisaje-anos-toledo-ciudad-patrimonio-humanidad-20261211210807-nt.html",
-          "categoria": "politica",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T20:08:07.000Z"
-        },
-        {
-          "id": "ae0f72b9520e10",
-          "fuente": "Xataka",
-          "titulo": "El pueblo más bonito de España para visitar en Navidad: un mercadillo artesanal y un monasterio gótico-mudéjar Patrimonio de la Humanidad",
-          "enlace": "https://www.xataka.com/magnet/pueblo-bonito-espana-para-visitar-navidad-mercadillo-artesanal-monasterio-gotico-mudejar-patrimonio-humanidad",
-          "categoria": "tecnologia",
-          "lang": "es",
-          "fecha_publicacion": "2026-12-11T11:31:19.000Z"
         }
       ]
     },

@@ -1,35 +1,208 @@
 {
-  "version": "21.0.0",
-  "edition": "Snapshot histórico caducado · última actualización 2026-12-09T12:00:00Z",
-  "updatedAt": "2026-12-09T12:00:00Z",
+  "version": "22.1.2",
+  "edition": "Edición Matinal · 2026-12-12",
+  "updatedAt": "2026-12-12T04:18:52.598Z",
   "readingTime": "3 min",
   "author": "Ismael Recio Romero · Redacción NOTICIASE 24 H",
   "kpis": {
-    "pvpcAvg": null,
-    "pvpcMinHour": null,
-    "pvpcMin": null,
+    "pvpcAvg": 0.2081,
+    "pvpcMinHour": "12-13",
+    "pvpcMin": 0.1562,
     "g95Avg": null,
     "dieselAvg": null,
     "euribor12m": null,
-    "usd": null,
+    "usd": 1.082,
     "boeIssue": null,
     "verified": {
-      "pvpc": false,
+      "pvpc": true,
       "carburantes": false,
+      "aemet": false,
+      "dgt": false,
       "euribor": false,
-      "fxBce": false,
+      "fxBce": true,
       "euriborBde": false,
       "boe": false
     }
   },
-  "stories": [],
-  "whatsappText": "📰 NOTICIASE 24 H · RESUMEN EXPRÉS\\nÚltima actualización registrada: 2026-12-09T12:00:00Z.\\nEDICIÓN CADUCADA: no se comparten noticias ni indicadores antiguos como actuales.\\nEl boletín volverá a estar disponible cuando se complete una actualización reciente y supere los controles de calidad.",
-  "status": "stale_snapshot_hidden_until_regeneration",
   "freshness": {
     "windowHours": 48,
-    "freshArticlesCount": 0,
-    "latestFreshArticleAt": null,
-    "stale": true,
-    "lastCheckedAt": null
-  }
+    "freshArticlesCount": 1288,
+    "latestFreshArticleAt": "2026-12-12T04:05:40.000Z",
+    "stale": false,
+    "lastCheckedAt": "2026-12-12T04:18:52.598Z"
+  },
+  "stories": [
+    {
+      "rank": 1,
+      "clusterId": "cl-bc5e6ca511",
+      "sourceCount": 5,
+      "leadId": "bc5e6ca5114700",
+      "titulo": "Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\"",
+      "resumen": "El Gobierno en funciones solicita al Consejo de la UE que posponga la votación \"siguiendo el mismo principio que aplicó a la votación del Presupuesto\". Más información: La negativa de Sánchez a representar la postura de Feijóo en la UE bloquea el presupuesto europeo e indigna a…",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/espana/politica/20261211/feijoo-exige-sanchez-oponga-levantar-sanciones-ue-delcy-estrecha-relacion/1003744491124_0.html",
+          "id": "bc5e6ca5114700"
+        },
+        {
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/politica/feijoo-pide-sanchez-vete-plan-europeo-levantar-sanciones-delcy-rodriguez_1_13730079.html",
+          "id": "8be1a97888aa30"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/politica/20261211/11706087/feijoo-exige-sanchez-rechace-levanten-sanciones-delcy-rodriguez-ue.html",
+          "id": "a68f232d90901c"
+        },
+        {
+          "fuente": "El Mundo",
+          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1c78c5fdddff90038b457a.html",
+          "id": "1c2e0638f561d3"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "clusterId": "cl-cc29dafa6b",
+      "sourceCount": 4,
+      "leadId": "cc29dafa6b0590",
+      "titulo": "La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco",
+      "resumen": "El tribunal considera que si no paraliza este trámite, el proceso que se sigue ante la jurisdicción civil para cerrar esa fundación podría acabar con ella antes de que se pronuncie Víctimas del franquismo acusan a Ester Muñoz de “blanquear la dictadura” al querer derogar la ley…",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/sociedad/audiencia-nacional-suspende-orden-cultura-impulsaba-extincion-fundacion-nacional-francisco-franco_1_13730878.html",
+          "id": "cc29dafa6b0590"
+        },
+        {
+          "fuente": "El Mundo",
+          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1c2e0021efa099108b45b5.html",
+          "id": "5476377db86eb4"
+        },
+        {
+          "fuente": "El País",
+          "enlace": "https://elpais.com/espana/2026-12-11/la-audiencia-nacional-da-la-razon-a-la-fundacion-franco-y-suspende-la-ejecucion-del-procedimiento-previo-para-instar-a-su-extincion.html",
+          "id": "d95006da8c53b9"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/politica/20261211/11706342/audiencia-nacional-suspende-cautetelarmente-extincion-fundacion-franco.html",
+          "id": "fe87b390140b91"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "clusterId": "cl-6d7e86edc9",
+      "sourceCount": 4,
+      "leadId": "6d7e86edc9c985",
+      "titulo": "La Junta Electoral rechaza por unanimidad el recurso de Vox y PP para repetir las elecciones en Melilla",
+      "resumen": "El organismo electoral ha desestimado otras reclamaciones sobre el voto exterior porque se presentaron fuera del plazo legal Los letrados de la Junta Electoral Central proponen rechazar el recurso de Vox y PP para repetir las elecciones en Melilla La Junta Electoral Central…",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "elDiario.es",
+          "enlace": "https://www.eldiario.es/politica/junta-electoral-rechaza-unanimidad-recurso-vox-pp-repetir-elecciones-melilla_1_13730201.html",
+          "id": "6d7e86edc9c985"
+        },
+        {
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/espana/politica/20261211/junta-electoral-abre-segundo-expediente-intxaurrondo-criticas-feijoo-ultimo-dia-campana/1003744491226_0.html",
+          "id": "f031d0e19199ae"
+        },
+        {
+          "fuente": "La Vanguardia",
+          "enlace": "https://www.lavanguardia.com/politica/20261211/11706225/jec-expedienta-nuevo-intxaurrondo-poner-silla-vacia-feijoo.html",
+          "id": "311ac90a5538f7"
+        },
+        {
+          "fuente": "El Mundo",
+          "enlace": "https://www.elmundo.es/espana/2026/12/11/6b1bee83fc6c83034e8b456e.html",
+          "id": "0299bd39e40a73"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "clusterId": "cl-ef946266e6",
+      "sourceCount": 3,
+      "leadId": "ef946266e67871",
+      "titulo": "El vicepresidente de Cosco en España participó en un \"sistema corrupto\" para colocar a narcoestibadores, según el juez",
+      "resumen": "El Centro Portuario de Empleo defiende la \"presunción de inocencia\" y la \"integridad\" de su equipo directivo y de los procedimientos de acceso a la estiba. Más información : El juez decreta prisión provisional para el vicepresidente de Cosco en España y dos líderes de la estiba",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/valencia/20261212/vicepresidente-cosco-espana-participo-sistema-corrupto-colocar-narcoestibadores-juez/1003744491879_0.html",
+          "id": "ef946266e67871"
+        },
+        {
+          "fuente": "Expansión",
+          "enlace": "https://www.expansion.com/valencia/2026/12/11/prision-vicepresidente-cosco-espana-introducir-narcos-puerto-valencia.html",
+          "id": "7df329b156b0cc"
+        },
+        {
+          "fuente": "La Vanguardia Sucesos",
+          "enlace": "https://www.lavanguardia.com/local/valencia/20261211/11706291/prision-cuatro-detenidos-introducir-narcos-puerto-valencia.html",
+          "id": "4c6cb6180f3d1e"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "clusterId": "cl-15470b4b45",
+      "sourceCount": 3,
+      "leadId": "15470b4b454e09",
+      "titulo": "Two dead, including suspected gunman, in Milwaukee mosque shooting",
+      "resumen": "Two people, including the suspected attacker, died in a shooting at Milwaukee’s Islamic Dawa Center on Friday, a law enforcement official told the Associated Press on condition of anonymity.",
+      "categoria": "internacional",
+      "sources": [
+        {
+          "fuente": "Euronews",
+          "enlace": "https://www.euronews.com/2026/12/11/multiple-victims-feared-in-milwaukee-islamic-centre-shooting",
+          "id": "15470b4b454e09"
+        },
+        {
+          "fuente": "BBC News",
+          "enlace": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+          "id": "965922785f8872"
+        },
+        {
+          "fuente": "Al Jazeera",
+          "enlace": "https://www.aljazeera.com/news/2026/12/12/milwaukee-mosque-shooting-what-to-know-about-gunman?traffic_source=rss",
+          "id": "f542e3231e38d7"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "clusterId": "cl-154eb5976e",
+      "sourceCount": 3,
+      "leadId": "154eb5976e1609",
+      "titulo": "Carmen Iglesias deja la dirección de la Real Academia de la Historia tras 12 años al frente de la institución",
+      "resumen": "La exdirectora ha explicado que sus años al frente de la academia \"han sido suficientes para llevar adelante los proyectos\" que había planeado. Más información: Inés Fernández-Ordóñez, la filóloga medievalista que escucha a la España vaciada, hace historia en la RAE",
+      "categoria": "politica",
+      "sources": [
+        {
+          "fuente": "El Español",
+          "enlace": "https://www.elespanol.com/el-cultural/historia/20261211/carmen-iglesias-deja-direccion-real-academia-historia-anos-frente-institucion/1003744492024_0.html",
+          "id": "154eb5976e1609"
+        },
+        {
+          "fuente": "El Confidencial",
+          "enlace": "https://www.elconfidencial.com/espana/andalucia/2026-12-12/la-real-academia-y-cajasol-se-alian-para-la-gran-exposicion-sobre-la-generacion-del-27_4481426/",
+          "id": "69d8e464fde087"
+        },
+        {
+          "fuente": "El País Cultura",
+          "enlace": "https://elpais.com/cultura/2026-12-11/carmen-iglesias-abandona-la-direccion-de-la-academia-de-historia-tras-12-anos-en-el-puesto.html",
+          "id": "02d3f850f15850"
+        }
+      ]
+    }
+  ],
+  "whatsappText": "📰 *NOTICIASE 24 H · RESUMEN EXPRÉS (3 MIN)*\n📅 Edición Matinal · 2026-12-12\n\n⚡ *Luz PVPC comprobada:* media 0.2081 €/kWh (mín. 12-13 h: 0.1562 €/kWh)\n🏦 *Indicadores comprobados:* Euríbor pendiente · 1 € = 1.082 $\n\n🔥 *CONSENSO EN PRENSA ESPAÑOLA:*\n1. Feijóo exige a Sánchez que se oponga a levantar las sanciones de la UE a Delcy \"por muy estrecha que sea su relación\" _(5 medios)_\n2. La Audiencia Nacional suspende la orden de Cultura para extinguir la Fundación Francisco Franco _(4 medios)_\n3. La Junta Electoral rechaza por unanimidad el recurso de Vox y PP para repetir las elecciones en Melilla _(4 medios)_\n4. El vicepresidente de Cosco en España participó en un \"sistema corrupto\" para colocar a narcoestibadores, según el juez _(3 medios)_\n5. Two dead, including suspected gunman, in Milwaukee mosque shooting _(3 medios)_\n\n👉 Lectura abierta: https://noticiase.xyz/resumen-expres"
 }
