@@ -65,11 +65,21 @@ test("las tres unidades documentadas por el panel coinciden con sus formatos y c
   assert.equal(config.publisherId, "3508032");
   assert.equal(config.enabled, true);
   assert.deepEqual(
-    Object.fromEntries(Object.entries(config.slots).map(([name, slot]) => [name, { unitId: slot.adUnitId, key: slot.adsterraKey, width: slot.width, height: slot.height }])),
+    Object.fromEntries(Object.entries(config.slots).filter(([name]) => ["midFeedDesktop", "midFeedMobile", "sidebarCard"].includes(name)).map(([name, slot]) => [name, { unitId: slot.adUnitId, key: slot.adsterraKey, width: slot.width, height: slot.height }])),
     {
       midFeedDesktop: { unitId: "32807890", key: "afc8086bd991ab9ef3d69a0faae3cb24", width: 728, height: 90 },
       midFeedMobile: { unitId: "32807891", key: "54afa5d62d64a69d47f69221d1cd8f0a", width: 320, height: 50 },
       sidebarCard: { unitId: "32807889", key: "fbe59034e3030f9dbb4cb9766669f95e", width: 300, height: 250 },
     }
   );
+});
+
+test("los banners 160x600, 160x300 y 468x60 están registrados y solo se usan por nombre", () => {
+  const config = JSON.parse(read("public/ads.config.json"));
+  assert.deepEqual(
+    ["skyscraper160x600", "tower160x300", "tablet468x60"].map((n) => [n, config.slots[n].adUnitId, config.slots[n].width, config.slots[n].height]),
+    [["skyscraper160x600", "32918497", 160, 600], ["tower160x300", "32918496", 160, 300], ["tablet468x60", "32918498", 468, 60]]
+  );
+  assert.equal(resolveAdSlot(config, { consentGranted: true, named: "skyscraper160x600" }).width, 160);
+  assert.equal(resolveAdSlot(config, { consentGranted: true, isDesktop: true }).slotName, "midFeedDesktop");
 });

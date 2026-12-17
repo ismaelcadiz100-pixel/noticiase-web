@@ -42,6 +42,36 @@
       "minHeightPx": 50,
       "maxViewportWidth": 767,
       "adsterraKey": "54afa5d62d64a69d47f69221d1cd8f0a"
+    },
+    "skyscraper160x600": {
+      "label": "Publicidad",
+      "format": "banner_160x600",
+      "adUnitId": "32918497",
+      "width": 160,
+      "height": 600,
+      "minHeightPx": 600,
+      "minViewportWidth": 1280,
+      "adsterraKey": "a3a2016a8aeeecf802b00c954810cdc7"
+    },
+    "tower160x300": {
+      "label": "Publicidad",
+      "format": "banner_160x300",
+      "adUnitId": "32918496",
+      "width": 160,
+      "height": 300,
+      "minHeightPx": 300,
+      "minViewportWidth": 1024,
+      "adsterraKey": "c45a60f18248591ccaf760ff5d3799ad"
+    },
+    "tablet468x60": {
+      "label": "Publicidad",
+      "format": "banner_468x60",
+      "adUnitId": "32918498",
+      "width": 468,
+      "height": 60,
+      "minHeightPx": 60,
+      "minViewportWidth": 480,
+      "adsterraKey": "21da50dfe3549d47fdf0a50d496bc898"
     }
   },
   "activationNote": "Activada por decisión del titular. Pendiente de comprobar en el panel de Adsterra la aprobación del dominio, que el código de cada unidad coincide con este y la línea de ads.txt."
