@@ -89,7 +89,9 @@ test("analítica y publicidad requieren selección explícita; rechazo y aceptac
   assert.match(ads, /consent\?\.ads !== true/);
   assert.match(dialog, /onClick=\{rejectAll\}/);
   assert.match(dialog, /onClick=\{acceptAll\}/);
-  assert.match(dialog, /aria-modal="true"/);
+  // Primera visita: aviso no bloqueante; al reabrir desde el pie sigue siendo un diálogo modal.
+  assert.match(dialog, /aria-modal=\{consent === null \? "false" : "true"\}/);
+  assert.match(dialog, /pointer-events-none/);
   assert.match(dialog, /event\.key !== "Tab"/);
   assert.match(dialog, /ref=\{rejectRef\}/);
   assert.match(dialog, /Google Analytics 4 \+ Web Vitals/);

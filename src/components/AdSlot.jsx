@@ -98,11 +98,14 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
     () => variant === "rectangle" || variant === "infeedCard" || variant === "sidebar" || slotKey === "sidebarCard",
     [variant, slotKey]
   );
+  // Móviles grandes y tabletas pequeñas (500–767 px): banner 468x60 en lugar del 320x50.
+  const useTabletBanner =
+    !isDesktop && !isRectangle && !slotKey && typeof window !== "undefined" && window.innerWidth >= 500;
   const unit = resolveAdSlot(adsConfig, {
     consentGranted: consent?.ads === true,
     isDesktop,
     isRectangle,
-    named: slotKey,
+    named: useTabletBanner ? "tablet468x60" : slotKey,
   });
 
   // Fail closed: no call to the ad provider while disabled or without explicit consent.

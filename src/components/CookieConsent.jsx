@@ -27,10 +27,15 @@ export function CookieConsent() {
       return;
     }
     if (!previousFocusRef.current) previousFocusRef.current = document.activeElement;
-    const focusTarget = rejectRef.current || dialogRef.current;
-    focusTarget?.focus?.();
+    // Solo se mueve el foco cuando el panel se abre a propósito; en la primera visita se deja leer la página.
+    if (consent !== null) {
+      const focusTarget = rejectRef.current || dialogRef.current;
+      focusTarget?.focus?.();
+    }
 
     const onKey = (event) => {
+      // En la primera visita el aviso no bloquea la página: no se atrapa el teclado.
+      if (consent === null) return;
       if (event.key === "Escape") {
         if (consent !== null && showModal) setShowModal(false);
         event.preventDefault();
@@ -64,15 +69,19 @@ export function CookieConsent() {
   return (
     <div
       role="dialog"
-      aria-modal="true"
+      aria-modal={consent === null ? "false" : "true"}
       aria-label="Configuración de privacidad y cookies"
       aria-describedby="cookie-consent-description"
       tabIndex={-1}
       ref={dialogRef}
-      className="fixed inset-0 z-[80] flex items-end justify-center p-3 sm:p-5 pb-safe bg-black/55 backdrop-blur-xs"
+      className={
+        consent === null
+          ? "fixed inset-x-0 bottom-0 z-[80] flex items-end justify-center p-3 sm:p-5 pb-safe pointer-events-none"
+          : "fixed inset-0 z-[80] flex items-end justify-center p-3 sm:p-5 pb-safe bg-black/55 backdrop-blur-xs"
+      }
     >
       <div
-        className="max-w-3xl max-h-[88dvh] overflow-y-auto mx-auto rounded-xl border shadow-2xl p-4 sm:p-5"
+        className="pointer-events-auto max-w-3xl max-h-[88dvh] overflow-y-auto mx-auto rounded-xl border shadow-2xl p-4 sm:p-5"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
