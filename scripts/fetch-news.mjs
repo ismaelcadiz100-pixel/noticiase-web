@@ -890,7 +890,12 @@ async function main() {
   const feedExpress = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — Boletín Diario Exprés y Redacción Propia</title>\n    <link>${BASE_URL}/resumen-expres</link>\n    <description>Edición curada que solo se distribuye cuando las noticias y los indicadores superan los controles de frescura y verificación.</description>\n    <language>es-es</language>\n    <lastBuildDate>${rfcNow}</lastBuildDate>\n    <ttl>120</ttl>\n    <atom:link href="${BASE_URL}/feed-express.xml" rel="self" type="application/rss+xml" />\n${expRssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed-express.xml"), feedExpress);
 
-  const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-articles.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n</sitemapindex>\n`;
+  // El sitemap de Google News solo se anuncia cuando tiene noticias propias de las últimas 48 h;
+  // vacío, Search Console lo marca como error.
+  const newsSitemapEntry = eligibleNewsArticles.length > 0
+    ? `  <sitemap>\n    <loc>${BASE_URL}/news-sitemap.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n`
+    : "";
+  const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-pages.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-articles.xml</loc>\n    <lastmod>${todayStr}</lastmod>\n  </sitemap>\n${newsSitemapEntry}</sitemapindex>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-index.xml"), sitemapIndex);
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), sitemapIndex);
 

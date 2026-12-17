@@ -104,6 +104,8 @@ export default function SectionPage({ slug }) {
 
   useEffect(() => {
     if (!config) return;
+    // No se marca noindex mientras la sección aún está cargando.
+    if (loading) return;
     applySectionSEO({
       title: config.seoTitle,
       description: config.seoDesc,
@@ -112,7 +114,7 @@ export default function SectionPage({ slug }) {
       count: currentItems.length,
       noindex: !currentSectionFresh || currentItems.length === 0,
     });
-  }, [config, currentItems.length, currentSectionFresh]);
+  }, [config, currentItems.length, currentSectionFresh, loading]);
 
   const availableSources = useMemo(() => {
     const counts = new Map();
