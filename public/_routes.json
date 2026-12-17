@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/index.html",
+    "/*.xml",
+    "/*.json",
+    "/*.ico",
+    "/*.svg",
+    "/*.png",
+    "/*.webp",
+    "/*.webmanifest",
+    "/assets/*",
+    "/icons/*",
+    "/og/*",
+    "/data/*",
+    "/.well-known/*",
+    "/sw.js",
+    "/ad-frame",
+    "/ad-frame/*",
+    "/actualidad",
+    "/actualidad/*",
+    "/resumen-expres",
+    "/servicios",
+    "/luz-hoy",
+    "/carburantes",
+    "/euribor-hoy",
+    "/boe-hoy"
+  ]
+}

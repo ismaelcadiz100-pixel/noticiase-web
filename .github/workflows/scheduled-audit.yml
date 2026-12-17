@@ -1,0 +1,39 @@
+name: Noticiase - auditoría semanal (solo lectura)
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noticiase-scheduled-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:syntax
+      - run: npm run test:release-gate
+      - run: npm run fetch-news
+      - run: npm run validate-data
+      - run: npm run validate-release
+      - run: npm run build:preview
+      - name: Alcance
+        if: always()
+        run: echo "Auditoría en runner efímero. No hace commits, push, despliegues ni cambios DNS."

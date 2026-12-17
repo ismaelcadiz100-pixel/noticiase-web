@@ -1,0 +1,53 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "npm run preview -- --port 4173 --host 127.0.0.1",
+      "startServerReadyPattern": "4173",
+      "url": [
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/actualidad",
+        "http://127.0.0.1:4173/resumen-expres",
+        "http://127.0.0.1:4173/luz-hoy"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "preset": "perf",
+        "formFactor": "mobile",
+        "throttling": {
+          "cpuSlowdownMultiplier": 6
+        }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 2500
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.1
+          }
+        ],
+        "categories:accessibility": [
+          "warn",
+          {
+            "minScore": 0.92
+          }
+        ],
+        "categories:seo": [
+          "warn",
+          {
+            "minScore": 0.95
+          }
+        ]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

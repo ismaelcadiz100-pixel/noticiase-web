@@ -1,0 +1,167 @@
+import { useEffect } from "react";
+import { Link } from "react-router";
+import { Header } from "../components/Header.jsx";
+import { Footer } from "../components/Footer.jsx";
+import { SITE_CONFIG } from "../config/site.js";
+import { useConsent } from "../context/ConsentContext.jsx";
+import { applySectionSEO } from "../lib/seo.js";
+
+const PAGE_META = {
+  "aviso-legal": {
+    title: "Aviso Legal (LSSI-CE) | NOTICIASE 24 H",
+    h1: "AVISO LEGAL Y CONDICIONES DE USO",
+    desc: "Datos identificativos obligatorios (LSSI-CE), propiedad intelectual y condiciones de uso de NOTICIASE.",
+    path: "/aviso-legal",
+  },
+  privacidad: {
+    title: "Política de Privacidad y RGPD | NOTICIASE 24 H",
+    h1: "POLÍTICA DE PRIVACIDAD (RGPD / LOPDGDD)",
+    desc: "Información sobre tratamiento de datos personales, derechos RGPD y transparencia en NOTICIASE.",
+    path: "/privacidad",
+  },
+  cookies: {
+    title: "Política de Cookies (AEPD) | NOTICIASE 24 H",
+    h1: "POLÍTICA DE COOKIES Y ALMACENAMIENTO LOCAL",
+    desc: "Uso de almacenamiento técnico local, analítica y publicidad sujetas a consentimiento previo AEPD.",
+    path: "/cookies",
+  },
+  "quienes-somos": {
+    title: "Quiénes Somos y Equipo Editorial | NOTICIASE 24 H",
+    h1: "QUIÉNES SOMOS · EQUIPO Y MISIÓN EDITORIAL",
+    desc: "Dirección editorial, transparencia, modelo de financiación abierta y contacto oficial de NOTICIASE.",
+    path: "/quienes-somos",
+  },
+  "politica-editorial": {
+    title: "Política Editorial, Verificación y Correcciones | NOTICIASE 24 H",
+    h1: "POLÍTICA EDITORIAL, VERIFICACIÓN Y CORRECCIONES",
+    desc: "Estándares periodísticos, fuentes verificables, transparencia en tecnología y correcciones en 48 horas.",
+    path: "/politica-editorial",
+  },
+};
+
+export default function Legal({ mode = "aviso-legal" }) {
+  const { openPreferences } = useConsent();
+  const info = PAGE_META[mode] || PAGE_META["aviso-legal"];
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    applySectionSEO({
+      title: info.title,
+      description: info.desc,
+      path: info.path,
+      section: info.h1,
+    });
+  }, [info]);
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+
+      <main id="contenido-principal" className="flex-1 max-w-4xl w-full mx-auto px-4 py-8 space-y-6">
+        <div className="flex flex-wrap gap-2 font-mono text-xs">
+          {Object.entries(PAGE_META).map(([key, item]) => (
+            <Link
+              key={key}
+              to={item.path}
+              className="px-3 py-1.5 rounded-md border transition-colors"
+              style={{
+                borderColor: mode === key ? "var(--brand-accent)" : "var(--border-subtle)",
+                backgroundColor: mode === key ? "var(--brand-accent)" : "var(--bg-surface)",
+                color: mode === key ? "#ffffff" : "var(--text-secondary)",
+                fontWeight: mode === key ? 700 : 500,
+              }}
+            >
+              {key.replace("-", " ").toUpperCase()}
+            </Link>
+          ))}
+        </div>
+
+        <div>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-brand mb-1 whitespace-nowrap">
+            NOTICIASE 24 H · TRANSPARENCIA Y MARCO LEGAL
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">{info.h1}</h1>
+          <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
+            Actualizado en diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (Art. 129 bis), LOPDGDD y RGPD (UE)
+          </p>
+        </div>
+
+        <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            1. Titularidad, dirección editorial y contacto (Art. 10 LSSI-CE)
+          </h2>
+          <p>
+            Titular y dirección editorial: <strong>{SITE_CONFIG.owner}</strong> ({SITE_CONFIG.location}) · Correo electrónico de contacto y rectificaciones:{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
+          </p>
+          <p style={{ color: "var(--text-secondary)" }}>
+            <strong>NOTICIASE 24 H</strong> (La Corredera de Noticias) es un <strong>proyecto editorial individual con finalidad no lucrativa</strong>, impulsado y desarrollado por su titular en su propio nombre. No constituye por sí mismo una asociación, fundación ni otra entidad con personalidad jurídica propia. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.
+          </p>
+        </section>
+
+        <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            2. Política editorial, transparencia tecnológica y correcciones (48 h)
+          </h2>
+          <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+            <li>
+              <strong>Doble capa informativa:</strong> las piezas de <em>Redacción Propia</em> están firmadas, documentadas con fuentes primarias oficiales y supervisadas editorialmente; las tarjetas de la corredera externa muestran titular, hora, medio de origen y enlace directo al editor original.
+            </li>
+            <li>
+              <strong>Uso transparente de automatización:</strong> utilizamos procesos automáticos únicamente para ordenar feeds públicos, depurar duplicados y clasificar secciones; toda guía o crónica propia cuenta con revisión y responsabilidad editorial humana.
+            </li>
+            <li>
+              <strong>Política de correcciones:</strong> cualquier error factual, rectificación o solicitud de retirada de fuente puede comunicarse a <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a> y se revisa en un plazo máximo de <strong>48 horas hábiles</strong> dejando constancia de la fecha de actualización.
+            </li>
+          </ul>
+        </section>
+
+        <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            3. Propiedad intelectual y derechos de editores (Art. 129 bis LPI)
+          </h2>
+          <p style={{ color: "var(--text-secondary)" }}>
+            NOTICIASE 24 H aplica una separación estricta de doble capa (marcando con noindex las vistas previas de fuentes externas), reserva expresamente los derechos de minería de textos y datos (TDM) conforme al artículo 4 de la Directiva (UE) 2019/790 sobre sus crónicas originales y respeta íntegramente los derechos de propiedad intelectual de editoriales de prensa y agencias conforme al artículo 129 bis del Texto Refundido de la Ley de Propiedad Intelectual. La corredera se limita a facilitar hiperenlaces directos y extractos breves estrictamente informativos, remitiendo siempre al medio original para la lectura completa. Cualquier titular de derechos puede solicitar la exclusión inmediata de su fuente escribiendo a{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a>.
+          </p>
+        </section>
+
+        <section id="privacidad" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            4. Privacidad, suscripción voluntaria y derechos RGPD
+          </h2>
+          <p style={{ color: "var(--text-secondary)" }}>
+            NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura y noticias guardadas se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>). La función de aportaciones mediante <strong>PayPal</strong> está temporalmente desactivada en esta versión: no se muestra un enlace de cobro ni se inicia ningún pago desde NOTICIASE. El identificador del botón alojado se conserva únicamente como referencia técnica y no acredita por sí mismo el importe, la moneda ni la periodicidad. Cualquier futura reactivación deberá ser gestionada por un titular legalmente elegible y mostrar con claridad las condiciones confirmadas por PayPal. NOTICIASE no incorpora actualmente una suscripción de pago ni ofrece cobros activos.
+          </p>
+          <p style={{ color: "var(--text-secondary)" }}>
+            Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a>, así como reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" className="underline">www.aepd.es</a>).
+          </p>
+        </section>
+
+        <section id="cookies" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            5. Política de cookies y consentimiento previo (Guía AEPD)
+          </h2>
+          <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+            <li>
+              <strong>Almacenamiento técnico necesario (exento):</strong> conserva en tu dispositivo tema de lectura, tamaño de letra, secciones favoritas, medios silenciados y noticias guardadas offline.
+            </li>
+            <li>
+              <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. El endpoint se ejecuta en la infraestructura Cloudflare del sitio. El tratamiento, la información de privacidad, los plazos de conservación, los encargados y las transferencias deben revisarse antes de producción. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas. Los espacios publicitarios están separados y requieren que aceptes su categoría propia. Tu elección caduca automáticamente a los 24 meses como máximo y puedes modificarla o revocarla en cualquier momento.
+            </li>
+          </ul>
+          <button
+            type="button"
+            onClick={openPreferences}
+            className="mt-2 px-4 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
+          >
+            Configurar o revocar cookies ahora
+          </button>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

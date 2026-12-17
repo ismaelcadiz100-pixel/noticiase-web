@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ad-root {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    iframe, img {
+      max-width: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="ad-root">
+    <script>
+    (async function () {
+      "use strict";
+      var params = new URLSearchParams(window.location.search);
+      var key = (params.get("key") || "").trim();
+      var requestedWidth = Number(params.get("w"));
+      var requestedHeight = Number(params.get("h"));
+      var root = document.getElementById("ad-root");
+      if (!/^[a-f0-9]{32}$/i.test(key) || !root
+        || !Number.isInteger(requestedWidth) || !Number.isInteger(requestedHeight)) return;
+
+      // Doble bloqueo: configuración explícita + consentimiento guardado en el mismo origen.
+      function hasValidAdsConsent() {
+        try {
+          var raw = window.localStorage.getItem("noticiase-consent-v4");
+          if (!raw) return false;
+          var consent = JSON.parse(raw);
+          var updatedAt = new Date(consent?.updatedAt || "").getTime();
+          var age = Date.now() - updatedAt;
+          var maxAge = 730 * 24 * 60 * 60 * 1000;
+          return consent?.ads === true && Number.isFinite(updatedAt) && age >= 0 && age <= maxAge;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Conocer una key o visitar directamente el iframe nunca equivale a consentir.
+      try {
+        var response = await fetch("/ads.config.json", { cache: "no-store", credentials: "same-origin" });
+        if (!response.ok) return;
+        var config = await response.json();
+        if (config?.provider !== "Adsterra" || config?.enabled !== true || config?.requireAepdConsent !== true || !hasValidAdsConsent()) return;
+        var allowedSlot = Object.values(config.slots || {}).find(function (slot) {
+          return slot && slot.adsterraKey === key;
+        });
+        if (!allowedSlot
+          || Number(allowedSlot.width) !== requestedWidth
+          || Number(allowedSlot.height) !== requestedHeight) return;
+      } catch (_) {
+        return;
+      }
+
+      var width = requestedWidth;
+      var height = requestedHeight;
+      root.style.width = width + "px";
+      root.style.height = height + "px";
+      window.atOptions = { key: key, format: "iframe", height: height, width: width, params: {} };
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://bauval.org/22/" + key;
+      script.setAttribute("data-cfasync", "false");
+      root.appendChild(script);
+    })();
+  </script>
+  </div>
+</body>
+</html>

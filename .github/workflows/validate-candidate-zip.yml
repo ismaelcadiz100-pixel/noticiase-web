@@ -1,0 +1,44 @@
+name: Noticiase - validar ZIP candidato (solo lectura)
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: "Nombre del ZIP candidato en la raíz del repositorio"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Comprobar archivo candidato
+        env:
+          ZIP_PATH: ${{ inputs.zip_path }}
+        run: |
+          set -euo pipefail
+          case "$ZIP_PATH" in ""|/*|*/*|*\\*) exit 1 ;; *.zip|*.ZIP) ;; *) exit 1 ;; esac
+          test -f "$ZIP_PATH"
+          python3 - "$ZIP_PATH" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              assert archive.testzip() is None, "CRC incorrecto en el ZIP"
+          print("ZIP íntegro. Esta comprobación no extrae ni importa archivos.")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Compilar diagnóstico sin liberar producción
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run build:preview

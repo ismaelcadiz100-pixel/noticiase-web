@@ -1,0 +1,48 @@
+{
+  "provider": "Adsterra",
+  "enabled": false,
+  "publisherId": "3508032",
+  "codeStatus": "pending-live-dashboard-verification",
+  "requiresDashboardRefreshCheck": true,
+  "requireAepdConsent": true,
+  "lazyRootMargin": "400px",
+  "forbiddenFormats": [
+    "popunder",
+    "social_bar",
+    "interstitial",
+    "direct_link"
+  ],
+  "slots": {
+    "midFeedDesktop": {
+      "label": "Publicidad",
+      "format": "banner_728x90",
+      "adUnitId": "32807890",
+      "width": 728,
+      "height": 90,
+      "minHeightPx": 90,
+      "minViewportWidth": 768,
+      "adsterraKey": "afc8086bd991ab9ef3d69a0faae3cb24"
+    },
+    "sidebarCard": {
+      "label": "Publicidad",
+      "format": "banner_300x250",
+      "adUnitId": "32807889",
+      "width": 300,
+      "height": 250,
+      "minHeightPx": 250,
+      "minViewportWidth": 300,
+      "adsterraKey": "fbe59034e3030f9dbb4cb9766669f95e"
+    },
+    "midFeedMobile": {
+      "label": "Publicidad",
+      "format": "banner_320x50",
+      "adUnitId": "32807891",
+      "width": 320,
+      "height": 50,
+      "minHeightPx": 50,
+      "maxViewportWidth": 767,
+      "adsterraKey": "54afa5d62d64a69d47f69221d1cd8f0a"
+    }
+  },
+  "disabledReason": "Publicidad desactivada por defecto. Los identificadores y claves se han transcrito de los datos facilitados por el titular, pero no se ha verificado la aprobación del dominio, la correspondencia final de cada unidad ni los requisitos de consentimiento y ads.txt en el panel. No se envían solicitudes al proveedor mientras enabled=false."
+}

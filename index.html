@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es" class="dark" data-theme="dark" data-font="md" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Anti-flash síncrono: restaura tema (incl. Auto Sistema y OLED), acento, tipografía y diseño antes del primer pintado -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("noticiase-prefs-v5") || localStorage.getItem("noticiase-prefs-v4") || localStorage.getItem("noticiase-prefs-v3");
+          var p = raw ? JSON.parse(raw) : {};
+          var prefTheme = p && ["light", "sepia", "dark", "amoled", "system"].indexOf(p.theme) !== -1 ? p.theme : "dark";
+          var resolved = prefTheme;
+          if (prefTheme === "system") {
+            resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          }
+          var f = p && ["sm", "md", "lg", "xl"].indexOf(p.fontSize) !== -1 ? p.fontSize : "md";
+          var ff = p && ["serif", "sans", "mono"].indexOf(p.fontFamily) !== -1 ? p.fontFamily : "serif";
+          var acc = p && ["crimson", "blue", "emerald", "amber", "violet"].indexOf(p.accentColor) !== -1 ? p.accentColor : "crimson";
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          root.dataset.themePref = prefTheme;
+          root.dataset.font = f;
+          root.dataset.fontFamily = ff;
+          root.dataset.accent = acc;
+          root.dataset.wide = p && p.wideLayout ? "true" : "false";
+          root.dataset.motion = p && (p.reducedMotion || p.calmMode) ? "reduce" : "auto";
+          root.dataset.calm = p && p.calmMode ? "true" : "false";
+          if (resolved === "dark" || resolved === "amoled") root.classList.add("dark");
+          else root.classList.remove("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>NOTICIASE 24 H — La Corredera de Noticias</title>
+    <meta name="description" content="Actualidad de España y el mundo mediante fuentes identificadas, crónicas propias y paneles públicos que indican cuándo sus datos están verificados." />
+    <meta name="robots" content="noindex, follow" />
+<meta name="google-site-verification" content="db91d08ae33eb8b5" />
+    <meta name="google-site-verification" content="4b06c79ed3e1f5b5" />
+    <meta name="google-site-verification" content="NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0" />
+    <meta name="msvalidate.01" content="24AAC54D6C7E8C77DF222C738F3BD86A" />
+    <meta name="theme-color" content="#0a1220" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="canonical" href="https://noticiase.xyz/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://noticiase.xyz/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="NOTICIASE — Feed RSS" href="https://noticiase.xyz/feed.xml" />
+    <link rel="search" type="application/opensearchdescription+xml" title="NOTICIASE" href="https://noticiase.xyz/opensearch.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NOTICIASE 24 H" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="NOTICIASE 24 H — La Corredera de Noticias" />
+    <meta property="og:description" content="Noticias de España y el mundo mediante fuentes identificadas y cobertura temática." />
+    <meta property="og:url" content="https://noticiase.xyz/" />
+    <meta property="og:image" content="https://noticiase.xyz/og/portada.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@noticiasees" />
+    <meta name="twitter:title" content="NOTICIASE 24 H — La Corredera de Noticias" />
+    <meta name="twitter:description" content="Noticias de España y el mundo mediante fuentes identificadas." />
+    <meta name="twitter:image" content="https://noticiase.xyz/og/portada.png" />
+<!-- Datos Estructurados Base -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://noticiase.xyz/#website",
+            "url": "https://noticiase.xyz/",
+            "name": "NOTICIASE",
+            "alternateName": "La Corredera de Noticias",
+            "inLanguage": "es-ES",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://noticiase.xyz/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://noticiase.xyz/#editor",
+            "name": "Ismael Recio Romero",
+            "url": "https://noticiase.xyz/quienes-somos",
+            "email": "soporte@desarrollo-i-a.com",
+            "knowsLanguage": ["es"]
+          }
+        ]
+      }
+    </script>
+</head>
+  <body>
+    <noscript>
+      <div style="padding:2rem;font-family:sans-serif;background:#0a1220;color:#fff;text-align:center;">
+        <h1>NOTICIASE 24 H — La Corredera de Noticias</h1>
+        <p>Activa JavaScript para utilizar el lector interactivo o consulta nuestro <a href="/feed.xml" style="color:#f97316;">Feed RSS</a>.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

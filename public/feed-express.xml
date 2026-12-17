@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NOTICIASE 24 H — Boletín Diario Exprés</title>
+    <link>https://noticiase.xyz/resumen-expres</link>
+    <description>Boletín temporalmente suspendido. No se distribuyen noticias ni cifras oficiales antiguas como actuales.</description>
+    <language>es-es</language>
+    <atom:link href="https://noticiase.xyz/feed-express.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

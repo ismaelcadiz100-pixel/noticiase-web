@@ -1,0 +1,37 @@
+{
+  "version": "22.1.2",
+  "edition": "Edición Matinal · 2026-12-12",
+  "updatedAt": "2026-12-12T04:18:52.598Z",
+  "readingTime": "3 min",
+  "author": "Ismael Recio Romero · Redacción NOTICIASE 24 H",
+  "kpis": {
+    "pvpcAvg": null,
+    "pvpcMinHour": null,
+    "pvpcMin": null,
+    "g95Avg": null,
+    "dieselAvg": null,
+    "euribor12m": null,
+    "usd": null,
+    "boeIssue": null,
+    "verified": {
+      "pvpc": false,
+      "carburantes": false,
+      "aemet": false,
+      "dgt": false,
+      "euribor": false,
+      "fxBce": false,
+      "euriborBde": false,
+      "boe": false
+    }
+  },
+  "freshness": {
+    "windowHours": 48,
+    "freshArticlesCount": 0,
+    "latestFreshArticleAt": null,
+    "stale": true,
+    "lastCheckedAt": "2026-12-12T04:18:52.598Z"
+  },
+  "stories": [],
+  "whatsappText": "Boletín temporalmente suspendido. No se distribuyen noticias ni cifras oficiales antiguas como actuales.",
+  "status": "stale_snapshot_hidden_until_regeneration"
+}

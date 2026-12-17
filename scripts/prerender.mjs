@@ -1,0 +1,380 @@
+/**
+ * Motor SSG de Prerrenderizado HTML Real en tiempo de compilacion (ejecutado tras vite build).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
+import { SECTIONS } from "../src/config/sections.js";
+import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
+import { evaluateNewsSnapshotFreshness } from "../src/lib/newsFreshness.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const DIST = path.join(ROOT, "dist");
+const PUBLIC = path.join(ROOT, "public");
+const BASE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
+
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function readJsonSafe(relPath, fallback = null) {
+  const full = path.join(PUBLIC, relPath);
+  if (!fs.existsSync(full)) return fallback;
+  try {
+    return JSON.parse(fs.readFileSync(full, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "website", jsonLd = null, bodyHtml = "", noindex = false }) {
+  const fullUrl = routePath === "/" ? `${BASE_URL}/` : `${BASE_URL}${routePath}`;
+  const fullImg = ogImage?.startsWith("http") ? ogImage : `${BASE_URL}${ogImage || "/og/portada.png"}`;
+
+  let out = shellHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`)
+    .replace(/<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${esc(desc)}" />`)
+    .replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(fullUrl)}" />`)
+    .replace(/<meta\s+property="og:type"[^>]*>/i, `<meta property="og:type" content="${esc(ogType)}" />`)
+    .replace(/<meta\s+property="og:title"[^>]*>/i, `<meta property="og:title" content="${esc(title)}" />`)
+    .replace(/<meta\s+property="og:description"[^>]*>/i, `<meta property="og:description" content="${esc(desc)}" />`)
+    .replace(/<meta\s+property="og:url"[^>]*>/i, `<meta property="og:url" content="${esc(fullUrl)}" />`)
+    .replace(/<meta\s+property="og:image"[^>]*>/i, `<meta property="og:image" content="${esc(fullImg)}" />`)
+    .replace(/<meta\s+name="twitter:title"[^>]*>/i, `<meta name="twitter:title" content="${esc(title)}" />`)
+    .replace(/<meta\s+name="twitter:description"[^>]*>/i, `<meta name="twitter:description" content="${esc(desc)}" />`)
+    .replace(/<meta\s+name="twitter:image"[^>]*>/i, `<meta name="twitter:image" content="${esc(fullImg)}" />`);
+
+  out = out.replace(
+    /<meta\s+name="robots"[^>]*>/i,
+    `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}" />`
+  );
+
+  if (jsonLd) {
+    const ldScript = `\n    <script id="seo-prerender-ld" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\u003c")}</script>`;
+    out = out.replace("</head>", `${ldScript}\n  </head>`);
+  }
+
+  out = out.replace(
+    /<noscript>[\s\S]*?<\/noscript>/i,
+    `<noscript><div style="padding:1rem;background:#0a1220;color:#fff;text-align:center;font-family:sans-serif;">Edición HTML estática accesible de <strong>NOTICIASE 24 H</strong>.</div></noscript>`
+  );
+
+  out = out.replace(
+    '<div id="root"></div>',
+    `<div id="root"><div class="ssr-shell" style="max-width:1200px;margin:0 auto;padding:1.5rem 1rem;">${bodyHtml}</div></div>`
+  );
+
+  return out;
+}
+
+function writeRoute(routePath, html) {
+  if (routePath === "/") {
+    fs.writeFileSync(path.join(DIST, "index.html"), html);
+    return;
+  }
+  const clean = routePath.replace(/^\/+|\/+$/g, "");
+  const dir = path.join(DIST, clean);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), html);
+}
+
+function renderNavHtml() {
+  return `<header><nav aria-label="Navegación principal">
+    <a href="/"><strong>NOTICIASE 24 H</strong></a> ·
+    <a href="/resumen-expres">Resumen Diario 3 min</a> ·
+    <a href="/actualidad">Redacción Propia</a> ·
+    <a href="/servicios">Datos Oficiales España</a> ·
+    <a href="/luz-hoy">Panel PVPC</a> ·
+    <a href="/carburantes">Panel de carburantes</a> ·
+    <a href="/euribor-hoy">Panel Euríbor</a> ·
+    <a href="/boe-hoy">Panel BOE</a> ·
+    <a href="/quienes-somos">Quiénes Somos</a>
+  </nav></header>`;
+}
+
+function main() {
+  const shellPath = path.join(DIST, "index.html");
+  if (!fs.existsSync(shellPath)) {
+    console.warn("[Prerender] dist/index.html no existe todavia; omitiendo.");
+    return;
+  }
+  const shellHtml = fs.readFileSync(shellPath, "utf8");
+  const homeData = readJsonSafe("data/home.json", { items: [], topClusters: [] });
+  const metaData = readJsonSafe("data/meta.json", {});
+  const newsFreshness = evaluateNewsSnapshotFreshness(metaData);
+  const newsIsFresh = newsFreshness.fresh;
+  const utilities = readJsonSafe("data/spain/utilities.json", {});
+  const utilityFreshness = getSpainUtilityFreshness(utilities?.sourceStatus);
+  const express = readJsonSafe("data/express-briefing.json", { stories: [] });
+  const pendingOfficialData = (label, url) => `<p role="status">Los datos guardados de ${esc(label)} no han superado una comprobación automática reciente. Se ocultan para no presentarlos como actuales. <a href="${esc(url)}">Consultar fuente oficial</a>.</p>`;
+
+  let count = 0;
+
+  const clusterHtml = (newsIsFresh ? (homeData.topClusters || []) : [])
+    .slice(0, 6)
+    .map(
+      (c) =>
+        `<article><h3>${esc(c.titulo)}</h3><p>${esc(c.resumen)} — <strong>Cobertura contrastada en ${c.sourceCount} medios:</strong> ${(c.sources || []).map((s) => esc(s.fuente)).join(", ")}.</p></article>`
+    )
+    .join("");
+  const capaBHtml = ACTUALIDAD_ARTICLES.map(
+    (a) => `<article><h3><a href="/actualidad/${esc(a.slug)}">${esc(a.titulo)}</a></h3><p>${esc(a.resumen)}</p></article>`
+  ).join("");
+  const secLinks = SECTIONS.map((s) => `<a href="/${esc(s.slug)}">${esc(s.label)}</a>`).join(" · ");
+
+  writeRoute(
+    "/",
+    buildPageHtml(shellHtml, {
+      title: "NOTICIASE 24 H — Noticias de España, Consenso de Prensa y Fuentes Públicas",
+      desc: "Diario digital abierto con cobertura multi-fuente, crónicas propias y acceso a fuentes públicas. Los datos oficiales se muestran como actuales solo tras una comprobación satisfactoria.",
+      routePath: "/",
+      ogImage: "/og/portada.png",
+      noindex: !newsIsFresh,
+      bodyHtml: `${renderNavHtml()}<main id="contenido-principal">
+        <h1>NOTICIASE 24 H — La Corredera de Noticias y Fuentes Públicas de España</h1>
+        <p>Información contrastada, cobertura comparada multi-fuente y utilidades públicas con controles de vigencia y transparencia.</p>
+        <section><h2>Panel de fuentes oficiales</h2>
+          <ul>
+            <li><a href="/luz-hoy">Precio PVPC de Red Eléctrica:</a> ${utilityFreshness.pvpc ? `${esc(utilities?.pvpc?.avgEurKwh)} €/kWh · mínimo ${esc(utilities?.pvpc?.minHour)} h` : "Pendiente de verificación automática"}</li>
+            <li><a href="/carburantes">Carburantes (MITECO):</a> ${utilityFreshness.carburantes ? `Gasolina 95 ${esc(utilities?.carburantes?.nationalAvgG95)} €/L · Diésel A ${esc(utilities?.carburantes?.nationalAvgDieselA)} €/L` : "Pendiente de verificación automática"}</li>
+            <li><a href="/euribor-hoy">Euríbor y divisas:</a> ${utilityFreshness.euribor ? `${esc(utilities?.euriborFx?.euribor12m)}% · 1 € = ${esc(utilities?.euriborFx?.fx?.USD)} USD` : "Pendiente de verificación automática"}</li>
+            <li><a href="/boe-hoy">Sumario oficial del BOE:</a> ${utilityFreshness.boe ? `Edición n.º ${esc(utilities?.boe?.issueNumber)}` : "Pendiente de verificación automática"}</li>
+          </ul>
+        </section>
+        <section><h2>NOTICIASE 24 H · Redacción Propia y Guías Verificadas</h2>${capaBHtml}</section>
+        <section><h2>Temas de Mayor Consenso en Prensa Española</h2>${newsIsFresh ? clusterHtml : pendingOfficialData("la actualidad multi-fuente", "https://news.google.com/")}</section>
+        <section><h2>Directorio de las 26 Secciones</h2><p>${secLinks}</p></section>
+      </main>`,
+    })
+  );
+  count++;
+
+  writeRoute(
+    "/actualidad",
+    buildPageHtml(shellHtml, {
+      title: "Redacción Propia — Crónicas, Análisis y Guías Verificadas | NOTICIASE 24 H",
+      desc: "Artículos originales firmados, guías prácticas de ahorro y seguridad y análisis documentados con fuentes oficiales en España.",
+      routePath: "/actualidad",
+      ogImage: "/og/discover-16x9.png",
+      bodyHtml: `${renderNavHtml()}<main id="contenido-principal">
+        <h1>NOTICIASE 24 H · Redacción Propia — Crónicas y Guías</h1>
+        <p>Periodismo de servicio público, guías verificadas con fuentes primarias oficiales y acceso 100 % abierto.</p>
+        ${capaBHtml}
+      </main>`,
+    })
+  );
+  count++;
+
+  for (const art of ACTUALIDAD_ARTICLES) {
+    const tableHtml = art.tabla
+      ? `<table><thead><tr>${art.tabla.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${art.tabla.rows
+          .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+          .join("")}</tbody></table>`
+      : "";
+    const artBody = `${renderNavHtml()}<main id="contenido-principal"><article>
+      <p>${esc(art.etiqueta)} · Por <strong>${esc(art.autor)}</strong> (${esc(art.cargoAutor)})</p>
+      <h1>${esc(art.titulo)}</h1>
+      <p><strong>${esc(art.resumen)}</strong></p>
+      <h2>Claves en 30 segundos</h2>
+      <ul>${art.claves.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      ${art.parrafos.map((p) => `<p>${esc(p)}</p>`).join("")}
+      ${tableHtml}
+      <h2>Fuentes oficiales consultadas</h2>
+      <ul>${(art.fuentes || []).map((f) => `<li><a href="${esc(f.url)}">${esc(f.nombre)}</a></li>`).join("")}</ul>
+    </article></main>`;
+
+    const artUrl = `${BASE_URL}/actualidad/${art.slug}`;
+    const artImg = `${BASE_URL}${art.imagen || "/og/discover-16x9.png"}`;
+    writeRoute(
+      `/actualidad/${art.slug}`,
+      buildPageHtml(shellHtml, {
+        title: `${art.titulo} | NOTICIASE 24 H`,
+        desc: art.resumen,
+        routePath: `/actualidad/${art.slug}`,
+        ogImage: art.imagen || "/og/discover-16x9.png",
+        ogType: "article",
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@type": art.esNoticia === true ? "NewsArticle" : "Article",
+          headline: art.titulo,
+          description: art.resumen,
+          url: artUrl,
+          mainEntityOfPage: { "@type": "WebPage", "@id": artUrl },
+          datePublished: art.fechaPublicacion,
+          dateModified: art.fechaActualizacion,
+          inLanguage: "es-ES",
+          isAccessibleForFree: true,
+          image: [artImg],
+          author: { "@type": "Person", name: art.autor, jobTitle: art.cargoAutor, url: `${BASE_URL}/quienes-somos` },
+          publisher: {
+            "@type": "Person",
+            name: "Ismael Recio Romero",
+            url: `${BASE_URL}/quienes-somos`,
+          },
+        },
+        bodyHtml: artBody,
+      })
+    );
+    count++;
+  }
+
+  const expStoriesHtml = (newsIsFresh ? (express.stories || []) : [])
+    .map((s) => `<article><h2>${s.rank}. ${esc(s.titulo)} (${s.sourceCount} medios)</h2><p>${esc(s.resumen)}</p></article>`)
+    .join("");
+  writeRoute(
+    "/resumen-expres",
+    buildPageHtml(shellHtml, {
+      title: "Resumen Diario Exprés en 3 Minutos — Consenso y Datos Hoy | NOTICIASE 24 H",
+      desc: "Las noticias de mayor consenso en la prensa española y enlaces a los paneles de fuentes oficiales, que muestran sus estados de verificación.",
+      routePath: "/resumen-expres",
+      ogImage: "/og/resumen-expres.png",
+      ogType: "article",
+      noindex: !newsIsFresh,
+      bodyHtml: `${renderNavHtml()}<main id="contenido-principal">
+        <h1>NOTICIASE 24 H · Resumen Diario Exprés (Lectura en 3 minutos)</h1>
+        <p>${esc(express.edition || "Edición diaria verificada")} · Por ${esc(express.author || "Ismael Recio Romero")}</p>
+        ${newsIsFresh ? expStoriesHtml : pendingOfficialData("el resumen de actualidad", "https://news.google.com/")}
+      </main>`,
+    })
+  );
+  count++;
+
+  const pvpcTable = utilityFreshness.pvpc
+    ? `<table><thead><tr><th>Franja Horaria</th><th>Precio PVPC (€/kWh)</th></tr></thead><tbody>${(utilities?.pvpc?.hours || [])
+      .map((h) => `<tr><td>${esc(h.hour)} h</td><td>${esc(h.eurKwh)} €/kWh</td></tr>`)
+      .join("")}</tbody></table>`
+    : pendingOfficialData("PVPC de Red Eléctrica", "https://www.esios.ree.es/");
+
+  const fuelTable = utilityFreshness.carburantes
+    ? `<table><thead><tr><th>Provincia</th><th>Gasolina 95 (€/L)</th><th>Diésel A (€/L)</th><th>Tiempo</th></tr></thead><tbody>${(utilities?.carburantes?.provinces || [])
+      .map((p) => `<tr><td>${esc(p.name)}</td><td>${esc(p.g95)} €/L</td><td>${esc(p.diesel)} €/L</td><td>${utilityFreshness.aemet ? `${esc(p.sky)} (${esc(p.tempMin)}º/${esc(p.tempMax)}º)` : "Meteorología pendiente de verificación"}</td></tr>`)
+      .join("")}</tbody></table>`
+    : pendingOfficialData("carburantes", "https://geoportalgasolineras.es/geoportal-instalaciones/Inicio");
+
+  const boeList = utilityFreshness.boe
+    ? `<ul>${(utilities?.boe?.highlights || [])
+      .map((b) => `<li><strong>${esc(b.section)} (${esc(b.department)}):</strong> <a href="${esc(b.url)}">${esc(b.title)}</a></li>`)
+      .join("")}</ul>`
+    : pendingOfficialData("sumario del BOE", "https://www.boe.es/");
+
+  const euriborSummary = utilityFreshness.euribor
+    ? `<p>Última consulta comprobada: Euríbor 12M <strong>${esc(utilities?.euriborFx?.euribor12m)}%</strong> · divisas: 1 EUR = ${esc(utilities?.euriborFx?.fx?.USD)} USD / ${esc(utilities?.euriborFx?.fx?.GBP)} GBP.</p>`
+    : pendingOfficialData("Euríbor y divisas", "https://www.bde.es/");
+
+  const hubs = [
+    {
+      path: "/servicios",
+      title: "Datos Públicos de España: PVPC, Carburantes, Euríbor y BOE | NOTICIASE 24 H",
+      desc: "Panel de fuentes públicas de España. Cada bloque indica si sus datos oficiales han superado una comprobación automática reciente.",
+      og: "/og/servicios-espana.png",
+      h1: "Datos Oficiales y Edición Hiperlocal de España",
+      body: `<p>${esc(utilities?.disclaimer)}</p><h2>Precios PVPC de Red Eléctrica</h2>${pvpcTable}<h2>Carburantes y meteorología por provincia</h2>${fuelTable}<h2>Euríbor y divisas</h2>${euriborSummary}<h2>Sumario del BOE</h2>${boeList}<h2>Incidencias de tráfico DGT</h2>${utilityFreshness.dgt ? "Datos de tráfico verificados en la última comprobación." : pendingOfficialData("incidencias de tráfico DGT", "https://nap.dgt.es/es/dataset") }<h2>Predicción meteorológica AEMET</h2>${utilityFreshness.aemet ? "Datos meteorológicos verificados en la última comprobación." : pendingOfficialData("meteorología AEMET", "https://www.aemet.es/")}`,
+    },
+    {
+      path: "/luz-hoy",
+      title: "Datos PVPC de Red Eléctrica y Verificación de Precios | NOTICIASE 24 H",
+      desc: "Últimos precios PVPC publicados por Red Eléctrica REData. Los datos se muestran solo tras una comprobación automática satisfactoria.",
+      og: "/og/como-ahorrar-factura-luz-pvpc-2026.png",
+      h1: "Datos PVPC de Red Eléctrica",
+      body: utilityFreshness.pvpc
+        ? `<p>Fuente oficial: Red Eléctrica (REData · CC-BY-4.0). Precio medio comprobado: <strong>${esc(utilities?.pvpc?.avgEurKwh)} €/kWh</strong> · Mínimo: <strong>${esc(utilities?.pvpc?.minHour)} h (${esc(utilities?.pvpc?.minEurKwh)} €/kWh)</strong> · Máximo: <strong>${esc(utilities?.pvpc?.maxHour)} h (${esc(utilities?.pvpc?.maxEurKwh)} €/kWh)</strong>.</p>${pvpcTable}`
+        : pvpcTable,
+    },
+    {
+      path: "/carburantes",
+      title: "Datos de Carburantes por Provincia — Fuente MITECO | NOTICIASE 24 H",
+      desc: "Acceso a los precios oficiales del Geoportal MITECO. Los valores solo se muestran cuando su actualización está verificada.",
+      og: "/og/mapa-carburantes-baratos-espana-miteco.png",
+      h1: "Datos de Gasolina y Diésel por Provincia",
+      body: utilityFreshness.carburantes
+        ? `<p>Fuente oficial: Geoportal de Hidrocarburos MITECO. Última extracción comprobada: Gasolina 95 <strong>${esc(utilities?.carburantes?.nationalAvgG95)} €/L</strong> · Gasóleo A <strong>${esc(utilities?.carburantes?.nationalAvgDieselA)} €/L</strong>.</p>${fuelTable}`
+        : fuelTable,
+    },
+    {
+      path: "/euribor-hoy",
+      title: "Euríbor y Divisas Oficiales BCE/Banco de España | NOTICIASE 24 H",
+      desc: "Consulta las últimas series del Banco de España y del Banco Central Europeo. La vigencia de los datos se indica junto al panel.",
+      og: "/og/euribor-hipotecas-espana-guia-revision.png",
+      h1: "Euríbor, Tipos de Cambio BCE y Calculadora Hipotecaria",
+      body: euriborSummary,
+    },
+    {
+      path: "/boe-hoy",
+      title: "Sumario y Publicaciones del Boletín Oficial del Estado | NOTICIASE 24 H",
+      desc: "Resumen y enlaces directos al sumario oficial del Boletín Oficial del Estado, indicando el estado de su última comprobación.",
+      og: "/og/servicios-espana.png",
+      h1: utilityFreshness.boe ? `Sumario del BOE · Edición n.º ${utilities?.boe?.issueNumber}` : "Sumario del Boletín Oficial del Estado",
+      body: boeList,
+    },
+  ];
+
+  for (const h of hubs) {
+    writeRoute(
+      h.path,
+      buildPageHtml(shellHtml, {
+        title: h.title,
+        desc: h.desc,
+        routePath: h.path,
+        ogImage: h.og,
+        noindex: h.path === "/servicios"
+          ? !Object.values(utilityFreshness).some(Boolean)
+          : h.path === "/luz-hoy" ? !utilityFreshness.pvpc
+          : h.path === "/carburantes" ? !utilityFreshness.carburantes
+          : h.path === "/euribor-hoy" ? !utilityFreshness.euribor
+          : h.path === "/boe-hoy" ? !utilityFreshness.boe : false,
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>${esc(h.h1)}</h1>${h.body}</main>`,
+      })
+    );
+    count++;
+  }
+
+  const legalPages = [
+    ["/quienes-somos", "Quiénes Somos y Equipo Editorial | NOTICIASE 24 H", "Dirección editorial (Ismael Recio Romero), misión de acceso abierto y transparencia de NOTICIASE 24 H en España."],
+    ["/politica-editorial", "Política Editorial, Verificación y Correcciones (48 h) | NOTICIASE 24 H", "Estándares de verificación con fuentes primarias, separación de capas informativas y protocolo de rectificación en 48 horas."],
+    ["/aviso-legal", "Aviso Legal (LSSI-CE y Art. 129 bis LPI) | NOTICIASE 24 H", "Información legal obligatoria conforme a la Ley 34/2002 (LSSI-CE) y respeto a editores conforme al Art. 129 bis LPI."],
+    ["/privacidad", "Política de Privacidad y Protección de Datos (RGPD) | NOTICIASE 24 H", "Tratamiento responsable sin perfiles comerciales propios, analítica sin cookies y ejercicio de derechos RGPD."],
+    ["/cookies", "Política de Cookies y Almacenamiento Local (Guía AEPD) | NOTICIASE 24 H", "Detalle técnico de preferencias locales exentas y consentimiento previo AEPD con caducidad máxima de 24 meses."],
+    ["/estadisticas", "Estadísticas, Core Web Vitals y Salud RSS | NOTICIASE 24 H", "Panel público de transparencia técnica, latencia de fuentes RSS y métricas de rendimiento en tiempo real."],
+  ];
+  for (const [lp, lt, ld] of legalPages) {
+    writeRoute(
+      lp,
+      buildPageHtml(shellHtml, {
+        title: lt,
+        desc: ld,
+        routePath: lp,
+        ogImage: "/og/portada.png",
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>${esc(lt)}</h1><p>${esc(ld)} Dirección editorial: Ismael Recio Romero · Contacto: soporte@desarrollo-i-a.com.</p></main>`,
+      })
+    );
+    count++;
+  }
+
+  for (const sec of SECTIONS) {
+    const secItems = newsIsFresh ? readJsonSafe(`data/sections/${sec.slug}.json`, []).slice(0, 18) : [];
+    const listHtml = secItems.map((it) => `<li><strong>${esc(it.fuente)}:</strong> ${esc(it.titulo)}</li>`).join("");
+    writeRoute(
+      `/${sec.slug}`,
+      buildPageHtml(shellHtml, {
+        title: sec.seoTitle,
+        desc: sec.seoDesc,
+        routePath: `/${sec.slug}`,
+        ogImage: "/og/portada.png",
+        noindex: !newsIsFresh || secItems.length < 3,
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>NOTICIASE 24 H · ${esc(sec.label)}</h1><p>${esc(sec.subtitle)}</p>${newsIsFresh ? `<ul>${listHtml}</ul>` : pendingOfficialData(`la sección ${sec.label}`, "https://news.google.com/")}</main>`,
+      })
+    );
+    count++;
+  }
+
+  console.log(`[Prerender SSG OK] ${count} rutas HTML estaticas prerrenderizadas en dist/.`);
+}
+
+main();

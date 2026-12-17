@@ -1,0 +1,82 @@
+name: Noticiase — actualización editorial (snapshot de revisión, sin publicar)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Genera un snapshot de revisión cada hora (UTC).
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noticiase-content-writers-main
+  cancel-in-progress: false
+
+env:
+  SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+  VITE_SITE_URL: ${{ vars.SITE_URL || 'https://noticiase.xyz' }}
+
+jobs:
+  update-build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout de main sin persistir credenciales
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Instalar dependencias bloqueadas
+        run: npm ci --no-audit --no-fund
+
+      - name: Recopilar y normalizar fuentes RSS/Atom en el runner temporal
+        run: npm run fetch-news
+
+      - name: Validar datos y frescura
+        run: npm run validate-data
+
+      - name: Evaluar puerta editorial
+        run: npm run validate-release
+
+      - name: Construir vista previa sin publicar
+        run: npm run build:preview
+
+      - name: Guardar snapshot como artefacto de revisión
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noticiase-snapshot-editorial-${{ github.run_number }}
+          path: |
+            public/data/
+            public/feed.xml
+            public/feed-express.xml
+            public/llms.txt
+            public/og/
+            public/news-sitemap.xml
+            public/sitemap*.xml
+            public/robots.txt
+            dist/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Resumen de ejecución
+        if: always()
+        run: |
+          {
+            echo "## Noticiase — snapshot editorial"
+            echo "- Rama de lectura: main"
+            echo "- Resultado: artefacto temporal para revisión"
+            echo "- No realiza commits ni push"
+            echo "- No solicita workflows ni despliega"
+            echo "- Dominio previsto: $SITE_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
