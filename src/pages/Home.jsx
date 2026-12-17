@@ -238,10 +238,21 @@ export default function Home() {
     [setSearchParams]
   );
 
-  const personalizedSlugs = useMemo(
-    () => (prefs.favoriteSections.length > 0 ? prefs.favoriteSections : RECOMMENDED_FAVORITES),
-    [prefs.favoriteSections]
+  // Temas que el lector abre a menudo (≥3 lecturas) aunque no los haya marcado: «Para ti» aprende solo.
+  const learnedSlugs = useMemo(
+    () =>
+      Object.entries(prefs.sectionAffinity || {})
+        .filter(([slug, n]) => Number(n) >= 3 && !prefs.favoriteSections.includes(slug))
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([slug]) => slug),
+    [prefs.sectionAffinity, prefs.favoriteSections]
   );
+
+  const personalizedSlugs = useMemo(() => {
+    const base = prefs.favoriteSections.length > 0 ? prefs.favoriteSections : RECOMMENDED_FAVORITES;
+    return learnedSlugs.length ? [...base, ...learnedSlugs] : base;
+  }, [prefs.favoriteSections, learnedSlugs]);
 
   const quickTabs = useMemo(() => {
     const dynamicTabs = personalizedSlugs
@@ -724,7 +735,9 @@ export default function Home() {
                 <Sparkles className="w-4 h-4" aria-hidden="true" /> Tu Corredera Personalizada ({personalizedSlugs.length} secciones)
               </p>
               <p className="text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
-                Mostrando solo noticias de tus temas elegidos y sin tus medios silenciados.
+                {learnedSlugs.length > 0
+                  ? "Tus temas elegidos, más los que lees a menudo, sin tus medios silenciados."
+                  : "Mostrando solo noticias de tus temas elegidos y sin tus medios silenciados."}
               </p>
             </div>
             <button

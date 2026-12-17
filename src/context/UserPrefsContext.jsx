@@ -41,6 +41,7 @@ const DEFAULT_PREFS = {
   mutedSources: [],
   bookmarks: [],
   readIds: [],
+  sectionAffinity: {},
 };
 
 function sanitizePrefs(rawObj) {
@@ -56,6 +57,9 @@ function sanitizePrefs(rawObj) {
   if (!Array.isArray(p.mutedSources)) p.mutedSources = [];
   if (!Array.isArray(p.bookmarks)) p.bookmarks = [];
   if (!Array.isArray(p.readIds)) p.readIds = [];
+  if (!p.sectionAffinity || typeof p.sectionAffinity !== "object" || Array.isArray(p.sectionAffinity)) {
+    p.sectionAffinity = {};
+  }
   return p;
 }
 
@@ -285,16 +289,22 @@ export function UserPrefsProvider({ children }) {
 
   const isBookmarked = useCallback((id) => prefs.bookmarks.some((b) => b.id === id), [prefs.bookmarks]);
 
-  const markRead = useCallback((id) => {
+  const markRead = useCallback((id, categoria) => {
     if (!id) return;
     setPrefs((p) => {
       if (p.readIds.includes(id)) return p;
-      return { ...p, readIds: [id, ...p.readIds].slice(0, 400) };
+      const next = { ...p, readIds: [id, ...p.readIds].slice(0, 400) };
+      if (typeof categoria === "string" && categoria) {
+        const aff = { ...p.sectionAffinity };
+        aff[categoria] = (Number(aff[categoria]) || 0) + 1;
+        next.sectionAffinity = aff;
+      }
+      return next;
     });
   }, []);
 
   const clearReadHistory = useCallback(() => {
-    setPrefs((p) => ({ ...p, readIds: [] }));
+    setPrefs((p) => ({ ...p, readIds: [], sectionAffinity: {} }));
     notify("Historial de noticias leídas vaciado", "ok");
   }, [notify]);
 
