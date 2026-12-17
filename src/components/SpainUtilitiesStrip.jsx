@@ -66,10 +66,10 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
         </div>
 
         <div className="flex items-center gap-3 font-mono text-[11px] shrink-0">
-          <Link to="/resumen-expres" className="font-bold text-brand hover:underline inline-flex items-center gap-1">
+          <Link to="/resumen-expres" className="font-bold text-brand hover:underline inline-flex items-center gap-1 py-1">
             ⚡ Resumen 3 min <ArrowRight className="w-3 h-3" />
           </Link>
-          <Link to="/servicios" className="font-bold text-[#0284c7] hover:underline inline-flex items-center gap-1">
+          <Link to="/servicios" className="font-bold text-[#0284c7] hover:underline inline-flex items-center gap-1 py-1">
             Panel España <ArrowRight className="w-3 h-3" />
           </Link>
         </div>
