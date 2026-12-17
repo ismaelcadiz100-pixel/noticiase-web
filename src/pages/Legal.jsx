@@ -82,7 +82,7 @@ export default function Legal({ mode = "aviso-legal" }) {
           </p>
           <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">{info.h1}</h1>
           <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-            Actualizado en diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (Art. 129 bis), LOPDGDD y RGPD (UE)
+            Actualizado el 17 de diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (Art. 129 bis), LOPDGDD y RGPD (UE)
           </p>
         </div>
 
@@ -150,7 +150,16 @@ export default function Legal({ mode = "aviso-legal" }) {
               <strong>Almacenamiento técnico necesario (exento):</strong> conserva en tu dispositivo tema de lectura, tamaño de letra, secciones favoritas, medios silenciados y noticias guardadas offline.
             </li>
             <li>
-              <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. El sitio se aloja en Vercel; en este alojamiento esas métricas de rendimiento propias no se almacenan. El tratamiento, la información de privacidad, los plazos de conservación, los encargados y las transferencias deben revisarse antes de producción. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas. La publicidad la sirve Adsterra, un proveedor externo, en espacios separados que solo se cargan si aceptas su categoría propia. Tu elección caduca automáticamente a los 24 meses como máximo y puedes modificarla o revocarla en cualquier momento.
+              <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, una clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. Google Analytics es un servicio de Google que puede implicar transferencias de datos fuera del Espacio Económico Europeo. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas.
+            </li>
+            <li>
+              <strong>Publicidad (Adsterra):</strong> los anuncios son banners que sirve Adsterra, un proveedor externo, en un marco aislado de la web y solo después de que aceptes la categoría de publicidad. Al cargarse, Adsterra puede usar cookies o identificadores propios, ver tu dirección IP y datos técnicos del navegador y mostrar publicidad según ellos, bajo su propia política de privacidad. Si rechazas esta categoría o la retiras, no se carga ningún anuncio ni se contacta con Adsterra. NOTICIASE no usa ventanas emergentes ni redirecciones publicitarias.
+            </li>
+            <li>
+              <strong>Qué se guarda en tu dispositivo:</strong> tus preferencias de lectura, las noticias leídas y guardadas, los temas que lees a menudo (para completar «Para ti») y la fecha de tu última visita (para marcar las noticias nuevas). No salen de tu dispositivo. Puedes verlo y borrarlo en «Personalizar», o vaciando los datos del sitio en tu navegador.
+            </li>
+            <li>
+              <strong>Duración y revocación:</strong> tu elección sobre analítica y publicidad caduca automáticamente a los 24 meses como máximo y puedes modificarla o revocarla en cualquier momento con el botón de abajo.
             </li>
           </ul>
           <button
@@ -160,6 +169,14 @@ export default function Legal({ mode = "aviso-legal" }) {
           >
             Configurar o revocar cookies ahora
           </button>
+        </section>
+        <section id="financiacion" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            6. Financiación, publicidad y aportaciones voluntarias
+          </h2>
+          <p style={{ color: "var(--text-secondary)" }}>
+            NOTICIASE 24 H es de acceso abierto y se sostiene con banners publicitarios de terceros, claramente rotulados como «Publicidad» y separados del contenido, y con aportaciones voluntarias. La publicidad no condiciona la selección ni la redacción de las noticias, y los espacios publicitarios nunca se presentan como contenido editorial. Quien aporta un café no recibe contenidos ni ventajas.
+          </p>
         </section>
       </main>
 
