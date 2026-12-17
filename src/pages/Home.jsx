@@ -19,6 +19,7 @@ import { SpainUtilitiesStrip } from "../components/SpainUtilitiesStrip.jsx";
 import { MultiSourceClusterFeed } from "../components/MultiSourceClusterFeed.jsx";
 import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
 import { applyHomeSEO } from "../lib/seo.js";
+import { PREVIOUS_VISIT_MS, isNewSinceLastVisit, touchVisit, readLastTab, saveLastTab } from "../lib/visitTracker.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems, MIN_FRESH_ARTICLES } from "../lib/newsFreshness.js";
 import { shouldRenderTrailingDonate } from "../lib/homeLayout.js";
 import {
@@ -60,7 +61,7 @@ export default function Home() {
   const [snapshotStale, setSnapshotStale] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [hasNewUpdate, setHasNewUpdate] = useState(false);
-  const [tab, setTab] = useState("portada");
+  const [tab, setTab] = useState(() => readLastTab());
   const [onlyWithPhoto, setOnlyWithPhoto] = useState(false);
   const [timeWindow, setTimeWindow] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
@@ -261,6 +262,19 @@ export default function Home() {
     return news.filter((item) => !muted.has(item.fuente));
   }, [news, prefs.mutedSources]);
 
+  const newSinceVisitCount = useMemo(
+    () => activeNews.filter((i) => isNewSinceLastVisit(i.fecha_publicacion)).length,
+    [activeNews]
+  );
+
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === "hidden") touchVisit();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => document.removeEventListener("visibilitychange", onHide);
+  }, []);
+
   const availableSources = useMemo(() => {
     const counts = new Map();
     for (const item of activeNews) {
@@ -304,7 +318,9 @@ export default function Home() {
       list = list.filter((i) => i.fuente === sourceFilter);
     }
 
-    if (timeWindow !== "all") {
+    if (timeWindow === "nuevas") {
+      list = list.filter((i) => isNewSinceLastVisit(i.fecha_publicacion));
+    } else if (timeWindow !== "all") {
       const win = TIME_WINDOWS.find((w) => w.id === timeWindow);
       if (win?.ms) {
         const cutoff = Date.now() - win.ms;
@@ -488,6 +504,7 @@ export default function Home() {
                     type="button"
                     onClick={() => {
                       setTab(t.id);
+                      saveLastTab(t.id);
                       setVisibleCount(PAGE_SIZE);
                     }}
                     aria-pressed={active}
@@ -543,7 +560,7 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
-            {TIME_WINDOWS.map((tw) => {
+            {[...TIME_WINDOWS, ...(PREVIOUS_VISIT_MS ? [{ id: "nuevas", label: "Nuevas" }] : [])].map((tw) => {
               const active = timeWindow === tw.id;
               return (
                 <button
@@ -667,6 +684,28 @@ export default function Home() {
           </div>
         )}
         {!query && <SpainUtilitiesStrip dailyKpis={dailyKpis} />}
+        {!loading && !query && PREVIOUS_VISIT_MS && newSinceVisitCount > 0 && timeWindow !== "nuevas" && (
+          <div
+            role="status"
+            className="mb-4 p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderLeft: "4px solid var(--brand-accent)" }}
+          >
+            <p className="text-sm" style={{ color: "var(--text-primary)" }}>
+              <strong>{newSinceVisitCount} {newSinceVisitCount === 1 ? "noticia nueva" : "noticias nuevas"}</strong> desde tu última visita.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setTimeWindow("nuevas");
+                setVisibleCount(PAGE_SIZE);
+              }}
+              className="shrink-0 px-3.5 py-2 min-h-[40px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase cursor-pointer"
+            >
+              Ver solo las nuevas
+            </button>
+          </div>
+        )}
+
         {!loading && activeNews.length >= 5 && (
           <AudioBriefingBar items={activeNews.slice(0, 5)} />
         )}
