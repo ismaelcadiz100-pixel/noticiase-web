@@ -127,7 +127,7 @@ export default function Noticia() {
         setNextArticle(res.nextArticle || null);
         setCluster(res.cluster || null);
         applyArticleSEO(resolved);
-        if (resolved) markRead(resolved.id);
+        if (resolved) markRead(resolved.id, resolved.categoria);
       } catch {
         if (!ctrl.signal.aborted) {
           setSnapshotUnavailable(true);
