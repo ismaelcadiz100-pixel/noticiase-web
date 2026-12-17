@@ -44,6 +44,7 @@ export function PersonalizeModal() {
     toggleMuteSource,
     unmuteAllSources,
     clearReadHistory,
+    clearLearnedTopics,
     exportPrefsJson,
     importPrefsJson,
     resetPrefs,
@@ -55,6 +56,10 @@ export function PersonalizeModal() {
   const [knownSources, setKnownSources] = useState([]);
   const [sourceQuery, setSourceQuery] = useState("");
   const fileInputRef = useRef(null);
+  const learnedList = useMemo(
+    () => Object.entries(prefs.sectionAffinity || {}).sort((a, b) => b[1] - a[1]).slice(0, 5),
+    [prefs.sectionAffinity]
+  );
 
   useEffect(() => {
     if (!personalizeOpen) return;
@@ -495,6 +500,37 @@ export function PersonalizeModal() {
                       className="inline-flex items-center gap-1 font-mono text-[11px] text-brand hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3 h-3" /> Vaciar historial de leídas ({prefs.readIds.length})
+                    </button>
+                  )}
+                </div>
+
+                <div
+                  className="p-3.5 rounded-lg border space-y-2"
+                  style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
+                >
+                  <p className="font-mono text-xs font-bold">Qué recuerda NOTICIASE de ti</p>
+                  <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+                    Todo se guarda solo en este dispositivo. No hay cuenta ni se envía a ningún servidor.
+                  </p>
+                  <ul className="text-xs space-y-0.5" style={{ color: "var(--text-secondary)" }}>
+                    <li>Noticias leídas: {prefs.readIds.length}</li>
+                    <li>Noticias guardadas: {prefs.bookmarks.length}</li>
+                    <li>Temas elegidos: {prefs.favoriteSections.length}</li>
+                    <li>Medios silenciados: {prefs.mutedSources.length}</li>
+                    <li>
+                      Temas que lees a menudo:{" "}
+                      {learnedList.length
+                        ? learnedList.map(([slug, n]) => `${SECTION_MAP[slug]?.label || slug} (${n})`).join(", ")
+                        : "aún ninguno"}
+                    </li>
+                  </ul>
+                  {Object.keys(prefs.sectionAffinity || {}).length > 0 && (
+                    <button
+                      type="button"
+                      onClick={clearLearnedTopics}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-brand hover:underline cursor-pointer"
+                    >
+                      <Trash2 className="w-3 h-3" /> Olvidar lo que has aprendido de mis lecturas
                     </button>
                   )}
                 </div>
