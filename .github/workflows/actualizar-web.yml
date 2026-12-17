@@ -1,4 +1,4 @@
-name: Noticiase — actualizar la web publicada cada 3 horas
+name: Noticiase — actualizar la web publicada cada 2 horas
 
 # Vercel recoge noticias nuevas en cada compilación. Este trabajo solo anota la hora en
 # .actualizacion para que Vercel vuelva a compilar y publicar. No necesita claves.
@@ -8,7 +8,7 @@ name: Noticiase — actualizar la web publicada cada 3 horas
 # comprobación "test-build": Vercel no asigna el dominio hasta que termina bien.
 on:
   schedule:
-    - cron: "41 */3 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   marcar:
-    # Serializa las escrituras en main (actualización cada 3 h y noticias propias).
+    # Serializa las escrituras en main (actualización cada 2 h y noticias propias).
     concurrency:
       group: noticiase-escribir-main
       cancel-in-progress: false

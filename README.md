@@ -9,7 +9,7 @@ Proyecto editorial individual y sin ánimo de lucro. Web: <https://noticiase.xyz
 2. Vercel (proyecto `noticiase-web`) compila `main` con `npm run fetch-news && npm run build`
    y publica de forma gradual (10 % durante 5 minutos y después 100 %).
    Vercel solo acepta commits con firma verificada.
-3. `.github/workflows/actualizar-web.yml` se ejecuta cada 3 horas (`41 */3 * * *`, UTC):
+3. `.github/workflows/actualizar-web.yml` se ejecuta cada 2 horas (`17 */2 * * *`, UTC):
    - escribe la hora en `.actualizacion` con un commit verificado, lo que hace que Vercel
      vuelva a compilar con noticias recién descargadas;
    - 15 minutos después avisa a los buscadores de IndexNow (Bing, Yandex, Seznam, Naver…).
