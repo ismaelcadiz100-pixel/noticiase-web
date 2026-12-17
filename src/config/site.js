@@ -6,6 +6,11 @@ try {
   resolvedHost = new URL(resolvedBaseUrl).host || "noticiase.xyz";
 } catch {}
 
+function httpsOrEmpty(value) {
+  const v = String(value || "").trim();
+  return /^https:\/\/[^\s"<>]+$/i.test(v) ? v : "";
+}
+
 export const SITE_CONFIG = {
   name: "NOTICIASE",
   displayName: "NOTICIASE 24 H",
@@ -26,8 +31,11 @@ export const SITE_CONFIG = {
   // Canales gratuitos de retencion directa (Mailrelay 80k/mes, Telegram, Bluesky)
   expressRssUrl: "/feed-express.xml",
   newsletterSignupUrl: "/resumen-expres#boletin",
-  telegramChannelUrl: "",
-  blueskyProfileUrl: "",
+  // Se rellenan con variables de entorno de Vercel (VITE_TELEGRAM_URL, VITE_WHATSAPP_URL, VITE_BLUESKY_URL)
+  // cuando existan los canales. Mientras estén vacías, los botones de seguir no se muestran.
+  telegramChannelUrl: httpsOrEmpty(import.meta.env?.VITE_TELEGRAM_URL),
+  whatsappChannelUrl: httpsOrEmpty(import.meta.env?.VITE_WHATSAPP_URL),
+  blueskyProfileUrl: httpsOrEmpty(import.meta.env?.VITE_BLUESKY_URL),
 
   // Datos que la LSSI (art. 10) pide en el aviso legal de una web con publicidad. Los rellena el titular;
   // lo que se escriba aquí queda publicado en la web y en el repositorio.
