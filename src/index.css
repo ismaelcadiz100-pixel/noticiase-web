@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bebas Neue", Impact, sans-serif;
-  --font-serif: "IBM Plex Serif", Georgia, serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-serif: "Charter", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-mono: "IBM Plex Mono", Menlo, monospace;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
 }
 
 /* Base variables & Tema Claro Papel */
 :root,
 html[data-theme="light"] {
-  --bg-page: #f4f6f9;
+  --bg-page: #faf7f2;
   --bg-surface: #ffffff;
-  --bg-elevated: #eaeff5;
-  --border-subtle: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
-  --brand-accent: #c8102e;
+  --bg-elevated: #f1ece2;
+  --border-subtle: #e2d9c8;
+  --text-primary: #1c1917;
+  --text-secondary: #44403c;
+  --text-muted: #57534e;
+  --brand-accent: #4f46e5;
   --brand-red: var(--brand-accent);
   --reader-scale: 1;
   --font-editorial: var(--font-serif);
@@ -26,13 +30,13 @@ html[data-theme="light"] {
 
 /* Tema Oscuro Editorial */
 html[data-theme="dark"] {
-  --bg-page: #0a1220;
-  --bg-surface: #0f1b30;
-  --bg-elevated: #152540;
-  --border-subtle: #233b61;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --bg-page: #0c1016;
+  --bg-surface: #131a24;
+  --bg-elevated: #1b2432;
+  --border-subtle: #2a3547;
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
 }
 
 /* Tema Negro Puro OLED / AMOLED */
@@ -58,6 +62,7 @@ html[data-theme="sepia"] {
 }
 
 /* Colores de Acento Personalizables */
+html[data-accent="indigo"]  { --brand-accent: #4f46e5; }
 html[data-accent="crimson"] { --brand-accent: #c8102e; }
 html[data-accent="blue"]    { --brand-accent: #0284c7; }
 html[data-accent="emerald"] { --brand-accent: #059669; }
@@ -267,3 +272,18 @@ html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#f97316\] { co
 @layer base {
   footer a { display: inline-block; padding-block: 4px; }
 }
+
+
+/* Rediseño 2026 «Papel y tinta»: titulares con serifa, tarjetas más suaves y elevación sutil. */
+.font-display { letter-spacing: 0.01em; font-weight: 700; }
+h1.font-display, h2.font-display { text-transform: none; }
+article, aside[aria-label="Espacio publicitario"] { box-shadow: 0 1px 2px rgb(28 25 23 / 0.04), 0 4px 14px rgb(28 25 23 / 0.04); }
+html[data-theme="dark"] article, html[data-theme="amoled"] article { box-shadow: none; }
+a.group, article { transition: transform 160ms ease, box-shadow 160ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  article:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(28 25 23 / 0.06), 0 10px 26px rgb(28 25 23 / 0.08); }
+  html[data-theme="dark"] article:hover { box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); }
+}
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-accent) 70%, white); outline-offset: 2px; border-radius: 0.375rem; }
+html[data-theme="dark"][data-accent="indigo"],
+html[data-theme="amoled"][data-accent="indigo"] { --brand-accent: #6366f1; }

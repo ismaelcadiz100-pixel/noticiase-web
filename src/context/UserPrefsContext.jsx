@@ -10,6 +10,7 @@ const STORAGE_KEY = "noticiase-prefs-v5";
 const LEGACY_KEYS = ["noticiase-prefs-v4", "noticiase-prefs-v3"];
 
 export const ACCENT_PRESETS = [
+  { id: "indigo", label: "Índigo", hex: "#4f46e5" },
   { id: "crimson", label: "Carmesí", hex: "#c8102e" },
   { id: "blue", label: "Azul", hex: "#0284c7" },
   { id: "emerald", label: "Esmeralda", hex: "#059669" },
@@ -21,7 +22,7 @@ export const RECOMMENDED_FAVORITES = ["politica", "economia", "tecnologia", "dep
 
 const DEFAULT_PREFS = {
   theme: "system",
-  accentColor: "crimson",
+  accentColor: "indigo",
   fontFamily: "serif",
   fontSize: "md",
   density: "editorial",
@@ -48,7 +49,7 @@ function sanitizePrefs(rawObj) {
   if (!rawObj || typeof rawObj !== "object") return DEFAULT_PREFS;
   const p = { ...DEFAULT_PREFS, ...rawObj };
   if (!["system", "dark", "amoled", "light", "sepia"].includes(p.theme)) p.theme = "dark";
-  if (!["crimson", "blue", "emerald", "amber", "violet"].includes(p.accentColor)) p.accentColor = "crimson";
+  if (!["indigo", "crimson", "blue", "emerald", "amber", "violet"].includes(p.accentColor)) p.accentColor = "indigo";
   if (!["serif", "sans", "mono"].includes(p.fontFamily)) p.fontFamily = "serif";
   if (!["sm", "md", "lg", "xl"].includes(p.fontSize)) p.fontSize = "md";
   if (!["editorial", "magazine", "compact"].includes(p.density)) p.density = "editorial";
@@ -172,7 +173,7 @@ export function UserPrefsProvider({ children }) {
         resolvedTheme === "amoled"
           ? "#000000"
           : resolvedTheme === "dark"
-            ? "#0a1220"
+            ? "#0c1016"
             : resolvedTheme === "sepia"
               ? "#f4ecd8"
               : "#f4f6f9";
