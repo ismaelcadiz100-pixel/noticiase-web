@@ -20,7 +20,7 @@ export const ACCENT_PRESETS = [
 export const RECOMMENDED_FAVORITES = ["politica", "economia", "tecnologia", "deportes", "ccn-cert", "ciencia"];
 
 const DEFAULT_PREFS = {
-  theme: "dark",
+  theme: "system",
   accentColor: "crimson",
   fontFamily: "serif",
   fontSize: "md",
