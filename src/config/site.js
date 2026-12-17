@@ -31,8 +31,8 @@ export const SITE_CONFIG = {
 
   // Integración PayPal existente: la cantidad fija de 1 EUR solo puede confirmarse en el panel alojado del proveedor.
   paypalHostedButtonId: "8TS2PD4ND9BSC",
-  // Bloqueo seguro: no habilitar cobros desde esta candidata. La gestión requiere un titular que cumpla las condiciones legales de PayPal.
-  paypalDonationsEnabled: false,
+  // Aportaciones activas. PayPal exige que el titular de la cuenta sea mayor de edad.
+  paypalDonationsEnabled: true,
   paypalSuggestedAmount: 1,
   paypalCurrency: "EUR",
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",

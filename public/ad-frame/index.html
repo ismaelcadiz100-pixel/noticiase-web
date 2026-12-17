@@ -42,19 +42,27 @@
       if (!/^[a-f0-9]{32}$/i.test(key) || !root
         || !Number.isInteger(requestedWidth) || !Number.isInteger(requestedHeight)) return;
 
-      // Doble bloqueo: configuración explícita + consentimiento guardado en el mismo origen.
-      function hasValidAdsConsent() {
-        try {
-          var raw = window.localStorage.getItem("noticiase-consent-v4");
-          if (!raw) return false;
-          var consent = JSON.parse(raw);
-          var updatedAt = new Date(consent?.updatedAt || "").getTime();
-          var age = Date.now() - updatedAt;
-          var maxAge = 730 * 24 * 60 * 60 * 1000;
-          return consent?.ads === true && Number.isFinite(updatedAt) && age >= 0 && age <= maxAge;
-        } catch (_) {
-          return false;
-        }
+      // Doble bloqueo: configuración explícita + consentimiento. El marco está aislado y no puede
+      // leer el almacenamiento del sitio, así que pregunta a la página que lo contiene.
+      function askParentForAdsConsent() {
+        return new Promise(function (resolve) {
+          var parentWindow = window.parent;
+          if (!parentWindow || parentWindow === window) return resolve(false);
+          var timer = 0;
+          function finish(value) {
+            window.clearTimeout(timer);
+            window.removeEventListener("message", onMessage);
+            resolve(value);
+          }
+          function onMessage(event) {
+            if (event.source !== parentWindow || event.origin !== window.location.origin) return;
+            if (!event.data || event.data.type !== "noticiase-ad-consent") return;
+            finish(event.data.ads === true);
+          }
+          window.addEventListener("message", onMessage);
+          timer = window.setTimeout(function () { finish(false); }, 4000);
+          parentWindow.postMessage({ type: "noticiase-ad-ready" }, window.location.origin);
+        });
       }
 
       // Conocer una key o visitar directamente el iframe nunca equivale a consentir.
@@ -62,13 +70,14 @@
         var response = await fetch("/ads.config.json", { cache: "no-store", credentials: "same-origin" });
         if (!response.ok) return;
         var config = await response.json();
-        if (config?.provider !== "Adsterra" || config?.enabled !== true || config?.requireAepdConsent !== true || !hasValidAdsConsent()) return;
+        if (config?.provider !== "Adsterra" || config?.enabled !== true || config?.requireAepdConsent !== true) return;
         var allowedSlot = Object.values(config.slots || {}).find(function (slot) {
           return slot && slot.adsterraKey === key;
         });
         if (!allowedSlot
           || Number(allowedSlot.width) !== requestedWidth
           || Number(allowedSlot.height) !== requestedHeight) return;
+        if (!(await askParentForAdsConsent())) return;
       } catch (_) {
         return;
       }

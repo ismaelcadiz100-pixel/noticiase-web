@@ -52,7 +52,7 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
   const component = read("src/components/AdSlot.jsx");
   const config = JSON.parse(read("public/ads.config.json"));
   assert.equal(config.provider, "Adsterra");
-  assert.equal(config.enabled, false);
+  assert.equal(config.enabled, true);
   assert.match(component, /fetch\("\/ads\.config\.json"/);
   assert.match(component, /consent\?\.ads === true/);
   assert.match(component, /resolveAdSlot\(/);
@@ -63,7 +63,7 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
 test("las tres unidades documentadas por el panel coinciden con sus formatos y claves actuales", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.equal(config.publisherId, "3508032");
-  assert.equal(config.enabled, false);
+  assert.equal(config.enabled, true);
   assert.deepEqual(
     Object.fromEntries(Object.entries(config.slots).map(([name, slot]) => [name, { unitId: slot.adUnitId, key: slot.adsterraKey, width: slot.width, height: slot.height }])),
     {

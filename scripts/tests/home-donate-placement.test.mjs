@@ -31,7 +31,7 @@ test("las instancias del bloque de apoyo tienen identificadores DOM únicos", ()
   assert.match(component, /donate-button-\$\{/);
   assert.match(component, /Aportaciones temporalmente pausadas/);
   assert.match(component, /aria-disabled="true"/);
-  assert.match(read("src/config/site.js"), /paypalDonationsEnabled:\s*false/);
+  assert.match(read("src/config/site.js"), /paypalDonationsEnabled:\s*true/);
 });
 
 test("la portada distingue una edición caducada de un filtro sin resultados", () => {

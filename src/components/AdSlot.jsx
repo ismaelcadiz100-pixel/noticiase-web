@@ -15,6 +15,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
   const [adsConfig, setAdsConfig] = useState(null);
   const [configStatus, setConfigStatus] = useState("idle");
   const containerRef = useRef(null);
+  const frameRef = useRef(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -58,6 +59,19 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
       });
 
     return () => controller.abort();
+  }, [consent?.ads]);
+
+  // El marco publicitario está aislado (origen opaco) y pide aquí el consentimiento. Solo recibe un sí/no.
+  useEffect(() => {
+    if (!ADS_ENABLED) return undefined;
+    const onMessage = (event) => {
+      const frame = frameRef.current;
+      if (!frame || event.source !== frame.contentWindow) return;
+      if (event.data?.type !== "noticiase-ad-ready") return;
+      frame.contentWindow.postMessage({ type: "noticiase-ad-consent", ads: consent?.ads === true }, "*");
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, [consent?.ads]);
 
   useEffect(() => {
@@ -162,6 +176,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
         >
           {inView && (
             <iframe
+              ref={frameRef}
               key={`${placementId}-${unit.key}`}
               title={`Publicidad ${placementId}`}
               src={frameUrl}

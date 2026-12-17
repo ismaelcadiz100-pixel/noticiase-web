@@ -8,15 +8,16 @@ import vm from "node:vm";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
-test("Adsterra permanece desactivada por defecto y exige activación explícita de build", () => {
+test("Adsterra está activada y sigue exigiendo activación explícita de build", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   const component = read("src/components/AdSlot.jsx");
-  assert.equal(config.enabled, false);
+  assert.equal(config.enabled, true);
+  assert.match(read(".env.production"), /^VITE_ADS_ENABLED=true$/m);
   assert.match(component, /VITE_ADS_ENABLED === "true"/);
   assert.match(component, /if \(!ADS_ENABLED\) return null/);
 });
 
-async function executeAdFrame(config, storedConsent = null) {
+async function executeAdFrame(config, parentAnswer = null) {
   const frame = read("public/ad-frame/index.html");
   const match = frame.match(/<script>([\s\S]*?)<\/script>/i);
   assert.ok(match, "el iframe debe contener su script de control");
@@ -26,13 +27,25 @@ async function executeAdFrame(config, storedConsent = null) {
     querySelector: () => null,
     appendChild: (node) => appended.push(node.src),
   };
+  const origin = "https://noticiase.xyz";
+  let listener = null;
   const window = {
-    location: { search: "?key=afc8086bd991ab9ef3d69a0faae3cb24&w=728&h=90" },
-    localStorage: {
-      getItem: (key) => key === "noticiase-consent-v4" && storedConsent ? JSON.stringify(storedConsent) : null,
-    },
-    setTimeout: (callback) => callback(),
+    location: { origin, search: "?key=afc8086bd991ab9ef3d69a0faae3cb24&w=728&h=90" },
+    addEventListener: (_type, fn) => { listener = fn; },
+    removeEventListener: () => { listener = null; },
+    setTimeout: (callback) => { if (parentAnswer === null) queueMicrotask(callback); return 1; },
+    clearTimeout: () => {},
   };
+  window.parent = parentAnswer === null ? window : {
+    postMessage: () => queueMicrotask(() => listener?.({
+      source: parentAnswer.source === "otro" ? {} : window.parent,
+      origin: parentAnswer.origin || origin,
+      data: { type: "noticiase-ad-consent", ads: parentAnswer.ads },
+    })),
+  };
+  if (parentAnswer && (parentAnswer.source === "otro" || parentAnswer.origin)) {
+    window.setTimeout = (callback) => { setImmediate(callback); return 1; };
+  }
   const document = {
     getElementById: () => root,
     createElement: () => ({ setAttribute() {}, async: false, src: "", onload: null, onerror: null }),
@@ -43,8 +56,7 @@ async function executeAdFrame(config, storedConsent = null) {
     document,
     fetch: async () => ({ ok: true, json: async () => config }),
   };
-  const result = vm.runInNewContext(match[1], context, { timeout: 1000 });
-  await result;
+  await vm.runInNewContext(match[1], context, { timeout: 1000 });
   return appended;
 }
 
@@ -54,8 +66,8 @@ test("la página pública del iframe no hace peticiones al proveedor si la confi
   assert.match(frame, /config\?\.provider !== "Adsterra"/);
   assert.match(frame, /config\?\.enabled !== true/);
   assert.match(frame, /config\?\.requireAepdConsent !== true/);
-  assert.match(frame, /hasValidAdsConsent\(\)/);
-  assert.match(frame, /noticiase-consent-v4/);
+  assert.match(frame, /askParentForAdsConsent\(\)/);
+  assert.match(frame, /noticiase-ad-consent/);
   assert.match(frame, /slot\.adsterraKey === key/);
   const appended = await executeAdFrame({ enabled: false, requireAepdConsent: true, slots: {} });
   assert.deepEqual(appended, []);
@@ -78,21 +90,19 @@ test("el iframe solo inicia el proveedor si existe consentimiento y la key perte
   };
   const noConsent = await executeAdFrame(allowedConfig);
   assert.deepEqual(noConsent, []);
-  const expiredConsent = await executeAdFrame(allowedConfig, {
-    ads: true,
-    updatedAt: new Date(Date.now() - 731 * 24 * 60 * 60 * 1000).toISOString(),
-  });
-  assert.deepEqual(expiredConsent, []);
+  const refused = await executeAdFrame(allowedConfig, { ads: false });
+  assert.deepEqual(refused, []);
+  const otherSender = await executeAdFrame(allowedConfig, { ads: true, source: "otro" });
+  assert.deepEqual(otherSender, []);
+  const otherOrigin = await executeAdFrame(allowedConfig, { ads: true, origin: "https://ejemplo.invalid" });
+  assert.deepEqual(otherOrigin, []);
   const wrongKey = await executeAdFrame({
     enabled: true,
     requireAepdConsent: true,
     slots: { top: { adsterraKey: "00000000000000000000000000000000" } },
-  }, { ads: true, updatedAt: new Date().toISOString() });
+  }, { ads: true });
   assert.deepEqual(wrongKey, []);
-  const allowed = await executeAdFrame(allowedConfig, {
-    ads: true,
-    updatedAt: new Date().toISOString(),
-  });
+  const allowed = await executeAdFrame(allowedConfig, { ads: true });
   assert.deepEqual(allowed, [`https://bauval.org/22/${allowedKey}`]);
 });
 

@@ -13,14 +13,12 @@ test("PayPal conserva el botón alojado del proyecto y no inventa un destino", (
   assert.equal(getPayPalDonateUrl(), "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC");
 });
 
-test("la página no anuncia un importe ni ofrece cobros mientras PayPal está pausado", () => {
+test("el botón invita a un café sin anunciar un importe no confirmado", () => {
   const component = read("src/components/CoffeeDonate.jsx");
   const legal = read("src/pages/Legal.jsx");
-  assert.match(component, /aportaciones está temporalmente pausada/i);
-  assert.match(component, /Apoyo temporalmente pausado/i);
-  assert.match(legal, /función de aportaciones.*temporalmente desactivada/i);
-  assert.match(legal, /no se muestra un enlace de cobro/i);
-  assert.doesNotMatch(component, /Donar 1 € para un café/);
+  assert.match(component, /<span>Donar para un café<\/span>/);
+  assert.match(legal, /«Donar para un café»/);
+  assert.doesNotMatch(component, /Donar \d+ ?€/);
 });
 
 test("la integración de PayPal no presenta Stripe como método activo", () => {
@@ -33,11 +31,10 @@ test("la página pública no expone un alias PayPal de respaldo innecesario", ()
   assert.doesNotMatch(config, /paypalMeUser|paypal\.me\//i);
 });
 
-test("PayPal permanece desactivado por defecto hasta validación por un titular legalmente elegible", () => {
+test("PayPal está activado y conserva un interruptor para pausarlo", () => {
   const component = read("src/components/CoffeeDonate.jsx");
-  assert.equal(SITE_CONFIG.paypalDonationsEnabled, false);
+  assert.equal(SITE_CONFIG.paypalDonationsEnabled, true);
   assert.match(component, /paypalDonationsEnabled\s*===\s*true/);
-  assert.match(component, /aportaciones.*temporalmente pausadas/i);
   assert.match(component, /donationsEnabled\s*\?\s*\(/);
   assert.match(component, /href=\{donateHref\}/);
 });

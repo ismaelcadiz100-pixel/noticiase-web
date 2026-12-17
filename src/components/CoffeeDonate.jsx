@@ -80,10 +80,10 @@ export function CoffeeDonateInline({ compact = false }) {
             rel="noopener noreferrer"
             data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
             className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] shrink-0 whitespace-nowrap rounded-md font-mono text-[11px] font-bold uppercase tracking-wider bg-[#0070ba] text-white hover:brightness-105 transition-all shadow-xs"
-            aria-label="Aportación voluntaria; comprueba el importe y las condiciones en PayPal antes de confirmar"
+            aria-label="Donar para un café con PayPal; eliges el importe en PayPal antes de confirmar"
           >
             <Coffee className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Apoyar NOTICIASE</span>
+            <span>Donar para un café</span>
           </a>
         ) : (
           <span
@@ -125,7 +125,9 @@ export function CoffeeDonateInline({ compact = false }) {
               ¿Te resulta útil NOTICIASE 24 H? Instala la App y comparte el proyecto
             </h3>
             <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
-              Portal gratuito sin muros de pago. La opción de aportaciones está temporalmente pausada; puedes seguir leyendo, suscribirte al RSS y compartir el proyecto gratuitamente.
+              {donationsEnabled
+                ? "Portal gratuito sin muros de pago. Si te resulta útil, puedes invitarnos a un café con una aportación voluntaria por PayPal."
+                : "Portal gratuito sin muros de pago. La opción de aportaciones está temporalmente pausada; puedes seguir leyendo, suscribirte al RSS y compartir el proyecto."}
             </p>
           </div>
         </div>
@@ -208,10 +210,10 @@ export function CoffeeDonateInline({ compact = false }) {
                 data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#ffc439] text-[#003087] hover:brightness-95 active:scale-95 transition-all shadow-xs"
                 title="PayPal - Forma segura de apoyar NOTICIASE"
-                aria-label="Aportación voluntaria a Noticiase mediante PayPal; verifica el importe antes de confirmar"
+                aria-label="Donar para un café a Noticiase con PayPal; eliges el importe en PayPal antes de confirmar"
               >
                 <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Apoyar NOTICIASE con PayPal</span>
+                <span>Donar para un café</span>
               </a>
             ) : (
               <span
