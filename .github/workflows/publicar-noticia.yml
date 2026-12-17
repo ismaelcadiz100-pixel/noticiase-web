@@ -1,0 +1,109 @@
+name: Noticiase — publicar noticia propia desde una incidencia
+
+# El titular abre una incidencia con la plantilla «Nueva noticia propia» (también desde la app de GitHub).
+# Este trabajo la convierte en una entrada de src/data/noticias-propias.json con un commit verificado,
+# lanza el control de calidad (Vercel publica al terminar) y, tras el despliegue, avisa a IndexNow.
+# Solo actúa si la incidencia la abre el propietario del repositorio.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  publicar:
+    # Serializa las escrituras en main (actualización cada 3 h y noticias propias).
+    concurrency:
+      group: noticiase-escribir-main
+      cancel-in-progress: false
+    if: github.event.issue.user.login == github.repository_owner && contains(github.event.issue.labels.*.name, 'noticia-propia')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      slug: ${{ steps.generar.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Generar la noticia
+        id: generar
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ERRORS_FILE: /tmp/errores.md
+        run: |
+          set +e
+          slug=$(node scripts/publicar-noticia.mjs src/data/noticias-propias.json /tmp/noticias.json)
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "fallo=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+      - name: Avisar de los errores en la incidencia
+        if: steps.generar.outputs.fallo == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          { echo "No se ha publicado. Corrige esto y abre otra incidencia:"; echo; cat /tmp/errores.md 2>/dev/null; } > /tmp/comentario.md
+          gh api "repos/$REPO/issues/$NUM/comments" -F body=@/tmp/comentario.md >/dev/null
+          exit 1
+      - name: Guardar en main con un commit verificado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SLUG: ${{ steps.generar.outputs.slug }}
+        run: |
+          sha=$(gh api "repos/$REPO/contents/src/data/noticias-propias.json?ref=main" --jq .sha)
+          base64 -w0 /tmp/noticias.json > /tmp/noticias.b64
+          gh api --method PUT "repos/$REPO/contents/src/data/noticias-propias.json" \
+            -f message="Noticia propia: $SLUG" \
+            -f branch=main \
+            -F content=@/tmp/noticias.b64 \
+            -f sha="$sha" --jq '.commit.verification.verified'
+      - name: Lanzar la comprobación de calidad
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run quality-check.yml --repo "$REPO" --ref main
+      - name: Responder y cerrar la incidencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          SLUG: ${{ steps.generar.outputs.slug }}
+        run: |
+          printf 'Publicada. Estará en https://noticiase.xyz/actualidad/%s en unos 5-10 minutos.\n' "$SLUG" > /tmp/ok.md
+          gh api "repos/$REPO/issues/$NUM/comments" -F body=@/tmp/ok.md >/dev/null
+          gh api --method PATCH "repos/$REPO/issues/$NUM" -f state=closed -f state_reason=completed >/dev/null
+
+  avisar-buscadores:
+    needs: publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Esperar al despliegue de Vercel
+        run: sleep 900
+      - name: Enviar a IndexNow la portada y las noticias propias
+        run: node scripts/ping-indexnow.mjs

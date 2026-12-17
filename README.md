@@ -17,6 +17,23 @@ Proyecto editorial individual y sin ánimo de lucro. Web: <https://noticiase.xyz
 Google no usa IndexNow: lee `https://noticiase.xyz/sitemap.xml` (índice de sitemaps),
 que se envía una sola vez en Google Search Console y Google vuelve a leer solo.
 
+## Publicar una noticia propia (desde el móvil)
+
+1. En la app de GitHub: repositorio → Issues → New → «Nueva noticia propia».
+2. Rellena titular, entradilla, sección, texto y fuentes, y envía.
+3. `.github/workflows/publicar-noticia.yml` la guarda en `src/data/noticias-propias.json`
+   (commit verificado), Vercel la publica en `/actualidad/<slug>` y 15 minutos después
+   se avisa a IndexNow. La incidencia se cierra con el enlace; si falta algo, responde con
+   los errores. Solo funciona si la incidencia la abre el propietario del repositorio.
+
+Las noticias propias de menos de 48 h entran en `news-sitemap.xml` (Google News).
+
+## Datos del titular en el aviso legal
+
+El NIF y el domicilio no se guardan en el repositorio. Se leen de las variables de entorno
+de Vercel `VITE_TITULAR_NIF` y `VITE_TITULAR_DOMICILIO` (Production). Si están vacías, no
+se muestran.
+
 ## Sitemaps (se generan en cada compilación)
 
 - `sitemap.xml` / `sitemap-index.xml`: índice.

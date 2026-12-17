@@ -1,0 +1,74 @@
+name: Nueva noticia propia
+description: Escribe una noticia de NOTICIASE. Al enviarla se publica sola en noticiase.xyz (unos 5-10 minutos).
+title: "Noticia: "
+labels: ["noticia-propia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Escribe con tus palabras. Solo se publica si la incidencia la abre el titular del repositorio.
+        Para Google News: hechos de actualidad, contados por ti y con las fuentes que has consultado.
+  - type: input
+    id: titulo
+    attributes:
+      label: Titular
+      description: Entre 30 y 110 caracteres.
+    validations:
+      required: true
+  - type: textarea
+    id: resumen
+    attributes:
+      label: Entradilla
+      description: Una o dos frases con lo esencial (qué, quién, cuándo, dónde).
+    validations:
+      required: true
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Sección
+      options:
+        - politica
+        - internacional
+        - economia
+        - tecnologia
+        - ccn-cert
+        - cni
+        - deportes
+        - ciencia
+        - salud
+        - biomedicina
+        - espacio
+        - renovables
+        - ecosistema
+        - cultura
+        - motor
+        - sucesos
+        - viajes
+        - gastronomia
+        - educacion
+        - criptomonedas
+        - moda
+        - empleo
+        - inmobiliaria
+        - agricultura
+    validations:
+      required: true
+  - type: textarea
+    id: cuerpo
+    attributes:
+      label: Texto
+      description: Separa los párrafos con una línea en blanco.
+    validations:
+      required: true
+  - type: textarea
+    id: claves
+    attributes:
+      label: Claves (opcional)
+      description: Una por línea. Se muestran como «Claves en 30 segundos».
+  - type: textarea
+    id: fuentes
+    attributes:
+      label: Fuentes
+      description: "Una por línea, con este formato: Nombre | https://direccion"
+    validations:
+      required: true

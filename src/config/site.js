@@ -31,8 +31,10 @@ export const SITE_CONFIG = {
 
   // Datos que la LSSI (art. 10) pide en el aviso legal de una web con publicidad. Los rellena el titular;
   // lo que se escriba aquí queda publicado en la web y en el repositorio.
-  titularNif: "",
-  titularDomicilio: "",
+  // No se escriben aquí (el repositorio es público): se leen de variables de entorno de Vercel
+  // VITE_TITULAR_NIF y VITE_TITULAR_DOMICILIO, que solo ve el titular en su panel.
+  titularNif: (import.meta.env?.VITE_TITULAR_NIF || "").trim(),
+  titularDomicilio: (import.meta.env?.VITE_TITULAR_DOMICILIO || "").trim(),
 
   // Integración PayPal existente: la cantidad fija de 1 EUR solo puede confirmarse en el panel alojado del proveedor.
   paypalHostedButtonId: "8TS2PD4ND9BSC",

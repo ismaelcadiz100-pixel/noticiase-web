@@ -8,13 +8,11 @@ export const FEEDS = [
   { url: "https://www.elconfidencial.com/rss/espana.xml", fuente: "El Confidencial", categoria: "politica" },
   { url: "https://www.eldiario.es/rss/", fuente: "elDiario.es", categoria: "politica" },
   { url: "https://www.elespanol.com/rss/", fuente: "El Español", categoria: "politica" },
-  { url: "https://www.rtve.es/api/noticias.rss", fuente: "RTVE", categoria: "politica" },
   { url: "https://www.20minutos.es/rss/", fuente: "20minutos", categoria: "politica" },
   { url: "https://cadenaser.com/arc/outboundfeeds/rss/?outputType=xml", fuente: "Cadena SER", categoria: "politica" },
   { url: "https://www.ondacero.es/rss/8145.xml", fuente: "Onda Cero", categoria: "politica" },
 
   // ── Ciberseguridad ───────────────────────────────────────────────────────
-  { url: "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed", fuente: "INCIBE", categoria: "ccn-cert" },
   { url: "https://www.cisa.gov/cybersecurity-advisories/all.xml", fuente: "CISA", categoria: "ccn-cert" },
   { url: "https://www.bleepingcomputer.com/feed/", fuente: "BleepingComputer", categoria: "ccn-cert" },
   { url: "https://feeds.feedburner.com/TheHackersNews", fuente: "The Hacker News", categoria: "ccn-cert" },
@@ -27,7 +25,6 @@ export const FEEDS = [
 
   // ── Inteligencia y Defensa ───────────────────────────────────────────────
   { url: "https://www.defensa.gob.es/comun/rssChannel/rssNotasPrensa.xml", fuente: "Ministerio de Defensa", categoria: "cni" },
-  { url: "https://www.ieee.es/rss/publicaciones.xml", fuente: "IEEE España", categoria: "cni" },
   { url: "https://www.realinstitutoelcano.org/feed/", fuente: "Real Instituto Elcano", categoria: "cni" },
   { url: "https://www.infodefensa.com/feed/all", fuente: "Infodefensa", categoria: "cni" },
   { url: "https://www.defensa.com/rss", fuente: "Defensa.com", categoria: "cni" },
@@ -61,7 +58,6 @@ export const FEEDS = [
   { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada", fuente: "El País Economía", categoria: "economia" },
   { url: "https://www.elconfidencial.com/rss/economia.xml", fuente: "El Confidencial Economía", categoria: "economia" },
   { url: "https://www.elmundo.es/rss/economia.xml", fuente: "El Mundo Economía", categoria: "economia" },
-  { url: "https://www.bolsamania.com/noticias/rss/", fuente: "Bolsamanía", categoria: "economia" },
 
   // ── Deportes ─────────────────────────────────────────────────────────────
   { url: "https://e00-marca.uecdn.es/rss/portada.xml", fuente: "Marca", categoria: "deportes" },
@@ -97,14 +93,12 @@ export const FEEDS = [
   { url: "https://www.universetoday.com/feed/", fuente: "Universe Today", categoria: "espacio" },
 
   // ── Renovables ───────────────────────────────────────────────────────────
-  { url: "https://www.energias-renovables.com/feed/", fuente: "Energías Renovables", categoria: "renovables" },
   { url: "https://www.pv-magazine.es/feed/", fuente: "PV Magazine España", categoria: "renovables" },
   { url: "https://electrek.co/feed/", fuente: "Electrek", categoria: "renovables" },
   { url: "https://www.evwind.com/feed/", fuente: "EVWind", categoria: "renovables" },
 
   // ── Ecosistema ───────────────────────────────────────────────────────────
   { url: "https://www.ecoticias.com/rss/", fuente: "Ecoticias", categoria: "ecosistema" },
-  { url: "https://www.ambientum.com/feed/", fuente: "Ambientum", categoria: "ecosistema" },
   { url: "https://es.greenpeace.org/es/feed/", fuente: "Greenpeace España", categoria: "ecosistema" },
   { url: "https://www.lavanguardia.com/rss/natural.xml", fuente: "La Vanguardia Natural", categoria: "ecosistema" },
 
@@ -160,7 +154,7 @@ export const FEEDS = [
   { url: "https://www.elconfidencial.com/rss/vivienda.xml", fuente: "El Confidencial Vivienda", categoria: "inmobiliaria" },
 
   // ── Agricultura ──────────────────────────────────────────────────────────
-  { url: "https://www.agrodigital.com/feed/", fuente: "AgroDigital", categoria: "agricultura" },
+  { url: "https://agroinformacion.com/feed/", fuente: "Agroinformación", categoria: "agricultura" },
   { url: "https://www.agronewscastillayleon.com/feed/", fuente: "AgroNews CyL", categoria: "agricultura" },
   { url: "https://www.freshplaza.es/rss.xml", fuente: "FreshPlaza ES", categoria: "agricultura" },
   // Respaldo extra para verticales de baja cadencia
