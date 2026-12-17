@@ -26,9 +26,9 @@ test("las rutas sin página propia van a la aplicación y el resto da 404", () =
   assert.match(read("public/404.html"), /noindex/);
 });
 
-test("la actualización programada solo anota la hora y la sube; no usa claves", () => {
+test("la actualización programada crea un commit verificado por la API y no usa claves", () => {
   const workflow = read(".github/workflows/actualizar-web.yml");
   assert.match(workflow, /cron: "41 \*\/3 \* \* \*"/);
-  assert.match(workflow, /git add \.actualizacion\n/);
-  assert.doesNotMatch(workflow, /secrets\.|git add -A|git add \.\n|--force/);
+  assert.match(workflow, /--method PUT "repos\/\$REPO\/contents\/\.actualizacion"/);
+  assert.doesNotMatch(workflow, /secrets\.|git push|git commit|author\[|committer\[/);
 });

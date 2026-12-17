@@ -2,6 +2,8 @@ name: Noticiase — actualizar la web publicada cada 3 horas
 
 # Vercel recoge noticias nuevas en cada compilación. Este trabajo solo anota la hora en
 # .actualizacion para que Vercel vuelva a compilar y publicar. No necesita claves.
+# El commit se crea con la API de GitHub para que salga firmado ("Verified"):
+# el proyecto de Vercel bloquea los commits sin verificar.
 on:
   schedule:
     - cron: "41 */3 * * *"
@@ -22,15 +24,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-      - name: Anotar la hora y subirla a main
+      - name: Anotar la hora en main con un commit verificado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          date -u +"%Y-%m-%dT%H:%M:%SZ" > .actualizacion
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .actualizacion
-          # El autor es la cuenta propietaria para que Vercel siga publicando si el repositorio pasa a privado.
-          git commit --author="ismaelcadiz100-pixel <336045154+ismaelcadiz100-pixel@users.noreply.github.com>" -m "Actualización automática de noticias"
-          git push origin HEAD:main
+          if ! sha=$(gh api "repos/$REPO/contents/.actualizacion?ref=main" --jq .sha 2>/dev/null); then sha=""; fi
+          contenido=$(date -u +"%Y-%m-%dT%H:%M:%SZ" | base64 -w0)
+          gh api --method PUT "repos/$REPO/contents/.actualizacion" \
+            -f message="Actualización automática de noticias" \
+            -f branch=main \
+            -f content="$contenido" \
+            ${sha:+-f sha="$sha"} --jq '.commit.verification.verified'
