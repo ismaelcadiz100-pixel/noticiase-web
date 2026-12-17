@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   publicar:
-    # Serializa las escrituras en main (actualización cada 3 h y noticias propias).
+    # Serializa las escrituras en main (actualización cada 2 h y noticias propias).
     concurrency:
       group: noticiase-escribir-main
       cancel-in-progress: false

@@ -256,3 +256,9 @@ html[data-calm="true"] .animate-ticker {
 html[data-calm="true"] .calm-hide {
   display: none !important;
 }
+
+/* Contraste AA en temas claros: los acentos de color fijo se oscurecen sobre fondos claros. */
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#0284c7\] { color: #025e8f; }
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#059669\] { color: #046c4e; }
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#d97706\] { color: #92480a; }
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#f97316\] { color: #b3400a; }
