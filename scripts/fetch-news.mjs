@@ -18,6 +18,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildStoryClusters } from "./lib/cluster-engine.mjs";
 import { FEEDS } from "./lib/feeds.mjs";
+import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-feed.mjs";
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
 import { ensureOgCards } from "./generate-og.mjs";
 import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
@@ -328,7 +329,7 @@ function parseFeedXml(rawXml, feed) {
         "";
     }
 
-    const enlace = normalizeUrl(decodeEntities(rawLink));
+    const enlace = normalizeUrl(resolveFeedLink(decodeEntities(rawLink), feed.url));
     if (!enlace) continue;
     if (isPromoOrCoupon(enlace, titulo)) continue;
 
@@ -388,7 +389,7 @@ async function fetchWithRetry(url, retries = 1) {
         }
         throw new Error(`HTTP ${res.status}`);
       }
-      return await res.text();
+      return decodeFeedBytes(await res.arrayBuffer(), res.headers.get("content-type") || "");
     } catch (err) {
       lastErr = err;
       if (attempt < retries) {
@@ -511,6 +512,7 @@ async function main() {
       const prev = JSON.parse(fs.readFileSync(newsPath, "utf8"));
       if (Array.isArray(prev)) {
         for (const item of prev) {
+          if (hasBrokenText(item)) continue; // se vuelve a descargar bien
           if (!item?.id || !item?.enlace || item.id.startsWith("demo") || isPromoOrCoupon(item.enlace, item.titulo)) continue;
           if (!item.lang) item.lang = detectArticleLang(item.fuente, item.titulo, item.descripcion);
           const ts = new Date(item.fecha_publicacion).getTime();
