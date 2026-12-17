@@ -1,7 +1,15 @@
 // Para incluir una pieza en news-sitemap.xml debe ser periodismo original de actualidad,
 // revisado editorialmente, y llevar esNoticia: true y fechaPublicacion ISO fiable.
 // Las guías permanentes y explicadores NO deben marcarse como noticias.
-export const ACTUALIDAD_ARTICLES = [
+import NOTICIAS_PROPIAS from "./noticias-propias.json" with { type: "json" };
+
+// Las noticias propias se publican desde una incidencia de GitHub (plantilla «Nueva noticia propia»)
+// y se guardan en noticias-propias.json. Van primero, de la más reciente a la más antigua.
+const PROPIAS_ORDENADAS = [...NOTICIAS_PROPIAS].sort(
+  (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime()
+);
+
+const ARTICULOS_FIJOS = [
   {
     slug: "guia-ciberseguridad-espana-2026",
     titulo: "Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el phishing",
@@ -200,6 +208,8 @@ export const ACTUALIDAD_ARTICLES = [
     ]
   }
 ];
+
+export const ACTUALIDAD_ARTICLES = [...PROPIAS_ORDENADAS, ...ARTICULOS_FIJOS];
 
 export function getActualidadBySlug(slug) {
   return ACTUALIDAD_ARTICLES.find((a) => a.slug === slug) || null;

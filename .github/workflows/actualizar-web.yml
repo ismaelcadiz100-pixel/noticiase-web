@@ -18,12 +18,12 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: noticiase-actualizar-web
-  cancel-in-progress: false
-
 jobs:
   marcar:
+    # Serializa las escrituras en main (actualización cada 3 h y noticias propias).
+    concurrency:
+      group: noticiase-escribir-main
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

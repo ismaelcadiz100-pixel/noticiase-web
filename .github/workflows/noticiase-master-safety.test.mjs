@@ -14,6 +14,7 @@ test("solo quedan los workflows en uso", () => {
     "actualizar-web.yml",
     "editorial-sources-audit.yml",
     "lighthouse-ci.yml",
+    "publicar-noticia.yml",
     "quality-check.yml",
     "scheduled-audit.yml",
   ]);
@@ -65,4 +66,12 @@ test("los workflows usan checkout v7 (el repositorio usa objetos Git SHA-256)", 
     const w = read(`.github/workflows/${name}`);
     assert.doesNotMatch(w, /actions\/checkout@v[1-6]\b/, `${name} usa una versión de checkout que falla con SHA-256`);
   }
+});
+
+test("solo el propietario puede publicar noticias desde una incidencia, sin interpolar su texto en el shell", () => {
+  const w = read(".github/workflows/publicar-noticia.yml");
+  assert.match(w, /github\.event\.issue\.user\.login == github\.repository_owner/);
+  assert.match(w, /ISSUE_BODY: \$\{\{ github\.event\.issue\.body \}\}/);
+  const uses = w.split("\n").filter((l) => /github\.event\.issue\.(body|title)/.test(l));
+  assert.deepEqual(uses.map((l) => l.trim()), ["ISSUE_BODY: ${{ github.event.issue.body }}"]);
 });
