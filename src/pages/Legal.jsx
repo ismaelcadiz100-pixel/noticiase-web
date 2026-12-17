@@ -93,6 +93,8 @@ export default function Legal({ mode = "aviso-legal" }) {
           <p>
             Titular y dirección editorial: <strong>{SITE_CONFIG.owner}</strong> ({SITE_CONFIG.location}) · Correo electrónico de contacto y rectificaciones:{" "}
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
+            {SITE_CONFIG.titularNif ? <> NIF: {SITE_CONFIG.titularNif}.</> : null}
+            {SITE_CONFIG.titularDomicilio ? <> Domicilio: {SITE_CONFIG.titularDomicilio}.</> : null}
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             <strong>NOTICIASE 24 H</strong> (La Corredera de Noticias) es un <strong>proyecto editorial individual con finalidad no lucrativa</strong>, impulsado y desarrollado por su titular en su propio nombre. No constituye por sí mismo una asociación, fundación ni otra entidad con personalidad jurídica propia. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.

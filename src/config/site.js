@@ -29,6 +29,11 @@ export const SITE_CONFIG = {
   telegramChannelUrl: "",
   blueskyProfileUrl: "",
 
+  // Datos que la LSSI (art. 10) pide en el aviso legal de una web con publicidad. Los rellena el titular;
+  // lo que se escriba aquí queda publicado en la web y en el repositorio.
+  titularNif: "",
+  titularDomicilio: "",
+
   // Integración PayPal existente: la cantidad fija de 1 EUR solo puede confirmarse en el panel alojado del proveedor.
   paypalHostedButtonId: "8TS2PD4ND9BSC",
   // Aportaciones activas. PayPal exige que el titular de la cuenta sea mayor de edad.

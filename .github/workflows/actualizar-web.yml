@@ -1,0 +1,36 @@
+name: Noticiase — actualizar la web publicada cada 3 horas
+
+# Vercel recoge noticias nuevas en cada compilación. Este trabajo solo anota la hora en
+# .actualizacion para que Vercel vuelva a compilar y publicar. No necesita claves.
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/actualizar-web.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticiase-actualizar-web
+  cancel-in-progress: false
+
+jobs:
+  marcar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Anotar la hora y subirla a main
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .actualizacion
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .actualizacion
+          # El autor es la cuenta propietaria para que Vercel siga publicando si el repositorio pasa a privado.
+          git commit --author="ismaelcadiz100-pixel <336045154+ismaelcadiz100-pixel@users.noreply.github.com>" -m "Actualización automática de noticias"
+          git push origin HEAD:main

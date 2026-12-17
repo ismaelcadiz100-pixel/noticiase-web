@@ -25,3 +25,10 @@ test("las rutas sin página propia van a la aplicación y el resto da 404", () =
   assert.deepEqual(config.rewrites.map((r) => r.source), ["/noticia/:id", "/guardados"]);
   assert.match(read("public/404.html"), /noindex/);
 });
+
+test("la actualización programada solo anota la hora y la sube; no usa claves", () => {
+  const workflow = read(".github/workflows/actualizar-web.yml");
+  assert.match(workflow, /cron: "41 \*\/3 \* \* \*"/);
+  assert.match(workflow, /git add \.actualizacion\n/);
+  assert.doesNotMatch(workflow, /secrets\.|git add -A|git add \.\n|--force/);
+});
