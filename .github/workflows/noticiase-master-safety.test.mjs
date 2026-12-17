@@ -59,3 +59,10 @@ test("no se guardan ZIP dentro de .github/workflows", () => {
   const nestedZips = fs.readdirSync(workflowDir).filter((name) => /\.zip$/i.test(name));
   assert.deepEqual(nestedZips, []);
 });
+
+test("los workflows usan checkout v7 (el repositorio usa objetos Git SHA-256)", () => {
+  for (const name of fs.readdirSync(workflowDir).filter((n) => /\.ya?ml$/i.test(n))) {
+    const w = read(`.github/workflows/${name}`);
+    assert.doesNotMatch(w, /actions\/checkout@v[1-6]\b/, `${name} usa una versión de checkout que falla con SHA-256`);
+  }
+});
