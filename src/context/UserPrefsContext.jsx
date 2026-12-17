@@ -308,6 +308,11 @@ export function UserPrefsProvider({ children }) {
     notify("Historial de noticias leídas vaciado", "ok");
   }, [notify]);
 
+  const clearLearnedTopics = useCallback(() => {
+    setPrefs((p) => ({ ...p, sectionAffinity: {} }));
+    notify("Temas aprendidos olvidados", "ok");
+  }, [notify]);
+
   const isRead = useCallback((id) => prefs.readIds.includes(id), [prefs.readIds]);
 
   const exportPrefsJson = useCallback(() => {
@@ -405,6 +410,7 @@ export function UserPrefsProvider({ children }) {
         isBookmarked,
         markRead,
         clearReadHistory,
+        clearLearnedTopics,
         isRead,
         exportPrefsJson,
         importPrefsJson,
