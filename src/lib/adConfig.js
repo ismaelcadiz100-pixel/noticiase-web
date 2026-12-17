@@ -3,6 +3,8 @@ const MIN_WIDTH = 120;
 const MAX_WIDTH = 1200;
 const MIN_HEIGHT = 40;
 const MAX_HEIGHT = 600;
+// Formatos banner extra autorizados para usar por nombre (no se activan solos).
+const NAMED_SLOTS = ["skyscraper160x600", "tower160x300", "tablet468x60"];
 
 /**
  * Resolves one allow-listed Adsterra banner slot.
@@ -13,17 +15,20 @@ export function resolveAdSlot(config, options = {}) {
     consentGranted = false,
     isDesktop = true,
     isRectangle = false,
+    named = "",
   } = options;
 
   if (consentGranted !== true) return null;
   if (config?.provider !== "Adsterra") return null;
   if (config?.enabled !== true || config?.requireAepdConsent !== true) return null;
 
-  const slotName = isRectangle
-    ? "sidebarCard"
-    : isDesktop
-      ? "midFeedDesktop"
-      : "midFeedMobile";
+  const slotName = NAMED_SLOTS.includes(named)
+    ? named
+    : isRectangle
+      ? "sidebarCard"
+      : isDesktop
+        ? "midFeedDesktop"
+        : "midFeedMobile";
   const slot = config.slots?.[slotName];
   if (!slot || typeof slot !== "object") return null;
 

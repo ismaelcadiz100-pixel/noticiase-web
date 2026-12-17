@@ -102,6 +102,7 @@ export function AdSlot({ variant = "horizontal", slotKey = "", placementId = "ad
     consentGranted: consent?.ads === true,
     isDesktop,
     isRectangle,
+    named: slotKey,
   });
 
   // Fail closed: no call to the ad provider while disabled or without explicit consent.
