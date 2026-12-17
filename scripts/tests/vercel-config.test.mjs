@@ -31,4 +31,7 @@ test("la actualización programada crea un commit verificado por la API y no usa
   assert.match(workflow, /cron: "41 \*\/3 \* \* \*"/);
   assert.match(workflow, /--method PUT "repos\/\$REPO\/contents\/\.actualizacion"/);
   assert.doesNotMatch(workflow, /secrets\.|git push|git commit|author\[|committer\[/);
+  assert.match(workflow, /actions: write/);
+  assert.match(workflow, /gh workflow run quality-check\.yml --repo "\$REPO" --ref main/);
+  assert.match(read(".github/workflows/quality-check.yml"), /workflow_dispatch:[\s\S]*\n  test-build:/);
 });

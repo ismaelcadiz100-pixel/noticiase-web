@@ -4,6 +4,8 @@ name: Noticiase — actualizar la web publicada cada 3 horas
 # .actualizacion para que Vercel vuelva a compilar y publicar. No necesita claves.
 # El commit se crea con la API de GitHub para que salga firmado ("Verified"):
 # el proyecto de Vercel bloquea los commits sin verificar.
+# Un commit hecho con la clave del propio workflow no lanza otros trabajos, así que se pide a mano la
+# comprobación "test-build": Vercel no asigna el dominio hasta que termina bien.
 on:
   schedule:
     - cron: "41 */3 * * *"
@@ -14,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: noticiase-actualizar-web
@@ -36,3 +39,8 @@ jobs:
             -f branch=main \
             -f content="$contenido" \
             ${sha:+-f sha="$sha"} --jq '.commit.verification.verified'
+      - name: Lanzar la comprobación de calidad sobre ese commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run quality-check.yml --repo "$REPO" --ref main
