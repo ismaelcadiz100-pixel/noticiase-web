@@ -1,3 +1,4 @@
+import { isNewSinceLastVisit } from "../lib/visitTracker.js";
 import { memo, useState, useEffect } from "react";
 import { Link } from "react-router";
 import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye } from "lucide-react";
@@ -28,6 +29,16 @@ export const NewsCard = memo(function NewsCard({
 
   const hasVisual = Boolean(prefs.showImages && thumb && !imgBroken);
   const ago = timeAgo(item.fecha_publicacion);
+  const isNew = !visited && isNewSinceLastVisit(item.fecha_publicacion);
+  const newBadge = isNew ? (
+    <span
+      className="ml-1.5 px-1.5 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase text-white"
+      style={{ backgroundColor: "var(--brand-accent)" }}
+      title="Publicada desde tu última visita"
+    >
+      Nuevo
+    </span>
+  ) : null;
   const rt = readingTime(item.descripcion);
 
   if (lead) {
@@ -83,7 +94,7 @@ export const NewsCard = memo(function NewsCard({
                 </span>
                 {ago && (
                   <span className="inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
-                    <Clock className="w-3 h-3" aria-hidden="true" /> {ago}
+                    <Clock className="w-3 h-3" aria-hidden="true" /> {ago}{newBadge}
                   </span>
                 )}
               </div>
@@ -198,7 +209,7 @@ export const NewsCard = memo(function NewsCard({
                     EN
                   </span>
                 )}
-                <span style={{ color: "var(--text-muted)" }}>{ago}</span>
+                <span style={{ color: "var(--text-muted)" }}>{ago}</span>{newBadge}
               </div>
               <div className="flex items-center gap-1 shrink-0">
                 <button
@@ -381,7 +392,7 @@ export const NewsCard = memo(function NewsCard({
           </div>
           <div className="flex items-center gap-1.5 shrink-0" style={{ color: "var(--text-muted)" }}>
             <Clock className="w-3 h-3" aria-hidden="true" />
-            <span>{ago}</span>
+            <span>{ago}</span>{newBadge}
           </div>
         </div>
 
