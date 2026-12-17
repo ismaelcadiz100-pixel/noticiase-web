@@ -262,3 +262,8 @@ html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#0284c7\] { co
 html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#059669\] { color: #046c4e; }
 html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#d97706\] { color: #92480a; }
 html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#f97316\] { color: #b3400a; }
+
+/* Áreas táctiles mínimas de 24 px en los enlaces del pie (WCAG 2.2 AA, 2.5.8). */
+@layer base {
+  footer a { display: inline-block; padding-block: 4px; }
+}
