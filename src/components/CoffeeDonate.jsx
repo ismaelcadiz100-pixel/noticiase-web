@@ -179,6 +179,27 @@ export function CoffeeDonateInline({ compact = false }) {
               <span>Boletín RSS</span>
             </a>
 
+            {[
+              ["Telegram", SITE_CONFIG.telegramChannelUrl],
+              ["WhatsApp", SITE_CONFIG.whatsappChannelUrl],
+              ["Bluesky", SITE_CONFIG.blueskyProfileUrl],
+            ]
+              .filter(([, url]) => url)
+              .map(([name, url]) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold hover:opacity-85 transition-opacity"
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
+                  aria-label={`Seguir NOTICIASE en ${name}`}
+                >
+                  <Radio className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{name}</span>
+                </a>
+              ))}
+
             <button
               type="button"
               onClick={handleSharePortal}
