@@ -1,37 +1,56 @@
-# NOTICIASE — candidata corregida de continuidad
+# NOTICIASE 24 H — La Corredera de Noticias
 
-**Estado actual: BUILD TÉCNICO APROBADO; PRODUCCIÓN NO-GO / NO PUBLICAR.**
+Proyecto editorial individual y sin ánimo de lucro. Web: <https://noticiase.xyz>
+(muestra los titulares de las últimas 48 horas, con enlace a cada medio original).
 
-Esta entrega contiene la aplicación NOTICIASE y una corrección de los workflows de seguridad. No se ha aplicado a GitHub `main` ni se ha desplegado en Cloudflare Pages.
+## Cómo se publica (automático)
 
-## Evidencias verificadas el 12-12-2026
+1. Todo cambio en `main` lanza el control **test-build** (`.github/workflows/quality-check.yml`).
+2. Vercel (proyecto `noticiase-web`) compila `main` con `npm run fetch-news && npm run build`
+   y publica de forma gradual (10 % durante 5 minutos y después 100 %).
+   Vercel solo acepta commits con firma verificada.
+3. `.github/workflows/actualizar-web.yml` se ejecuta cada 3 horas (`41 */3 * * *`, UTC):
+   - escribe la hora en `.actualizacion` con un commit verificado, lo que hace que Vercel
+     vuelva a compilar con noticias recién descargadas;
+   - 15 minutos después avisa a los buscadores de IndexNow (Bing, Yandex, Seznam, Naver…).
 
-- `npm run check:syntax`: correcto.
-- `npm run validate-data`: correcto; 1.800 artículos y 24 clústeres.
-- `npm run validate-release`: aprobado para el snapshot fechado `2026-12-12T04:18:52.598Z`: 142 feeds configurados, 98 correctos, 44 fallidos (69,01 %), 1.288 artículos recientes en ventana de 48 horas.
-- `npm run test:all`: 113/113 correctas en esta revisión: 104 pruebas del proyecto y 9 controles de seguridad/continuidad de workflows.
-- GitHub Actions — Build Vite de ZIP candidato, ejecución #2: el informe del artefacto confirma `npm ci`, Node 22.16.0, npm 10.9.2, Vite 6.4.6 y `npm run build` (Vite + prerender) completados. La puerta editorial aparece como `success` y la publicación como `NO REALIZADA`.
-- Artefacto descargado: 138 archivos `dist/`; 51 HTML y 9 XML. Los 9 XML pasan análisis sintáctico; las referencias principales a `/assets/` existen.
+Google no usa IndexNow: lee `https://noticiase.xyz/sitemap.xml` (índice de sitemaps),
+que se envía una sola vez en Google Search Console y Google vuelve a leer solo.
 
-Consulta `ACTUALIZACION-ULTIMA-VALIDACION-Y-PROXIMOS-PASOS-2026-12-12.md` para los hashes, límites y el orden seguro de aplicación.
+## Sitemaps (se generan en cada compilación)
 
-## Correcciones de esta revisión
+- `sitemap.xml` / `sitemap-index.xml`: índice.
+- `sitemap-pages.xml`: portada, secciones y páginas fijas.
+- `sitemap-articles.xml`: artículos de redacción propia (`/actualidad/...`).
+- `news-sitemap.xml`: solo artículos propios marcados `esNoticia: true` y publicados en las
+  últimas 48 h. Solo aparece en el índice cuando tiene alguno.
 
-- El workflow de despliegue admite SHA-1 de 40 caracteres y SHA-256 de 64 caracteres; compara el SHA aprobado con el SHA de la ejecución y del checkout.
-- El workflow de compilación registrará la huella SHA-256 exacta del ZIP candidato y el formato real de objetos Git (`git rev-parse --show-object-format`).
-- Se elimina un ZIP histórico incrustado dentro de `.github/workflows/`.
-- Se añaden pruebas que cubren SHA-1, SHA-256, longitudes truncadas, archivos ZIP históricos y trazabilidad del build.
-- Importación y actualización editorial se mantienen en solo lectura: sin escrituras en `main`, sin commits, sin pushes ni despliegues automáticos.
+Las fichas `/noticia/:id` son extractos de medios externos y llevan `noindex, follow`.
 
-## Configuración a conservar
+## Código
 
-- Dominio canónico previsto: `https://noticiase.xyz`.
-- Repositorio indicado: `ismaelcadiz100-pixel/noticiase-web`, rama de producción `main`.
-- Cloudflare Pages previsto: proyecto `noticiase-web`, salida `dist/`; conservar `functions/` en la raíz.
-- Adsterra permanece desactivada. PayPal permanece pausado/desactivado hasta verificar la configuración real del botón y las condiciones del titular.
+React 19 + Vite 6 + Tailwind 4.
 
-## Límites importantes
+- `scripts/fetch-news.mjs`: descarga y prepara las noticias, feeds RSS y sitemaps.
+- `scripts/lib/feeds.mjs`: fuentes.
+- `scripts/lib/decode-feed.mjs`: codificación y enlaces relativos.
+- `src/data/actualidad.js`: artículos de redacción propia.
+- `src/config/site.js`: datos del sitio y botón de PayPal.
+- `public/ads.config.json`: anuncios (Adsterra).
 
-El artefacto Vite demuestra que el build del código fuente y `package-lock.json` incluido en el candidato anterior terminó correctamente en GitHub Actions. El informe de ese run no registró todavía la huella del ZIP candidato ni el formato Git; esta candidata incorpora esa mejora para la siguiente ejecución. La huella del ZIP descargado de `main` no es el SHA del commit.
+Pruebas:
 
-La exportación actual de `main` todavía contiene workflows antiguos con capacidad de escritura/importación y disparadores automáticos de despliegue. **No subir otra ZIP a la raíz de `main` ni ejecutar el importador antiguo** hasta sustituir y verificar primero los workflows remotos. Tampoco ejecutar Deploy ni cambiar DNS.
+```
+npm ci
+npm run test:all
+npm run fetch-news && npm run build
+```
+
+Los datos de `public/data` y los `.xml` de `public/` que hay en el repositorio son de
+referencia; se regeneran en cada compilación.
+
+## Reglas
+
+- El repositorio es público: no añadir datos personales del titular (DNI, domicilio).
+- No inventar líneas de `ads.txt`.
+- El robot de noticias (NoticiaseBot) se identifica siempre como tal.

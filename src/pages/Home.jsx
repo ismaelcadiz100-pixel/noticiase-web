@@ -75,8 +75,10 @@ export default function Home() {
   const knownUpdatedAt = useRef(null);
 
   useEffect(() => {
+    // Mientras se cargan los datos no se marca noindex: los buscadores verían una portada vacía.
+    if (loading) return;
     applyHomeSEO({ noindex: snapshotStale });
-  }, [snapshotStale]);
+  }, [snapshotStale, loading]);
 
   useEffect(() => {
     setLangFilter(prefs.defaultLang || "all");
@@ -652,7 +654,7 @@ export default function Home() {
       </div>
 
       <main id="contenido-principal" className="flex-1 layout-shell py-5 sm:py-6">
-        {!query && (snapshotStale || meta?.freshness?.stale === true) && (
+        {!query && !loading && (snapshotStale || meta?.freshness?.stale === true) && (
           <div
             role="status"
             className="mb-4 flex items-start gap-2 rounded-lg border p-3 text-xs"

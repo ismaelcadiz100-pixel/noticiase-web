@@ -44,3 +44,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: gh workflow run quality-check.yml --repo "$REPO" --ref main
+
+  avisar-buscadores:
+    # Avisa a Bing, Yandex, Seznam, Naver y demás buscadores de IndexNow de que la web ha cambiado.
+    # Espera a que Vercel compile y termine el despliegue gradual (10 % durante 5 minutos).
+    # Google no usa IndexNow: lee el sitemap enviado una vez en Search Console.
+    needs: marcar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Esperar al despliegue de Vercel
+        run: sleep 900
+      - name: Comprobar que la web responde
+        run: curl -fsS -o /dev/null -w "HTTP %{http_code}\n" https://noticiase.xyz/
+      - name: Enviar las URL principales a IndexNow
+        run: node scripts/ping-indexnow.mjs

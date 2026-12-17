@@ -29,15 +29,11 @@ test("el build de diagnóstico existe y queda separado del build de producción"
   assert.doesNotMatch(previewBuild, /wrangler|pages deploy|vercel deploy/i);
 });
 
-test("los workflows de publicación usan siempre la compilación protegida", () => {
-  for (const file of [
-    ".github/workflows/deploy-cloudflare-pages.yml",
-    ".github/workflows/import-zip.yml",
-  ]) {
-    const workflow = read(file);
-    assert.match(workflow, /npm run build(?:\s|$)/, `${file} debe usar npm run build protegido`);
-    assert.doesNotMatch(workflow, /npm run build:preview/, `${file} no puede usar el build de diagnóstico`);
-  }
+test("Vercel publica con la compilación protegida", () => {
+  const vercel = JSON.parse(read("vercel.json"));
+  const buildCommand = vercel.buildCommand || "";
+  assert.match(buildCommand, /npm run build(?:\s|$)/);
+  assert.doesNotMatch(buildCommand, /build:preview/);
 });
 
 test("los workflows de diagnóstico usan la compilación de preview y nunca despliegan", () => {
@@ -45,10 +41,7 @@ test("los workflows de diagnóstico usan la compilación de preview y nunca desp
     ".github/workflows/quality-check.yml",
     ".github/workflows/lighthouse-ci.yml",
     ".github/workflows/scheduled-audit.yml",
-    ".github/workflows/noticiase-master-autonomous.yml",
-    ".github/workflows/validate-candidate-zip.yml",
     ".github/workflows/editorial-sources-audit.yml",
-    ".github/workflows/update-news.yml",
   ]) {
     const workflow = read(file);
     assert.match(workflow, /npm run build:preview/, `${file} debe poder compilar para diagnóstico sin liberar producción`);
