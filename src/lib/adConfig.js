@@ -57,7 +57,8 @@ function readAllowedUrl(raw, allowedHosts) {
 }
 
 function adsActive(config) {
-  return config?.provider === "Adsterra" && config?.enabled === true && config?.requireAepdConsent === true;
+  const provider = String(config?.provider || "").trim();
+  return provider !== "" && provider !== "none" && config?.enabled === true && config?.requireAepdConsent === true;
 }
 
 /**

@@ -1,29 +1,10 @@
 {
-  "provider": "Adsterra",
-  "enabled": true,
-  "publisherId": "3508032",
-  "domain": "noticiase.xyz",
-  "codeStatus": "panel-export-2026-12-18",
+  "provider": "none",
+  "enabled": false,
   "requireAepdConsent": true,
-  "allowedScriptHosts": ["bauval.org", "abscloud.org"],
-  "allowedLinkHosts": ["araplhn.org"],
-  "formats": {
-    "socialBar": {
-      "label": "Social Bar",
-      "adUnitId": "32918500",
-      "src": "https://bauval.org/14/e3556b7f5ccc2450e3b337c61ac76b91"
-    },
-    "popunder": {
-      "label": "Popunder",
-      "adUnitId": "32918502",
-      "src": "https://abscloud.org/1/71dea849c013336abbee838cb322ff4f"
-    },
-    "smartlink": {
-      "label": "Smartlink (enlace directo)",
-      "adUnitId": "32918499",
-      "url": "https://araplhn.org/4/01444637bc1396272ff836e5c7843b84"
-    }
-  },
+  "allowedScriptHosts": [],
+  "allowedLinkHosts": [],
+  "formats": {},
   "slots": {},
-  "activationNote": "Códigos del panel de Adsterra para noticiase.xyz (18/12). No hay banners en la exportación: los huecos de banner quedan retirados hasta que haya claves nuevas en slots. Pendiente la línea de ads.txt."
+  "activationNote": "18/12: Adsterra retirado por decisión del titular. Sin anuncios hasta elegir otra red. Para activarla: poner provider, enabled=true, hosts permitidos y códigos en formats/slots, y añadir sus dominios a la CSP."
 }

@@ -8,10 +8,8 @@ import vm from "node:vm";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
-test("Adsterra está activada y sigue exigiendo activación explícita de build", () => {
-  const config = JSON.parse(read("public/ads.config.json"));
+test("los anuncios siguen exigiendo activación explícita de build", () => {
   const component = read("src/components/AdSlot.jsx");
-  assert.equal(config.enabled, true);
   assert.match(read(".env.production"), /^VITE_ADS_ENABLED=true$/m);
   assert.match(component, /VITE_ADS_ENABLED === "true"/);
   assert.match(component, /if \(!ADS_ENABLED\) return null/);

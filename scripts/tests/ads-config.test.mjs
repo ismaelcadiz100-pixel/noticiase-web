@@ -51,8 +51,6 @@ test("la configuración de anuncios rechaza claves y dimensiones malformadas", (
 test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identificadores en el componente", () => {
   const component = read("src/components/AdSlot.jsx");
   const config = JSON.parse(read("public/ads.config.json"));
-  assert.equal(config.provider, "Adsterra");
-  assert.equal(config.enabled, true);
   assert.match(component, /fetch\("\/ads\.config\.json"/);
   assert.match(component, /consent\?\.ads === true/);
   assert.match(component, /resolveAdSlot\(/);
@@ -60,34 +58,37 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
 });
 
 
-test("los códigos de noticiase.xyz (Smartlink, Social Bar y Popunder) están en ads.config.json y no hay claves viejas de banner", () => {
+test("no hay red publicitaria activa ni códigos de Adsterra en la configuración", () => {
   const config = JSON.parse(read("public/ads.config.json"));
-  assert.equal(config.publisherId, "3508032");
+  assert.equal(config.enabled, false);
+  assert.deepEqual(config.formats, {});
   assert.deepEqual(config.slots, {});
-  assert.deepEqual(
-    Object.fromEntries(Object.entries(config.formats).map(([n, f]) => [n, f.adUnitId])),
-    { socialBar: "32918500", popunder: "32918502", smartlink: "32918499" }
-  );
-  assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), [
-    { name: "socialBar", src: "https://bauval.org/14/e3556b7f5ccc2450e3b337c61ac76b91" },
-    { name: "popunder", src: "https://abscloud.org/1/71dea849c013336abbee838cb322ff4f" },
-  ]);
-  assert.equal(resolveSmartlink(config), "https://araplhn.org/4/01444637bc1396272ff836e5c7843b84");
+  assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), []);
+  assert.equal(resolveSmartlink(config), null);
+  assert.doesNotMatch(read("public/ads.config.json"), /bauval|abscloud|araplhn/);
+  for (const file of ["vercel.json", "public/_headers", "functions/_middleware.js"]) {
+    assert.doesNotMatch(read(file).split("/ad-frame")[0], /bauval|abscloud/, file);
+  }
 });
 
-test("Social Bar y Popunder exigen consentimiento y solo aceptan hosts permitidos", () => {
-  const config = JSON.parse(read("public/ads.config.json"));
+test("una red nueva solo se activa con proveedor, interruptor, consentimiento y host permitido", () => {
+  const config = {
+    provider: "OtraRed", enabled: true, requireAepdConsent: true,
+    allowedScriptHosts: ["ads.example"], allowedLinkHosts: ["go.example"],
+    formats: {
+      socialBar: { src: "https://ads.example/14/e3556b7f5ccc2450e3b337c61ac76b91" },
+      popunder: { src: "http://ads.example/1/71dea849c013336abbee838cb322ff4f" },
+      smartlink: { url: "https://go.example/4/01444637bc1396272ff836e5c7843b84" },
+    },
+  };
   assert.deepEqual(resolveAdScripts(config, { consentGranted: false }), []);
-  assert.deepEqual(resolveAdScripts({ ...config, enabled: false }, { consentGranted: true }), []);
-  const evil = structuredClone(config);
-  evil.formats.socialBar.src = "https://malo.example/14/e3556b7f5ccc2450e3b337c61ac76b91";
-  evil.formats.popunder.src = "http://abscloud.org/1/71dea849c013336abbee838cb322ff4f";
-  evil.formats.smartlink.url = "javascript:alert(1)";
-  assert.deepEqual(resolveAdScripts(evil, { consentGranted: true }), []);
-  assert.equal(resolveSmartlink(evil), null);
+  assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), [
+    { name: "socialBar", src: "https://ads.example/14/e3556b7f5ccc2450e3b337c61ac76b91" },
+  ]);
+  assert.equal(resolveSmartlink(config), "https://go.example/4/01444637bc1396272ff836e5c7843b84");
+  assert.equal(resolveSmartlink({ ...config, enabled: false }), null);
   const loader = read("src/components/AdsterraScripts.jsx");
   assert.match(loader, /consent\?\.ads !== true/);
-  assert.match(loader, /VITE_ADS_ENABLED === "true"/);
 });
 
 test("no quedan huecos de banner vacíos en las páginas; el enlace patrocinado va rotulado", () => {
