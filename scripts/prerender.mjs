@@ -186,7 +186,7 @@ function main() {
       : "";
     const artBody = `${renderNavHtml()}<main id="contenido-principal"><article>
       <nav aria-label="Migas de pan"><a href="/">NOTICIASE 24 H</a> / <a href="/actualidad">Redacción Propia</a>${sec ? ` / <a href="/${esc(sec.slug)}">${esc(sec.label)}</a>` : ""}</nav>
-      <p>${esc(art.etiqueta)} · Por <a href="/quienes-somos"><strong>${esc(art.autor)}</strong></a> (${esc(art.cargoAutor)})</p>
+      <p>${esc(art.etiqueta)} · Por <a href="/quienes-somos#autor"><strong>${esc(art.autor)}</strong></a> (${esc(art.cargoAutor)})</p>
       <p>Publicada: <time datetime="${esc(art.fechaPublicacion)}">${esc(art.fechaPublicacion)}</time>${wasUpdated(art) ? ` · Actualizada: <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}</p>
       <h1>${esc(art.titulo)}</h1>
       <p><strong>${esc(art.resumen)}</strong></p>
@@ -197,6 +197,8 @@ function main() {
       ${tableHtml}
       <h2>Fuentes oficiales consultadas</h2>
       <ul>${(art.fuentes || []).map((f) => `<li><a href="${esc(f.url)}">${esc(f.nombre)}</a></li>`).join("")}</ul>
+      ${art.correccion ? `<p role="note"><strong>Corregido${wasUpdated(art) ? ` el <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}:</strong> ${esc(art.correccion)}</p>` : ""}
+      <p>¿Has visto un error? <a href="mailto:soporte@desarrollo-i-a.com?subject=${encodeURIComponent(`Rectificación: ${art.titulo}`)}">Solicitar rectificación</a> · Se revisa en 48 horas hábiles (<a href="/politica-editorial">política de correcciones</a>).</p>
     </article>
     ${related.length ? `<section><h2>Sigue leyendo</h2><ul>${related.map((r) => `<li><a href="/actualidad/${esc(r.slug)}">${esc(r.titulo)}</a></li>`).join("")}</ul></section>` : ""}
     </main>`;

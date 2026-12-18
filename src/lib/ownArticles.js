@@ -53,7 +53,7 @@ export function buildArticleJsonLd(art, { baseUrl, sectionLabel } = {}) {
       "@type": "Person",
       name: art.autor,
       jobTitle: art.cargoAutor,
-      url: absoluteUrl(baseUrl, "/quienes-somos"),
+      url: absoluteUrl(baseUrl, "/quienes-somos#autor"),
     },
     publisher,
   };
