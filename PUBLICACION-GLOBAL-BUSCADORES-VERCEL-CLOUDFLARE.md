@@ -51,11 +51,10 @@ Los navegadores no son buscadores ni tienen un registro universal de sitios para
 
 ## Publicidad y donaciones
 
-- Adsterra conserva el publisher ID `3508032` y se han transcrito los tres slots que el usuario aportó: 300 × 250 (`32807889`), 728 × 90 (`32807890`) y 320 × 50 (`32807891`). Las claves se centralizan en `public/ads.config.json`; la configuración queda `enabled: false` y el build usa `VITE_ADS_ENABLED=false`. No se hacen peticiones a Adsterra antes de que exista consentimiento explícito de publicidad.
-- Las claves de los formatos ya no están duplicadas en `AdSlot.jsx`: el componente consulta `public/ads.config.json` en el mismo origen solo después de aceptar publicidad, valida proveedor, clave y dimensiones, y el iframe vuelve a comprobar interruptor, slot permitido y consentimiento. Los formatos popunder, social bar, interstitial y direct link siguen prohibidos por configuración.
-- **Verificación obligatoria de Adsterra:** las claves proceden de las capturas y fragmentos HTML enviados por el usuario; no se ha iniciado sesión en el panel para verificarlas de forma independiente. La candidata marca `codeStatus: pending-live-dashboard-verification` y mantiene los anuncios apagados hasta confirmar aprobación de `noticiase.xyz`, correspondencia entre ID, formato y clave, códigos vigentes y condiciones del panel. Si el panel ofrece códigos actualizados mediante Websites → GET CODE, usar exactamente los que muestre para cada slot.
-- La persona titular/administradora de la cuenta debe confirmar aprobación de `https://noticiase.xyz`, inventario/formato aceptado y condiciones del proveedor. Mantener desactivada la opción BOOST CPM si ello habilita formatos que no se hayan revisado. Verificar los anuncios servidos y bloquear formatos no compatibles con la línea editorial, la audiencia o las obligaciones aplicables.
-- `public/ads.txt` no debe inventarse. Solo incorporar la línea literal de vendedor proporcionada por Adsterra en el panel publisher; después comprobar HTTP 200, `text/plain` y que el registro corresponde exactamente a la cuenta y dominio.
+- Publicidad: la red activa es HilltopAds (video slider, banners 300×250 y 300×100 móvil, y enlaces patrocinados rotulados). Los códigos viven en `public/ads.config.json`; el build usa `VITE_ADS_ENABLED=true` y no se contacta con la red antes del consentimiento publicitario explícito. Adsterra se retiró del código el 18/12.
+- Popunder, in-page push, social bar e interstitial están retirados por las políticas de Chrome y Google News. No reactivarlos sin decisión expresa del titular.
+- Verificar con el titular que la cuenta de HilltopAds tiene aprobado `https://noticiase.xyz` y que los formatos servidos son compatibles con la línea editorial.
+- `public/ads.txt` no debe inventarse. Solo incorporar la línea literal de vendedor que proporcione HilltopAds en su panel publisher; después comprobar HTTP 200 y `text/plain`.
 - PayPal conserva el botón alojado actual `8TS2PD4ND9BSC`. La web presenta 1 EUR como referencia de apoyo voluntario («un café»), pero el importe real, la moneda y la periodicidad se configuran dentro de PayPal. El botón alojado se debe revisar en PayPal → botones guardados; no añadir parámetros de importe a la URL para intentar forzarlo. El importe final debe ser visible antes de confirmar y no debe existir una suscripción/cargo recurrente no solicitado.
 - La publicidad y el apoyo voluntario nunca deben bloquear la lectura ni confundirse con contenido editorial. La gestión de la cuenta, los contratos, requisitos de edad/representación y los pagos deben quedar a cargo de la persona adulta o titular autorizada, sin eludir verificaciones del proveedor.
 
@@ -82,7 +81,6 @@ Los navegadores no son buscadores ni tienen un registro universal de sitios para
 - Google Search Console verification: https://support.google.com/webmasters/answer/9008080?hl=es
 - Bing sitemaps: https://www2.bing.com/webmasters/help/sitemaps-3b5cf6ed
 - Bing URL submission/IndexNow: https://www.bing.com/webmasters/help/URL-Submission-62f2860b
-- Adsterra — Ad Intelligence Engine: https://adsterra.com/blog/es/ad-intelligence-engine-de-adsterra/
 - AEPD — Guía sobre el uso de las cookies (mayo 2024): https://www.aepd.es/guias/guia-cookies.pdf
 - PayPal ES — editar botones alojados: https://www.paypal.com/es/cshelp/article/%C2%BFc%C3%B3mo-puedo-editar-la-informaci%C3%B3n-en-los-botones-de-pago-de-paypal-ts1166
 - Cloudflare Pages Git integration: https://developers.cloudflare.com/pages/configuration/git-integration/

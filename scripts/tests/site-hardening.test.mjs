@@ -82,7 +82,7 @@ test("RUM solo se inicializa tras aceptar analítica y se detiene al retirar el 
 
 test("analítica y publicidad requieren selección explícita; rechazo y aceptación son visibles en el diálogo", () => {
   const consent = read("src/context/ConsentContext.jsx");
-  const ads = read("src/components/AdSlot.jsx");
+  const ads = read("src/components/HilltopAds.jsx");
   const dialog = read("src/components/CookieConsent.jsx");
   assert.match(consent, /if \(consent\?\.analytics === true\) \{\s*loadGoogleAnalytics\(\);\s*return initRumTelemetry\(\);/);
   assert.match(consent, /revokeGoogleAnalytics\(\)/);

@@ -3,7 +3,6 @@ import { Routes, Route, Link } from "react-router";
 import Home from "./pages/Home.jsx";
 import { SECTIONS } from "./config/sections.js";
 import { CookieConsent } from "./components/CookieConsent.jsx";
-import { AdsterraScripts } from "./components/AdsterraScripts.jsx";
 import { HilltopGlobalScripts } from "./components/HilltopAds.jsx";
 import { MobileBottomNav } from "./components/MobileBottomNav.jsx";
 import { ReadingProgressBar } from "./components/ReadingProgressBar.jsx";
@@ -115,7 +114,6 @@ export default function App() {
       )}
       <ToastContainer />
       <CookieConsent />
-      <AdsterraScripts />
       <HilltopGlobalScripts />
     </>
   );

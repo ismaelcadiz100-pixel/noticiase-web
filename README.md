@@ -53,7 +53,7 @@ React 19 + Vite 6 + Tailwind 4.
 - `scripts/lib/decode-feed.mjs`: codificación y enlaces relativos.
 - `src/data/actualidad.js`: artículos de redacción propia.
 - `src/config/site.js`: datos del sitio y botón de PayPal.
-- `public/ads.config.json`: anuncios (Adsterra).
+- `public/ads.config.json`: anuncios (HilltopAds).
 
 Pruebas:
 
