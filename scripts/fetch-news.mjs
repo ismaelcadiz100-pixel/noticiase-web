@@ -910,7 +910,18 @@ async function main() {
   if (!freshness.stale && lastmodFromSnapshot) {
     addPageUrl("/", lastmodFromSnapshot);
     addPageUrl("/resumen-expres", lastmodFromSnapshot);
-    for (const [hSlug] of UTILITY_HUBS.slice(1)) addPageUrl(`/${hSlug}`, lastmodFromSnapshot);
+    // Solo paneles indexables: prerender.mjs marca noindex los que no tienen datos verificados,
+    // y Search Console da error si el sitemap envía una URL con noindex.
+    const hubIndexable = {
+      servicios: Object.values(utilityFreshness).some(Boolean),
+      "luz-hoy": Boolean(utilityFreshness.pvpc),
+      carburantes: Boolean(utilityFreshness.carburantes),
+      "euribor-hoy": Boolean(utilityFreshness.euribor),
+      "boe-hoy": Boolean(utilityFreshness.boe),
+    };
+    for (const [hSlug] of UTILITY_HUBS.slice(1)) {
+      if (hubIndexable[hSlug]) addPageUrl(`/${hSlug}`, lastmodFromSnapshot);
+    }
     for (const slug of ALL_SECTION_SLUGS) {
       if ((categoryCounts[slug] || 0) >= 3) addPageUrl(`/${slug}`, lastmodFromSnapshot);
     }
