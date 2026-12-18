@@ -24,7 +24,8 @@ export const SITE_CONFIG = {
   gaMeasurementId: "G-WEN2T01L5Y",
   logoRrmUrl: "/icons/logo-rrm-1000.png",
 
-  // Google Favorites oficial (dic. 2026)
+  // Favoritos de Google (antes «fuentes preferidas»), enlace directo oficial:
+  // https://developers.google.com/search/docs/appearance/favorites#deeplink
   googleFavoritesUrl: `https://www.google.com/preferences/favorites?q=${encodeURIComponent(resolvedHost)}`,
   googleNewsPublicationUrl: "",
 
