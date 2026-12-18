@@ -1,1 +1,399 @@
-[]
+[
+  {
+    "slug": "precio-luz-2026-12-18",
+    "titulo": "Precio de la luz del viernes 18 de diciembre: la hora más barata es de 04 a 05 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el viernes 18 de diciembre es de 0,2287 €/kWh, según Red Eléctrica. La hora más barata, de 04-05 h, cuesta 0,1384 €/kWh y la más cara, de 20-21 h, 0,3129 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-18T19:26:45.877Z",
+    "fechaActualizacion": "2026-12-18T19:26:45.877Z",
+    "tiempoLectura": "2 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 03-04 h (0,1408 €/kWh), 04-05 h (0,1384 €/kWh), 05-06 h (0,1473 €/kWh).",
+      "Horas más caras: 19-20 h (0,3114 €/kWh), 20-21 h (0,3129 €/kWh), 21-22 h (0,3117 €/kWh).",
+      "Precio medio del día: 0,2287 €/kWh."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el viernes 18 de diciembre. El precio medio del día es de 0,2287 €/kWh, con un mínimo de 0,1384 €/kWh entre las 04-05 h y un máximo de 0,3129 €/kWh entre las 20-21 h.",
+      "La diferencia entre la hora más cara y la más barata es de 0,1745 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el viernes 18 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,1701",
+          "Barata"
+        ],
+        [
+          "01-02 h",
+          "0,1603",
+          "Barata"
+        ],
+        [
+          "02-03 h",
+          "0,1492",
+          "Barata"
+        ],
+        [
+          "03-04 h",
+          "0,1408",
+          "Barata"
+        ],
+        [
+          "04-05 h",
+          "0,1384",
+          "Barata"
+        ],
+        [
+          "05-06 h",
+          "0,1473",
+          "Barata"
+        ],
+        [
+          "06-07 h",
+          "0,1732",
+          "Barata"
+        ],
+        [
+          "07-08 h",
+          "0,2113",
+          "Barata"
+        ],
+        [
+          "08-09 h",
+          "0,2473",
+          "Cara"
+        ],
+        [
+          "09-10 h",
+          "0,2397",
+          "Media"
+        ],
+        [
+          "10-11 h",
+          "0,2916",
+          "Cara"
+        ],
+        [
+          "11-12 h",
+          "0,2822",
+          "Cara"
+        ],
+        [
+          "12-13 h",
+          "0,2778",
+          "Cara"
+        ],
+        [
+          "13-14 h",
+          "0,2754",
+          "Cara"
+        ],
+        [
+          "14-15 h",
+          "0,2147",
+          "Media"
+        ],
+        [
+          "15-16 h",
+          "0,2279",
+          "Media"
+        ],
+        [
+          "16-17 h",
+          "0,2384",
+          "Media"
+        ],
+        [
+          "17-18 h",
+          "0,2392",
+          "Media"
+        ],
+        [
+          "18-19 h",
+          "0,3108",
+          "Cara"
+        ],
+        [
+          "19-20 h",
+          "0,3114",
+          "Cara"
+        ],
+        [
+          "20-21 h",
+          "0,3129",
+          "Cara"
+        ],
+        [
+          "21-22 h",
+          "0,3117",
+          "Cara"
+        ],
+        [
+          "22-23 h",
+          "0,2261",
+          "Media"
+        ],
+        [
+          "23-24 h",
+          "0,1900",
+          "Barata"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "media": 0.2287,
+      "min": 0.1384,
+      "max": 0.3129
+    }
+  },
+  {
+    "slug": "precio-luz-2026-12-19",
+    "titulo": "Precio de la luz del sábado 19 de diciembre: la hora más barata es de 14 a 15 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el sábado 19 de diciembre es de 0,1138 €/kWh, según Red Eléctrica. La hora más barata, de 14-15 h, cuesta 0,0659 €/kWh y la más cara, de 20-21 h, 0,1633 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-18T19:26:45.877Z",
+    "fechaActualizacion": "2026-12-18T19:26:45.877Z",
+    "tiempoLectura": "2 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 12-13 h (0,0686 €/kWh), 13-14 h (0,0673 €/kWh), 14-15 h (0,0659 €/kWh).",
+      "Horas más caras: 00-01 h (0,1612 €/kWh), 19-20 h (0,1548 €/kWh), 20-21 h (0,1633 €/kWh).",
+      "La media baja un 50,2 % respecto al día anterior (0,2287 €/kWh)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el sábado 19 de diciembre. El precio medio del día es de 0,1138 €/kWh, con un mínimo de 0,0659 €/kWh entre las 14-15 h y un máximo de 0,1633 €/kWh entre las 20-21 h. La media baja un 50,2 % respecto al día anterior (0,2287 €/kWh).",
+      "La diferencia entre la hora más cara y la más barata es de 0,0974 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el sábado 19 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,1612",
+          "Cara"
+        ],
+        [
+          "01-02 h",
+          "0,1326",
+          "Cara"
+        ],
+        [
+          "02-03 h",
+          "0,1365",
+          "Cara"
+        ],
+        [
+          "03-04 h",
+          "0,1060",
+          "Media"
+        ],
+        [
+          "04-05 h",
+          "0,0894",
+          "Barata"
+        ],
+        [
+          "05-06 h",
+          "0,0825",
+          "Barata"
+        ],
+        [
+          "06-07 h",
+          "0,0777",
+          "Barata"
+        ],
+        [
+          "07-08 h",
+          "0,1082",
+          "Media"
+        ],
+        [
+          "08-09 h",
+          "0,1140",
+          "Media"
+        ],
+        [
+          "09-10 h",
+          "0,1325",
+          "Cara"
+        ],
+        [
+          "10-11 h",
+          "0,1149",
+          "Media"
+        ],
+        [
+          "11-12 h",
+          "0,0984",
+          "Barata"
+        ],
+        [
+          "12-13 h",
+          "0,0686",
+          "Barata"
+        ],
+        [
+          "13-14 h",
+          "0,0673",
+          "Barata"
+        ],
+        [
+          "14-15 h",
+          "0,0659",
+          "Barata"
+        ],
+        [
+          "15-16 h",
+          "0,0696",
+          "Barata"
+        ],
+        [
+          "16-17 h",
+          "0,0943",
+          "Barata"
+        ],
+        [
+          "17-18 h",
+          "0,1285",
+          "Media"
+        ],
+        [
+          "18-19 h",
+          "0,1486",
+          "Cara"
+        ],
+        [
+          "19-20 h",
+          "0,1548",
+          "Cara"
+        ],
+        [
+          "20-21 h",
+          "0,1633",
+          "Cara"
+        ],
+        [
+          "21-22 h",
+          "0,1488",
+          "Cara"
+        ],
+        [
+          "22-23 h",
+          "0,1430",
+          "Cara"
+        ],
+        [
+          "23-24 h",
+          "0,1243",
+          "Media"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "media": 0.1138,
+      "min": 0.0659,
+      "max": 0.1633
+    }
+  },
+  {
+    "slug": "boe-2026-12-18",
+    "titulo": "BOE del viernes 18 de diciembre: 224 publicaciones, 2 de ellas disposiciones generales",
+    "resumen": "El Boletín Oficial del Estado n.º 313 del viernes 18 de diciembre publica 224 textos. En disposiciones generales hay 2; la primera es: «Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero.».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-18T19:26:45.877Z",
+    "fechaActualizacion": "2026-12-18T19:26:45.877Z",
+    "tiempoLectura": "2 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "MINISTERIO DEL INTERIOR: Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero.",
+      "MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES: Resolución de 14 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se aprueba la lista de sustancias y métodos prohibidos en el deporte."
+    ],
+    "parrafos": [
+      "El BOE n.º 313 del viernes 18 de diciembre reúne 224 publicaciones. Por secciones: I. Disposiciones generales (2); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (25); II. Autoridades y personal. - B. Oposiciones y concursos (25); III. Otras disposiciones (48); V. Anuncios. - A. Contratación del Sector Público (63); V. Anuncios. - B. Otros anuncios oficiales (61).",
+      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del viernes 18 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "MINISTERIO DEL INTERIOR",
+          "Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero."
+        ],
+        [
+          "MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES",
+          "Resolución de 14 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se aprueba la lista de sustancias y métodos prohibidos en el deporte."
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 313 (viernes 18 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/18/"
+      },
+      {
+        "nombre": "Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26478"
+      },
+      {
+        "nombre": "Resolución de 14 de diciembre de 2026, de la Presidencia del Consejo Superior de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26479"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "numero": "313",
+      "total": 224
+    }
+  }
+]
