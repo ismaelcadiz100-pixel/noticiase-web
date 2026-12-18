@@ -91,3 +91,29 @@ export function loadAdsConfig() {
   }
   return configPromise;
 }
+
+const POPUNDER_PATH_PATTERN = /^\/[A-Za-z0-9_.\-/]{16,200}$/;
+const MIN_POPUNDER_HOURS = 1;
+const MAX_POPUNDER_HOURS = 168;
+
+/**
+ * Popunder por enlace directo (HilltopAds): una URL https de un host permitido que se abre
+ * en una pestaña nueva tras un clic del lector, como mucho una vez cada `frequencyHours`.
+ * Solo con consentimiento publicitario. No carga scripts de terceros en la página.
+ */
+export function resolvePopunderLink(config, options = {}) {
+  if (options.consentGranted !== true || !adsActive(config)) return null;
+  const format = config.formats?.popunderLink;
+  if (!format || typeof format !== "object") return null;
+  const hours = Number(format.frequencyHours ?? 24);
+  if (!Number.isFinite(hours) || hours < MIN_POPUNDER_HOURS || hours > MAX_POPUNDER_HOURS) return null;
+  try {
+    const url = new URL(String(format.url || ""));
+    if (url.protocol !== "https:" || url.search || url.hash || url.username || url.password || url.port) return null;
+    if (!Array.isArray(config.allowedLinkHosts) || !config.allowedLinkHosts.includes(url.hostname)) return null;
+    if (!POPUNDER_PATH_PATTERN.test(url.pathname) || url.pathname.includes("..")) return null;
+    return { url: url.href, frequencyMs: hours * 3600 * 1000 };
+  } catch {
+    return null;
+  }
+}
