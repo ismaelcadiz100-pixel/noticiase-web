@@ -5,7 +5,15 @@ import NOTICIAS_PROPIAS from "./noticias-propias.json" with { type: "json" };
 
 // Las noticias propias se publican desde una incidencia de GitHub (plantilla «Nueva noticia propia»)
 // y se guardan en noticias-propias.json. Van primero, de la más reciente a la más antigua.
-const PROPIAS_ORDENADAS = [...NOTICIAS_PROPIAS].sort(
+// Ismael (18/12): en toda la web solo se muestran noticias de los últimos 2 días (48 h).
+// Las guías fijas no son noticias y no caducan.
+export const VENTANA_NOTICIAS_MS = 48 * 60 * 60 * 1000;
+export function dentroDeVentana(art, nowMs = Date.now()) {
+  const t = new Date(art?.fechaPublicacion || "").getTime();
+  return Number.isFinite(t) && nowMs - t <= VENTANA_NOTICIAS_MS && t - nowMs <= 10 * 60 * 1000;
+}
+
+const PROPIAS_ORDENADAS = [...NOTICIAS_PROPIAS].filter((a) => dentroDeVentana(a)).sort(
   (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime()
 );
 
@@ -215,7 +223,7 @@ export const ACTUALIDAD_ARTICLES = [...PROPIAS_ORDENADAS, ...ARTICULOS_FIJOS];
 // Las escribe scripts/generar-piezas-datos.mjs en src/data/piezas-automaticas.json. No se meten en
 // el paquete del navegador (pesan mucho): el prerender las publica en /data/piezas/ y la web las pide.
 export function mergeArticles(automaticas = []) {
-  const fechadas = [...NOTICIAS_PROPIAS, ...automaticas].sort(
+  const fechadas = [...NOTICIAS_PROPIAS, ...automaticas].filter((a) => dentroDeVentana(a)).sort(
     (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime()
   );
   const vistos = new Set();

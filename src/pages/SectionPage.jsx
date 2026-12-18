@@ -19,7 +19,7 @@ import { SITE_CONFIG } from "../config/site.js";
 
 const PAGE_SIZE = 24;
 const DATE_FILTERS = [
-  { id: "all", label: "Últimos 3 días" },
+  { id: "all", label: "Últimas 48 h" },
   { id: "24h", label: "24 h" },
 ];
 
@@ -154,7 +154,7 @@ export default function SectionPage({ slug }) {
       if (sourceFilter !== "all" && item.fuente !== sourceFilter) return false;
       if (dateFilter !== "all") {
         const ts = new Date(item.fecha_publicacion).getTime();
-        const maxAge = dateFilter === "24h" ? 24 * 60 * 60 * 1000 : 72 * 60 * 60 * 1000;
+        const maxAge = dateFilter === "24h" ? 24 * 60 * 60 * 1000 : 48 * 60 * 60 * 1000;
         if (Number.isNaN(ts) || now - ts > maxAge) return false;
       }
       if (subcat !== "all") {
