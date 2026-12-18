@@ -76,9 +76,23 @@ export function resolveAdScripts(config, options = {}) {
 }
 
 /** Enlace directo (Smartlink). Es un enlace normal: no carga nada hasta que el lector pulsa. */
-export function resolveSmartlink(config) {
+const SHORT_LINK_PATH_PATTERN = /^\/[A-Za-z0-9_-]{4,64}$/;
+
+export function resolveSmartlink(config, format = "smartlink") {
   if (!adsActive(config)) return null;
-  return readAllowedUrl(config.formats?.smartlink?.url, config.allowedLinkHosts);
+  if (format !== "smartlink" && format !== "directLink") return null;
+  const raw = config.formats?.[format]?.url;
+  const standard = readAllowedUrl(raw, config.allowedLinkHosts);
+  if (standard || config.provider !== "HilltopAds") return standard;
+  // Booster Link de HilltopAds: https://<host permitido>/<código corto>
+  try {
+    const url = new URL(String(raw || ""));
+    if (url.protocol !== "https:" || url.search || url.hash || url.username || url.password || url.port) return null;
+    if (!Array.isArray(config.allowedLinkHosts) || !config.allowedLinkHosts.includes(url.hostname)) return null;
+    return SHORT_LINK_PATH_PATTERN.test(url.pathname) ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 let configPromise = null;

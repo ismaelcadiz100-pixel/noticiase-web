@@ -926,7 +926,7 @@ export default function Home() {
                   );
                 })}
               </div>
-              <SponsoredLink variant="sidebar" />
+              <SponsoredLink variant="sidebar" format="directLink" />
             </aside>
           </section>
         )}
