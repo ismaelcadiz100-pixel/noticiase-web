@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveAdSlot, resolveAdScripts, resolveSmartlink, resolvePopunderLink } from "../../src/lib/adConfig.js";
+import { resolveAdSlot, resolveAdScripts, resolveSmartlink, resolvePopunderLink, resolveHilltopScripts, resolveHilltopSlot } from "../../src/lib/adConfig.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -58,11 +58,10 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
 });
 
 
-test("HilltopAds: solo popunder por enlace directo, sin scripts ni banners de terceros", () => {
+test("HilltopAds: popunder por enlace directo y ningún formato de Adsterra", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.equal(config.provider, "HilltopAds");
-  assert.deepEqual(config.slots, {});
-  assert.deepEqual(config.allowedScriptHosts, []);
+  assert.deepEqual(config.allowedScriptHosts, ["upset-judgment.com"]);
   assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), []);
   assert.equal(resolveSmartlink(config), null);
   assert.equal(resolvePopunderLink(config, { consentGranted: false }), null);
@@ -117,4 +116,25 @@ test("no quedan huecos de banner vacíos en las páginas; el enlace patrocinado 
   const link = read("src/components/SponsoredLink.jsx");
   assert.match(link, /rel="sponsored nofollow noopener noreferrer"/);
   assert.match(link, /Publicidad/);
+});
+
+test("HilltopAds: multitag global y banners solo con consentimiento y host permitido", () => {
+  const config = JSON.parse(read("public/ads.config.json"));
+  assert.deepEqual(resolveHilltopScripts(config, { consentGranted: false }), []);
+  assert.deepEqual(resolveHilltopScripts(config, { consentGranted: true }).map((s) => s.name), ["inPagePush", "videoSlider"]);
+  for (const { src } of resolveHilltopScripts(config, { consentGranted: true })) assert.match(src, /^https:\/\/upset-judgment\.com\//);
+  assert.equal(resolveHilltopSlot(config, "banner300x100Mobile", { consentGranted: false }), null);
+  assert.equal(resolveHilltopSlot(config, "banner300x100Mobile", { consentGranted: true }).mobileOnly, true);
+  assert.equal(resolveHilltopSlot(config, "banner300x250", { consentGranted: true }).height, 250);
+  assert.equal(resolveHilltopSlot(config, "otro", { consentGranted: true }), null);
+  const evil = structuredClone(config);
+  evil.slots.banner300x250.src = "//evil.example/b/XOV.s-ddGcl/0xYKWlcE/deGmH9Fu";
+  assert.equal(resolveHilltopSlot(evil, "banner300x250", { consentGranted: true }), null);
+  assert.equal(resolveHilltopSlot({ ...config, enabled: false }, "banner300x250", { consentGranted: true }), null);
+  for (const file of ["vercel.json", "public/_headers", "functions/_middleware.js"]) {
+    assert.match(read(file), /script-src[^;]*https:\/\/upset-judgment\.com/, file);
+  }
+  const component = read("src/components/HilltopAds.jsx");
+  assert.match(component, /consent\?\.ads !== true/);
+  assert.doesNotMatch(component, /innerHTML/);
 });

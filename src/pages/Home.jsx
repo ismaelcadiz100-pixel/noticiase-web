@@ -10,6 +10,7 @@ import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SponsoredLink } from "../components/SponsoredLink.jsx";
+import { HilltopSlot } from "../components/HilltopAds.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
@@ -985,6 +986,8 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
+                {idx === 4 && <HilltopSlot name="banner300x100Mobile" className="px-4" />}
+                {idx === 9 && <HilltopSlot name="banner300x250" className="px-4" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -998,6 +1001,8 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
+                {idx === 4 && <HilltopSlot name="banner300x100Mobile" />}
+                {idx === 7 && <HilltopSlot name="banner300x250" />}
                 {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
@@ -1007,6 +1012,8 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
+                {idx === 4 && <HilltopSlot name="banner300x100Mobile" className="col-span-full" />}
+                {idx === 8 && <HilltopSlot name="banner300x250" className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />

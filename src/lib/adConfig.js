@@ -117,3 +117,44 @@ export function resolvePopunderLink(config, options = {}) {
     return null;
   }
 }
+
+const MULTITAG_PATH_PATTERN = /^\/[A-Za-z0-9_.\-/]{16,300}$/;
+
+function readMultitagSrc(raw, allowedHosts) {
+  try {
+    const value = String(raw || "").trim();
+    const url = new URL(value.startsWith("//") ? `https:${value}` : value);
+    if (url.protocol !== "https:" || url.search || url.hash || url.username || url.password || url.port) return null;
+    if (!Array.isArray(allowedHosts) || !allowedHosts.includes(url.hostname)) return null;
+    if (!MULTITAG_PATH_PATTERN.test(url.pathname) || url.pathname.includes("..")) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+export const HILLTOP_GLOBAL_FORMATS = ["inPagePush", "videoSlider"];
+export const HILLTOP_SLOTS = {
+  banner300x100Mobile: { width: 300, height: 100, mobileOnly: true },
+  banner300x250: { width: 300, height: 250, mobileOnly: false },
+};
+
+/** Multitag de página completa de HilltopAds (in-page push, video slider). Solo con consentimiento. */
+export function resolveHilltopScripts(config, options = {}) {
+  if (options.consentGranted !== true || !adsActive(config) || config.provider !== "HilltopAds") return [];
+  const result = [];
+  for (const name of HILLTOP_GLOBAL_FORMATS) {
+    const src = readMultitagSrc(config.formats?.[name]?.src, config.allowedScriptHosts);
+    if (src) result.push({ name, src });
+  }
+  return result;
+}
+
+/** Banner multitag de HilltopAds para un hueco de tamaño fijo. Solo con consentimiento. */
+export function resolveHilltopSlot(config, name, options = {}) {
+  if (options.consentGranted !== true || !adsActive(config) || config.provider !== "HilltopAds") return null;
+  const spec = HILLTOP_SLOTS[name];
+  if (!spec) return null;
+  const src = readMultitagSrc(config.slots?.[name]?.src, config.allowedScriptHosts);
+  return src ? { name, src, ...spec } : null;
+}
