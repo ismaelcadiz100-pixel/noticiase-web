@@ -153,7 +153,7 @@ export default function Legal({ mode = "aviso-legal" }) {
               <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, una clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. Google Analytics es un servicio de Google que puede implicar transferencias de datos fuera del Espacio Económico Europeo. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas.
             </li>
             <li>
-              <strong>Publicidad:</strong> el proveedor es HilltopAds. Solo si aceptas la categoría de publicidad, como mucho una vez cada 24 horas se abre un anuncio en una pestaña nueva tras un clic en la página. La web no carga scripts de HilltopAds; al abrirse esa pestaña, HilltopAds recibe tu dirección IP, los datos de tu navegador y la página de origen, y puede usar sus propias cookies según su política de privacidad. En tu dispositivo solo se guarda la fecha del último anuncio, para respetar el límite diario.
+              <strong>Publicidad:</strong> NOTICIASE muestra publicidad de HilltopAds. Solo si aceptas la categoría de publicidad se cargan sus scripts (dominio upset-judgment.com), que muestran banners rotulados «Publicidad», avisos emergentes dentro de la página (in-page push) y un vídeo flotante, y además, como mucho una vez cada 24 horas, se abre un anuncio en una pestaña nueva tras un clic. HilltopAds recibe tu dirección IP, los datos de tu navegador y la página que visitas, y puede usar cookies o identificadores propios según su política de privacidad. NOTICIASE guarda en tu dispositivo solo la fecha del último anuncio en pestaña nueva, para respetar el límite diario. Si retiras el consentimiento, los anuncios dejan de cargarse.
             </li>
             <li>
               <strong>Qué se guarda en tu dispositivo:</strong> tus preferencias de lectura, las noticias leídas y guardadas, los temas que lees a menudo (para completar «Para ti») y la fecha de tu última visita (para marcar las noticias nuevas). No salen de tu dispositivo. Puedes verlo y borrarlo en «Personalizar», o vaciando los datos del sitio en tu navegador.
@@ -175,7 +175,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             6. Financiación, publicidad y aportaciones voluntarias
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
-            NOTICIASE 24 H es de acceso abierto y se sostiene con aportaciones voluntarias y con publicidad de terceros (HilltopAds), que se abre aparte en una pestaña nueva y nunca se mezcla con el contenido. La publicidad no condiciona la selección ni la redacción de las noticias, y los espacios publicitarios nunca se presentan como contenido editorial. Quien aporta un café no recibe contenidos ni ventajas.
+            NOTICIASE 24 H es de acceso abierto y se sostiene con aportaciones voluntarias y con publicidad de terceros (HilltopAds), rotulada como «Publicidad» y separada del contenido. La publicidad no condiciona la selección ni la redacción de las noticias, y los espacios publicitarios nunca se presentan como contenido editorial. Quien aporta un café no recibe contenidos ni ventajas.
           </p>
         </section>
       </main>

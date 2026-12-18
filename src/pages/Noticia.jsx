@@ -9,6 +9,7 @@ import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SponsoredLink } from "../components/SponsoredLink.jsx";
+import { HilltopSlot } from "../components/HilltopAds.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
@@ -522,6 +523,9 @@ export default function Noticia() {
             )}
 
             <SponsoredLink />
+
+            <HilltopSlot name="banner300x100Mobile" />
+            <HilltopSlot name="banner300x250" />
 
             <CoffeeDonateInline />
 
