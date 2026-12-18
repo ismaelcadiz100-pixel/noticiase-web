@@ -9,6 +9,7 @@ import { SITE_CONFIG } from "../config/site.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { extractYouTubeId, readingTime, safeUrl, timeAgo } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
+import { VoiceControls } from "./VoiceControls.jsx";
 
 export function QuickViewModal() {
   const {
@@ -66,7 +67,7 @@ export function QuickViewModal() {
     if (!isTtsSupported()) return;
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
-    else speakerRef.current?.start(`${item.titulo}. ${item.descripcion || ""}`, { lang: item.lang });
+    else speakerRef.current?.start(`${item.titulo}.\n${item.descripcion || ""}`, { lang: item.lang });
   }
 
   async function handleCopy() {
@@ -211,6 +212,7 @@ export function QuickViewModal() {
                   )}
                   <span>{ttsState === "playing" ? "Pausar" : ttsState === "paused" ? "Reanudar" : "Escuchar"}</span>
                 </button>
+                {ttsState !== "idle" && <VoiceControls onChange={() => speakerRef.current?.refresh()} />}
                 {ttsState !== "idle" && (
                   <button
                     type="button"

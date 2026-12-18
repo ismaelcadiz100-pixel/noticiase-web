@@ -11,6 +11,7 @@ import { fetchExpressBriefing } from "../lib/newsApi.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { safeUrl } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
+import { VoiceControls } from "../components/VoiceControls.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 
 export default function ResumenExpres() {
@@ -66,9 +67,9 @@ export default function ResumenExpres() {
       ].filter(Boolean).join(". ");
       const intro = `Resumen Diario Exprés de NOTICIASE 24 H. ${briefing.edition}. ${verifiedFigures || "Los indicadores oficiales están pendientes de comprobación automática y no se comunican cifras almacenadas."}.`;
       const body = (briefing.stories || [])
-        .map((s) => `Tema ${s.rank}, confirmado por ${s.sourceCount} medios: ${s.titulo}. ${s.resumen}`)
-        .join(" ");
-      speakerRef.current?.start(`${intro} ${body}`, { lang: "es" });
+        .map((s) => `Tema ${s.rank}, confirmado por ${s.sourceCount} medios.\n${s.titulo}.\n${s.resumen}`)
+        .join("\n");
+      speakerRef.current?.start(`${intro}\n${body}`, { lang: "es" });
     }
   }
 
@@ -134,6 +135,7 @@ export default function ResumenExpres() {
                         : "Escuchar en 3 min"}
                   </span>
                 </button>
+                {ttsState !== "idle" && <VoiceControls onChange={() => speakerRef.current?.refresh()} />}
                 {ttsState !== "idle" && (
                   <button
                     type="button"

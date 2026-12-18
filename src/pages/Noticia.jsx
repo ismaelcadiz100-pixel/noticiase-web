@@ -16,6 +16,7 @@ import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
 import { applyArticleSEO } from "../lib/seo.js";
 import { evaluateNewsSnapshotFreshness } from "../lib/newsFreshness.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
+import { VoiceControls } from "../components/VoiceControls.jsx";
 import {
   extractHostname,
   extractYouTubeId,
@@ -156,7 +157,7 @@ export default function Noticia() {
     if (!isTtsSupported() || !article) return;
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
-    else speakerRef.current?.start(`${article.titulo}. ${article.descripcion || ""}`, { lang: article.lang });
+    else speakerRef.current?.start(`${article.titulo}.\n${article.descripcion || ""}`, { lang: article.lang });
   }, [article, ttsState]);
 
   const cycleFont = useCallback(() => {
@@ -284,6 +285,7 @@ export default function Noticia() {
                         )}
                         <span>{ttsState === "playing" ? "Pausar" : ttsState === "paused" ? "Reanudar" : "Escuchar"}</span>
                       </button>
+                      {ttsState !== "idle" && <VoiceControls onChange={() => speakerRef.current?.refresh()} />}
                       {ttsState !== "idle" && (
                         <button
                           type="button"
