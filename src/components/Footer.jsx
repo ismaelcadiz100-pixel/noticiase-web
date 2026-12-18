@@ -152,9 +152,9 @@ export function Footer() {
             <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
               <Star className="w-3.5 h-3.5" aria-hidden="true" /> Favorito en Google
             </a>
-            <a href="/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:underline text-[#f97316]">
-              Feed RSS
-            </a>
+            <Link to="/suscribirse" className="hover:underline text-[#f97316]">
+              Suscribirse por RSS
+            </Link>
             <SponsoredLink variant="inline" />
             <button
               type="button"

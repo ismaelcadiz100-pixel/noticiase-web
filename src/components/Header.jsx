@@ -562,14 +562,12 @@ export function Header({
                 </Link>
               );
             })}
-            <a
-              href="/feed.xml"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/suscribirse"
               className="shrink-0 flex items-center gap-1 px-3 py-2 min-h-[44px] font-mono text-[11px] text-[#f97316] uppercase tracking-wider whitespace-nowrap"
             >
               <Radio className="w-3.5 h-3.5" aria-hidden="true" /> RSS
-            </a>
+            </Link>
           </div>
         </nav>
       </header>

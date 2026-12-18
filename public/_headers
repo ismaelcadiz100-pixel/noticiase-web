@@ -63,6 +63,12 @@ https://:version.:project.pages.dev/*
   Access-Control-Allow-Origin: *
   X-Robots-Tag: all
 
+/feeds/*
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
+
 /news-sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=300, must-revalidate

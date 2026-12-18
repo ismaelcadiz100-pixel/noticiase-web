@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, Fragment } from "react";
 import { Link } from "react-router";
-import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp } from "lucide-react";
+import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp, Rss } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
@@ -14,6 +14,8 @@ import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems } from "../lib/newsFreshness.js";
 import { matchesKeyword } from "../lib/textUtils.js";
+import { sectionFeedPath } from "../lib/feedLinks.js";
+import { SITE_CONFIG } from "../config/site.js";
 
 const PAGE_SIZE = 24;
 const DATE_FILTERS = [
@@ -115,6 +117,20 @@ export default function SectionPage({ slug }) {
       noindex: !currentSectionFresh || currentItems.length === 0,
     });
   }, [config, currentItems.length, currentSectionFresh, loading]);
+
+  // RSS de la sección en <head> para que los lectores y navegadores lo detecten.
+  useEffect(() => {
+    if (!config) return undefined;
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.type = "application/rss+xml";
+    link.title = `NOTICIASE — ${config.label}`;
+    link.href = `${SITE_CONFIG.baseUrl}${sectionFeedPath(config.slug)}`;
+    link.dataset.sectionFeed = "true";
+    document.querySelectorAll('link[data-section-feed="true"]').forEach((el) => el.remove());
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, [config]);
 
   const availableSources = useMemo(() => {
     const counts = new Map();
@@ -229,6 +245,16 @@ export default function SectionPage({ slug }) {
             </div>
 
             <div className="flex items-center gap-1.5 flex-wrap">
+              <a
+                href={sectionFeedPath(slug)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`RSS de ${config.label}`}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] font-bold uppercase"
+                style={{ borderColor: "var(--border-subtle)", color: "#f97316" }}
+              >
+                <Rss className="w-3.5 h-3.5" aria-hidden="true" /> RSS
+              </a>
               {slug !== "ultima-hora" && slug !== "mas-leidas" && (
                 <button
                   type="button"
