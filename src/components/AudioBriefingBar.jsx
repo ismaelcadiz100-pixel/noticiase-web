@@ -155,7 +155,7 @@ export function AudioBriefingBar({ items = [] }) {
               className="w-7 h-7 rounded-xs font-mono text-[10px] font-bold cursor-pointer transition-colors"
               style={{
                 backgroundColor: i === currentIdx ? "var(--brand-accent)" : "var(--bg-elevated)",
-                color: i === currentIdx ? "#ffffff" : "var(--text-secondary)",
+                color: i === currentIdx ? "var(--on-brand)" : "var(--text-secondary)",
               }}
             >
               {i + 1}

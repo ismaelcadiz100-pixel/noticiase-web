@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import {
-  Shield, Sun, Moon, BookOpen, Cpu, Zap, RefreshCw, Search, X, Radio,
+  Sun, Moon, BookOpen, Cpu, Zap, RefreshCw, Search, X, Radio,
   BarChart3, Bookmark, SlidersHorizontal, Menu, Pause, Play, Download, Eye,
 } from "lucide-react";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
@@ -165,11 +165,11 @@ export function Header({
           aria-label="Corredera de titulares recientes de NOTICIASE 24 H"
           aria-live="off"
           className="overflow-hidden flex items-center h-11 border-b"
-          style={{ backgroundColor: "#071020", borderColor: "#1b2e4d" }}
+          style={{ backgroundColor: "var(--ink)", borderColor: "var(--ink-line)" }}
         >
-          <div className="shrink-0 h-full px-2 sm:px-2.5 bg-brand text-white font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap">
+          <div className="shrink-0 h-full px-2 sm:px-2.5 text-[#0b1a30] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap" style={{ backgroundColor: "var(--accent-on-ink)" }}>
             <span
-              className={`w-1.5 h-1.5 rounded-full bg-white ${prefs.tickerPaused ? "" : "animate-pulse"}`}
+              className={`w-1.5 h-1.5 rounded-full bg-[#0b1a30] ${prefs.tickerPaused ? "" : "animate-pulse"}`}
               aria-hidden="true"
             />
             <span className="hidden min-[420px]:inline">NOTICIASE 24 H ·</span>
@@ -183,7 +183,7 @@ export function Header({
               aria-pressed={prefs.tickerPaused}
               title={prefs.tickerPaused ? "Reanudar corredera" : "Pausar corredera"}
             >
-              {prefs.tickerPaused ? <Play className="w-3 h-3 fill-white" /> : <Pause className="w-3 h-3 fill-white" />}
+              {prefs.tickerPaused ? <Play className="w-3 h-3 fill-current" /> : <Pause className="w-3 h-3 fill-current" />}
             </button>
             <button
               type="button"
@@ -270,7 +270,7 @@ export function Header({
       </div>
 
       <header
-        className={`border-b transition-shadow ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""}`}
+        className={`masthead transition-shadow ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""}`}
         style={{
           backgroundColor: prefs.stickyHeader
             ? "color-mix(in srgb, var(--bg-surface) 95%, transparent)"
@@ -298,11 +298,11 @@ export function Header({
                 className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0"
                 aria-label="NOTICIASE 24 H — Ir a Portada"
               >
-                <div className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 sm:w-11 sm:h-11 rounded-md bg-brand text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Shield className="w-4 h-4 min-[380px]:w-5 min-[380px]:h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+                <div className="brand-mark w-8 h-8 text-lg min-[380px]:w-9 min-[380px]:h-9 min-[380px]:text-xl sm:w-11 sm:h-11 sm:text-2xl shrink-0" aria-hidden="true">
+                  N
                 </div>
                 <div className="shrink-0">
-                  <div className="font-display text-[1.52rem] min-[360px]:text-[1.72rem] min-[420px]:text-3xl sm:text-4xl leading-none tracking-[0.04em] font-black whitespace-nowrap">
+                  <div className="brand-word text-[1.4rem] min-[360px]:text-[1.55rem] min-[420px]:text-[1.75rem] sm:text-[2.15rem] leading-none whitespace-nowrap">
                     NOTICIASE <span className="text-brand">24 H</span>
                   </div>
                   <p
@@ -390,7 +390,7 @@ export function Header({
                 type="search"
                 value={currentSearchValue}
                 onChange={(e) => handleInput(e.target.value)}
-                placeholder="Buscar en NOTICIASE 24 H…"
+                placeholder="Buscar noticias…"
                 className="w-full pl-9 pr-9 py-2 min-h-[40px] sm:min-h-[42px] rounded-md border font-mono text-sm outline-hidden"
                 style={{
                   backgroundColor: "var(--bg-elevated)",
