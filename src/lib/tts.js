@@ -352,7 +352,12 @@ export function splitIntoChunks(text, maxChars = 180) {
     .map((p) => p.replace(/\s+/g, " ").trim())
     .filter(Boolean);
   const out = [];
-  for (const para of paragraphs) {
+  for (const rawPara of paragraphs) {
+    // Marcas de entonación: «# » titular (más pausado y con énfasis), «~ » rótulo (más ligero).
+    const role = rawPara.startsWith("# ") ? "headline" : rawPara.startsWith("~ ") ? "label" : "body";
+    const para = role === "body" ? rawPara : rawPara.slice(2).trim();
+    if (!para) continue;
+    const firstOfPara = out.length;
     const sentences = para.split(/(?<=[.!?;:])\s+(?=[\p{Lu}¿¡\d"'])/u).filter(Boolean);
     for (const s of sentences) {
       if (s.length <= maxChars) {
@@ -383,10 +388,39 @@ export function splitIntoChunks(text, maxChars = 180) {
       }
       if (buf) out.push({ text: buf, pauseAfter: PAUSE_SENTENCE });
     }
-    if (out.length) out[out.length - 1].pauseAfter = PAUSE_PARAGRAPH;
+    for (let i = firstOfPara; i < out.length; i++) {
+      out[i].role = role;
+      out[i].first = i === firstOfPara;
+    }
+    if (out.length) out[out.length - 1].pauseAfter = role === "headline" ? PAUSE_PARAGRAPH + 250 : PAUSE_PARAGRAPH;
   }
   if (out.length) out[out.length - 1].pauseAfter = 0;
   return out;
+}
+
+/**
+ * Entonación de locutor: el titular, más pausado y con algo más de tono;
+ * los rótulos, más ligeros; preguntas y exclamaciones, con su subida;
+ * en el cuerpo, una ligera variación entre frases para evitar la monotonía.
+ */
+export function prosodyFor(chunk, n = 0) {
+  const text = chunk?.text || "";
+  let rate = 1;
+  let pitch = 1;
+  if (chunk?.role === "headline") {
+    rate = 0.93;
+    pitch = 1.04;
+  } else if (chunk?.role === "label") {
+    rate = 1.03;
+    pitch = 0.97;
+  } else {
+    const wave = [1, 0.98, 1.02, 0.99];
+    pitch = wave[n % wave.length];
+    if (chunk?.first) rate = 0.97; // arranque de párrafo algo más asentado
+  }
+  if (/[?¿]/.test(text)) pitch += 0.05;
+  else if (/[!¡]/.test(text)) pitch += 0.04;
+  return { rate, pitch: Math.min(Math.max(pitch, 0.8), 1.2) };
 }
 
 /* --------------------------------- Locutor --------------------------------- */
@@ -459,9 +493,10 @@ export function createChunkedSpeaker({ onStateChange, onFinish } = {}) {
     const voice = pickVoice(lang);
     utter.lang = voice?.lang || (lang === "en" ? "en-GB" : "es-ES");
     if (voice) utter.voice = voice;
-    const rate = getVoiceSettings().rate || 1;
-    utter.rate = rate;
-    utter.pitch = 1;
+    const tone = prosodyFor(chunks[index], index);
+    const rate = (getVoiceSettings().rate || 1) * tone.rate;
+    utter.rate = Math.round(rate * 100) / 100;
+    utter.pitch = tone.pitch;
     utter.volume = 1;
     current = utter;
 

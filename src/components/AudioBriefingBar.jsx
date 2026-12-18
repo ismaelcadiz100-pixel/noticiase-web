@@ -11,11 +11,11 @@ function headlineScript(item, index, total) {
   const source = item.fuente || "NOTICIASE";
   const headline = String(item.titulo || "").trim().replace(/[.\s]+$/, "");
   if (lang === "en") {
-    return { lang, text: `Headline ${index + 1}, from ${source}.\n${headline}.` };
+    return { lang, text: `~ Headline ${index + 1}, from ${source}.\n# ${headline}.` };
   }
-  const intro = index === 0 ? "Estos son los titulares de NOTICIASE.\n" : "";
+  const intro = index === 0 ? "~ Estos son los titulares de NOTICIASE.\n" : "";
   const label = index === total - 1 && total > 1 ? "Y por último" : `${ORDINALS[index] || `Titular ${index + 1}`} titular`;
-  return { lang, text: `${intro}${label}, vía ${source}.\n${headline}.` };
+  return { lang, text: `${intro}~ ${label}, vía ${source}.\n# ${headline}.` };
 }
 
 export function AudioBriefingBar({ items = [] }) {

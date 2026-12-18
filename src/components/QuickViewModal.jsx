@@ -67,7 +67,7 @@ export function QuickViewModal() {
     if (!isTtsSupported()) return;
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
-    else speakerRef.current?.start(`${item.titulo}.\n${item.descripcion || ""}`, { lang: item.lang });
+    else speakerRef.current?.start(`# ${item.titulo}.\n${item.descripcion || ""}`, { lang: item.lang });
   }
 
   async function handleCopy() {
