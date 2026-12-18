@@ -1,4 +1,4 @@
-name: Noticiase — actualizar la web publicada cada hora
+name: Noticiase — actualizar la web publicada cada 2 horas
 
 # Vercel recoge noticias nuevas en cada compilación. Este trabajo solo anota la hora en
 # .actualizacion para que Vercel vuelva a compilar y publicar. No necesita claves.
@@ -8,7 +8,9 @@ name: Noticiase — actualizar la web publicada cada hora
 # comprobación "test-build": Vercel no asigna el dominio hasta que termina bien.
 on:
   schedule:
-    - cron: "17 * * * *"
+    # Cada 2 horas. La tarea programada de Claude lo lanza a mano en el minuto :48 de las horas pares;
+    # este horario es el respaldo y se salta si main ya se actualizó en los últimos 110 minutos.
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,8 +21,36 @@ permissions:
   actions: write
 
 jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      saltar: ${{ steps.reciente.outputs.saltar }}
+    steps:
+      - name: Comprobar si la web ya se actualizó hace poco
+        id: reciente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          saltar=0
+          if [ "$EVENTO" = "schedule" ]; then
+            ultima=$(gh api "repos/$REPO/commits/main" --jq .commit.committer.date || echo "")
+            if [ -n "$ultima" ]; then
+              minutos=$(( ( $(date -u +%s) - $(date -u -d "$ultima" +%s) ) / 60 ))
+              echo "Último commit en main hace $minutos min"
+              if [ "$minutos" -lt 110 ]; then saltar=1; fi
+            fi
+          fi
+          echo "saltar=$saltar" >> "$GITHUB_OUTPUT"
+
   marcar:
-    # Serializa las escrituras en main (actualización cada hora y noticias propias).
+    needs: decidir
+    if: needs.decidir.outputs.saltar != '1'
+    # Serializa las escrituras en main (actualización cada 2 horas y noticias propias).
     concurrency:
       group: noticiase-escribir-main
       cancel-in-progress: false

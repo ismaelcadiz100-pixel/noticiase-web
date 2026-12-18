@@ -41,10 +41,10 @@ test("la portada distingue una edición caducada de un filtro sin resultados", (
   assert.match(home, /No hay noticias que coincidan con este filtro/);
 });
 
-test("las páginas de sección respetan la ventana activa de 48 horas", () => {
+test("las páginas de sección respetan la ventana activa de 3 días", () => {
   const section = read("src/pages/SectionPage.jsx");
   assert.match(section, /filterFreshNewsItems\(sectionData\)/);
-  assert.match(section, /label: "Últimas 48 h"/);
+  assert.match(section, /label: "Últimos 3 días"/);
   assert.doesNotMatch(section, /label: "7 días"|label: "30 días"/);
   assert.match(section, /noindex: !currentSectionFresh \|\| currentItems\.length === 0/);
 });

@@ -7,7 +7,7 @@ const iso = (offsetMs) => new Date(now - offsetMs).toISOString();
 const articles = [
   { id: "fresh-a", clusterId: "cl-1", categoria: "politica", lang: "es", titulo: "Titular reciente sobre energía", fecha_publicacion: iso(30 * 60 * 1000) },
   { id: "fresh-b", clusterId: "cl-1", categoria: "politica", lang: "es", titulo: "Otra noticia reciente sobre energía", fecha_publicacion: iso(60 * 60 * 1000) },
-  { id: "expired", clusterId: "cl-1", categoria: "politica", lang: "es", titulo: "Titular caducado sobre energía", fecha_publicacion: iso(49 * 60 * 60 * 1000) },
+  { id: "expired", clusterId: "cl-1", categoria: "politica", lang: "es", titulo: "Titular caducado sobre energía", fecha_publicacion: iso(73 * 60 * 60 * 1000) },
 ];
 const clusters = [{
   clusterId: "cl-1", leadId: "fresh-a", sourceCount: 3,

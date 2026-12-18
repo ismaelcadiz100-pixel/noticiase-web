@@ -20,9 +20,10 @@ test("solo quedan los workflows en uso", () => {
   ]);
 });
 
-test("la actualización automática corre cada hora y solo toca .actualizacion con un commit verificado", () => {
+test("la actualización automática corre cada 2 horas y solo toca .actualizacion con un commit verificado", () => {
   const w = read(".github/workflows/actualizar-web.yml");
-  assert.match(w, /cron:\s*"17 \* \* \* \*"/);
+  assert.match(w, /cron:\s*"17 \*\/2 \* \* \*"/);
+  assert.match(w, /saltar != '1'/);
   assert.match(w, /repos\/\$REPO\/contents\/\.actualizacion/);
   assert.match(w, /gh workflow run quality-check\.yml/);
   assert.doesNotMatch(w, /git push|git commit|secrets\./);
