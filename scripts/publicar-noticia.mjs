@@ -114,7 +114,7 @@ async function main() {
   const [inPath, outPath] = process.argv.slice(2);
   if (!inPath || !outPath) throw new Error("Uso: node scripts/publicar-noticia.mjs <entrada.json> <salida.json>");
   const current = JSON.parse(fs.readFileSync(inPath, "utf8"));
-  const { ACTUALIDAD_ARTICLES } = await import("../src/data/actualidad.js");
+  const { ALL_ARTICLES: ACTUALIDAD_ARTICLES } = await import("./lib/all-articles.mjs");
   const existingSlugs = new Set([...ACTUALIDAD_ARTICLES, ...current].map((a) => a.slug));
   const { article, errors } = buildArticle(parseIssueForm(process.env.ISSUE_BODY), { existingSlugs });
   if (errors) {

@@ -7,7 +7,8 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SponsoredLink } from "../components/SponsoredLink.jsx";
-import { ACTUALIDAD_ARTICLES, getActualidadBySlug } from "../data/actualidad.js";
+import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
+import { useAutomaticIndex, useAutomaticPiece } from "../lib/automaticPieces.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong } from "../lib/textUtils.js";
@@ -20,9 +21,13 @@ import { isNewSinceLastVisit } from "../lib/visitTracker.js";
 
 export default function Actualidad() {
   const { slug } = useParams();
-  const article = slug ? getActualidadBySlug(slug) : null;
+  const staticArticle = slug ? getActualidadBySlug(slug) : null;
+  const { piece: automaticPiece, loading: pieceLoading } = useAutomaticPiece(slug, Boolean(slug && !staticArticle));
+  const article = staticArticle || automaticPiece;
+  const automaticIndex = useAutomaticIndex();
+  const allArticles = mergeArticles(automaticIndex);
   const section = article ? SECTIONS.find((s) => s.slug === article.categoria) : null;
-  const related = article ? getRelatedArticles(article, ACTUALIDAD_ARTICLES, 3) : [];
+  const related = article ? getRelatedArticles(article, allArticles, 3) : [];
   const articleUrl = article ? `${SITE_CONFIG.baseUrl}/actualidad/${article.slug}` : "";
   const [ttsState, setTtsState] = useState("idle");
   const speakerRef = useRef(null);
@@ -83,7 +88,11 @@ export default function Actualidad() {
       <Header />
 
       <main id="contenido-principal" className="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
-        {slug && !article ? (
+        {slug && !article && pieceLoading ? (
+          <p className="text-center py-16 font-mono text-sm" role="status" style={{ color: "var(--text-muted)" }}>
+            Cargando…
+          </p>
+        ) : slug && !article ? (
           <div className="text-center py-16 rounded-xl border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
             <p className="font-display text-5xl text-brand">404</p>
             <p className="font-mono text-sm mt-2" style={{ color: "var(--text-secondary)" }}>
@@ -149,8 +158,17 @@ export default function Actualidad() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-y font-mono text-xs" style={{ borderColor: "var(--border-subtle)" }}>
                 <div>
-                  Por <Link to="/quienes-somos#autor" className="font-bold underline text-brand">{article.autor}</Link> ·{" "}
-                  <span style={{ color: "var(--text-muted)" }}>{article.cargoAutor}</span>
+                  {article.automatica ? (
+                    <>
+                      <span className="px-1.5 py-0.5 rounded-xs bg-brand-soft text-brand font-bold uppercase">Automática</span>{" "}
+                      <Link to="/politica-editorial#piezas-automaticas" className="font-bold underline text-brand">{article.cargoAutor}</Link>
+                    </>
+                  ) : (
+                    <>
+                      Por <Link to="/quienes-somos#autor" className="font-bold underline text-brand">{article.autor}</Link> ·{" "}
+                      <span style={{ color: "var(--text-muted)" }}>{article.cargoAutor}</span>
+                    </>
+                  )}
                 </div>
                 {isTtsSupported() && (
                   <div className="flex items-center gap-1.5">
@@ -321,6 +339,26 @@ export default function Actualidad() {
                 Síntesis documentadas, guías prácticas y análisis originales firmados y verificados con fuentes primarias oficiales.
               </p>
             </div>
+
+            {automaticIndex.length > 0 && (
+              <section className="rounded-xl border p-5 sm:p-6 mb-4" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }} aria-labelledby="datos-del-dia">
+                <h2 id="datos-del-dia" className="font-mono text-xs font-bold uppercase tracking-widest text-brand mb-1">Datos del día · piezas automáticas</h2>
+                <p className="font-mono text-[11px] mb-3" style={{ color: "var(--text-muted)" }}>
+                  Precio de la luz (Red Eléctrica) y sumario del BOE, generados solos con datos oficiales.{" "}
+                  <Link to="/politica-editorial#piezas-automaticas" className="underline">Cómo se hacen</Link>
+                </p>
+                <ul>
+                  {automaticIndex.slice(0, 8).map((art) => (
+                    <li key={art.slug} className="py-2.5 border-b last:border-b-0" style={{ borderColor: "var(--border-subtle)" }}>
+                      <Link to={`/actualidad/${art.slug}`} className="font-bold leading-snug hover:underline">{art.titulo}</Link>
+                      <div className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>
+                        {art.etiqueta} · <time dateTime={art.fechaPublicacion}>{formatDateLong(art.fechaPublicacion)}</time>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <div className="space-y-4">
               {ACTUALIDAD_ARTICLES.map((art) => (

@@ -13,8 +13,8 @@ export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clu
       <div className="flex items-center justify-between gap-2 mb-3.5 flex-wrap">
         <div className="flex items-center gap-2">
           <div className="w-1 h-6 bg-brand" aria-hidden="true" />
-          <h2 className="font-display text-2xl tracking-wide flex items-center gap-2">
-            <span>RADAR DE CONSENSO · COBERTURA MULTI-FUENTE</span>
+          <h2 className="font-display text-xl sm:text-2xl tracking-wide flex items-center gap-2">
+            <span>RADAR DE CONSENSO<span className="hidden sm:inline"> · COBERTURA MULTI-FUENTE</span></span>
           </h2>
         </div>
         <Link

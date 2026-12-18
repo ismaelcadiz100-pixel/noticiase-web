@@ -406,7 +406,7 @@ export default function Noticia() {
               >
                 <div className="text-xs sm:text-sm space-y-1" style={{ color: "var(--text-secondary)" }}>
                   <p>
-                    Extracto informativo procedente de <strong style={{ color: "var(--text-primary)" }}>{article.fuente}</strong>. Accede a la fuente original para leer la noticia íntegra.
+                    Titular procedente de <strong style={{ color: "var(--text-primary)" }}>{article.fuente}</strong>. Accede a la fuente original para leer la noticia íntegra.
                   </p>
                   {sourceDomain && (
                     <p className="font-mono text-[11px] inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>

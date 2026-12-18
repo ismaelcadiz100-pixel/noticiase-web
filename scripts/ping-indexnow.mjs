@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
+import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 
 const SITE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 const HOST = new URL(SITE_URL).host;
@@ -19,7 +19,7 @@ async function main() {
   if (!KEY || !HOST) throw new Error("Falta la clave IndexNow o el host canónico.");
 
   const changed = changedFiles();
-  const editorialChanged = changed.includes("src/data/actualidad.js") || changed.includes("src/data/noticias-propias.json");
+  const editorialChanged = changed.includes("src/data/actualidad.js") || changed.includes("src/data/noticias-propias.json") || changed.includes("src/data/piezas-automaticas.json");
   const basePaths = [
     "/", "/resumen-expres", "/actualidad", "/servicios", "/luz-hoy",
     "/carburantes", "/euribor-hoy", "/boe-hoy", "/ultima-hora",

@@ -19,6 +19,7 @@ import { searchNewsFuzzy, indexNewsInWorker, searchNewsWorkerIds } from "../lib/
 import { SpainUtilitiesStrip } from "../components/SpainUtilitiesStrip.jsx";
 import { MultiSourceClusterFeed } from "../components/MultiSourceClusterFeed.jsx";
 import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
+import { useAutomaticIndex } from "../lib/automaticPieces.js";
 import { applyHomeSEO } from "../lib/seo.js";
 import { PREVIOUS_VISIT_MS, isNewSinceLastVisit, touchVisit, readLastTab, saveLastTab } from "../lib/visitTracker.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems, MIN_FRESH_ARTICLES } from "../lib/newsFreshness.js";
@@ -40,6 +41,7 @@ const TIME_WINDOWS = [
 ];
 
 export default function Home() {
+  const automaticIndex = useAutomaticIndex();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get("q") || "";
 
@@ -376,7 +378,11 @@ export default function Home() {
     langFilter !== (prefs.defaultLang || "all")
   );
   const showHero = !loading && tab === "portada" && !hasCustomFilter && filtered.length >= 6;
-  const heroLead = showHero ? (prefs.showImages ? filtered.find((i) => i.imagen) || filtered[0] : filtered[0]) : null;
+  // Portada: primero una pieza con imagen propia; si no hay, la más reciente en español
+  // (la edición es española; las piezas en inglés siguen en el listado).
+  const heroLead = showHero
+    ? (prefs.showImages && filtered.find((i) => i.imagen)) || filtered.find((i) => (i.lang || "es") === "es") || filtered[0]
+    : null;
 
   useEffect(() => {
     setHeroImgBroken(false);
@@ -666,6 +672,7 @@ export default function Home() {
       </div>
 
       <main id="contenido-principal" className="flex-1 layout-shell py-5 sm:py-6">
+        <h1 className="sr-only">NOTICIASE 24 H — La Corredera de Noticias y Fuentes Públicas de España</h1>
         {!query && !loading && (snapshotStale || meta?.freshness?.stale === true) && (
           <div
             role="status"
@@ -764,7 +771,7 @@ export default function Home() {
         {showHero && heroLead && (
           <section className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-4" aria-label="Portada editorial">
             <article
-              className="lg:col-span-8 rounded-xl overflow-hidden border flex flex-col justify-between group"
+              className={`lg:col-span-8 rounded-xl overflow-hidden border flex flex-col group ${showHeroVisual ? "justify-between" : "justify-center"}`}
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-subtle)",
@@ -802,7 +809,7 @@ export default function Home() {
                 </Link>
               )}
 
-              <div className="p-4 sm:p-6">
+              <div className={showHeroVisual ? "p-4 sm:p-6" : "p-4 sm:p-8 lg:p-10"}>
                 <div className="flex items-center justify-between gap-2 mb-2.5 font-mono text-xs">
                   <div className="flex items-center gap-2 flex-wrap">
                     {!showHeroVisual && (
@@ -843,9 +850,9 @@ export default function Home() {
                   </div>
                 </div>
                 <Link to={`/noticia/${heroLead.id}`}>
-                  <h1 className="font-display text-3xl sm:text-5xl leading-[1.04] tracking-wide group-hover-text-brand transition-colors mb-3">
+                  <h2 className="font-display text-3xl sm:text-5xl leading-[1.04] tracking-wide group-hover-text-brand transition-colors mb-3">
                     {heroLead.titulo}
-                  </h1>
+                  </h2>
                 </Link>
                 {heroLead.descripcion && (
                   <p className="card-desc-scale sm:text-base leading-relaxed line-clamp-3 mb-4" style={{ color: "var(--text-secondary)" }}>
@@ -1034,7 +1041,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {ACTUALIDAD_ARTICLES.map((art) => (
+              {[...automaticIndex.slice(0, 3), ...ACTUALIDAD_ARTICLES].map((art) => (
                 <Link
                   key={art.slug}
                   to={`/actualidad/${art.slug}`}

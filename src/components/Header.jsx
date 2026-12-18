@@ -298,7 +298,7 @@ export function Header({
                 className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0"
                 aria-label="NOTICIASE 24 H — Ir a Portada"
               >
-                <div className="brand-mark w-8 h-8 text-lg min-[380px]:w-9 min-[380px]:h-9 min-[380px]:text-xl sm:w-11 sm:h-11 sm:text-2xl shrink-0" aria-hidden="true">
+                <div className="brand-mark max-[399px]:!hidden w-8 h-8 text-lg min-[380px]:w-9 min-[380px]:h-9 min-[380px]:text-xl sm:w-11 sm:h-11 sm:text-2xl shrink-0" aria-hidden="true">
                   N
                 </div>
                 <div className="shrink-0">
@@ -390,7 +390,7 @@ export function Header({
                 type="search"
                 value={currentSearchValue}
                 onChange={(e) => handleInput(e.target.value)}
-                placeholder="Buscar noticias…"
+                placeholder="Buscar…"
                 className="w-full pl-9 pr-9 py-2 min-h-[40px] sm:min-h-[42px] rounded-md border font-mono text-sm outline-hidden"
                 style={{
                   backgroundColor: "var(--bg-elevated)",

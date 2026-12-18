@@ -25,9 +25,44 @@ jobs:
       group: noticiase-escribir-main
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      # Piezas automáticas con datos oficiales (luz de Red Eléctrica y sumario del BOE).
+      # Si no hay datos completos, no se publica nada. Un fallo aquí no frena la actualización.
+      - name: Generar las piezas automáticas del día
+        id: piezas
+        continue-on-error: true
+        run: |
+          nuevas=$(node scripts/generar-piezas-datos.mjs src/data/piezas-automaticas.json)
+          echo "nuevas=$nuevas" >> "$GITHUB_OUTPUT"
+          if git diff --quiet -- src/data/piezas-automaticas.json; then echo "cambios=0" >> "$GITHUB_OUTPUT"; else echo "cambios=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Guardar las piezas en main con un commit verificado
+        id: guardar
+        if: steps.piezas.outputs.cambios == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUEVAS: ${{ steps.piezas.outputs.nuevas }}
+        run: |
+          sha=$(gh api "repos/$REPO/contents/src/data/piezas-automaticas.json?ref=main" --jq .sha)
+          base64 -w0 src/data/piezas-automaticas.json > /tmp/piezas.b64
+          gh api --method PUT "repos/$REPO/contents/src/data/piezas-automaticas.json" \
+            -f message="Piezas automáticas con datos oficiales ($NUEVAS nuevas)" \
+            -f branch=main \
+            -F content=@/tmp/piezas.b64 \
+            -f sha="$sha" --jq '.commit.verification.verified'
+      # Ese commit ya hace que Vercel compile; si no hubo piezas nuevas, se anota la hora.
       - name: Anotar la hora en main con un commit verificado
+        if: steps.guardar.outcome != 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

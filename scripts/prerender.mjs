@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
+import { ALL_ARTICLES as ACTUALIDAD_ARTICLES, AUTOMATIC_PIECES } from "./lib/all-articles.mjs";
 import { SECTIONS } from "../src/config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated, absoluteUrl } from "../src/lib/ownArticles.js";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
@@ -186,7 +186,7 @@ function main() {
       : "";
     const artBody = `${renderNavHtml()}<main id="contenido-principal"><article>
       <nav aria-label="Migas de pan"><a href="/">NOTICIASE 24 H</a> / <a href="/actualidad">Redacción Propia</a>${sec ? ` / <a href="/${esc(sec.slug)}">${esc(sec.label)}</a>` : ""}</nav>
-      <p>${esc(art.etiqueta)} · Por <a href="/quienes-somos#autor"><strong>${esc(art.autor)}</strong></a> (${esc(art.cargoAutor)})</p>
+      <p>${esc(art.etiqueta)} · ${art.automatica ? `<a href="/politica-editorial#piezas-automaticas"><strong>${esc(art.cargoAutor)}</strong></a>` : `Por <a href="/quienes-somos#autor"><strong>${esc(art.autor)}</strong></a> (${esc(art.cargoAutor)})`}</p>
       <p>Publicada: <time datetime="${esc(art.fechaPublicacion)}">${esc(art.fechaPublicacion)}</time>${wasUpdated(art) ? ` · Actualizada: <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}</p>
       <h1>${esc(art.titulo)}</h1>
       <p><strong>${esc(art.resumen)}</strong></p>
@@ -368,11 +368,31 @@ function main() {
   }
 
   writeOwnFeed();
+  const piezas = writeAutomaticPieces();
+  console.log(`[Piezas automáticas] ${piezas} publicadas en /data/piezas/.`);
 
   console.log(`[Prerender SSG OK] ${count} rutas HTML estaticas prerrenderizadas en dist/.`);
 }
 
 main();
+
+// Piezas automáticas para el navegador: un índice ligero (portada y listado) y un JSON por pieza.
+// Así no engordan el paquete de la web aunque se acumulen 60 días de piezas.
+function lightPiece(a) {
+  const { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen } = a;
+  return { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen };
+}
+function writeAutomaticPieces() {
+  const dir = path.join(DIST, "data", "piezas");
+  fs.mkdirSync(dir, { recursive: true });
+  const sorted = [...AUTOMATIC_PIECES].sort((a, b) => new Date(b.fechaPublicacion) - new Date(a.fechaPublicacion));
+  // El índice solo lleva las 30 más recientes para que la portada lo cargue rápido.
+  fs.writeFileSync(path.join(dir, "indice.json"), JSON.stringify(sorted.slice(0, 30).map(lightPiece)));
+  for (const p of sorted) {
+    if (/^[a-z0-9-]+$/.test(p.slug)) fs.writeFileSync(path.join(dir, `${p.slug}.json`), JSON.stringify(p));
+  }
+  return sorted.length;
+}
 
 // RSS solo con lo escrito por NOTICIASE (noticias propias y guías), de lo más reciente a lo más antiguo.
 // Se genera en cada compilación para que una noticia nueva aparezca en cuanto se publica.

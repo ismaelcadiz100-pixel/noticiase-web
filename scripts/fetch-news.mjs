@@ -21,7 +21,7 @@ import { FEEDS } from "./lib/feeds.mjs";
 import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-feed.mjs";
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
 import { ensureOgCards } from "./generate-og.mjs";
-import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
+import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { filterFreshClusters } from "../src/lib/newsFreshness.js";
 
@@ -782,7 +782,8 @@ async function main() {
     { slug: "portada", badge: "PORTADA", title: "NOTICIASE 24 H", subtitle: "España en directo" },
     { slug: "resumen-expres", badge: "RESUMEN 3 MIN", title: "Resumen Diario Exprés", subtitle: editionLabel },
     { slug: "servicios-espana", badge: "DATOS ESPAÑA", title: "Luz PVPC, Carburantes y BOE", subtitle: "Datos oficiales" },
-    ...ACTUALIDAD_ARTICLES.map((a) => ({ slug: a.slug, badge: a.etiqueta, title: a.titulo, subtitle: a.resumen })),
+    // Las piezas automáticas usan una imagen fija (/og/servicios-espana.png): no se genera una por pieza.
+    ...ACTUALIDAD_ARTICLES.filter((a) => !a.automatica).map((a) => ({ slug: a.slug, badge: a.etiqueta, title: a.titulo, subtitle: a.resumen })),
   ]);
 
   function toW3cSec(iso) {
