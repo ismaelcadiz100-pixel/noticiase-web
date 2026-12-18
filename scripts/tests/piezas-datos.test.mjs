@@ -99,7 +99,7 @@ test("generate: no repite piezas, no publica sin datos y no hay BOE en domingo",
   assert.equal(fechaLarga("2026-12-19"), "sábado 19 de diciembre");
 });
 
-test("generate: borra las piezas de más de 60 días", async () => {
+test("generate: borra las piezas de más de 2 días", async () => {
   const old = { slug: "boe-2026-09-01", fechaPublicacion: "2026-09-01T07:00:00Z" };
   const res = await generate([old], { now: new Date("2026-12-20T10:00:00Z"), fetchers: { pvpc: async () => null, boe: async () => null }, log: () => {} });
   assert.equal(res.list.length, 0);
