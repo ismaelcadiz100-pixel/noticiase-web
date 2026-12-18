@@ -4,7 +4,6 @@ import { CheckCircle2, XCircle, TrendingUp, ExternalLink, Search } from "lucide-
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { AdSlot } from "../components/AdSlot.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { fetchMeta } from "../lib/newsApi.js";
 import { getLiveVitals } from "../lib/rum.js";
@@ -338,7 +337,6 @@ export default function Estadisticas() {
             </div>
           </div>
         )}
-        <AdSlot variant="horizontal" placementId="estadisticas-bottom" />
         <CoffeeDonateInline />
       </main>
 

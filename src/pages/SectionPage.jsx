@@ -5,7 +5,7 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { AdSlot } from "../components/AdSlot.jsx";
+import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -387,7 +387,6 @@ export default function SectionPage({ slug }) {
       </section>
 
       <main id="contenido-principal" className="flex-1 layout-shell py-6">
-        <AdSlot variant="horizontal" placementId={`sec-${slug}-top`} />
         {!loading && !currentSectionFresh && (
           <div role="status" className="mb-4 rounded-lg border p-4 text-sm" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)" }}>
             <strong>Actualidad de esta sección temporalmente en pausa.</strong>
@@ -445,9 +444,6 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
-                {(idx + 1) % 7 === 0 && (
-                  <AdSlot variant="compactRow" placementId={`sec-${slug}-compact-${idx + 1}`} />
-                )}
               </Fragment>
             ))}
           </div>
@@ -456,9 +452,6 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine accentOverride={config.accent} />
-                {(idx + 1) % 6 === 0 && (
-                  <AdSlot variant="horizontal" placementId={`sec-${slug}-mag-${idx + 1}`} />
-                )}
               </Fragment>
             ))}
           </div>
@@ -471,9 +464,6 @@ export default function SectionPage({ slug }) {
                   lead={idx === 0 && !hasActiveFilter}
                   accentOverride={config.accent}
                 />
-                {(idx + 1) % 6 === 0 && (
-                  <AdSlot variant="infeedCard" placementId={`sec-${slug}-grid-${idx + 1}`} />
-                )}
               </Fragment>
             ))}
           </div>
@@ -492,7 +482,7 @@ export default function SectionPage({ slug }) {
           </div>
         )}
 
-        <AdSlot variant="horizontal" placementId={`sec-${slug}-bottom`} />
+        <SponsoredLink />
         <CoffeeDonateInline />
       </main>
 

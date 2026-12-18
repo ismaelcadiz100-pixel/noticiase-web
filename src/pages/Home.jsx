@@ -9,7 +9,7 @@ import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { AdSlot } from "../components/AdSlot.jsx";
+import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
@@ -776,7 +776,6 @@ export default function Home() {
         )}
 
         {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
-        <AdSlot variant="horizontal" placementId="home-top" />
 
         {showHero && heroLead && (
           <section className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-4" aria-label="Portada editorial">
@@ -926,7 +925,7 @@ export default function Home() {
                   );
                 })}
               </div>
-              <AdSlot variant="sidebar" placementId="home-sidebar-300x250" />
+              <SponsoredLink variant="sidebar" />
             </aside>
           </section>
         )}
@@ -986,9 +985,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
-                {(idx + 1) % 7 === 0 && (
-                  <AdSlot variant="compactRow" placementId={`home-compact-${idx + 1}`} />
-                )}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1002,9 +998,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
-                {(idx + 1) % 6 === 0 && (
-                  <AdSlot variant="horizontal" placementId={`home-mag-${idx + 1}`} />
-                )}
                 {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
@@ -1014,9 +1007,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
-                {(idx + 1) % 6 === 0 && (
-                  <AdSlot variant="infeedCard" placementId={`home-grid-${idx + 1}`} />
-                )}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />
@@ -1040,7 +1030,7 @@ export default function Home() {
         )}
 
         {shouldRenderTrailingDonate(prefs.density, feedItems.length) && <CoffeeDonateInline />}
-        <AdSlot variant="horizontal" placementId="home-mid-sections" />
+        <SponsoredLink />
 
         {!query && (
           <section className="mt-10" aria-label="Redacción Propia de NOTICIASE">
@@ -1141,9 +1131,6 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                  {(sIdx + 1) % 6 === 0 && (
-                    <AdSlot variant="infeedCard" placementId={`home-spotlight-${sIdx + 1}`} />
-                  )}
                 </Fragment>
               ))}
             </div>
@@ -1184,7 +1171,6 @@ export default function Home() {
           </div>
         </section>
 
-        <AdSlot variant="horizontal" placementId="home-bottom" />
       </main>
 
       {showTop && (

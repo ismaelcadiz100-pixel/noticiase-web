@@ -5,7 +5,6 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { AdSlot } from "../components/AdSlot.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
@@ -231,7 +230,6 @@ export default function Guardados() {
           </div>
         )}
 
-        <AdSlot variant="horizontal" placementId="guardados-bottom" />
         <CoffeeDonateInline />
       </main>
 
