@@ -64,6 +64,8 @@ test("HilltopAds: popunder por enlace directo y ningún formato de Adsterra", ()
   assert.deepEqual(config.allowedScriptHosts, ["upset-judgment.com"]);
   assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), []);
   assert.equal(resolveSmartlink(config), "https://massive-hall.com/r6hNXz");
+  assert.equal(resolveSmartlink(config, "directLink"), "https://massive-hall.com/QpRgIb");
+  assert.equal(resolveSmartlink(config, "popunderLink"), null);
   assert.equal(resolveSmartlink({ ...config, formats: { smartlink: { url: "https://evil.example/r6hNXz" } } }), null);
   assert.equal(resolveSmartlink({ ...config, formats: { smartlink: { url: "https://massive-hall.com/r6hNXz?x=1" } } }), null);
   assert.equal(resolvePopunderLink(config, { consentGranted: false }), null);

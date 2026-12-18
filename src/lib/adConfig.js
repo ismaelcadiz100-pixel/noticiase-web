@@ -78,9 +78,10 @@ export function resolveAdScripts(config, options = {}) {
 /** Enlace directo (Smartlink). Es un enlace normal: no carga nada hasta que el lector pulsa. */
 const SHORT_LINK_PATH_PATTERN = /^\/[A-Za-z0-9_-]{4,64}$/;
 
-export function resolveSmartlink(config) {
+export function resolveSmartlink(config, format = "smartlink") {
   if (!adsActive(config)) return null;
-  const raw = config.formats?.smartlink?.url;
+  if (format !== "smartlink" && format !== "directLink") return null;
+  const raw = config.formats?.[format]?.url;
   const standard = readAllowedUrl(raw, config.allowedLinkHosts);
   if (standard || config.provider !== "HilltopAds") return standard;
   // Booster Link de HilltopAds: https://<host permitido>/<código corto>

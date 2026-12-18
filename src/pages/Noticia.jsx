@@ -522,7 +522,7 @@ export default function Noticia() {
               </nav>
             )}
 
-            <SponsoredLink />
+            <SponsoredLink format="directLink" />
 
             <HilltopSlot name="banner300x100Mobile" />
             <HilltopSlot name="banner300x250" />
