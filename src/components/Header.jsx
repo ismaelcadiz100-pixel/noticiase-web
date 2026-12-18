@@ -302,7 +302,7 @@ export function Header({
                   N
                 </div>
                 <div className="shrink-0">
-                  <div className="brand-word text-[1.4rem] min-[360px]:text-[1.55rem] min-[420px]:text-[1.75rem] sm:text-[2.15rem] leading-none whitespace-nowrap">
+                  <div className="brand-word text-[1.3rem] min-[340px]:text-[1.4rem] min-[390px]:text-[1.55rem] min-[420px]:text-[1.75rem] sm:text-[2.15rem] leading-none whitespace-nowrap">
                     NOTICIASE <span className="text-brand">24 H</span>
                   </div>
                   <p
