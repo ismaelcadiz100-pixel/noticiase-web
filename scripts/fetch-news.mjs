@@ -192,28 +192,6 @@ function extractTag(block, tagName) {
   return m ? (m[1] ?? m[2] ?? "").trim() : "";
 }
 
-function extractImage(block, rawDesc, rawContent, baseLink) {
-  const htmlPool = `${rawDesc || ""} ${rawContent || ""}`;
-  const candidates = [
-    block.match(/<media:content[^>]+url=["']([^"']+)["'][^>]*>/i)?.[1],
-    block.match(/<media:thumbnail[^>]+url=["']([^"']+)["'][^>]*>/i)?.[1],
-    block.match(/<enclosure[^>]+type=["']image\/[^"']*["'][^>]+url=["']([^"']+)["']/i)?.[1],
-    block.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]+type=["']image\//i)?.[1],
-    htmlPool.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1],
-  ];
-  for (const c of candidates) {
-    if (!c || c.startsWith("data:")) continue;
-    try {
-      const resolved = new URL(decodeEntities(c.trim()), baseLink);
-      if (resolved.protocol === "http:") resolved.protocol = "https:";
-      if (resolved.protocol === "https:" && !/pixel|tracker|1x1|feedburner/i.test(resolved.href)) {
-        return resolved.toString().slice(0, 500);
-      }
-    } catch {}
-  }
-  return "";
-}
-
 function classifyArticle(titulo, descripcion, baseCategoria) {
   const haystack = `${titulo} ${descripcion}`;
   const scores = new Map([[baseCategoria, 3]]);
@@ -345,16 +323,17 @@ function parseFeedXml(rawXml, feed) {
       "";
     const fecha_publicacion = parseIsoDate(rawDate);
     if (!fecha_publicacion) continue;
-    const imagen = extractImage(block, rawDesc, rawContent, enlace);
     const cls = classifyArticle(titulo, descripcion, feed.categoria);
 
     const lang = detectArticleLang(feed.fuente, titulo, descripcion);
+    // Art. 32.2 y 129 bis LPI: de los medios externos solo se publica titular, medio, hora y enlace.
+    // El resumen y la imagen del feed se usan para clasificar, pero no se guardan ni se muestran.
     items.push({
       id: makeId(enlace),
       titulo,
-      descripcion,
+      descripcion: "",
       enlace,
-      imagen,
+      imagen: "",
       fuente: feed.fuente,
       lang,
       categoria: cls.categoria,
@@ -515,6 +494,9 @@ async function main() {
           if (hasBrokenText(item)) continue; // se vuelve a descargar bien
           if (!item?.id || !item?.enlace || item.id.startsWith("demo") || isPromoOrCoupon(item.enlace, item.titulo)) continue;
           if (!item.lang) item.lang = detectArticleLang(item.fuente, item.titulo, item.descripcion);
+          // Datos antiguos: se retiran resúmenes e imágenes de terceros (art. 32.2 LPI).
+          item.descripcion = "";
+          item.imagen = "";
           const ts = new Date(item.fecha_publicacion).getTime();
           if (Number.isNaN(ts) || ts < minAllowedTs) continue;
           existingMap.set(item.id, item);

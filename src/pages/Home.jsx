@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef, Fragment } from "rea
 import { Link, useSearchParams } from "react-router";
 import {
   AlertTriangle, ArrowUp, TrendingUp, Sparkles, SlidersHorizontal,
-  LayoutGrid, List, RefreshCw, Clock, ArrowRight, Bookmark, Image as ImageIcon, Newspaper, Eye,
+  LayoutGrid, List, RefreshCw, Clock, ArrowRight, Bookmark, Newspaper, Eye,
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -63,7 +63,8 @@ export default function Home() {
   const [refreshing, setRefreshing] = useState(false);
   const [hasNewUpdate, setHasNewUpdate] = useState(false);
   const [tab, setTab] = useState(() => readLastTab());
-  const [onlyWithPhoto, setOnlyWithPhoto] = useState(false);
+  // Sin fotos de medios externos (art. 32.2 LPI): el filtro «Con foto» ya no aplica.
+  const onlyWithPhoto = false;
   const [timeWindow, setTimeWindow] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
   const [langFilter, setLangFilter] = useState(prefs.defaultLang || "all");
@@ -621,24 +622,6 @@ export default function Home() {
                 </button>
               );
             })}
-
-            <button
-              type="button"
-              onClick={() => {
-                setOnlyWithPhoto((v) => !v);
-                setVisibleCount(PAGE_SIZE);
-              }}
-              aria-pressed={onlyWithPhoto}
-              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
-              style={{
-                borderColor: onlyWithPhoto ? "var(--brand-accent)" : "var(--border-subtle)",
-                backgroundColor: onlyWithPhoto ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
-                color: onlyWithPhoto ? "var(--brand-accent)" : "var(--text-muted)",
-                fontWeight: onlyWithPhoto ? 700 : 500,
-              }}
-            >
-              <ImageIcon className="w-3 h-3" aria-hidden="true" /> Con foto
-            </button>
 
             <button
               type="button"

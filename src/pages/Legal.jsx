@@ -82,7 +82,7 @@ export default function Legal({ mode = "aviso-legal" }) {
           </p>
           <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">{info.h1}</h1>
           <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-            Actualizado el 17 de diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (Art. 129 bis), LOPDGDD y RGPD (UE)
+            Actualizado el 18 de diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (arts. 32 y 129 bis), LOPDGDD y RGPD (UE)
           </p>
         </div>
 
@@ -101,9 +101,22 @@ export default function Legal({ mode = "aviso-legal" }) {
           </p>
         </section>
 
+        <section id="autor" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+          <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
+            2. Autor y responsable editorial
+          </h2>
+          <p>
+            <strong>{SITE_CONFIG.owner}</strong> es el titular, director y único redactor de NOTICIASE 24 H. Escribe, verifica y firma todas las piezas de <Link to="/actualidad" className="underline text-brand">Redacción Propia</Link>, decide qué se publica y responde de su contenido. Cada pieza indica su fecha de publicación y, si cambia, la de actualización, y enlaza las fuentes oficiales consultadas.
+          </p>
+          <p>
+            NOTICIASE no pertenece a ningún grupo de comunicación, partido político ni empresa, y no recibe dinero público. Los anunciantes no intervienen en la selección ni en la redacción de las noticias. Contacto directo con el autor, también para rectificaciones:{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
+          </p>
+        </section>
+
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
-            2. Política editorial, transparencia tecnológica y correcciones (48 h)
+            3. Política editorial, transparencia tecnológica y correcciones (48 h)
           </h2>
           <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
             <li>
@@ -113,27 +126,30 @@ export default function Legal({ mode = "aviso-legal" }) {
               <strong>Uso transparente de automatización:</strong> utilizamos procesos automáticos únicamente para ordenar feeds públicos, depurar duplicados y clasificar secciones; toda guía o crónica propia cuenta con revisión y responsabilidad editorial humana.
             </li>
             <li>
-              <strong>Política de correcciones:</strong> cualquier error factual, rectificación o solicitud de retirada de fuente puede comunicarse a <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a> y se revisa en un plazo máximo de <strong>48 horas hábiles</strong> dejando constancia de la fecha de actualización.
+              <strong>Política de correcciones:</strong> cualquier error factual, rectificación o solicitud de retirada de fuente puede comunicarse a <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a> y se revisa en un plazo máximo de <strong>48 horas hábiles</strong>. Cada noticia propia tiene un enlace «Solicitar rectificación», y las correcciones se señalan al pie de la pieza con la nota «Corregido el…» y la fecha de actualización, con la misma visibilidad que la información original.
             </li>
           </ul>
         </section>
 
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
-            3. Propiedad intelectual y derechos de editores (Art. 129 bis LPI)
+            4. Propiedad intelectual y derechos de editores (arts. 32.2 y 129 bis LPI)
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
-            NOTICIASE 24 H aplica una separación estricta de doble capa (marcando con noindex las vistas previas de fuentes externas), reserva expresamente los derechos de minería de textos y datos (TDM) conforme al artículo 4 de la Directiva (UE) 2019/790 sobre sus crónicas originales y respeta íntegramente los derechos de propiedad intelectual de editoriales de prensa y agencias conforme al artículo 129 bis del Texto Refundido de la Ley de Propiedad Intelectual. La corredera se limita a facilitar hiperenlaces directos y extractos breves estrictamente informativos, remitiendo siempre al medio original para la lectura completa. Cualquier titular de derechos puede solicitar la exclusión inmediata de su fuente escribiendo a{" "}
+            NOTICIASE 24 H aplica una separación estricta de doble capa: la corredera externa solo muestra el <strong>titular, el nombre del medio, la hora y un enlace directo</strong> a la publicación original, sin reproducir resúmenes, textos ni fotografías de otros medios (artículos 32.2 y 129 bis del Texto Refundido de la Ley de Propiedad Intelectual), y sus fichas se marcan con noindex para que los buscadores solo indexen la Redacción Propia. Reserva expresamente los derechos de minería de textos y datos (TDM) conforme al artículo 4 de la Directiva (UE) 2019/790 sobre sus crónicas originales y respeta los derechos de editoriales de prensa y agencias. La lectura completa se hace siempre en el medio original. En las piezas propias, las citas de otros textos van entrecomilladas, con su autor y fuente (artículo 32.1 LPI). Cualquier titular de derechos puede solicitar la exclusión inmediata de su fuente escribiendo a{" "}
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a>.
           </p>
         </section>
 
         <section id="privacidad" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
-            4. Privacidad, suscripción voluntaria y derechos RGPD
+            5. Privacidad, suscripción voluntaria y derechos RGPD
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
             NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura y noticias guardadas se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>). Puedes apoyar el proyecto con una aportación voluntaria mediante <strong>PayPal</strong>: el botón «Donar para un café» abre PayPal, donde eliges el importe y revisas las condiciones antes de confirmar. PayPal gestiona el pago según su propia política de privacidad y comunica al titular del proyecto los datos de la operación, como tu nombre y correo; NOTICIASE no recibe los datos de tu tarjeta. La aportación no da acceso a contenidos de pago. NOTICIASE no incorpora actualmente una suscripción de pago.
+          </p>
+          <p style={{ color: "var(--text-secondary)" }}>
+            <strong>Quién recibe datos y por qué:</strong> Vercel aloja la web y registra datos técnicos de conexión (como la dirección IP) por seguridad, con base en el interés legítimo. Solo si aceptas la categoría correspondiente: Google (Google Analytics 4) recibe métricas de uso y HilltopAds recibe tu IP, los datos de tu navegador y la página visitada para mostrar anuncios; la base es tu consentimiento, que puedes retirar en cualquier momento. PayPal trata los datos de quien hace una aportación. Si escribes por correo, tus datos se usan solo para responderte. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (por ejemplo, cláusulas contractuales tipo); los detalles están en sus políticas de privacidad. NOTICIASE no vende datos ni crea perfiles propios.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a{" "}
@@ -143,7 +159,7 @@ export default function Legal({ mode = "aviso-legal" }) {
 
         <section id="cookies" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
-            5. Política de cookies y consentimiento previo (Guía AEPD)
+            6. Política de cookies y consentimiento previo (Guía AEPD)
           </h2>
           <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
             <li>
@@ -153,7 +169,7 @@ export default function Legal({ mode = "aviso-legal" }) {
               <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, una clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. Google Analytics es un servicio de Google que puede implicar transferencias de datos fuera del Espacio Económico Europeo. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas.
             </li>
             <li>
-              <strong>Publicidad:</strong> NOTICIASE muestra publicidad de HilltopAds. Solo si aceptas la categoría de publicidad se cargan sus scripts (dominio upset-judgment.com), que muestran banners rotulados «Publicidad», avisos emergentes dentro de la página (in-page push) y un vídeo flotante, y además, como mucho una vez cada 24 horas, se abre un anuncio en una pestaña nueva tras un clic. HilltopAds recibe tu dirección IP, los datos de tu navegador y la página que visitas, y puede usar cookies o identificadores propios según su política de privacidad. NOTICIASE guarda en tu dispositivo solo la fecha del último anuncio en pestaña nueva, para respetar el límite diario. Si retiras el consentimiento, los anuncios dejan de cargarse. Además hay enlaces rotulados «Publicidad» o «Enlace patrocinado» que llevan a HilltopAds; son enlaces normales y no envían nada hasta que los pulsas.
+              <strong>Publicidad:</strong> NOTICIASE muestra publicidad de HilltopAds. Solo si aceptas la categoría de publicidad se cargan sus scripts (dominio upset-judgment.com), que muestran banners rotulados «Publicidad» y un vídeo flotante. NOTICIASE no usa anuncios que abran pestañas o ventanas nuevas sin que lo pidas ni avisos que imiten notificaciones del sistema. HilltopAds recibe tu dirección IP, los datos de tu navegador y la página que visitas, y puede usar cookies o identificadores propios según su política de privacidad. Si retiras el consentimiento, los anuncios dejan de cargarse. Además hay enlaces rotulados «Publicidad» o «Enlace patrocinado» que llevan a HilltopAds; son enlaces normales y no envían nada hasta que los pulsas.
             </li>
             <li>
               <strong>Qué se guarda en tu dispositivo:</strong> tus preferencias de lectura, las noticias leídas y guardadas, los temas que lees a menudo (para completar «Para ti») y la fecha de tu última visita (para marcar las noticias nuevas). No salen de tu dispositivo. Puedes verlo y borrarlo en «Personalizar», o vaciando los datos del sitio en tu navegador.
@@ -172,7 +188,7 @@ export default function Legal({ mode = "aviso-legal" }) {
         </section>
         <section id="financiacion" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
-            6. Financiación, publicidad y aportaciones voluntarias
+            7. Financiación, publicidad y aportaciones voluntarias
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
             NOTICIASE 24 H es de acceso abierto y se sostiene con aportaciones voluntarias y con publicidad de terceros (HilltopAds), rotulada como «Publicidad» y separada del contenido. La publicidad no condiciona la selección ni la redacción de las noticias, y los espacios publicitarios nunca se presentan como contenido editorial. Quien aporta un café no recibe contenidos ni ventajas.

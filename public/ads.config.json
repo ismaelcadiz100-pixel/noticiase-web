@@ -9,13 +9,6 @@
     "massive-hall.com"
   ],
   "formats": {
-    "popunderLink": {
-      "url": "https://massive-hall.com/bA3_V.0/P-3jpJvMb/mxVhJyZGDz0K3VNqzZQV3ENpDoMd3/L_TgcG3UNhD/cs0mNvDAEU",
-      "frequencyHours": 24
-    },
-    "inPagePush": {
-      "src": "//upset-judgment.com/bXX.VWsEdqGal/0LYKW/cv/WeTm/9Ku/ZdU/lZk-PZTgcW3iN/DDcd1/N/TDM-tdNMzjcd0LNfz_US1oNmwn"
-    },
     "videoSlider": {
       "src": "//upset-judgment.com/bVXQVss.d/GYlQ0qYoWicw/ye/mF9ZucZoUGlUk/P/T/cl3hNYDvc-2TNCT/c_t/NkzgcT0SNJzIYc2RMeQP"
     },
@@ -34,5 +27,5 @@
       "src": "//upset-judgment.com/b/XOV.s-ddGcl/0xYKWlcE/deGmH9Fu/ZsUOlTkXP/TycG3/NBDacs0RNQzqMgtrN/zDcU0BNAzLQB3/N_wV"
     }
   },
-  "activationNote": "18/12: HilltopAds. Popunder por enlace directo (1 vez cada 24 h); multitag in-page push y video slider globales; banners 300x100 (solo móvil) y 300x250 en portada y noticias. Booster Link y Direct Link como enlace patrocinado rotulado (pie, portada, secciones y noticias). Los scripts, solo con consentimiento de publicidad."
+  "activationNote": "18/12: HilltopAds. Video slider global; banners 300x100 (solo móvil) y 300x250 en portada y noticias. Booster Link y Direct Link como enlace patrocinado rotulado. Popunder e in-page push retirados el 18/12 por las políticas de Google News y Chrome (experiencias abusivas). Los scripts, solo con consentimiento de publicidad."
 }

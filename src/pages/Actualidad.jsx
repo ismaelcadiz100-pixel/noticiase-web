@@ -148,7 +148,7 @@ export default function Actualidad() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-y font-mono text-xs" style={{ borderColor: "var(--border-subtle)" }}>
                 <div>
-                  Por <Link to="/quienes-somos" className="font-bold underline text-brand">{article.autor}</Link> ·{" "}
+                  Por <Link to="/quienes-somos#autor" className="font-bold underline text-brand">{article.autor}</Link> ·{" "}
                   <span style={{ color: "var(--text-muted)" }}>{article.cargoAutor}</span>
                 </div>
                 {isTtsSupported() && (
@@ -243,6 +243,26 @@ export default function Actualidad() {
                   </div>
                 </div>
               )}
+
+              {article.correccion && (
+                <div className="rounded-lg border p-4 text-sm" role="note" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--brand-accent)" }}>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand mb-1">
+                    Corregido{wasUpdated(article) ? <> el <time dateTime={article.fechaActualizacion}>{formatDateLong(article.fechaActualizacion)}</time></> : null}
+                  </p>
+                  <p>{article.correccion}</p>
+                </div>
+              )}
+
+              <p className="pt-3 border-t font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}>
+                ¿Has visto un error o te afecta esta información?{" "}
+                <a
+                  href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(`Rectificación: ${article.titulo}`)}&body=${encodeURIComponent(`Noticia: ${articleUrl}\n\nQué es incorrecto y cuál es el dato correcto:\n`)}`}
+                  className="font-bold underline text-brand"
+                >
+                  Solicitar rectificación
+                </a>
+                {" "}· Se revisa en 48 horas hábiles según la <Link to="/politica-editorial" className="underline">política de correcciones</Link>.
+              </p>
             </div>
 
             <ShareBar url={articleUrl} title={article.titulo} />

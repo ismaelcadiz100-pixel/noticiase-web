@@ -58,7 +58,7 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
 });
 
 
-test("HilltopAds: popunder por enlace directo y ningún formato de Adsterra", () => {
+test("HilltopAds: enlaces patrocinados y ningún formato de Adsterra", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.equal(config.provider, "HilltopAds");
   assert.deepEqual(config.allowedScriptHosts, ["upset-judgment.com"]);
@@ -69,10 +69,7 @@ test("HilltopAds: popunder por enlace directo y ningún formato de Adsterra", ()
   assert.equal(resolveSmartlink({ ...config, formats: { smartlink: { url: "https://evil.example/r6hNXz" } } }), null);
   assert.equal(resolveSmartlink({ ...config, formats: { smartlink: { url: "https://massive-hall.com/r6hNXz?x=1" } } }), null);
   assert.equal(resolvePopunderLink(config, { consentGranted: false }), null);
-  assert.deepEqual(resolvePopunderLink(config, { consentGranted: true }), {
-    url: "https://massive-hall.com/bA3_V.0/P-3jpJvMb/mxVhJyZGDz0K3VNqzZQV3ENpDoMd3/L_TgcG3UNhD/cs0mNvDAEU",
-    frequencyMs: 24 * 3600 * 1000,
-  });
+  assert.equal(resolvePopunderLink(config, { consentGranted: true }), null);
   assert.doesNotMatch(read("public/ads.config.json"), /bauval|abscloud|araplhn/);
   for (const file of ["vercel.json", "public/_headers", "functions/_middleware.js"]) {
     assert.doesNotMatch(read(file).split("/ad-frame")[0], /bauval|abscloud/, file);
@@ -82,7 +79,8 @@ test("HilltopAds: popunder por enlace directo y ningún formato de Adsterra", ()
 test("el popunder rechaza hosts no permitidos, http, parámetros y frecuencias fuera de rango", () => {
   const base = JSON.parse(read("public/ads.config.json"));
   const withUrl = (url, extra = {}) => ({ ...base, formats: { popunderLink: { url, frequencyHours: 24, ...extra } } });
-  const good = base.formats.popunderLink.url;
+  const good = "https://massive-hall.com/bA3_V.0/P-3jpJvMb/mxVhJyZGDz0K3VNqzZQV3ENpDoMd3/L_TgcG3UNhD/cs0mNvDAEU";
+  assert.ok(resolvePopunderLink(withUrl(good), { consentGranted: true }));
   assert.equal(resolvePopunderLink(withUrl(good.replace("https:", "http:")), { consentGranted: true }), null);
   assert.equal(resolvePopunderLink(withUrl(good.replace("massive-hall.com", "evil.example")), { consentGranted: true }), null);
   assert.equal(resolvePopunderLink(withUrl(`${good}?x=1`), { consentGranted: true }), null);
@@ -91,6 +89,14 @@ test("el popunder rechaza hosts no permitidos, http, parámetros y frecuencias f
   const component = read("src/components/PopunderLink.jsx");
   assert.match(component, /consent\?\.ads !== true/);
   assert.match(component, /"noopener"/);
+});
+
+test("Google News: sin popunder ni avisos tipo notificación (experiencias abusivas de Chrome)", () => {
+  const config = JSON.parse(read("public/ads.config.json"));
+  assert.equal(config.formats.popunderLink, undefined);
+  assert.equal(config.formats.inPagePush, undefined);
+  assert.equal(resolvePopunderLink(config, { consentGranted: true }), null);
+  assert.doesNotMatch(read("src/App.jsx"), /<PopunderLink\b/);
 });
 
 test("una red nueva solo se activa con proveedor, interruptor, consentimiento y host permitido", () => {
@@ -125,7 +131,7 @@ test("no quedan huecos de banner vacíos en las páginas; el enlace patrocinado 
 test("HilltopAds: multitag global y banners solo con consentimiento y host permitido", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.deepEqual(resolveHilltopScripts(config, { consentGranted: false }), []);
-  assert.deepEqual(resolveHilltopScripts(config, { consentGranted: true }).map((s) => s.name), ["inPagePush", "videoSlider"]);
+  assert.deepEqual(resolveHilltopScripts(config, { consentGranted: true }).map((s) => s.name), ["videoSlider"]);
   for (const { src } of resolveHilltopScripts(config, { consentGranted: true })) assert.match(src, /^https:\/\/upset-judgment\.com\//);
   assert.equal(resolveHilltopSlot(config, "banner300x100Mobile", { consentGranted: false }), null);
   assert.equal(resolveHilltopSlot(config, "banner300x100Mobile", { consentGranted: true }).mobileOnly, true);
