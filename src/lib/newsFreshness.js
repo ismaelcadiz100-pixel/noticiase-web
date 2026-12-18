@@ -1,5 +1,7 @@
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
+// Ventana pública de titulares: actuales o de los últimos 3 días como máximo.
+export const NEWS_WINDOW_MS = 72 * 60 * 60 * 1000;
 const FUTURE_SKEW_MS = 5 * 60 * 1000;
 const ARTICLE_FUTURE_SKEW_MS = 10 * 60 * 1000;
 export const MIN_FRESH_ARTICLES = 5;
@@ -19,7 +21,7 @@ export function filterFreshNewsItems(items, nowMs = Date.now()) {
   return items.filter((item) => {
     const publishedAt = parseTimestamp(item?.fecha_publicacion);
     return Number.isFinite(publishedAt)
-      && nowMs - publishedAt <= FORTY_EIGHT_HOURS_MS
+      && nowMs - publishedAt <= NEWS_WINDOW_MS
       && nowMs - publishedAt >= -ARTICLE_FUTURE_SKEW_MS;
   });
 }

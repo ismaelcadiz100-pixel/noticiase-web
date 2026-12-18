@@ -36,7 +36,8 @@ const SECTIONS_DIR = path.join(DATA_DIR, "sections");
 const BASE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 if (!BASE_URL.startsWith("https://") && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(BASE_URL)) throw new Error(`SITE_URL debe usar HTTPS (excepto localhost): ${BASE_URL}`);
 const MAX_TOTAL_ARTICLES = 2400;
-const MAX_AGE_DAYS = 14;
+// Ismael (18/12): solo noticias actuales o de los últimos 3 días como máximo.
+const MAX_AGE_DAYS = 3;
 const MAX_PER_FEED = 22;
 const CONCURRENCY = 18;
 const FETCH_TIMEOUT_MS = 8000;
@@ -535,6 +536,8 @@ async function main() {
   }
   for (const parsed of batches) {
     for (const item of parsed) {
+      const ts = new Date(item.fecha_publicacion).getTime();
+      if (!Number.isFinite(ts) || ts < minAllowedTs) continue;
       if (!existingMap.has(item.id)) {
         newCount++;
         existingMap.set(item.id, item);

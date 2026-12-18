@@ -198,4 +198,60 @@ export const FEEDS = [
   { url: "https://www.elcorreo.com/rss/2.0/portada", fuente: "El Correo", categoria: "politica" },
   { url: "https://www.lasprovincias.es/rss/2.0/portada", fuente: "Las Provincias", categoria: "politica" },
   { url: "https://www.elnortedecastilla.es/rss/2.0/portada", fuente: "El Norte de Castilla", categoria: "politica" },
+
+  // ── 18/12 (2): más medios españoles y en español ─────────────────────────
+  // Nacionales y radio/TV
+  { url: "https://www.lasexta.com/rss/351410.xml", fuente: "laSexta", categoria: "politica" },
+  { url: "https://www.antena3.com/noticias/rss/4013050.xml", fuente: "Antena 3 Noticias", categoria: "politica" },
+  { url: "https://www.eldebate.com/rss/home.xml", fuente: "El Debate", categoria: "politica" },
+  { url: "https://okdiario.com/feed", fuente: "OKDIARIO", categoria: "politica" },
+  { url: "https://www.infolibre.es/rss", fuente: "infoLibre", categoria: "politica" },
+  { url: "https://www.elsaltodiario.com/general/feed", fuente: "El Salto", categoria: "politica" },
+  { url: "https://www.periodistadigital.com/feed/", fuente: "Periodista Digital", categoria: "politica" },
+  // Regionales (Vocento, Joly y otros). Prensa Ibérica da 403 desde Vercel.
+  { url: "https://www.diariovasco.com/rss/2.0/portada", fuente: "Diario Vasco", categoria: "politica" },
+  { url: "https://www.eldiariomontanes.es/rss/2.0/portada", fuente: "El Diario Montañés", categoria: "politica" },
+  { url: "https://www.laverdad.es/rss/2.0/portada", fuente: "La Verdad", categoria: "politica" },
+  { url: "https://www.hoy.es/rss/2.0/portada", fuente: "Hoy", categoria: "politica" },
+  { url: "https://www.larioja.com/rss/2.0/portada", fuente: "La Rioja", categoria: "politica" },
+  { url: "https://www.elcomercio.es/rss/2.0/portada", fuente: "El Comercio", categoria: "politica" },
+  { url: "https://www.canarias7.es/rss/2.0/portada", fuente: "Canarias7", categoria: "politica" },
+  { url: "https://www.lavozdigital.es/rss/2.0/portada", fuente: "La Voz de Cádiz", categoria: "politica" },
+  { url: "https://www.europasur.es/rss/", fuente: "Europa Sur", categoria: "politica" },
+  { url: "https://www.huelvainformacion.es/rss/", fuente: "Huelva Información", categoria: "politica" },
+  { url: "https://www.granadahoy.com/rss/", fuente: "Granada Hoy", categoria: "politica" },
+  { url: "https://www.malagahoy.es/rss/", fuente: "Málaga Hoy", categoria: "politica" },
+  { url: "https://www.diariodealmeria.es/rss/", fuente: "Diario de Almería", categoria: "politica" },
+  { url: "https://www.lavozdelsur.es/rss", fuente: "La Voz del Sur", categoria: "politica" },
+  // Internacional en español
+  { url: "https://feeds.bbci.co.uk/mundo/rss.xml", fuente: "BBC Mundo", categoria: "internacional" },
+  { url: "https://rss.dw.com/rdf/rss-sp-all", fuente: "DW Español", categoria: "internacional" },
+  { url: "https://www.france24.com/es/rss", fuente: "France 24 Español", categoria: "internacional" },
+  { url: "https://www.rfi.fr/es/rss", fuente: "RFI Español", categoria: "internacional" },
+  { url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada", fuente: "El País América", categoria: "internacional" },
+  // Economía
+  { url: "https://www.merca2.es/feed/", fuente: "Merca2", categoria: "economia" },
+  // Tecnología
+  { url: "https://www.muycomputer.com/feed/", fuente: "MuyComputer", categoria: "tecnologia" },
+  { url: "https://andro4all.com/feed", fuente: "Andro4all", categoria: "tecnologia" },
+  { url: "https://www.microsiervos.com/index.xml", fuente: "Microsiervos", categoria: "tecnologia" },
+  // Deportes y motor
+  { url: "https://soymotor.com/rss.xml", fuente: "SoyMotor", categoria: "motor" },
+  // Ciencia, salud y educación
+  { url: "https://theconversation.com/es/articles.atom", fuente: "The Conversation España", categoria: "ciencia" },
+  { url: "https://naukas.com/feed/", fuente: "Naukas", categoria: "ciencia" },
+  { url: "https://www.consalud.es/rss", fuente: "ConSalud", categoria: "salud" },
+  { url: "https://www.magisnet.com/feed/", fuente: "Magisterio", categoria: "educacion" },
+  { url: "https://eldiariodelaeducacion.com/feed/", fuente: "El Diario de la Educación", categoria: "educacion" },
+  // Cultura y ocio
+  { url: "https://www.jotdown.es/feed/", fuente: "Jot Down", categoria: "cultura" },
+  { url: "https://www.mondosonoro.com/feed/", fuente: "Mondo Sonoro", categoria: "cultura" },
+  { url: "https://www.vidaextra.com/feedburner.xml", fuente: "Vida Extra", categoria: "cultura" },
+  // Energía, campo, cripto, moda, viajes
+  { url: "https://elperiodicodelaenergia.com/feed/", fuente: "El Periódico de la Energía", categoria: "renovables" },
+  { url: "https://www.energynews.es/feed/", fuente: "Energy News", categoria: "renovables" },
+  { url: "https://www.diariobitcoin.com/feed/", fuente: "DiarioBitcoin", categoria: "criptomonedas" },
+  { url: "https://www.harpersbazaar.com/es/rss/all.xml/", fuente: "Harper's Bazaar España", categoria: "moda" },
+  { url: "https://www.traveler.es/feed/rss", fuente: "Condé Nast Traveler", categoria: "viajes" },
+  { url: "https://www.xatakahome.com/feedburner.xml", fuente: "Xataka Home", categoria: "tecnologia" },
 ];

@@ -34,7 +34,7 @@ import {
 
 const PAGE_SIZE = 24;
 const TIME_WINDOWS = [
-  { id: "all", label: "48 h" },
+  { id: "all", label: "3 días" },
   { id: "1h", label: "1 h", ms: 60 * 60 * 1000 },
   { id: "6h", label: "6 h", ms: 6 * 60 * 60 * 1000 },
   { id: "24h", label: "24 h", ms: 24 * 60 * 60 * 1000 },
