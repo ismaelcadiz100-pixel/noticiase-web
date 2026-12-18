@@ -123,7 +123,10 @@ export default function Legal({ mode = "aviso-legal" }) {
               <strong>Doble capa informativa:</strong> las piezas de <em>Redacción Propia</em> están firmadas, documentadas con fuentes primarias oficiales y supervisadas editorialmente; las tarjetas de la corredera externa muestran titular, hora, medio de origen y enlace directo al editor original.
             </li>
             <li>
-              <strong>Uso transparente de automatización:</strong> utilizamos procesos automáticos únicamente para ordenar feeds públicos, depurar duplicados y clasificar secciones; toda guía o crónica propia cuenta con revisión y responsabilidad editorial humana.
+              <strong>Uso transparente de automatización:</strong> utilizamos procesos automáticos únicamente para ordenar feeds públicos, depurar duplicados y clasificar secciones; toda guía o crónica propia firmada cuenta con revisión y responsabilidad editorial humana.
+            </li>
+            <li id="piezas-automaticas">
+              <strong>Piezas automáticas con datos oficiales:</strong> cada día se publican solas dos piezas marcadas como «Automática»: el precio horario de la luz (PVPC) con los datos de Red Eléctrica y el sumario del BOE con su API de datos abiertos. Se generan sin redacción humana, solo con cifras y títulos oficiales, enlazan siempre a la fuente y no se publican si la fuente no da datos completos. Se conservan 60 días.
             </li>
             <li>
               <strong>Política de correcciones:</strong> cualquier error factual, rectificación o solicitud de retirada de fuente puede comunicarse a <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a> y se revisa en un plazo máximo de <strong>48 horas hábiles</strong>. Cada noticia propia tiene un enlace «Solicitar rectificación», y las correcciones se señalan al pie de la pieza con la nota «Corregido el…» y la fecha de actualización, con la misma visibilidad que la información original.

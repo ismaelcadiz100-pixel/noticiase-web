@@ -49,12 +49,15 @@ export function buildArticleJsonLd(art, { baseUrl, sectionLabel } = {}) {
     articleSection: sectionLabel || art.etiqueta,
     wordCount: wordCount(art),
     image: [absoluteUrl(baseUrl, articleImage(art))],
-    author: {
-      "@type": "Person",
-      name: art.autor,
-      jobTitle: art.cargoAutor,
-      url: absoluteUrl(baseUrl, "/quienes-somos#autor"),
-    },
+    // Las piezas automáticas no tienen autor humano: las firma la propia publicación.
+    author: art.automatica
+      ? { "@type": "Organization", name: "NOTICIASE 24 H", url: absoluteUrl(baseUrl, "/politica-editorial#piezas-automaticas") }
+      : {
+          "@type": "Person",
+          name: art.autor,
+          jobTitle: art.cargoAutor,
+          url: absoluteUrl(baseUrl, "/quienes-somos#autor"),
+        },
     publisher,
   };
   if (art.fuentes?.length) {

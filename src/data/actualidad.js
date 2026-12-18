@@ -211,6 +211,17 @@ const ARTICULOS_FIJOS = [
 
 export const ACTUALIDAD_ARTICLES = [...PROPIAS_ORDENADAS, ...ARTICULOS_FIJOS];
 
+// Piezas automáticas con datos oficiales (precio de la luz de REE y sumario del BOE).
+// Las escribe scripts/generar-piezas-datos.mjs en src/data/piezas-automaticas.json. No se meten en
+// el paquete del navegador (pesan mucho): el prerender las publica en /data/piezas/ y la web las pide.
+export function mergeArticles(automaticas = []) {
+  const fechadas = [...NOTICIAS_PROPIAS, ...automaticas].sort(
+    (a, b) => new Date(b.fechaPublicacion).getTime() - new Date(a.fechaPublicacion).getTime()
+  );
+  const vistos = new Set();
+  return [...fechadas, ...ARTICULOS_FIJOS].filter((a) => !vistos.has(a.slug) && vistos.add(a.slug));
+}
+
 export function getActualidadBySlug(slug) {
   return ACTUALIDAD_ARTICLES.find((a) => a.slug === slug) || null;
 }

@@ -19,6 +19,7 @@ import { searchNewsFuzzy, indexNewsInWorker, searchNewsWorkerIds } from "../lib/
 import { SpainUtilitiesStrip } from "../components/SpainUtilitiesStrip.jsx";
 import { MultiSourceClusterFeed } from "../components/MultiSourceClusterFeed.jsx";
 import { ACTUALIDAD_ARTICLES } from "../data/actualidad.js";
+import { useAutomaticIndex } from "../lib/automaticPieces.js";
 import { applyHomeSEO } from "../lib/seo.js";
 import { PREVIOUS_VISIT_MS, isNewSinceLastVisit, touchVisit, readLastTab, saveLastTab } from "../lib/visitTracker.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems, MIN_FRESH_ARTICLES } from "../lib/newsFreshness.js";
@@ -40,6 +41,7 @@ const TIME_WINDOWS = [
 ];
 
 export default function Home() {
+  const automaticIndex = useAutomaticIndex();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get("q") || "";
 
@@ -1039,7 +1041,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {ACTUALIDAD_ARTICLES.map((art) => (
+              {[...automaticIndex.slice(0, 3), ...ACTUALIDAD_ARTICLES].map((art) => (
                 <Link
                   key={art.slug}
                   to={`/actualidad/${art.slug}`}
