@@ -54,10 +54,10 @@ function NotFound() {
       <Header />
       <main id="contenido-principal" className="flex-1 flex items-center justify-center p-6 text-center">
         <div>
-          <p className="font-display text-8xl text-brand">404</p>
-          <p className="mt-2 font-mono text-sm" style={{ color: "var(--text-secondary)" }}>
+          <p className="font-display text-8xl text-brand" aria-hidden="true">404</p>
+          <h1 className="mt-2 font-mono text-sm" style={{ color: "var(--text-secondary)" }}>
             Página no encontrada en NOTICIASE 24 H
-          </p>
+          </h1>
           <Link
             to="/"
             className="inline-block mt-5 px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase"
