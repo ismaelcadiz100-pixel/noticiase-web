@@ -10,6 +10,7 @@ const STORAGE_KEY = "noticiase-prefs-v5";
 const LEGACY_KEYS = ["noticiase-prefs-v4", "noticiase-prefs-v3"];
 
 export const ACCENT_PRESETS = [
+  { id: "teja", label: "Teja", hex: "#b4380b" },
   { id: "indigo", label: "Índigo", hex: "#4f46e5" },
   { id: "crimson", label: "Carmesí", hex: "#c8102e" },
   { id: "blue", label: "Azul", hex: "#0284c7" },
@@ -22,7 +23,8 @@ export const RECOMMENDED_FAVORITES = ["politica", "economia", "tecnologia", "dep
 
 const DEFAULT_PREFS = {
   theme: "system",
-  accentColor: "indigo",
+  accentColor: "teja",
+  designVersion: 2,
   fontFamily: "serif",
   fontSize: "md",
   density: "editorial",
@@ -49,7 +51,12 @@ function sanitizePrefs(rawObj) {
   if (!rawObj || typeof rawObj !== "object") return DEFAULT_PREFS;
   const p = { ...DEFAULT_PREFS, ...rawObj };
   if (!["system", "dark", "amoled", "light", "sepia"].includes(p.theme)) p.theme = "dark";
-  if (!["indigo", "crimson", "blue", "emerald", "amber", "violet"].includes(p.accentColor)) p.accentColor = "indigo";
+  // Rediseño «Faro» (v2): quien conservaba el acento índigo por defecto pasa al nuevo teja.
+  if (rawObj.designVersion !== 2) {
+    if (!rawObj.accentColor || rawObj.accentColor === "indigo") p.accentColor = "teja";
+    p.designVersion = 2;
+  }
+  if (!["teja", "indigo", "crimson", "blue", "emerald", "amber", "violet"].includes(p.accentColor)) p.accentColor = "teja";
   if (!["serif", "sans", "mono"].includes(p.fontFamily)) p.fontFamily = "serif";
   if (!["sm", "md", "lg", "xl"].includes(p.fontSize)) p.fontSize = "md";
   if (!["editorial", "magazine", "compact"].includes(p.density)) p.density = "editorial";
@@ -173,10 +180,10 @@ export function UserPrefsProvider({ children }) {
         resolvedTheme === "amoled"
           ? "#000000"
           : resolvedTheme === "dark"
-            ? "#0c1016"
+            ? "#050c17"
             : resolvedTheme === "sepia"
-              ? "#f4ecd8"
-              : "#f4f6f9";
+              ? "#2a2015"
+              : "#0b1a30";
       themeMeta.setAttribute("content", metaHex);
     }
     try {

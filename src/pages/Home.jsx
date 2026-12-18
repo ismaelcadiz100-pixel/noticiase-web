@@ -490,7 +490,7 @@ export default function Home() {
                   style={{
                     borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
                     backgroundColor: active ? "var(--brand-accent)" : "var(--bg-surface)",
-                    color: active ? "#ffffff" : "var(--text-secondary)",
+                    color: active ? "var(--on-brand)" : "var(--text-secondary)",
                   }}
                 >
                   #{t.term}
@@ -523,7 +523,7 @@ export default function Home() {
                     className="shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[38px] rounded-md font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                     style={{
                       backgroundColor: active ? "var(--brand-accent)" : "var(--bg-elevated)",
-                      color: active ? "#ffffff" : "var(--text-secondary)",
+                      color: active ? "var(--on-brand)" : "var(--text-secondary)",
                       fontWeight: active ? 700 : 500,
                     }}
                   >

@@ -67,7 +67,7 @@ export default function Legal({ mode = "aviso-legal" }) {
               style={{
                 borderColor: mode === key ? "var(--brand-accent)" : "var(--border-subtle)",
                 backgroundColor: mode === key ? "var(--brand-accent)" : "var(--bg-surface)",
-                color: mode === key ? "#ffffff" : "var(--text-secondary)",
+                color: mode === key ? "var(--on-brand)" : "var(--text-secondary)",
                 fontWeight: mode === key ? 700 : 500,
               }}
             >

@@ -13,8 +13,8 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t-4 border-brand pb-24 lg:pb-8 mt-10"
-      style={{ backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)" }}
+      className="ink-zone border-t-4 pb-24 lg:pb-8 mt-10"
+      style={{ backgroundColor: "var(--bg-surface)", color: "var(--text-secondary)", borderTopColor: "var(--accent-on-ink)" }}
     >
       {/* Cabecera de marca del pie de página con espacio amplio */}
       <div
@@ -22,11 +22,9 @@ export function Footer() {
         style={{ borderColor: "var(--border-subtle)" }}
       >
         <Link to="/" className="inline-flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-md bg-brand text-white flex items-center justify-center shrink-0 shadow-xs">
-            <Shield className="w-5 h-5" aria-hidden="true" />
-          </div>
+          <div className="brand-mark w-10 h-10 text-2xl shrink-0" aria-hidden="true">N</div>
           <div>
-            <div className="font-display text-3xl sm:text-4xl leading-none tracking-[0.04em] font-black whitespace-nowrap" style={{ color: "var(--text-primary)" }}>
+            <div className="brand-word text-3xl sm:text-4xl leading-none whitespace-nowrap" style={{ color: "var(--text-primary)" }}>
               NOTICIASE <span className="text-brand">24 H</span>
             </div>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] mt-0.5" style={{ color: "var(--text-muted)" }}>

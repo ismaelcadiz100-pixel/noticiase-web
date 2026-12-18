@@ -167,7 +167,7 @@ export function PersonalizeModal() {
                   className="shrink-0 px-3 py-1.5 min-h-[34px] rounded-md font-mono text-[11px] uppercase tracking-wider cursor-pointer transition-colors"
                   style={{
                     backgroundColor: active ? "var(--brand-accent)" : "var(--bg-elevated)",
-                    color: active ? "#ffffff" : "var(--text-secondary)",
+                    color: active ? "var(--on-brand)" : "var(--text-secondary)",
                     fontWeight: active ? 700 : 500,
                   }}
                 >

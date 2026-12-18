@@ -19,7 +19,7 @@
           }
           var f = p && ["sm", "md", "lg", "xl"].indexOf(p.fontSize) !== -1 ? p.fontSize : "md";
           var ff = p && ["serif", "sans", "mono"].indexOf(p.fontFamily) !== -1 ? p.fontFamily : "serif";
-          var acc = p && ["crimson", "blue", "emerald", "amber", "violet"].indexOf(p.accentColor) !== -1 ? p.accentColor : "crimson";
+          var acc = p && ["teja", "indigo", "crimson", "blue", "emerald", "amber", "violet"].indexOf(p.accentColor) !== -1 && (p.designVersion === 2 || p.accentColor !== "indigo") ? p.accentColor : "teja";
           var root = document.documentElement;
           root.dataset.theme = resolved;
           root.dataset.themePref = prefTheme;
@@ -42,7 +42,7 @@
     <meta name="google-site-verification" content="4b06c79ed3e1f5b5" />
     <meta name="google-site-verification" content="NNtCBhtDQHJxz9YryqetXAv3VqGVmkFrIaXitEcbOo0" />
     <meta name="msvalidate.01" content="24AAC54D6C7E8C77DF222C738F3BD86A" />
-    <meta name="theme-color" content="#0c1016" />
+    <meta name="theme-color" content="#0b1a30" />
     <meta name="format-detection" content="telephone=no" />
 
     <link rel="canonical" href="https://noticiase.xyz/" />
@@ -105,7 +105,7 @@
 </head>
   <body>
     <noscript>
-      <div style="padding:2rem;font-family:sans-serif;background:#0c1016;color:#fff;text-align:center;">
+      <div style="padding:2rem;font-family:sans-serif;background:#0b1a30;color:#fff;text-align:center;">
         <h1>NOTICIASE 24 H — La Corredera de Noticias</h1>
         <p>Activa JavaScript para utilizar el lector interactivo o consulta nuestro <a href="/feed.xml" style="color:#f97316;">Feed RSS</a>.</p>
       </div>
