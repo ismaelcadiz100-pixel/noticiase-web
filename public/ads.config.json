@@ -1,10 +1,15 @@
 {
-  "provider": "none",
-  "enabled": false,
+  "provider": "HilltopAds",
+  "enabled": true,
   "requireAepdConsent": true,
   "allowedScriptHosts": [],
-  "allowedLinkHosts": [],
-  "formats": {},
+  "allowedLinkHosts": ["massive-hall.com"],
+  "formats": {
+    "popunderLink": {
+      "url": "https://massive-hall.com/bA3_V.0/P-3jpJvMb/mxVhJyZGDz0K3VNqzZQV3ENpDoMd3/L_TgcG3UNhD/cs0mNvDAEU",
+      "frequencyHours": 24
+    }
+  },
   "slots": {},
-  "activationNote": "18/12: Adsterra retirado por decisión del titular. Sin anuncios hasta elegir otra red. Para activarla: poner provider, enabled=true, hosts permitidos y códigos en formats/slots, y añadir sus dominios a la CSP."
+  "activationNote": "18/12: HilltopAds. Popunder por enlace directo: se abre en pestaña nueva tras un clic, una vez cada 24 h, solo con consentimiento de publicidad. No carga scripts de terceros."
 }

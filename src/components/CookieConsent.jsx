@@ -141,7 +141,7 @@ export function CookieConsent() {
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span>
-                <strong>Publicidad</strong> — Ahora mismo la web no muestra anuncios. Si se incorporan, solo se cargarán con tu elección expresa.
+                <strong>Publicidad</strong> — Si la aceptas, como mucho una vez al día se abrirá un anuncio de HilltopAds en una pestaña nueva al hacer clic. Sin tu elección expresa no se muestra.
               </span>
               <input
                 type="checkbox"

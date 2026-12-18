@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveAdSlot, resolveAdScripts, resolveSmartlink } from "../../src/lib/adConfig.js";
+import { resolveAdSlot, resolveAdScripts, resolveSmartlink, resolvePopunderLink } from "../../src/lib/adConfig.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -58,17 +58,36 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
 });
 
 
-test("no hay red publicitaria activa ni códigos de Adsterra en la configuración", () => {
+test("HilltopAds: solo popunder por enlace directo, sin scripts ni banners de terceros", () => {
   const config = JSON.parse(read("public/ads.config.json"));
-  assert.equal(config.enabled, false);
-  assert.deepEqual(config.formats, {});
+  assert.equal(config.provider, "HilltopAds");
   assert.deepEqual(config.slots, {});
+  assert.deepEqual(config.allowedScriptHosts, []);
   assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), []);
   assert.equal(resolveSmartlink(config), null);
+  assert.equal(resolvePopunderLink(config, { consentGranted: false }), null);
+  assert.deepEqual(resolvePopunderLink(config, { consentGranted: true }), {
+    url: "https://massive-hall.com/bA3_V.0/P-3jpJvMb/mxVhJyZGDz0K3VNqzZQV3ENpDoMd3/L_TgcG3UNhD/cs0mNvDAEU",
+    frequencyMs: 24 * 3600 * 1000,
+  });
   assert.doesNotMatch(read("public/ads.config.json"), /bauval|abscloud|araplhn/);
   for (const file of ["vercel.json", "public/_headers", "functions/_middleware.js"]) {
     assert.doesNotMatch(read(file).split("/ad-frame")[0], /bauval|abscloud/, file);
   }
+});
+
+test("el popunder rechaza hosts no permitidos, http, parámetros y frecuencias fuera de rango", () => {
+  const base = JSON.parse(read("public/ads.config.json"));
+  const withUrl = (url, extra = {}) => ({ ...base, formats: { popunderLink: { url, frequencyHours: 24, ...extra } } });
+  const good = base.formats.popunderLink.url;
+  assert.equal(resolvePopunderLink(withUrl(good.replace("https:", "http:")), { consentGranted: true }), null);
+  assert.equal(resolvePopunderLink(withUrl(good.replace("massive-hall.com", "evil.example")), { consentGranted: true }), null);
+  assert.equal(resolvePopunderLink(withUrl(`${good}?x=1`), { consentGranted: true }), null);
+  assert.equal(resolvePopunderLink(withUrl(good, { frequencyHours: 0 }), { consentGranted: true }), null);
+  assert.equal(resolvePopunderLink({ ...base, enabled: false }, { consentGranted: true }), null);
+  const component = read("src/components/PopunderLink.jsx");
+  assert.match(component, /consent\?\.ads !== true/);
+  assert.match(component, /"noopener"/);
 });
 
 test("una red nueva solo se activa con proveedor, interruptor, consentimiento y host permitido", () => {
