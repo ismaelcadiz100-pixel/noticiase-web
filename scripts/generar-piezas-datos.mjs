@@ -270,7 +270,17 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
   return { list: final, nuevas, cambios: nuevas > 0 || final.length !== list.length };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// realpath en los dos lados: en GitHub Actions la carpeta de trabajo es un enlace simbólico
+// y Node da import.meta.url con la ruta real, así que una comparación directa no coincide.
+function isMain() {
+  try {
+    return Boolean(process.argv[1]) && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isMain()) {
   const file = path.resolve(process.argv[2] || DEFAULT_FILE);
   const current = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
   const { list, nuevas, cambios } = await generate(current);
