@@ -58,3 +58,16 @@ test("el slug quita acentos y no repite uno existente", () => {
   });
   assert.match(article.slug, /-2026-12-17$/);
 });
+
+test("acepta una foto propia con pie y la exige con autoría", () => {
+  const withFoto = body.replace("### Fuentes", "### Foto (opcional)\n\nhttps://example.org/foto.jpg\n\n### Pie de foto y autoría\n\nPleno municipal. Foto: Ismael\n\n### Fuentes");
+  const { article, errors } = buildArticle(parseIssueForm(withFoto));
+  assert.equal(errors, undefined);
+  assert.deepEqual(article.foto, { url: "https://example.org/foto.jpg", pie: "Pleno municipal. Foto: Ismael" });
+
+  const sinPie = body.replace("### Fuentes", "### Foto (opcional)\n\nhttps://example.org/foto.jpg\n\n### Fuentes");
+  assert.ok(buildArticle(parseIssueForm(sinPie)).errors.some((e) => e.includes("pie de foto")));
+
+  const http = withFoto.replace("https://example.org/foto.jpg", "http://example.org/foto.jpg");
+  assert.ok(buildArticle(parseIssueForm(http)).errors.some((e) => e.includes("https://")));
+});

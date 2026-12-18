@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
-  ChevronLeft, Calendar, Clock, ExternalLink, Volume2, Pause, Play, Square, Newspaper, CheckCircle2, ArrowRight,
+  ChevronLeft, Calendar, Clock, ExternalLink, Volume2, Pause, Play, Square, Newspaper, CheckCircle2, ArrowRight, Rss, Star, RefreshCw,
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -12,10 +12,17 @@ import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
+import { ShareBar } from "../components/ShareBar.jsx";
+import { SECTIONS } from "../config/sections.js";
+import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated } from "../lib/ownArticles.js";
+import { isNewSinceLastVisit } from "../lib/visitTracker.js";
 
 export default function Actualidad() {
   const { slug } = useParams();
   const article = slug ? getActualidadBySlug(slug) : null;
+  const section = article ? SECTIONS.find((s) => s.slug === article.categoria) : null;
+  const related = article ? getRelatedArticles(article, ACTUALIDAD_ARTICLES, 3) : [];
+  const articleUrl = article ? `${SITE_CONFIG.baseUrl}/actualidad/${article.slug}` : "";
   const [ttsState, setTtsState] = useState("idle");
   const speakerRef = useRef(null);
 
@@ -29,13 +36,12 @@ export default function Actualidad() {
     speakerRef.current?.stop();
 
     if (article) {
-      const url = `${SITE_CONFIG.baseUrl}/actualidad/${article.slug}`;
       applySectionSEO({
         title: `${article.titulo} | NOTICIASE 24 H`,
         description: article.resumen,
         path: `/actualidad/${article.slug}`,
         section: "Redacción Propia",
-        ogImage: article.imagen || "/og/discover-16x9.png",
+        ogImage: articleImage(article),
       });
       const ldId = "seo-actualidad-ld";
       let el = document.getElementById(ldId);
@@ -45,30 +51,7 @@ export default function Actualidad() {
         el.type = "application/ld+json";
         document.head.appendChild(el);
       }
-      el.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": article.esNoticia === true ? "NewsArticle" : "Article",
-        headline: article.titulo,
-        description: article.resumen,
-        url,
-        mainEntityOfPage: { "@type": "WebPage", "@id": url },
-        datePublished: article.fechaPublicacion,
-        dateModified: article.fechaActualizacion,
-        inLanguage: "es-ES",
-        isAccessibleForFree: true,
-        image: [`${SITE_CONFIG.baseUrl}${article.imagen}`],
-        author: {
-          "@type": "Person",
-          name: article.autor,
-          jobTitle: article.cargoAutor,
-          url: `${SITE_CONFIG.baseUrl}/quienes-somos`,
-        },
-        publisher: {
-          "@type": "Person",
-          name: SITE_CONFIG.owner,
-          url: `${SITE_CONFIG.baseUrl}/quienes-somos`,
-        },
-      });
+      el.textContent = JSON.stringify(buildArticleJsonLd(article, { baseUrl: SITE_CONFIG.baseUrl, sectionLabel: section?.label }));
       return () => {
         const node = document.getElementById(ldId);
         if (node) node.remove();
@@ -119,11 +102,20 @@ export default function Actualidad() {
 
             <div className="rounded-xl border p-6 sm:p-8 space-y-5" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderTop: "4px solid var(--brand-accent)" }}>
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                <span className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
-                  {article.etiqueta}
-                </span>
+                {section ? (
+                  <Link to={`/${section.slug}`} className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase hover:opacity-90">
+                    {article.etiqueta}
+                  </Link>
+                ) : (
+                  <span className="px-2.5 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
+                    {article.etiqueta}
+                  </span>
+                )}
                 <div className="flex items-center gap-2 flex-wrap" style={{ color: "var(--text-muted)" }}>
-                  <span className="inline-flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {formatDateLong(article.fechaPublicacion)}</span>
+                  <span className="inline-flex items-center gap-1"><Calendar className="w-3.5 h-3.5" aria-hidden="true" /> <time dateTime={article.fechaPublicacion}>{formatDateLong(article.fechaPublicacion)}</time></span>
+                  {wasUpdated(article) && (
+                    <span className="inline-flex items-center gap-1"><RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Actualizada <time dateTime={article.fechaActualizacion}>{formatDateLong(article.fechaActualizacion)}</time></span>
+                  )}
                   <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {article.tiempoLectura}</span>
                 </div>
               </div>
@@ -135,6 +127,24 @@ export default function Actualidad() {
               <p className="text-base sm:text-lg leading-relaxed font-medium" style={{ color: "var(--text-secondary)" }}>
                 {article.resumen}
               </p>
+
+              {article.foto?.url && (
+                <figure className="space-y-1.5">
+                  <img
+                    src={article.foto.url}
+                    alt={article.foto.pie || article.titulo}
+                    width="1200"
+                    height="675"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-auto rounded-lg border object-cover"
+                    style={{ borderColor: "var(--border-subtle)", aspectRatio: "16 / 9" }}
+                  />
+                  {article.foto.pie && (
+                    <figcaption className="font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>{article.foto.pie}</figcaption>
+                  )}
+                </figure>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-y font-mono text-xs" style={{ borderColor: "var(--border-subtle)" }}>
                 <div>
@@ -161,6 +171,7 @@ export default function Actualidad() {
                 )}
               </div>
 
+              {article.claves?.length > 0 && (
               <div className="rounded-lg border p-4 space-y-2" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
                 <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand">
                   Claves en 30 segundos
@@ -174,6 +185,7 @@ export default function Actualidad() {
                   ))}
                 </ul>
               </div>
+              )}
 
               <div className="space-y-4 font-serif reader-prose">
                 {article.parrafos.map((p, idx) => (
@@ -233,6 +245,40 @@ export default function Actualidad() {
               )}
             </div>
 
+            <ShareBar url={articleUrl} title={article.titulo} />
+
+            {related.length > 0 && (
+              <section aria-label="Sigue leyendo" className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-1 h-5 bg-brand" aria-hidden="true" />
+                  <h2 className="font-display text-2xl tracking-wide">Sigue leyendo</h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {related.map((r) => (
+                    <Link
+                      key={r.slug}
+                      to={`/actualidad/${r.slug}`}
+                      className="rounded-xl border p-4 flex flex-col gap-2 group hover:shadow-md transition-shadow"
+                      style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderTop: "3px solid var(--brand-accent)" }}
+                    >
+                      <span className="font-mono text-[10px] font-bold uppercase text-brand">{r.etiqueta}</span>
+                      <span className="font-bold leading-snug group-hover-text-brand transition-colors">{r.titulo}</span>
+                      <span className="font-mono text-[10px] mt-auto" style={{ color: "var(--text-muted)" }}>
+                        <time dateTime={r.fechaPublicacion}>{formatDateLong(r.fechaPublicacion)}</time> · {r.tiempoLectura}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                {section && (
+                  <Link to={`/${section.slug}`} className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline">
+                    Más actualidad de {section.label} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                )}
+              </section>
+            )}
+
+            <FollowOwnNews />
+
             <SponsoredLink />
             <CoffeeDonateInline />
 
@@ -263,7 +309,12 @@ export default function Actualidad() {
                 >
                   <div className="flex items-center gap-2 flex-wrap font-mono text-[11px] mb-2">
                     <span className="px-2 py-0.5 rounded-xs bg-brand-soft text-brand font-bold uppercase">{art.etiqueta}</span>
-                    <span style={{ color: "var(--text-muted)" }}>{art.autor} · {art.tiempoLectura}</span>
+                    {isNewSinceLastVisit(art.fechaPublicacion) && (
+                      <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">Nuevo</span>
+                    )}
+                    <span style={{ color: "var(--text-muted)" }}>
+                      {art.autor} · <time dateTime={art.fechaPublicacion}>{formatDateLong(art.fechaPublicacion)}</time> · {art.tiempoLectura}
+                    </span>
                   </div>
                   <Link to={`/actualidad/${art.slug}`}>
                     <h2 className="font-display text-2xl sm:text-3xl leading-tight tracking-wide hover:text-brand transition-colors mb-2">
@@ -283,6 +334,7 @@ export default function Actualidad() {
               ))}
             </div>
 
+            <FollowOwnNews />
             <CoffeeDonateInline />
           </div>
         )}
@@ -290,5 +342,30 @@ export default function Actualidad() {
 
       <Footer />
     </div>
+  );
+}
+
+// Formas de enterarse de cada crónica nueva sin depender de volver por casualidad.
+function FollowOwnNews() {
+  const link = "inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-md border font-mono text-xs font-bold hover:opacity-85 transition-opacity";
+  return (
+    <section
+      aria-label="Recibe las nuevas crónicas"
+      className="rounded-xl border p-4 sm:p-5 space-y-2.5"
+      style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
+    >
+      <p className="font-display text-xl tracking-wide">No te pierdas la próxima crónica</p>
+      <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
+        Marca NOTICIASE como fuente preferida en Google para verla antes en «Noticias principales», o suscríbete al RSS de Redacción Propia.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className={link} style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}>
+          <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" /> Fuente preferida en Google
+        </a>
+        <a href="/feed-redaccion.xml" target="_blank" rel="noopener noreferrer" className={link} style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}>
+          <Rss className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" /> RSS de Redacción Propia
+        </a>
+      </div>
+    </section>
   );
 }

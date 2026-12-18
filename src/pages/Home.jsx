@@ -1067,7 +1067,10 @@ export default function Home() {
                       <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
                         {art.etiqueta}
                       </span>
-                      <span style={{ color: "var(--text-muted)" }}>{art.tiempoLectura}</span>
+                      <span style={{ color: "var(--text-muted)" }}>
+                        {isNewSinceLastVisit(art.fechaPublicacion) && <strong className="text-brand">NUEVO · </strong>}
+                        {art.tiempoLectura}
+                      </span>
                     </div>
                     <h3 className="card-title-scale font-bold leading-snug group-hover-text-brand transition-colors mb-2">
                       {art.titulo}
