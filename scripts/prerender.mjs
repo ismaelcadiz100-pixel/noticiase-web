@@ -9,6 +9,7 @@ import { SECTIONS } from "../src/config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated, absoluteUrl } from "../src/lib/ownArticles.js";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { evaluateNewsSnapshotFreshness } from "../src/lib/newsFreshness.js";
+import { GENERAL_FEEDS, sectionFeedPath } from "./lib/section-feeds.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -35,7 +36,7 @@ function readJsonSafe(relPath, fallback = null) {
   }
 }
 
-function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "website", jsonLd = null, bodyHtml = "", noindex = false }) {
+function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "website", jsonLd = null, bodyHtml = "", noindex = false, extraHead = "" }) {
   const fullUrl = routePath === "/" ? `${BASE_URL}/` : `${BASE_URL}${routePath}`;
   const fullImg = ogImage?.startsWith("http") ? ogImage : `${BASE_URL}${ogImage || "/og/portada.png"}`;
 
@@ -56,6 +57,10 @@ function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "w
     /<meta\s+name="robots"[^>]*>/i,
     `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}" />`
   );
+
+  if (extraHead) {
+    out = out.replace("</head>", `    ${extraHead}\n  </head>`);
+  }
 
   if (jsonLd) {
     const ldScript = `\n    <script id="seo-prerender-ld" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\u003c")}</script>`;
@@ -361,7 +366,26 @@ function main() {
         routePath: `/${sec.slug}`,
         ogImage: "/og/portada.png",
         noindex: !newsIsFresh || secItems.length < 3,
+        extraHead: `<link rel="alternate" type="application/rss+xml" title="${esc(`NOTICIASE — ${sec.label}`)}" href="${BASE_URL}${sectionFeedPath(sec.slug)}" />`,
         bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>NOTICIASE 24 H · ${esc(sec.label)}</h1><p>${esc(sec.subtitle)}</p>${newsIsFresh ? `<ul>${listHtml}</ul>` : pendingOfficialData(`la sección ${sec.label}`, "https://news.google.com/")}</main>`,
+      })
+    );
+    count++;
+  }
+
+  {
+    const feedLink = (title, href) => `<li><a href="${esc(href)}">${esc(title)}</a> · <a href="https://feedly.com/i/subscription/feed/${encodeURIComponent(`${BASE_URL}${href}`)}" rel="noopener">Feedly</a> · <a href="https://www.inoreader.com/?add_feed=${encodeURIComponent(`${BASE_URL}${href}`)}" rel="noopener">Inoreader</a></li>`;
+    const general = GENERAL_FEEDS.map((f) => feedLink(f.title, f.path)).join("");
+    const bySection = SECTIONS.map((sec) => feedLink(`NOTICIASE — ${sec.label}`, sectionFeedPath(sec.slug))).join("");
+    writeRoute(
+      "/suscribirse",
+      buildPageHtml(shellHtml, {
+        title: "Suscríbete por RSS a NOTICIASE 24 H: todas las secciones",
+        desc: "Canales RSS de NOTICIASE 24 H: todas las noticias, redacción propia, resumen diario y un canal por cada sección. Compatible con Feedly, Inoreader y cualquier lector.",
+        routePath: "/suscribirse",
+        ogImage: "/og/portada.png",
+        extraHead: SECTIONS.map((sec) => `<link rel="alternate" type="application/rss+xml" title="${esc(`NOTICIASE — ${sec.label}`)}" href="${BASE_URL}${sectionFeedPath(sec.slug)}" />`).join("\n    "),
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>Suscríbete a NOTICIASE por RSS</h1><p>Recibe los titulares en tu lector de noticias. Todos los canales en un archivo: <a href="/feeds/noticiase.opml">OPML</a>.</p><h2>Canales generales</h2><ul>${general}</ul><h2>Un canal por sección</h2><ul>${bySection}</ul></main>`,
       })
     );
     count++;

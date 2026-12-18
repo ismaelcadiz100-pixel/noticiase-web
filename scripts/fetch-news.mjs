@@ -24,6 +24,8 @@ import { ensureOgCards } from "./generate-og.mjs";
 import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { filterFreshClusters } from "../src/lib/newsFreshness.js";
+import { SECTIONS } from "../src/config/sections.js";
+import { buildSectionFeeds } from "./lib/section-feeds.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -33,7 +35,7 @@ const SECTIONS_DIR = path.join(DATA_DIR, "sections");
 
 const BASE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 if (!BASE_URL.startsWith("https://") && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(BASE_URL)) throw new Error(`SITE_URL debe usar HTTPS (excepto localhost): ${BASE_URL}`);
-const MAX_TOTAL_ARTICLES = 1800;
+const MAX_TOTAL_ARTICLES = 2400;
 const MAX_AGE_DAYS = 14;
 const MAX_PER_FEED = 22;
 const CONCURRENCY = 18;
@@ -843,7 +845,7 @@ async function main() {
       const published = new Date(item.fecha_publicacion || "").getTime();
       return Number.isFinite(published) && published >= freshnessCutoff && published <= Date.now() + 10 * 60 * 1000;
     })
-    .slice(0, 80);
+    .slice(0, 120);
   for (const item of rssEligibleArticles) {
     const loc = `${BASE_URL}/noticia/${item.id}`;
     const rfcDate = new Date(item.fecha_publicacion).toUTCString();
@@ -852,6 +854,26 @@ async function main() {
   }
   const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Selección de titulares externos con fecha de publicación y enlaces a sus fuentes originales. La disponibilidad depende de la última actualización verificada.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rss);
+
+  // RSS por sección (/feeds/<sección>.xml) y OPML con todos. Solo titular, medio, hora y enlace;
+  // nunca resúmenes ni fotos de otros medios. Vacíos si la actualidad no supera los controles.
+  const sectionFeedFiles = buildSectionFeeds({
+    sections: SECTIONS,
+    itemsBySlug: (slug) => {
+      if (freshness.stale) return [];
+      const file = path.join(SECTIONS_DIR, `${slug}.json`);
+      try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return []; }
+    },
+    baseUrl: BASE_URL,
+    now: new Date(),
+    isExcluded: (item) => isPromoOrCoupon(item.enlace, item.titulo),
+    cutoffMs: freshnessCutoff,
+  });
+  const FEEDS_OUT_DIR = path.join(PUBLIC_DIR, "feeds");
+  fs.mkdirSync(FEEDS_OUT_DIR, { recursive: true });
+  for (const [name, body] of Object.entries(sectionFeedFiles)) {
+    fs.writeFileSync(path.join(FEEDS_OUT_DIR, name), body);
+  }
 
   const rfcNow = new Date().toUTCString();
   const rssKpiSummary = [
@@ -889,6 +911,7 @@ async function main() {
   };
   // Editorial/institutional routes remain indexable independently from the RSS snapshot.
   addPageUrl("/actualidad");
+  addPageUrl("/suscribirse");
   for (const route of ["/quienes-somos", "/politica-editorial", "/aviso-legal", "/privacidad", "/cookies"]) addPageUrl(route);
   if (!freshness.stale && lastmodFromSnapshot) {
     addPageUrl("/", lastmodFromSnapshot);
