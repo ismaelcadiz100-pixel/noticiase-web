@@ -1,97 +1,82 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router";
 import { Volume2, Play, Pause, Square, ChevronLeft, ChevronRight, Radio } from "lucide-react";
-import { isTtsSupported, detectTextLang, pickVoice } from "../lib/tts.js";
+import { isTtsSupported, detectTextLang, createChunkedSpeaker } from "../lib/tts.js";
+import { VoiceControls } from "./VoiceControls.jsx";
+
+const ORDINALS = ["Primer", "Segundo", "Tercer", "Cuarto", "Quinto"];
+
+function headlineScript(item, index, total) {
+  const lang = detectTextLang(item.titulo, item.lang);
+  const source = item.fuente || "NOTICIASE";
+  const headline = String(item.titulo || "").trim().replace(/[.\s]+$/, "");
+  if (lang === "en") {
+    return { lang, text: `Headline ${index + 1}, from ${source}.\n${headline}.` };
+  }
+  const intro = index === 0 ? "Estos son los titulares de NOTICIASE.\n" : "";
+  const label = index === total - 1 && total > 1 ? "Y por último" : `${ORDINALS[index] || `Titular ${index + 1}`} titular`;
+  return { lang, text: `${intro}${label}, vía ${source}.\n${headline}.` };
+}
 
 export function AudioBriefingBar({ items = [] }) {
   const top5 = items.slice(0, 5);
   const [supported] = useState(isTtsSupported);
-  const [playing, setPlaying] = useState(false);
+  const [ttsState, setTtsState] = useState("idle");
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [fastRate, setFastRate] = useState(false);
+  const [queued, setQueued] = useState(false);
+  const playing = ttsState === "playing" || queued;
 
-  const playingRef = useRef(false);
   const idxRef = useRef(0);
-  const rateRef = useRef(1.02);
   const itemsRef = useRef(top5);
   itemsRef.current = top5;
-  rateRef.current = fastRate ? 1.22 : 1.02;
-
-  const stopSpeech = useCallback(() => {
-    playingRef.current = false;
-    setPlaying(false);
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {}
-  }, []);
+  const speakerRef = useRef(null);
+  const continueRef = useRef(true);
 
   const speakAt = useCallback((index) => {
     const list = itemsRef.current;
-    if (!supported || !list.length) return;
+    if (!supported || !list.length || !speakerRef.current) return;
     if (index < 0 || index >= list.length) {
-      playingRef.current = false;
-      setPlaying(false);
+      speakerRef.current.stop();
       idxRef.current = 0;
       setCurrentIdx(0);
       return;
     }
-
     idxRef.current = index;
     setCurrentIdx(index);
-    playingRef.current = true;
-    setPlaying(true);
-
-    try {
-      window.speechSynthesis.cancel();
-    } catch {}
-
-    const item = list[index];
-    const lang = detectTextLang(item.titulo, item.lang);
-    const cleanHeadline = String(item.titulo || "").replace(/[«»"']/g, "");
-    const text =
-      lang === "en"
-        ? `Headline ${index + 1}, via ${item.fuente || "NOTICIASE"}. ${cleanHeadline}.`
-        : `Titular ${index + 1}, vía ${item.fuente || "NOTICIASE"}. ${cleanHeadline}.`;
-
-    const utter = new window.SpeechSynthesisUtterance(text);
-    utter.lang = lang === "en" ? "en-US" : "es-ES";
-    utter.rate = rateRef.current;
-    const voice = pickVoice(lang);
-    if (voice) utter.voice = voice;
-
-    utter.onend = () => {
-      if (!playingRef.current) return;
-      if (idxRef.current + 1 < itemsRef.current.length) {
-        speakAt(idxRef.current + 1);
-      } else {
-        playingRef.current = false;
-        setPlaying(false);
-        idxRef.current = 0;
-        setCurrentIdx(0);
-      }
-    };
-
-    utter.onerror = () => {
-      if (!playingRef.current) return;
-      playingRef.current = false;
-      setPlaying(false);
-    };
-
-    try {
-      window.speechSynthesis.speak(utter);
-    } catch {
-      playingRef.current = false;
-      setPlaying(false);
-    }
+    setQueued(false);
+    continueRef.current = true;
+    const { text, lang } = headlineScript(list[index], index, list.length);
+    speakerRef.current.start(text, { lang });
   }, [supported]);
 
   useEffect(() => {
+    speakerRef.current = createChunkedSpeaker({
+      onStateChange: ({ state }) => setTtsState(state),
+      onFinish: () => {
+        if (!continueRef.current) return;
+        const next = idxRef.current + 1;
+        if (next < itemsRef.current.length) {
+          setQueued(true);
+          setTimeout(() => {
+            if (continueRef.current) speakAt(next);
+          }, 450);
+        }
+        else {
+          idxRef.current = 0;
+          setCurrentIdx(0);
+        }
+      },
+    });
     return () => {
-      playingRef.current = false;
-      try {
-        window.speechSynthesis?.cancel();
-      } catch {}
+      continueRef.current = false;
+      speakerRef.current?.stop();
     };
+  }, [speakAt]);
+
+  const stopSpeech = useCallback(() => {
+    continueRef.current = false;
+    setQueued(false);
+    speakerRef.current?.stop();
   }, []);
 
   if (!supported || top5.length === 0) return null;
@@ -99,15 +84,12 @@ export function AudioBriefingBar({ items = [] }) {
   const activeItem = top5[currentIdx] || top5[0];
 
   function handleTogglePlay() {
-    if (playing) {
-      playingRef.current = false;
-      setPlaying(false);
-      try {
-        window.speechSynthesis?.cancel();
-      } catch {}
-    } else {
-      speakAt(idxRef.current);
-    }
+    const sp = speakerRef.current;
+    if (!sp) return;
+    if (queued) stopSpeech();
+    else if (ttsState === "playing") sp.pause();
+    else if (ttsState === "paused") sp.resume();
+    else speakAt(idxRef.current);
   }
 
   return (
@@ -163,7 +145,7 @@ export function AudioBriefingBar({ items = [] }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
             onClick={() => speakAt(Math.max(0, currentIdx - 1))}
@@ -188,7 +170,7 @@ export function AudioBriefingBar({ items = [] }) {
             ) : (
               <>
                 <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
-                <span>Escuchar</span>
+                <span>{ttsState === "paused" ? "Reanudar" : "Escuchar"}</span>
               </>
             )}
           </button>
@@ -203,7 +185,7 @@ export function AudioBriefingBar({ items = [] }) {
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
 
-          {playing && (
+          {(ttsState !== "idle" || queued) && (
             <button
               type="button"
               onClick={stopSpeech}
@@ -215,18 +197,7 @@ export function AudioBriefingBar({ items = [] }) {
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={() => setFastRate((v) => !v)}
-            className="px-2 py-2 rounded-md border font-mono text-[10px] font-bold cursor-pointer"
-            style={{
-              borderColor: fastRate ? "var(--brand-accent)" : "var(--border-subtle)",
-              color: fastRate ? "var(--brand-accent)" : "var(--text-secondary)",
-            }}
-            title="Velocidad de voz"
-          >
-            {fastRate ? "1.2x" : "1x"}
-          </button>
+          <VoiceControls compact onChange={() => speakerRef.current?.refresh()} />
         </div>
       </div>
     </section>

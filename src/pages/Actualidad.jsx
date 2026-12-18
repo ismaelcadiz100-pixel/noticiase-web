@@ -12,6 +12,7 @@ import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
+import { VoiceControls } from "../components/VoiceControls.jsx";
 import { ShareBar } from "../components/ShareBar.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated } from "../lib/ownArticles.js";
@@ -72,7 +73,7 @@ export default function Actualidad() {
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
     else {
-      const body = `${article.titulo}. ${article.resumen}. ${article.parrafos.join(" ")}`;
+      const body = `${article.titulo}.\n${article.resumen}.\n${article.parrafos.join("\n")}`;
       speakerRef.current?.start(body, { lang: "es" });
     }
   }
@@ -162,6 +163,7 @@ export default function Actualidad() {
                       {ttsState === "playing" ? <Pause className="w-3.5 h-3.5" /> : ttsState === "paused" ? <Play className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                       <span>{ttsState === "playing" ? "Pausar" : ttsState === "paused" ? "Reanudar" : "Escuchar crónica"}</span>
                     </button>
+                    {ttsState !== "idle" && <VoiceControls onChange={() => speakerRef.current?.refresh()} />}
                     {ttsState !== "idle" && (
                       <button type="button" onClick={() => speakerRef.current?.stop()} aria-label="Detener" className="p-1.5 rounded-md border cursor-pointer" style={{ borderColor: "var(--border-subtle)" }}>
                         <Square className="w-3.5 h-3.5" />
