@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ACTUALIDAD_ARTICLES } from "../src/data/actualidad.js";
 import { SECTIONS } from "../src/config/sections.js";
+import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated, absoluteUrl } from "../src/lib/ownArticles.js";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { evaluateNewsSnapshotFreshness } from "../src/lib/newsFreshness.js";
 
@@ -178,47 +179,37 @@ function main() {
           .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
           .join("")}</tbody></table>`
       : "";
+    const sec = SECTIONS.find((s) => s.slug === art.categoria);
+    const related = getRelatedArticles(art, ACTUALIDAD_ARTICLES, 3);
+    const fotoHtml = art.foto?.url
+      ? `<figure><img src="${esc(art.foto.url)}" alt="${esc(art.foto.pie || art.titulo)}" width="1200" height="675" style="max-width:100%;height:auto" />${art.foto.pie ? `<figcaption>${esc(art.foto.pie)}</figcaption>` : ""}</figure>`
+      : "";
     const artBody = `${renderNavHtml()}<main id="contenido-principal"><article>
-      <p>${esc(art.etiqueta)} · Por <strong>${esc(art.autor)}</strong> (${esc(art.cargoAutor)})</p>
+      <nav aria-label="Migas de pan"><a href="/">NOTICIASE 24 H</a> / <a href="/actualidad">Redacción Propia</a>${sec ? ` / <a href="/${esc(sec.slug)}">${esc(sec.label)}</a>` : ""}</nav>
+      <p>${esc(art.etiqueta)} · Por <a href="/quienes-somos"><strong>${esc(art.autor)}</strong></a> (${esc(art.cargoAutor)})</p>
+      <p>Publicada: <time datetime="${esc(art.fechaPublicacion)}">${esc(art.fechaPublicacion)}</time>${wasUpdated(art) ? ` · Actualizada: <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}</p>
       <h1>${esc(art.titulo)}</h1>
       <p><strong>${esc(art.resumen)}</strong></p>
-      <h2>Claves en 30 segundos</h2>
-      <ul>${art.claves.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      ${fotoHtml}
+      ${art.claves?.length ? `<h2>Claves en 30 segundos</h2>
+      <ul>${art.claves.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
       ${art.parrafos.map((p) => `<p>${esc(p)}</p>`).join("")}
       ${tableHtml}
       <h2>Fuentes oficiales consultadas</h2>
       <ul>${(art.fuentes || []).map((f) => `<li><a href="${esc(f.url)}">${esc(f.nombre)}</a></li>`).join("")}</ul>
-    </article></main>`;
+    </article>
+    ${related.length ? `<section><h2>Sigue leyendo</h2><ul>${related.map((r) => `<li><a href="/actualidad/${esc(r.slug)}">${esc(r.titulo)}</a></li>`).join("")}</ul></section>` : ""}
+    </main>`;
 
-    const artUrl = `${BASE_URL}/actualidad/${art.slug}`;
-    const artImg = `${BASE_URL}${art.imagen || "/og/discover-16x9.png"}`;
     writeRoute(
       `/actualidad/${art.slug}`,
       buildPageHtml(shellHtml, {
         title: `${art.titulo} | NOTICIASE 24 H`,
         desc: art.resumen,
         routePath: `/actualidad/${art.slug}`,
-        ogImage: art.imagen || "/og/discover-16x9.png",
+        ogImage: articleImage(art),
         ogType: "article",
-        jsonLd: {
-          "@context": "https://schema.org",
-          "@type": art.esNoticia === true ? "NewsArticle" : "Article",
-          headline: art.titulo,
-          description: art.resumen,
-          url: artUrl,
-          mainEntityOfPage: { "@type": "WebPage", "@id": artUrl },
-          datePublished: art.fechaPublicacion,
-          dateModified: art.fechaActualizacion,
-          inLanguage: "es-ES",
-          isAccessibleForFree: true,
-          image: [artImg],
-          author: { "@type": "Person", name: art.autor, jobTitle: art.cargoAutor, url: `${BASE_URL}/quienes-somos` },
-          publisher: {
-            "@type": "Person",
-            name: "Ismael Recio Romero",
-            url: `${BASE_URL}/quienes-somos`,
-          },
-        },
+        jsonLd: buildArticleJsonLd(art, { baseUrl: BASE_URL, sectionLabel: sec?.label }),
         bodyHtml: artBody,
       })
     );
@@ -374,7 +365,50 @@ function main() {
     count++;
   }
 
+  writeOwnFeed();
+
   console.log(`[Prerender SSG OK] ${count} rutas HTML estaticas prerrenderizadas en dist/.`);
 }
 
 main();
+
+// RSS solo con lo escrito por NOTICIASE (noticias propias y guías), de lo más reciente a lo más antiguo.
+// Se genera en cada compilación para que una noticia nueva aparezca en cuanto se publica.
+function writeOwnFeed() {
+  const xml = (v) => esc(v);
+  const items = [...ACTUALIDAD_ARTICLES]
+    .filter((a) => Number.isFinite(new Date(a.fechaPublicacion || "").getTime()))
+    .sort((a, b) => new Date(b.fechaPublicacion) - new Date(a.fechaPublicacion))
+    .slice(0, 50)
+    .map((a) => {
+      const link = absoluteUrl(BASE_URL, `/actualidad/${a.slug}`);
+      const img = absoluteUrl(BASE_URL, articleImage(a));
+      const sec = SECTIONS.find((s) => s.slug === a.categoria);
+      return `    <item>
+      <title>${xml(a.titulo)}</title>
+      <link>${xml(link)}</link>
+      <guid isPermaLink="true">${xml(link)}</guid>
+      <pubDate>${new Date(a.fechaPublicacion).toUTCString()}</pubDate>
+      <dc:creator>${xml(a.autor)}</dc:creator>
+      <category>${xml(sec?.label || a.etiqueta || "Redacción Propia")}</category>
+      <description>${xml(a.resumen)}</description>
+      <media:content url="${xml(img)}" medium="image" />
+    </item>
+`;
+    })
+    .join("");
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>NOTICIASE 24 H — Redacción Propia</title>
+    <link>${BASE_URL}/actualidad</link>
+    <description>Noticias y crónicas originales de NOTICIASE, firmadas y con sus fuentes.</description>
+    <language>es-es</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <ttl>60</ttl>
+    <atom:link href="${BASE_URL}/feed-redaccion.xml" rel="self" type="application/rss+xml" />
+${items}  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(DIST, "feed-redaccion.xml"), feed);
+}

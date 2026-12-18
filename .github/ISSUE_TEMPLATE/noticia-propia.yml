@@ -8,18 +8,20 @@ body:
       value: |
         Escribe con tus palabras. Solo se publica si la incidencia la abre el titular del repositorio.
         Para Google News: hechos de actualidad, contados por ti y con las fuentes que has consultado.
+        Funciona mejor: algo que ha pasado hoy o ayer, cerca de ti o en tu tema, con un dato que aporte algo propio.
+        Guía completa: docs/GUIA-NOTICIAS-PROPIAS.md
   - type: input
     id: titulo
     attributes:
       label: Titular
-      description: Entre 30 y 110 caracteres.
+      description: "Entre 30 y 110 caracteres. Di qué pasó, a quién y dónde, sin exagerar ni dejar intriga (Google penaliza el «clickbait»). Ej.: «El Ayuntamiento abre en enero 200 plazas de bus nocturno gratuito»."
     validations:
       required: true
   - type: textarea
     id: resumen
     attributes:
       label: Entradilla
-      description: Una o dos frases con lo esencial (qué, quién, cuándo, dónde).
+      description: Una o dos frases con lo esencial (qué, quién, cuándo, dónde). Es lo que se ve en Google y al compartir.
     validations:
       required: true
   - type: dropdown
@@ -64,7 +66,17 @@ body:
     id: claves
     attributes:
       label: Claves (opcional)
-      description: Una por línea. Se muestran como «Claves en 30 segundos».
+      description: Una por línea (máximo 6). Se muestran como «Claves en 30 segundos».
+  - type: input
+    id: foto
+    attributes:
+      label: Foto (opcional)
+      description: "Dirección https de una foto TUYA o con permiso, horizontal y de al menos 1200 px de ancho. Google News muestra mejor las noticias con foto grande. Nunca fotos copiadas de otros medios."
+  - type: input
+    id: pie
+    attributes:
+      label: Pie de foto y autoría
+      description: "Obligatorio si pones foto. Ej.: «Vecinos en la plaza de San Juan de Dios. Foto: Ismael»."
   - type: textarea
     id: fuentes
     attributes:

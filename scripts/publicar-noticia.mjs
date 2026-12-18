@@ -14,6 +14,8 @@ const LABELS = {
   categoria: "Sección",
   cuerpo: "Texto",
   claves: "Claves (opcional)",
+  foto: "Foto (opcional)",
+  pie: "Pie de foto y autoría",
   fuentes: "Fuentes",
 };
 
@@ -60,7 +62,12 @@ export function buildArticle(fields, { now = new Date(), existingSlugs = new Set
       return { nombre, url };
     });
 
+  const fotoUrl = clean(fields.foto).split(/\s+/)[0] || "";
+  const pie = clean(fields.pie).replace(/\s+/g, " ");
+
   const errors = [];
+  if (fotoUrl && !/^https:\/\/[^\s"<>]+$/i.test(fotoUrl)) errors.push("La foto debe ser una dirección que empiece por https://");
+  if (fotoUrl && !pie) errors.push("Si pones foto, escribe el pie de foto con su autoría (por ejemplo: «Foto: Ismael»).");
   if (titulo.length < 20 || titulo.length > 140) errors.push("El titular debe tener entre 20 y 140 caracteres.");
   if (resumen.length < 40) errors.push("La entradilla es demasiado corta (mínimo 40 caracteres).");
   if (!SECTIONS.some((s) => s.slug === categoria)) errors.push(`La sección «${categoria}» no existe.`);
@@ -94,6 +101,7 @@ export function buildArticle(fields, { now = new Date(), existingSlugs = new Set
       fechaActualizacion: iso,
       tiempoLectura: `${Math.max(1, Math.round(words / 200))} min`,
       imagen: `/og/${slug}.png`,
+      ...(fotoUrl ? { foto: { url: fotoUrl, pie } } : {}),
       esNoticia: true,
       claves,
       parrafos,
