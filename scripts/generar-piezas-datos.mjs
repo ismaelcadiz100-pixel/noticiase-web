@@ -180,7 +180,11 @@ async function fetchBoe(ymd) {
 }
 
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-const recorta = (t, n) => (t.length > n ? `${t.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : t);
+// Sin el punto final del título oficial, para no duplicarlo al citarlo («…enero.».).
+const recorta = (t, n) => {
+  const limpio = t.replace(/\.\s*$/, "");
+  return limpio.length > n ? `${limpio.slice(0, n - 1).replace(/\s+\S*$/, "")}…` : limpio;
+};
 
 export function buildBoePiece(ymd, boe, { nowIso = new Date().toISOString() } = {}) {
   const dia = fechaLarga(ymd);
