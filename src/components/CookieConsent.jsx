@@ -141,7 +141,7 @@ export function CookieConsent() {
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span>
-                <strong>Publicidad (Adsterra)</strong> — Barra social de notificaciones y ventana publicitaria (popunder) que se abre detrás al hacer clic; solo con tu elección expresa.
+                <strong>Publicidad</strong> — Ahora mismo la web no muestra anuncios. Si se incorporan, solo se cargarán con tu elección expresa.
               </span>
               <input
                 type="checkbox"
