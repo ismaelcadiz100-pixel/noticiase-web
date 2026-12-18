@@ -67,7 +67,7 @@ export default function ResumenExpres() {
       ].filter(Boolean).join(". ");
       const intro = `Resumen Diario Exprés de NOTICIASE 24 H. ${briefing.edition}. ${verifiedFigures || "Los indicadores oficiales están pendientes de comprobación automática y no se comunican cifras almacenadas."}.`;
       const body = (briefing.stories || [])
-        .map((s) => `Tema ${s.rank}, confirmado por ${s.sourceCount} medios.\n${s.titulo}.\n${s.resumen}`)
+        .map((s) => `~ Tema ${s.rank}, confirmado por ${s.sourceCount} medios.\n# ${s.titulo}.\n${s.resumen}`)
         .join("\n");
       speakerRef.current?.start(`${intro}\n${body}`, { lang: "es" });
     }

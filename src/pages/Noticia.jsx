@@ -157,7 +157,7 @@ export default function Noticia() {
     if (!isTtsSupported() || !article) return;
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
-    else speakerRef.current?.start(`${article.titulo}.\n${article.descripcion || ""}`, { lang: article.lang });
+    else speakerRef.current?.start(`# ${article.titulo}.\n${article.descripcion || ""}`, { lang: article.lang });
   }, [article, ttsState]);
 
   const cycleFont = useCallback(() => {

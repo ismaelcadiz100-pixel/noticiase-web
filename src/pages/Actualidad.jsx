@@ -73,7 +73,7 @@ export default function Actualidad() {
     if (ttsState === "playing") speakerRef.current?.pause();
     else if (ttsState === "paused") speakerRef.current?.resume();
     else {
-      const body = `${article.titulo}.\n${article.resumen}.\n${article.parrafos.join("\n")}`;
+      const body = `# ${article.titulo}.\n${article.resumen}.\n${article.parrafos.join("\n")}`;
       speakerRef.current?.start(body, { lang: "es" });
     }
   }
