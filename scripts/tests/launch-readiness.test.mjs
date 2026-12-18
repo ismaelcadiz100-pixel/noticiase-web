@@ -147,3 +147,14 @@ test("los recuentos de clústeres coinciden entre datos y manifiestos", () => {
   assert.equal(meta.totalClusters, clusters.clusters.length);
   assert.equal(manifest.totalClusters, clusters.clusters.length);
 });
+
+test("sitemap-pages no envía paneles que prerender marca noindex por datos sin verificar", () => {
+  const fetchNews = read("scripts/fetch-news.mjs");
+  const prerender = read("scripts/prerender.mjs");
+  for (const [hub, key] of [["luz-hoy", "pvpc"], ["carburantes", "carburantes"], ["euribor-hoy", "euribor"], ["boe-hoy", "boe"]]) {
+    assert.match(prerender, new RegExp(`"/${hub}" \\? !utilityFreshness\\.${key}`));
+    assert.match(fetchNews, new RegExp(`"?${hub}"?: Boolean\\(utilityFreshness\\.${key}\\)`));
+  }
+  assert.match(fetchNews, /servicios: Object\.values\(utilityFreshness\)\.some\(Boolean\)/);
+  assert.match(fetchNews, /if \(hubIndexable\[hSlug\]\) addPageUrl/);
+});
