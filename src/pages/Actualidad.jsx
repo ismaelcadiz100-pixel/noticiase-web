@@ -378,11 +378,11 @@ function FollowOwnNews() {
     >
       <p className="font-display text-xl tracking-wide">No te pierdas la próxima crónica</p>
       <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-        Marca NOTICIASE como fuente preferida en Google para verla antes en «Noticias principales», o suscríbete al RSS de Redacción Propia.
+        Añade NOTICIASE a tus favoritos en Google para ver antes sus crónicas en «Noticias principales» y en el Modo IA, o suscríbete al RSS de Redacción Propia.
       </p>
       <div className="flex flex-wrap gap-2">
         <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className={link} style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}>
-          <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" /> Fuente preferida en Google
+          <Star className="w-3.5 h-3.5 fill-current" aria-hidden="true" /> Añadir a favoritos en Google
         </a>
         <a href="/feed-redaccion.xml" target="_blank" rel="noopener noreferrer" className={link} style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}>
           <Rss className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" /> RSS de Redacción Propia
