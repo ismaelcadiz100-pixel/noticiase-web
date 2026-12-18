@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveAdSlot } from "../../src/lib/adConfig.js";
+import { resolveAdSlot, resolveAdScripts, resolveSmartlink } from "../../src/lib/adConfig.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -60,26 +60,41 @@ test("AdSlot obtiene claves de ads.config.json y no mantiene copias de identific
 });
 
 
-test("las tres unidades documentadas por el panel coinciden con sus formatos y claves actuales", () => {
+test("los códigos de noticiase.xyz (Smartlink, Social Bar y Popunder) están en ads.config.json y no hay claves viejas de banner", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.equal(config.publisherId, "3508032");
-  assert.equal(config.enabled, true);
+  assert.deepEqual(config.slots, {});
   assert.deepEqual(
-    Object.fromEntries(Object.entries(config.slots).filter(([name]) => ["midFeedDesktop", "midFeedMobile", "sidebarCard"].includes(name)).map(([name, slot]) => [name, { unitId: slot.adUnitId, key: slot.adsterraKey, width: slot.width, height: slot.height }])),
-    {
-      midFeedDesktop: { unitId: "32807890", key: "afc8086bd991ab9ef3d69a0faae3cb24", width: 728, height: 90 },
-      midFeedMobile: { unitId: "32807891", key: "54afa5d62d64a69d47f69221d1cd8f0a", width: 320, height: 50 },
-      sidebarCard: { unitId: "32807889", key: "fbe59034e3030f9dbb4cb9766669f95e", width: 300, height: 250 },
-    }
+    Object.fromEntries(Object.entries(config.formats).map(([n, f]) => [n, f.adUnitId])),
+    { socialBar: "32918500", popunder: "32918502", smartlink: "32918499" }
   );
+  assert.deepEqual(resolveAdScripts(config, { consentGranted: true }), [
+    { name: "socialBar", src: "https://bauval.org/14/e3556b7f5ccc2450e3b337c61ac76b91" },
+    { name: "popunder", src: "https://abscloud.org/1/71dea849c013336abbee838cb322ff4f" },
+  ]);
+  assert.equal(resolveSmartlink(config), "https://araplhn.org/4/01444637bc1396272ff836e5c7843b84");
 });
 
-test("los banners 160x600, 160x300 y 468x60 están registrados y solo se usan por nombre", () => {
+test("Social Bar y Popunder exigen consentimiento y solo aceptan hosts permitidos", () => {
   const config = JSON.parse(read("public/ads.config.json"));
-  assert.deepEqual(
-    ["skyscraper160x600", "tower160x300", "tablet468x60"].map((n) => [n, config.slots[n].adUnitId, config.slots[n].width, config.slots[n].height]),
-    [["skyscraper160x600", "32918497", 160, 600], ["tower160x300", "32918496", 160, 300], ["tablet468x60", "32918498", 468, 60]]
-  );
-  assert.equal(resolveAdSlot(config, { consentGranted: true, named: "skyscraper160x600" }).width, 160);
-  assert.equal(resolveAdSlot(config, { consentGranted: true, isDesktop: true }).slotName, "midFeedDesktop");
+  assert.deepEqual(resolveAdScripts(config, { consentGranted: false }), []);
+  assert.deepEqual(resolveAdScripts({ ...config, enabled: false }, { consentGranted: true }), []);
+  const evil = structuredClone(config);
+  evil.formats.socialBar.src = "https://malo.example/14/e3556b7f5ccc2450e3b337c61ac76b91";
+  evil.formats.popunder.src = "http://abscloud.org/1/71dea849c013336abbee838cb322ff4f";
+  evil.formats.smartlink.url = "javascript:alert(1)";
+  assert.deepEqual(resolveAdScripts(evil, { consentGranted: true }), []);
+  assert.equal(resolveSmartlink(evil), null);
+  const loader = read("src/components/AdsterraScripts.jsx");
+  assert.match(loader, /consent\?\.ads !== true/);
+  assert.match(loader, /VITE_ADS_ENABLED === "true"/);
+});
+
+test("no quedan huecos de banner vacíos en las páginas; el enlace patrocinado va rotulado", () => {
+  for (const page of ["Home", "Noticia", "SectionPage", "Actualidad", "Estadisticas", "Guardados"]) {
+    assert.doesNotMatch(read(`src/pages/${page}.jsx`), /<AdSlot\b/, page);
+  }
+  const link = read("src/components/SponsoredLink.jsx");
+  assert.match(link, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(link, /Publicidad/);
 });

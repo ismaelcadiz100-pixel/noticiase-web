@@ -2,77 +2,28 @@
   "provider": "Adsterra",
   "enabled": true,
   "publisherId": "3508032",
-  "codeStatus": "pending-live-dashboard-verification",
-  "requiresDashboardRefreshCheck": true,
+  "domain": "noticiase.xyz",
+  "codeStatus": "panel-export-2026-12-18",
   "requireAepdConsent": true,
-  "lazyRootMargin": "400px",
-  "forbiddenFormats": [
-    "popunder",
-    "social_bar",
-    "interstitial",
-    "direct_link"
-  ],
-  "slots": {
-    "midFeedDesktop": {
-      "label": "Publicidad",
-      "format": "banner_728x90",
-      "adUnitId": "32807890",
-      "width": 728,
-      "height": 90,
-      "minHeightPx": 90,
-      "minViewportWidth": 768,
-      "adsterraKey": "afc8086bd991ab9ef3d69a0faae3cb24"
+  "allowedScriptHosts": ["bauval.org", "abscloud.org"],
+  "allowedLinkHosts": ["araplhn.org"],
+  "formats": {
+    "socialBar": {
+      "label": "Social Bar",
+      "adUnitId": "32918500",
+      "src": "https://bauval.org/14/e3556b7f5ccc2450e3b337c61ac76b91"
     },
-    "sidebarCard": {
-      "label": "Publicidad",
-      "format": "banner_300x250",
-      "adUnitId": "32807889",
-      "width": 300,
-      "height": 250,
-      "minHeightPx": 250,
-      "minViewportWidth": 300,
-      "adsterraKey": "fbe59034e3030f9dbb4cb9766669f95e"
+    "popunder": {
+      "label": "Popunder",
+      "adUnitId": "32918502",
+      "src": "https://abscloud.org/1/71dea849c013336abbee838cb322ff4f"
     },
-    "midFeedMobile": {
-      "label": "Publicidad",
-      "format": "banner_320x50",
-      "adUnitId": "32807891",
-      "width": 320,
-      "height": 50,
-      "minHeightPx": 50,
-      "maxViewportWidth": 767,
-      "adsterraKey": "54afa5d62d64a69d47f69221d1cd8f0a"
-    },
-    "skyscraper160x600": {
-      "label": "Publicidad",
-      "format": "banner_160x600",
-      "adUnitId": "32918497",
-      "width": 160,
-      "height": 600,
-      "minHeightPx": 600,
-      "minViewportWidth": 1280,
-      "adsterraKey": "a3a2016a8aeeecf802b00c954810cdc7"
-    },
-    "tower160x300": {
-      "label": "Publicidad",
-      "format": "banner_160x300",
-      "adUnitId": "32918496",
-      "width": 160,
-      "height": 300,
-      "minHeightPx": 300,
-      "minViewportWidth": 1024,
-      "adsterraKey": "c45a60f18248591ccaf760ff5d3799ad"
-    },
-    "tablet468x60": {
-      "label": "Publicidad",
-      "format": "banner_468x60",
-      "adUnitId": "32918498",
-      "width": 468,
-      "height": 60,
-      "minHeightPx": 60,
-      "minViewportWidth": 480,
-      "adsterraKey": "21da50dfe3549d47fdf0a50d496bc898"
+    "smartlink": {
+      "label": "Smartlink (enlace directo)",
+      "adUnitId": "32918499",
+      "url": "https://araplhn.org/4/01444637bc1396272ff836e5c7843b84"
     }
   },
-  "activationNote": "Activada por decisión del titular. Pendiente de comprobar en el panel de Adsterra la aprobación del dominio, que el código de cada unidad coincide con este y la línea de ads.txt."
+  "slots": {},
+  "activationNote": "Códigos del panel de Adsterra para noticiase.xyz (18/12). No hay banners en la exportación: los huecos de banner quedan retirados hasta que haya claves nuevas en slots. Pendiente la línea de ads.txt."
 }

@@ -8,7 +8,7 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { AdSlot } from "../components/AdSlot.jsx";
+import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
@@ -521,7 +521,7 @@ export default function Noticia() {
               </nav>
             )}
 
-            <AdSlot variant="rectangle" placementId={`noticia-mid-${article.id}`} />
+            <SponsoredLink />
 
             <CoffeeDonateInline />
 
@@ -538,7 +538,6 @@ export default function Noticia() {
                 </div>
               </section>
             )}
-            <AdSlot variant="horizontal" placementId={`noticia-bottom-${article.id}`} />
           </article>
         )}
       </main>

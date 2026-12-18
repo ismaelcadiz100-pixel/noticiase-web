@@ -6,7 +6,7 @@ import {
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { AdSlot } from "../components/AdSlot.jsx";
+import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug } from "../data/actualidad.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
@@ -233,7 +233,7 @@ export default function Actualidad() {
               )}
             </div>
 
-            <AdSlot variant="horizontal" placementId={`actualidad-mid-${article.slug}`} />
+            <SponsoredLink />
             <CoffeeDonateInline />
 
             <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline">

@@ -41,3 +41,52 @@ export function resolveAdSlot(config, options = {}) {
 
   return { slotName, key, width, height };
 }
+
+const AD_PATH_PATTERN = /^\/\d{1,3}\/[a-f0-9]{32}$/i;
+
+function readAllowedUrl(raw, allowedHosts) {
+  try {
+    const url = new URL(String(raw || ""));
+    if (url.protocol !== "https:" || url.search || url.hash || url.username || url.password || url.port) return null;
+    if (!Array.isArray(allowedHosts) || !allowedHosts.includes(url.hostname)) return null;
+    if (!AD_PATH_PATTERN.test(url.pathname)) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function adsActive(config) {
+  return config?.provider === "Adsterra" && config?.enabled === true && config?.requireAepdConsent === true;
+}
+
+/**
+ * Scripts de página completa (Social Bar y Popunder). Solo con consentimiento publicitario
+ * y solo si la URL pertenece a un host permitido con la forma /n/<clave de 32 hex>.
+ */
+export function resolveAdScripts(config, options = {}) {
+  if (options.consentGranted !== true || !adsActive(config)) return [];
+  const result = [];
+  for (const name of ["socialBar", "popunder"]) {
+    const src = readAllowedUrl(config.formats?.[name]?.src, config.allowedScriptHosts);
+    if (src) result.push({ name, src });
+  }
+  return result;
+}
+
+/** Enlace directo (Smartlink). Es un enlace normal: no carga nada hasta que el lector pulsa. */
+export function resolveSmartlink(config) {
+  if (!adsActive(config)) return null;
+  return readAllowedUrl(config.formats?.smartlink?.url, config.allowedLinkHosts);
+}
+
+let configPromise = null;
+/** Lee /ads.config.json una sola vez por página (mismo origen; no contacta con terceros). */
+export function loadAdsConfig() {
+  if (!configPromise) {
+    configPromise = fetch("/ads.config.json", { cache: "no-store", credentials: "same-origin" })
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+  }
+  return configPromise;
+}
