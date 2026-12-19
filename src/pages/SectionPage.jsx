@@ -21,7 +21,8 @@ import { SITE_CONFIG } from "../config/site.js";
 
 const PAGE_SIZE = 24;
 const DATE_FILTERS = [
-  { id: "all", label: "Últimas 48 h" },
+  { id: "all", label: "Últimos 7 días" },
+  { id: "48h", label: "48 h" },
   { id: "24h", label: "24 h" },
 ];
 

@@ -12,6 +12,7 @@
  * - Garantía de news-sitemap.xml y feed.xml siempre válidos para Google Search Console
  */
 
+import { trainInsightsModel } from "./lib/insights-train.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -36,9 +37,9 @@ const SECTIONS_DIR = path.join(DATA_DIR, "sections");
 
 const BASE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 if (!BASE_URL.startsWith("https://") && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(BASE_URL)) throw new Error(`SITE_URL debe usar HTTPS (excepto localhost): ${BASE_URL}`);
-const MAX_TOTAL_ARTICLES = 4000;
-// Ismael (18/12): solo noticias actuales o de los últimos 2 días, lo más reciente primero.
-const MAX_AGE_DAYS = 2;
+const MAX_TOTAL_ARTICLES = 9000;
+// Ismael (19/12): solo noticias actuales o de los últimos 7 días, lo más reciente primero.
+const MAX_AGE_DAYS = 7;
 const MAX_PER_FEED = 22;
 const CONCURRENCY = 18;
 const FETCH_TIMEOUT_MS = 8000;
@@ -593,6 +594,16 @@ async function main() {
   }
 
   fs.writeFileSync(newsPath, JSON.stringify(deduped));
+
+  // Análisis estadístico por noticia: el modelo se reentrena solo en cada actualización
+  // con los titulares de los últimos 7 días (si falla, se conserva el modelo anterior).
+  try {
+    const insightsModel = trainInsightsModel(deduped, { nowMs: Date.now() });
+    fs.writeFileSync(path.join(DATA_DIR, "insights-model.json"), JSON.stringify(insightsModel));
+    console.log(`[insights] ${insightsModel.stories} historias, ${insightsModel.samples} muestras, métricas`, JSON.stringify(insightsModel.metrics));
+  } catch (err) {
+    console.warn("[insights] no se pudo reentrenar:", err.message);
+  }
   fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(deduped.slice(0, 180)));
 
   const nowIso = new Date().toISOString();
@@ -617,7 +628,7 @@ async function main() {
   for (const slug of ALL_SECTION_SLUGS) {
     let subset;
     if (slug === "ultima-hora") {
-      subset = deduped.slice(0, 150);
+      subset = deduped.slice(0, 400);
     } else if (slug === "mas-leidas") {
       const seenSources = new Map();
       subset = deduped
@@ -630,7 +641,7 @@ async function main() {
         .sort((a, b) => Number(Boolean(b.imagen)) - Number(Boolean(a.imagen)))
         .slice(0, 120);
     } else {
-      subset = (byCategory[slug] || []).slice(0, 150);
+      subset = (byCategory[slug] || []).slice(0, 500);
     }
     fs.writeFileSync(path.join(SECTIONS_DIR, `${slug}.json`), JSON.stringify(subset));
   }
@@ -873,7 +884,7 @@ async function main() {
     baseUrl: BASE_URL,
     now: new Date(),
     isExcluded: (item) => isPromoOrCoupon(item.enlace, item.titulo),
-    cutoffMs: freshnessCutoff,
+    cutoffMs: Date.now() - 7 * 24 * 60 * 60 * 1000,
   });
   const FEEDS_OUT_DIR = path.join(PUBLIC_DIR, "feeds");
   fs.mkdirSync(FEEDS_OUT_DIR, { recursive: true });
