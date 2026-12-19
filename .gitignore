@@ -7,3 +7,4 @@ dist/
 
 # Archivo de 90 días: lo genera cada compilación (fetch-news) a partir del publicado.
 public/data/archivo/
+.wrangler/
