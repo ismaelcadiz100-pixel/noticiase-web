@@ -82,7 +82,7 @@ export default function Legal({ mode = "aviso-legal" }) {
           </p>
           <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-2">{info.h1}</h1>
           <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
-            Actualizado el 18 de diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (arts. 32 y 129 bis), LOPDGDD y RGPD (UE)
+            Actualizado el 19 de diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (arts. 32 y 129 bis), LOPDGDD y RGPD (UE)
           </p>
         </div>
 
@@ -152,10 +152,10 @@ export default function Legal({ mode = "aviso-legal" }) {
             NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura y noticias guardadas se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>). Puedes apoyar el proyecto con una aportación voluntaria mediante <strong>PayPal</strong>: el botón «Donar para un café» abre PayPal, donde eliges el importe y revisas las condiciones antes de confirmar. PayPal gestiona el pago según su propia política de privacidad y comunica al titular del proyecto los datos de la operación, como tu nombre y correo; NOTICIASE no recibe los datos de tu tarjeta. La aportación no da acceso a contenidos de pago. NOTICIASE no incorpora actualmente una suscripción de pago.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
-            <strong>Quién recibe datos y por qué:</strong> Vercel aloja la web y registra datos técnicos de conexión (como la dirección IP) por seguridad, con base en el interés legítimo. Solo si aceptas la categoría correspondiente: Google (Google Analytics 4) recibe métricas de uso y HilltopAds recibe tu IP, los datos de tu navegador y la página visitada para mostrar anuncios; la base es tu consentimiento, que puedes retirar en cualquier momento. PayPal trata los datos de quien hace una aportación. Si escribes por correo, tus datos se usan solo para responderte. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (por ejemplo, cláusulas contractuales tipo); los detalles están en sus políticas de privacidad. NOTICIASE no vende datos ni crea perfiles propios.
+            <strong>Quién recibe datos y por qué:</strong> Vercel aloja la web y registra datos técnicos de conexión (como la dirección IP) por seguridad, con base en el interés legítimo. Solo si aceptas la categoría correspondiente: Google (Google Analytics 4) recibe métricas de uso y HilltopAds recibe tu IP, los datos de tu navegador y la página visitada para mostrar anuncios (banners, avisos emergentes, vídeo flotante y una pestaña nueva como mucho una vez al día); la base es tu consentimiento previo (art. 6.1.a RGPD y art. 22.2 LSSI-CE), que puedes retirar en cualquier momento con la misma facilidad con la que lo diste, sin que ello afecte a lo tratado antes. Sin tu consentimiento no se carga ningún script ni se hace ninguna petición a HilltopAds. PayPal trata los datos de quien hace una aportación. Si escribes por correo, tus datos se usan solo para responderte. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (por ejemplo, cláusulas contractuales tipo); los detalles están en sus políticas de privacidad. NOTICIASE no vende datos ni crea perfiles propios.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
-            Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a{" "}
+            Esta web está dirigida a personas mayores de 18 años en lo que a publicidad se refiere: la red de anuncios puede mostrar publicidad para adultos, que NOTICIASE no selecciona ni controla. Los menores no deben aceptar la categoría de publicidad; quien ejerza la patria potestad puede rechazarla en «Configurar cookies». No se pide edad ni se crean perfiles propios. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a{" "}
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline">{SITE_CONFIG.email}</a>, así como reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" className="underline">www.aepd.es</a>).
           </p>
         </section>
@@ -194,7 +194,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             7. Financiación, publicidad y aportaciones voluntarias
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
-            NOTICIASE 24 H es de acceso abierto y se sostiene con aportaciones voluntarias y con publicidad de terceros (HilltopAds), rotulada como «Publicidad» y separada del contenido. La publicidad no condiciona la selección ni la redacción de las noticias, y los espacios publicitarios nunca se presentan como contenido editorial. Quien aporta un café no recibe contenidos ni ventajas.
+            NOTICIASE 24 H es de acceso abierto y se sostiene con aportaciones voluntarias y con publicidad de terceros (HilltopAds), rotulada como «Publicidad» y separada del contenido (banners, avisos emergentes, vídeo flotante, enlaces patrocinados y, como mucho una vez cada 24 horas tras un clic, una pestaña nueva). Todos esos formatos se cargan solo si aceptas la categoría de publicidad; si la rechazas o la retiras, dejan de cargarse. Puede aparecer publicidad para mayores de 18 años cuya selección corresponde a la red de anuncios; el titular no es responsable de los productos anunciados, y puedes comunicar un anuncio inadecuado a través del correo de contacto del apartado 1. La publicidad no condiciona la selección ni la redacción de las noticias, y los espacios publicitarios nunca se presentan como contenido editorial. Quien aporta un café no recibe contenidos ni ventajas.
           </p>
         </section>
       </main>
