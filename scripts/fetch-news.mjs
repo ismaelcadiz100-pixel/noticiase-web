@@ -830,7 +830,9 @@ async function main() {
     JSON.stringify({
       version: "22.1.2",
       updatedAt: nowIso,
-      totalArticles: allArticles.length,
+      // totalArticles describe news.json (última semana); el archivo de 90 días va aparte.
+      totalArticles: recent.length,
+      archiveTotal: allArticles.length,
       totalClusters: topClusters.length,
       latestIds: recent.slice(0, 10).map((i) => i.id),
       categoryCounts,
