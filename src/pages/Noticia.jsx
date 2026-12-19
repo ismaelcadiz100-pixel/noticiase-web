@@ -356,6 +356,9 @@ export default function Noticia() {
                 {article.descripcion || "Pulsa el botón inferior para leer el reportaje completo en el medio original."}
               </p>
 
+              <HilltopSlot name="banner300x100Mobile" />
+              <HilltopSlot name="banner300x250" />
+
               {Array.isArray(article.tags) && article.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {article.tags.map((tag) => (

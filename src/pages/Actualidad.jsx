@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   ChevronLeft, Calendar, Clock, ExternalLink, Volume2, Pause, Play, Square, Newspaper, CheckCircle2, ArrowRight, Rss, Star, RefreshCw,
@@ -6,6 +6,7 @@ import {
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
+import { HilltopSlot } from "../components/HilltopAds.jsx";
 import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndex, useAutomaticPiece } from "../lib/automaticPieces.js";
@@ -209,9 +210,14 @@ export default function Actualidad() {
 
               <div className="space-y-4 font-serif reader-prose">
                 {article.parrafos.map((p, idx) => (
-                  <p key={idx} style={{ color: "var(--text-primary)" }}>{p}</p>
+                  <Fragment key={idx}>
+                    <p style={{ color: "var(--text-primary)" }}>{p}</p>
+                    {idx === 1 && <HilltopSlot name="banner300x250" />}
+                  </Fragment>
                 ))}
               </div>
+
+              <HilltopSlot name="banner300x100Mobile" />
 
               {article.tabla && (
                 <div className="overflow-x-auto rounded-lg border p-3.5" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
@@ -319,6 +325,7 @@ export default function Actualidad() {
 
             <FollowOwnNews />
 
+            <HilltopSlot name="banner300x250" />
             <SponsoredLink />
             <CoffeeDonateInline />
 

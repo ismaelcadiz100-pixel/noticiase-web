@@ -978,6 +978,8 @@ export default function Home() {
                 <NewsCard item={item} compact />
                 {idx === 4 && <HilltopSlot name="banner300x100Mobile" className="px-4" />}
                 {idx === 9 && <HilltopSlot name="banner300x250" className="px-4" />}
+                {idx === 13 && <HilltopSlot name="banner300x100Mobile" className="px-4" />}
+                {idx === 17 && <HilltopSlot name="banner300x250" className="px-4" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -994,6 +996,8 @@ export default function Home() {
                 {idx === 4 && <HilltopSlot name="banner300x100Mobile" />}
                 {idx === 7 && <HilltopSlot name="banner300x250" />}
                 {idx === 11 && <CoffeeDonateInline />}
+                {idx === 14 && <HilltopSlot name="banner300x250" />}
+                {idx === 18 && <HilltopSlot name="banner300x100Mobile" />}
               </Fragment>
             ))}
           </div>
@@ -1004,6 +1008,8 @@ export default function Home() {
                 <NewsCard item={item} />
                 {idx === 4 && <HilltopSlot name="banner300x100Mobile" className="col-span-full" />}
                 {idx === 8 && <HilltopSlot name="banner300x250" className="col-span-full" />}
+                {idx === 11 && <HilltopSlot name="banner300x100Mobile" className="col-span-full" />}
+                {idx === 19 && <HilltopSlot name="banner300x250" className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />
