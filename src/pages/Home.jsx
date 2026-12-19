@@ -39,6 +39,25 @@ import {
 } from "../lib/textUtils.js";
 
 const PAGE_SIZE = 24;
+// Espera antes de pedir news.json completo si el lector no lo necesita antes.
+const FULL_NEWS_DELAY_MS = 2500;
+
+function scheduleWhenIdle(fn, delayMs) {
+  if (typeof window === "undefined") return () => {};
+  let idleId = null;
+  const run = () => {
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(fn, { timeout: 3000 });
+    } else {
+      fn();
+    }
+  };
+  const timer = setTimeout(run, delayMs);
+  return () => {
+    clearTimeout(timer);
+    if (idleId !== null && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+  };
+}
 // Ismael (19/12): rangos de 24 h a 90 días (más 1 h y 6 h de última hora).
 // Hasta 7 días sale de news.json; 14, 30, 60 y 90 días se completan con el archivo bajo demanda.
 const HOME_DEFAULT_WINDOW = "7d";
@@ -82,6 +101,7 @@ export default function Home() {
   const [queryInput, setQueryInput] = useState(urlQuery);
   const [query, setQuery] = useState(urlQuery);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const loadFullRef = useRef(() => {});
   const [showTop, setShowTop] = useState(false);
   const [heroImgBroken, setHeroImgBroken] = useState(false);
 
@@ -172,16 +192,27 @@ export default function Home() {
       setLoading(false);
       setHasNewUpdate(false);
 
-      fetchAllNews({ force, signal })
-        .then((fullItems) => {
-          const recentFullItems = filterFreshNewsItems(fullItems);
-          if (!signal?.aborted && recentFullItems.length >= fastItems.length
-            && recentFullItems.length >= MIN_FRESH_ARTICLES) {
-            setNews(recentFullItems);
-            indexNewsInWorker(recentFullItems);
-          }
-        })
-        .catch(() => {});
+      // news.json pesa ~1 MB comprimido: se pide cuando el navegador queda libre (o antes si el
+      // lector busca o pide más titulares), para no retrasar la primera pintura ni el INP en móvil.
+      let started = false;
+      const loadFull = () => {
+        if (started || signal?.aborted) return;
+        started = true;
+        cancelIdle();
+        fetchAllNews({ force, signal })
+          .then((fullItems) => {
+            const recentFullItems = filterFreshNewsItems(fullItems);
+            if (!signal?.aborted && recentFullItems.length >= fastItems.length
+              && recentFullItems.length >= MIN_FRESH_ARTICLES) {
+              setNews(recentFullItems);
+              indexNewsInWorker(recentFullItems);
+            }
+          })
+          .catch(() => {});
+      };
+      const cancelIdle = scheduleWhenIdle(loadFull, force ? 0 : FULL_NEWS_DELAY_MS);
+      loadFullRef.current = loadFull;
+      signal?.addEventListener?.("abort", cancelIdle, { once: true });
     } catch {
     } finally {
       if (!signal?.aborted) {
@@ -224,6 +255,7 @@ export default function Home() {
 
   const handleSearchChange = useCallback(
     (val) => {
+      loadFullRef.current();
       setQueryInput(val);
       clearTimeout(searchTimer.current);
       searchTimer.current = setTimeout(() => {
@@ -247,6 +279,7 @@ export default function Home() {
 
   const applyTrending = useCallback(
     (term) => {
+      loadFullRef.current();
       clearTimeout(searchTimer.current);
       setQueryInput(term);
       setQuery(term);
@@ -297,6 +330,13 @@ export default function Home() {
     () => (extendedRange ? Date.now() - activeWindow.ms : null),
     [extendedRange, timeWindow]
   );
+  // Cualquier filtro, pestaña o «ver más» necesita el listado completo: se pide ya.
+  useEffect(() => {
+    if (loading) return;
+    if (query.trim() || visibleCount > PAGE_SIZE || tab !== "portada" || timeWindow !== HOME_DEFAULT_WINDOW) {
+      loadFullRef.current();
+    }
+  }, [loading, query, visibleCount, tab, timeWindow]);
   const [needMoreArchive, setNeedMoreArchive] = useState(false);
   const archiveRange = useArchiveRange({
     scope: tab !== "portada" && tab !== "parati" && SECTION_MAP[tab] ? tab : null,

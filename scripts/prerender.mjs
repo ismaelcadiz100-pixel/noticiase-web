@@ -143,6 +143,8 @@ function main() {
       routePath: "/",
       ogImage: "/og/portada.png",
       noindex: !newsIsFresh,
+      // La portada pinta primero con home.json: se pide en paralelo al JS para ganar una vuelta de red.
+      extraHead: `<link rel="preload" href="/data/home.json" as="fetch" type="application/json" crossorigin="anonymous" />`,
       bodyHtml: `${renderNavHtml()}<main id="contenido-principal">
         <h1>NOTICIASE 24 H — La Corredera de Noticias y Fuentes Públicas de España</h1>
         <p>Información contrastada, cobertura comparada multi-fuente y utilidades públicas con controles de vigencia y transparencia.</p>
