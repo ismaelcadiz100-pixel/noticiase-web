@@ -1,5 +1,83 @@
 [
   {
+    "slug": "boe-2026-12-19",
+    "titulo": "BOE del sábado 19 de diciembre: 219 publicaciones, 4 de ellas disposiciones generales",
+    "resumen": "El Boletín Oficial del Estado n.º 314 del sábado 19 de diciembre publica 219 textos. En disposiciones generales hay 4; la primera es: «Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-19T06:48:52.304Z",
+    "fechaActualizacion": "2026-12-19T06:48:52.304Z",
+    "tiempoLectura": "2 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "MINISTERIO DE HACIENDA: Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en…",
+      "COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS: Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo",
+      "COMUNIDAD DE MADRID: Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de…"
+    ],
+    "parrafos": [
+      "El BOE n.º 314 del sábado 19 de diciembre reúne 219 publicaciones. Por secciones: I. Disposiciones generales (4); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (10); II. Autoridades y personal. - B. Oposiciones y concursos (31); III. Otras disposiciones (33); IV. Administración de Justicia (109); V. Anuncios. - B. Otros anuncios oficiales (32).",
+      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del sábado 19 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "MINISTERIO DE HACIENDA",
+          "Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en Expendedurías de Tabaco y Timbre del área del Monopolio"
+        ],
+        [
+          "COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS",
+          "Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo"
+        ],
+        [
+          "COMUNIDAD DE MADRID",
+          "Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de Arrendamiento de la Comunidad de Madrid"
+        ],
+        [
+          "COMUNIDAD DE MADRID",
+          "Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 314 (sábado 19 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/19/"
+      },
+      {
+        "nombre": "Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26578"
+      },
+      {
+        "nombre": "Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26579"
+      },
+      {
+        "nombre": "Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio,…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26580"
+      },
+      {
+        "nombre": "Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26581"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "numero": "314",
+      "total": 219
+    }
+  },
+  {
     "slug": "precio-luz-2026-12-18",
     "titulo": "Precio de la luz del viernes 18 de diciembre: la hora más barata es de 04 a 05 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el viernes 18 de diciembre es de 0,2287 €/kWh, según Red Eléctrica. La hora más barata, de 04-05 h, cuesta 0,1384 €/kWh y la más cara, de 20-21 h, 0,3129 €/kWh.",
