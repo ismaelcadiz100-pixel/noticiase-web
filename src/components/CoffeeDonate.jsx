@@ -1,6 +1,7 @@
 import { useState, useEffect, useId } from "react";
 import { Coffee, Heart, Star, Download, Radio, Share2, Check, X } from "lucide-react";
 import { SITE_CONFIG, getPayPalDonateUrl } from "../config/site.js";
+import PayPalDonateButton from "./PayPalDonateButton.jsx";
 
 export function CoffeeDonateInline({ compact = false }) {
   const reactId = useId().replace(/:/g, "");
@@ -16,6 +17,7 @@ export function CoffeeDonateInline({ compact = false }) {
     );
   });
   const [showFollowHelp, setShowFollowHelp] = useState(false);
+  const [paypalSdkReady, setPaypalSdkReady] = useState(false);
   const [sharedOk, setSharedOk] = useState(false);
 
   useEffect(() => {
@@ -223,12 +225,15 @@ export function CoffeeDonateInline({ compact = false }) {
 
           <div className="flex flex-wrap items-center gap-2">
             {donationsEnabled ? (
+              <>
+              <PayPalDonateButton onReady={() => setPaypalSdkReady(true)} />
               <a
                 id={donateButtonId}
                 href={donateHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-paypal-hosted-button-id={SITE_CONFIG.paypalHostedButtonId}
+                hidden={paypalSdkReady}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider bg-[#ffc439] text-[#003087] hover:brightness-95 active:scale-95 transition-all shadow-xs"
                 title="PayPal - Forma segura de apoyar NOTICIASE"
                 aria-label="Donar para un café a Noticiase con PayPal; eliges el importe en PayPal antes de confirmar"
@@ -236,6 +241,7 @@ export function CoffeeDonateInline({ compact = false }) {
                 <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Donar para un café</span>
               </a>
+              </>
             ) : (
               <span
                 id={donateButtonId}

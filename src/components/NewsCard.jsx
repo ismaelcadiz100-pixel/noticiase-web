@@ -1,7 +1,7 @@
 import { isNewSinceLastVisit } from "../lib/visitTracker.js";
 import { memo, useState, useEffect } from "react";
 import { Link } from "react-router";
-import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye } from "lucide-react";
+import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye, Play } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { extractYouTubeId, formatTimeShort, isBreakingNews, readableAccent, readingTime, timeAgo, badgeBg } from "../lib/textUtils.js";
@@ -19,7 +19,7 @@ export const NewsCard = memo(function NewsCard({
   const breaking = isBreakingNews(item);
   const saved = isBookmarked(item.id);
   const visited = isRead(item.id);
-  const ytId = extractYouTubeId(item.enlace);
+  const ytId = extractYouTubeId(item.enlace) || (/^[\w-]{11}$/.test(item.video || "") ? item.video : null);
   const thumb = item.imagen || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
   const [imgBroken, setImgBroken] = useState(false);
 
@@ -179,6 +179,14 @@ export const NewsCard = memo(function NewsCard({
               className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
               onError={() => setImgBroken(true)}
             />
+            {ytId && (
+              <span
+                className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase"
+                style={{ backgroundColor: "#0b1220", color: "#ffffff" }}
+              >
+                <Play className="w-2.5 h-2.5 fill-current" aria-hidden="true" /> Vídeo
+              </span>
+            )}
             {section && (
               <span
                 className="absolute bottom-2 left-2 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase"

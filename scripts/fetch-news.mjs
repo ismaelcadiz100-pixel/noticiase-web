@@ -20,6 +20,7 @@ import { buildStoryClusters } from "./lib/cluster-engine.mjs";
 import { FEEDS } from "./lib/feeds.mjs";
 import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-feed.mjs";
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
+import { extractYouTubeVideoId } from "./lib/youtube.mjs";
 import { ensureOgCards } from "./generate-og.mjs";
 import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
@@ -337,6 +338,7 @@ function parseFeedXml(rawXml, feed) {
       descripcion: "",
       enlace,
       imagen: "",
+      video: extractYouTubeVideoId(block),
       fuente: feed.fuente,
       lang,
       categoria: cls.categoria,
@@ -544,6 +546,7 @@ async function main() {
       } else {
         const old = existingMap.get(item.id);
         if (!old.imagen && item.imagen) old.imagen = item.imagen;
+        if (!old.video && item.video) old.video = item.video;
         if (!old.descripcion && item.descripcion) old.descripcion = item.descripcion;
         if (!old.categorias?.length && item.categorias?.length) old.categorias = item.categorias;
       }

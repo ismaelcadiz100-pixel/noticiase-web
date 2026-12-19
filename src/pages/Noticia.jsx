@@ -189,7 +189,7 @@ export default function Noticia() {
 
   const section = article ? SECTION_MAP[article.categoria] : null;
   const accent = section?.accent || "var(--brand-accent)";
-  const ytId = article ? extractYouTubeId(article.enlace) : null;
+  const ytId = article ? extractYouTubeId(article.enlace) || (/^[\w-]{11}$/.test(article.video || "") ? article.video : null) : null;
   const originalUrl = article ? safeUrl(article.enlace) : "#";
   const sourceDomain = extractHostname(originalUrl);
   const saved = article ? isBookmarked(article.id) : false;
