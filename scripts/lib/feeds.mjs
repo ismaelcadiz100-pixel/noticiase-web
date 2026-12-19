@@ -481,7 +481,6 @@ export const FEEDS = [
   { url: "https://www.agroinformacion.com/feed/", fuente: "Agroinformación (feed)", categoria: "agricultura" },
   { url: "https://www.interempresas.net/Agricola/RSS/", fuente: "Interempresas Agrícola", categoria: "agricultura" },
   { url: "https://www.efeagro.com/feed/", fuente: "EFEAgro", categoria: "agricultura" },
-  { url: "https://www.agroptima.com/es/blog/feed/", fuente: "Agroptima", categoria: "agricultura" },
   { url: "https://cointelegraph.com/rss", fuente: "Cointelegraph", categoria: "criptomonedas" },
   { url: "https://www.theblock.co/rss.xml", fuente: "The Block", categoria: "criptomonedas" },
   { url: "https://bitcoinmagazine.com/feed", fuente: "Bitcoin Magazine", categoria: "criptomonedas" },

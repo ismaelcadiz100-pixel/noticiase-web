@@ -55,7 +55,7 @@ export function QuickViewModal() {
   const item = quickViewArticle;
   const sec = SECTION_MAP[item.categoria];
   const accent = sec?.accent || "var(--brand-accent)";
-  const ytId = extractYouTubeId(item.enlace);
+  const ytId = extractYouTubeId(item.enlace) || (/^[\w-]{11}$/.test(item.video || "") ? item.video : null);
   const thumb = item.imagen || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
   const showVisual = Boolean(prefs.showImages && thumb && !imgBroken);
   const saved = isBookmarked(item.id);
