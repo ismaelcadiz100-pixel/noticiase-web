@@ -114,3 +114,16 @@ export function resolveHilltopSlot(config, name, options = {}) {
   const src = readMultitagSrc(config.slots?.[name]?.src, config.allowedScriptHosts);
   return src ? { name, src, ...spec } : null;
 }
+
+/** Vídeo VAST de HilltopAds: solo habilita el marco aislado si hay consentimiento y la etiqueta es de un host permitido. */
+export function resolveVastVideo(config, options = {}) {
+  if (options.consentGranted !== true || !adsActive(config) || config.provider !== "HilltopAds") return null;
+  try {
+    const url = new URL(String(config.formats?.vastVideo?.url || ""));
+    if (url.protocol !== "https:" || url.hash || url.username || url.password || url.port) return null;
+    if (!Array.isArray(config.allowedVastHosts) || !config.allowedVastHosts.includes(url.hostname)) return null;
+    return { host: url.hostname };
+  } catch {
+    return null;
+  }
+}

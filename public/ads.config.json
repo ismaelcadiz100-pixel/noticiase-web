@@ -24,6 +24,9 @@
     },
     "directLink": {
       "url": "https://massive-hall.com/QpRgIb"
+    },
+    "vastVideo": {
+      "url": "https://pitifulgap.com/d.maFmzOdIGSNBvFZuGpUe/vePmR9au/Z/U/lrk/PyTNce3/NbDycx3/M/j/EatwNNzBcV0sNVzycCy/NISkZOsXaYWz1Gp/dFD_0Uxf"
     }
   },
   "slots": {
@@ -34,5 +37,8 @@
       "src": "//upset-judgment.com/b/XOV.s-ddGcl/0xYKWlcE/deGmH9Fu/ZsUOlTkXP/TycG3/NBDacs0RNQzqMgtrN/zDcU0BNAzLQB3/N_wV"
     }
   },
-  "activationNote": "18/12: HilltopAds. Popunder por enlace directo (1 vez cada 24 h); multitag in-page push y video slider globales; banners 300x100 (solo móvil) y 300x250 en portada y noticias. Booster Link y Direct Link como enlace patrocinado rotulado (pie, portada, secciones y noticias). Los scripts, solo con consentimiento de publicidad."
+  "activationNote": "18/12: HilltopAds. Popunder por enlace directo (1 vez cada 24 h); multitag in-page push y video slider globales; banners 300x100 (solo móvil) y 300x250 en portada y noticias. Booster Link y Direct Link como enlace patrocinado rotulado (pie, portada, secciones y noticias). Los scripts, solo con consentimiento de publicidad. Vídeo VAST 3.0 de HilltopAds en marco aislado (/ad-frame/), solo con consentimiento.",
+  "allowedVastHosts": [
+    "pitifulgap.com"
+  ]
 }
