@@ -20,6 +20,10 @@ test("el escenario más probable es coherente con la probabilidad", () => {
   assert.ok(Math.abs(solo.p - 0.9) < 1e-9);
   assert.match(likelyScenario({ h24: { p: 0.7 } }, { outlets: 3, sinceLastH: 1 }).text, /Se sumarán/);
   assert.equal(likelyScenario(null, null), null);
+  // sin datos a 24 h se usa la ventana de 6 h, nunca un 0 % inventado
+  assert.equal(likelyScenario({ h24: { p: null }, h6: { p: 0.02 } }, { outlets: 1, sinceLastH: 1 }).text.includes("solo medio"), true);
+  const sinDatos = predictHeads({ heads: { h6: null }, metrics: { h24: { reason: "pocos datos" } }, baseRate: { h24: 0 } }, [], "politica");
+  assert.equal(sinDatos.h24.p, null);
 });
 
 test("objetivo, público y resultado se deducen sin inventar", () => {

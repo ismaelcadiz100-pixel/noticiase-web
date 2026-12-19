@@ -86,7 +86,12 @@ export function predictHeads(model, x, categoria) {
   for (const head of HEADS) {
     const w = model?.heads?.[head.id];
     const base = model?.baseline?.[categoria]?.[head.id] ?? model?.baseRate?.[head.id] ?? null;
-    if (!w) { out[head.id] = { p: base, base, usedModel: false }; continue; }
+    if (!w) {
+      // Sin historial suficiente para esta ventana: no se inventa una cifra.
+      const noData = model?.metrics?.[head.id]?.reason || !(base > 0);
+      out[head.id] = { p: noData ? null : base, base: noData ? null : base, usedModel: false };
+      continue;
+    }
     const p = mlpForward(w, x).p;
     const reliable = model.metrics?.[head.id]?.reliable === true;
     // Si el modelo no mejora al azar en datos reales, se muestra la tasa histórica de la sección.
@@ -176,7 +181,8 @@ export function probabilityBand(p) {
 
 /** Escenario de cobertura más probable en las próximas 24 h (nunca un hecho del mundo real). */
 export function likelyScenario(heads, outcome) {
-  const p24 = heads?.h24?.p;
+  // Con poco historial solo hay datos a 6 h: se usa como referencia (más prudente: sube el umbral de «más medios»).
+  const p24 = heads?.h24?.p ?? (heads?.h6?.p != null ? Math.min(0.99, heads.h6.p * 1.5) : null);
   if (p24 == null) return null;
   const outlets = outcome?.outlets ?? 1;
   const sinceLastH = outcome?.sinceLastH ?? 0;

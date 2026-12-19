@@ -81,8 +81,10 @@ export function NewsInsights({ article, members }) {
             <ul className="list-disc pl-5">
               {HEADS.map((h) => (
                 <li key={h.id}>
-                  Que se sume algún medio nuevo {h.label}: <strong>{pct(heads[h.id].p)}</strong>
-                  {heads[h.id].base != null && <> (media de su sección: {pct(heads[h.id].base)})</>}
+                  Que se sume algún medio nuevo {h.label}:{" "}
+                  {heads[h.id].p == null
+                    ? <strong>aún sin historial suficiente</strong>
+                    : <><strong>{pct(heads[h.id].p)}</strong>{heads[h.id].base != null && <> (media de su sección: {pct(heads[h.id].base)})</>}</>}
                 </li>
               ))}
             </ul>
