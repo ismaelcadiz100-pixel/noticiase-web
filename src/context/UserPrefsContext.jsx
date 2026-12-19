@@ -313,6 +313,7 @@ export function UserPrefsProvider({ children }) {
 
   const clearReadHistory = useCallback(() => {
     setPrefs((p) => ({ ...p, readIds: [], sectionAffinity: {} }));
+    try { localStorage.removeItem("noticiase-racha-v1"); } catch {}
     notify("Historial de noticias leídas vaciado", "ok");
   }, [notify]);
 

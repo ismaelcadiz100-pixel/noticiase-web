@@ -33,8 +33,8 @@ export function SponsoredLink({ variant = "card", format = "smartlink" }) {
   }
 
   return (
-    <aside
-      aria-label="Publicidad"
+    <div
+      data-ad-label="Publicidad"
       className={variant === "sidebar" ? "border-t px-3 py-3" : "my-5 rounded-xl border px-4 py-3"}
       style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
     >
@@ -52,6 +52,6 @@ export function SponsoredLink({ variant = "card", format = "smartlink" }) {
         Contenido patrocinado por terceros
         <ExternalLink size={12} aria-hidden="true" />
       </a>
-    </aside>
+    </div>
   );
 }

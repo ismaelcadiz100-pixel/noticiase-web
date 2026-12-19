@@ -240,6 +240,8 @@ export function Header({
       )}
 
       <div
+        role="region"
+        aria-label="Estado de la edición"
         className="border-b text-[10px] font-mono"
         style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
       >
@@ -305,7 +307,7 @@ export function Header({
               <Link
                 to="/"
                 className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0"
-                aria-label="NOTICIASE 24 H — Ir a Portada"
+                title="Ir a la portada"
               >
                 <div className="brand-mark max-[399px]:!hidden w-8 h-8 text-lg min-[380px]:w-9 min-[380px]:h-9 min-[380px]:text-xl sm:w-11 sm:h-11 sm:text-2xl shrink-0" aria-hidden="true">
                   N
@@ -443,7 +445,7 @@ export function Header({
                   onClick={handleInstallHeader}
                   className="inline-flex items-center justify-center gap-1 px-2.5 min-h-[40px] rounded-md border font-mono text-[10px] font-bold uppercase cursor-pointer shrink-0"
                   style={{ borderColor: "var(--brand-accent)", color: "var(--brand-accent)" }}
-                  aria-label="Instalar aplicación"
+                  aria-label="App: instalar aplicación"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span className="hidden min-[400px]:inline">App</span>

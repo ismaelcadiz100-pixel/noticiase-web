@@ -137,8 +137,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                   to={t.to}
                   className="px-3.5 py-2 rounded-md border font-bold transition-colors"
                   style={{
-                    backgroundColor: active ? "#0284c7" : "var(--bg-surface)",
-                    borderColor: active ? "#0284c7" : "var(--border-subtle)",
+                    backgroundColor: active ? "#0369a1" : "var(--bg-surface)",
+                    borderColor: active ? "#0369a1" : "var(--border-subtle)",
                     color: active ? "#ffffff" : "var(--text-secondary)",
                   }}
                 >

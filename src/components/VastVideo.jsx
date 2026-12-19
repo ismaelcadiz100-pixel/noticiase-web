@@ -46,7 +46,7 @@ export function VastVideo({ className = "" }) {
 
   if (!consented || !allowed || hidden) return null;
   return (
-    <aside aria-label="Publicidad" className={`my-6 flex flex-col items-center ${className}`}>
+    <div data-ad-label="Publicidad" className={`my-6 flex flex-col items-center ${className}`}>
       <span className="font-mono text-[10px] uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
         Publicidad
       </span>
@@ -62,6 +62,6 @@ export function VastVideo({ className = "" }) {
           style={{ border: 0, width: "100%", height: "100%", display: "block" }}
         />
       </div>
-    </aside>
+    </div>
   );
 }

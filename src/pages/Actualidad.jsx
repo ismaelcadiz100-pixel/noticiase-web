@@ -220,7 +220,7 @@ export default function Actualidad() {
               <HilltopSlot name="banner300x100Mobile" />
 
               {article.tabla && (
-                <div className="overflow-x-auto rounded-lg border p-3.5" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+                <div className="overflow-x-auto rounded-lg border p-3.5" tabIndex={0} role="region" aria-label="Tabla desplazable" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
                   {article.tabla.caption && (
                     <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand mb-2.5">
                       {article.tabla.caption}

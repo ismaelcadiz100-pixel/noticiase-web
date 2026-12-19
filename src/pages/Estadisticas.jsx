@@ -262,7 +262,7 @@ export default function Estadisticas() {
                 }}
               >
                 <span className="truncate">{sec.label}</span>
-                <span className="font-bold" style={{ color: sec.accent }}>
+                <span className="font-bold" style={{ color: "var(--text-primary)", borderBottom: `2px solid ${sec.accent}` }}>
                   {meta?.categoryCounts?.[sec.slug] ?? "—"}
                 </span>
               </Link>
@@ -314,7 +314,7 @@ export default function Estadisticas() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1" tabIndex={0} role="region" aria-label="Estado de cada fuente RSS">
               {filteredFeeds.map((f, i) => (
                 <div
                   key={`${f.fuente}-${i}`}
