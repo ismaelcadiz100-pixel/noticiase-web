@@ -22,7 +22,8 @@ test("la ruta de sección limpia los titulares anteriores antes de cambiar de se
   const fetchSection = page.indexOf("fetchSectionNews(slug", clearFreshness);
   assert.ok(clearItems >= 0 && clearFreshness > clearItems && fetchSection > clearFreshness);
   assert.match(page, /loadedSlug === slug/);
-  assert.match(page, /const currentItems = sectionIsLoaded \? items : \[\]/);
+  assert.match(page, /const baseItems = sectionIsLoaded \? items : \[\]/);
+  assert.match(read("src/hooks/useArchiveRange.js"), /extra\.scope === scope/);
 });
 
 test("el generador del RSS principal solo distribuye artículos dentro de la ventana fresca", () => {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, Fragment } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -13,7 +13,8 @@ import { fetchArchiveIndex, fetchArchiveDay, isArchiveDay } from "../lib/newsApi
 import { filterFreshNewsItems } from "../lib/newsFreshness.js";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
-import { belongsToSection, formatArchiveDay, ARCHIVE_WINDOW_DAYS } from "../lib/archive.js";
+import { belongsToSection, formatArchiveDay, madridDay, ARCHIVE_WINDOW_DAYS } from "../lib/archive.js";
+import { DATE_RANGES, DEFAULT_RANGE_ID, findRange, rangeFromParam, rangeToParam } from "../lib/dateRanges.js";
 
 const PAGE_SIZE = 40;
 const SECTION_OPTIONS = SECTIONS.filter((s) => s.slug !== "ultima-hora" && s.slug !== "mas-leidas");
@@ -37,6 +38,20 @@ export default function Archivo() {
   const [section, setSection] = useState("all");
   const [source, setSource] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rangeId = rangeFromParam(searchParams.get("dias")) || DEFAULT_RANGE_ID;
+  const range = findRange(rangeId);
+  const [rangeSection, setRangeSection] = useState("ultima-hora");
+  const setRange = (id) =>
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (id === DEFAULT_RANGE_ID) next.delete("dias");
+        else next.set("dias", rangeToParam(id));
+        return next;
+      },
+      { replace: true, preventScrollReset: true }
+    );
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -114,15 +129,22 @@ export default function Archivo() {
     return list;
   }, [items, section, source, query, prefs.mutedSources]);
 
+  // Rango elegido (24 h … 90 días): días naturales de Madrid desde el inicio del rango.
+  const rangeDays = useMemo(() => {
+    const cutoffDay = madridDay(new Date(Date.now() - range.ms).toISOString());
+    return days.filter((d) => d.day >= cutoffDay);
+  }, [days, range]);
+  const rangeCount = useMemo(() => rangeDays.reduce((sum, d) => sum + (Number(d.count) || 0), 0), [rangeDays]);
+
   const byMonth = useMemo(() => {
     const groups = new Map();
-    for (const d of days) {
+    for (const d of rangeDays) {
       const key = d.day.slice(0, 7);
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(d);
     }
     return [...groups.entries()];
-  }, [days]);
+  }, [rangeDays]);
 
   const visible = filtered.slice(0, visibleCount);
   const selectStyle = { borderColor: "var(--border-subtle)", backgroundColor: "var(--bg-surface)", color: "var(--text-primary)" };
@@ -177,10 +199,50 @@ export default function Archivo() {
               <p role="status" className="text-sm">El archivo aún no está disponible. Vuelve en unos minutos.</p>
             ) : (
               <div className="space-y-6">
-                <p className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
-                  {index.total?.toLocaleString("es-ES")} noticias en {days.length} días
-                  {index.oldestDay ? ` · desde el ${formatArchiveDay(index.oldestDay)}` : ""}
+                <div role="group" aria-label="Rango de días" className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+                  <span className="shrink-0 font-mono text-[11px] uppercase mr-1" style={{ color: "var(--text-secondary)" }}>Días:</span>
+                  {DATE_RANGES.map((r) => {
+                    const active = r.id === rangeId;
+                    return (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => setRange(r.id)}
+                        aria-pressed={active}
+                        title={`Noticias de ${r.longLabel}`}
+                        className="shrink-0 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] uppercase cursor-pointer whitespace-nowrap"
+                        style={{
+                          borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
+                          backgroundColor: active ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
+                          color: active ? "var(--text-primary)" : "var(--text-secondary)",
+                          fontWeight: active ? 700 : 500,
+                        }}
+                      >
+                        {r.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p role="status" aria-live="polite" className="font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+                  {rangeCount.toLocaleString("es-ES")} noticias en {rangeDays.length} {rangeDays.length === 1 ? "día" : "días"} ({range.longLabel})
+                  {index.oldestDay && rangeId === "90d" ? ` · desde el ${formatArchiveDay(index.oldestDay)}` : ""}
                 </p>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <label className="flex items-center gap-1.5 font-mono text-xs">
+                    Ver una sección
+                    <select value={rangeSection} onChange={(e) => setRangeSection(e.target.value)} className="px-2 py-2 min-h-[40px] rounded-md border" style={selectStyle}>
+                      <option value="ultima-hora">Todas (Última hora)</option>
+                      {SECTION_OPTIONS.map((s) => <option key={s.slug} value={s.slug}>{s.label}</option>)}
+                    </select>
+                  </label>
+                  <Link
+                    to={`/${rangeSection}${rangeId === DEFAULT_RANGE_ID ? "" : `?dias=${rangeToParam(rangeId)}`}`}
+                    className="inline-flex items-center px-3 py-2 min-h-[40px] rounded-md border font-mono text-xs font-bold"
+                    style={{ borderColor: "var(--brand-accent)" }}
+                  >
+                    Ver sus noticias de {range.longLabel} ›
+                  </Link>
+                </div>
                 {byMonth.map(([month, list]) => (
                   <section key={month} aria-labelledby={`mes-${month}`}>
                     <h2 id={`mes-${month}`} className="font-display text-xl mb-2 capitalize">{monthLabel(list[0].day)}</h2>
