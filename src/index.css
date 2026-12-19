@@ -392,3 +392,13 @@ html[data-theme="dark"] .text-\[\#d97706\], html[data-theme="amoled"] .text-\[\#
 html[data-theme="dark"] .text-\[\#0070ba\], html[data-theme="amoled"] .text-\[\#0070ba\] { color: #60a5fa; }
 html[data-theme="dark"], html[data-theme="amoled"] { --on-brand: #0b1a30; }
 .masthead, .ink-zone { --on-brand: #0b1a30; }
+
+/* Huecos de publicidad: fondo suave mientras llega el anuncio, para que no parezca un fallo. */
+.ad-slot-box { background: repeating-linear-gradient(135deg, var(--bg-elevated) 0 10px, color-mix(in srgb, var(--bg-elevated) 70%, var(--bg-surface)) 10px 20px); border-radius: 0.375rem; }
+
+/* Lectura cómoda: los saltos a anclas no quedan tapados por la cabecera fija. */
+html { scroll-padding-top: 5.5rem; }
+
+/* Titulares: sin palabras huérfanas en la última línea cuando el navegador lo admite. */
+h1, h2, h3, .card-title-scale { text-wrap: balance; }
+.reader-prose, .card-desc-scale { text-wrap: pretty; }

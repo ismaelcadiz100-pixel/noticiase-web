@@ -81,14 +81,14 @@ export function CookieConsent() {
       }
     >
       <div
-        className="pointer-events-auto max-w-3xl max-h-[88dvh] overflow-y-auto mx-auto rounded-xl border shadow-2xl p-4 sm:p-5"
+        className="pointer-events-auto max-w-3xl max-h-[88dvh] overflow-y-auto mx-auto rounded-xl border shadow-2xl p-3.5 sm:p-5"
         style={{
           backgroundColor: "var(--bg-surface)",
           borderColor: "var(--border-subtle)",
           color: "var(--text-primary)",
         }}
       >
-        <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex items-start justify-between gap-3 mb-2 sm:mb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
             <h2 className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider">
@@ -107,7 +107,7 @@ export function CookieConsent() {
           )}
         </div>
 
-        <p id="cookie-consent-description" className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
+        <p id="cookie-consent-description" className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4" style={{ color: "var(--text-secondary)" }}>
           Las cookies técnicas permiten las funciones esenciales y no requieren esta elección. Solo activaremos
           <strong> analítica</strong> y <strong>publicidad</strong> si las aceptas. Puedes rechazar ambas o elegirlas
           por separado; cambiar tu decisión después es posible desde la configuración de cookies.{" "}
@@ -153,7 +153,7 @@ export function CookieConsent() {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center justify-end gap-2">
           <button
             ref={rejectRef}
             type="button"
@@ -176,7 +176,7 @@ export function CookieConsent() {
             <button
               type="button"
               onClick={() => setShowModal(true)}
-              className="px-4 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85 cursor-pointer"
+              className="col-span-2 order-last sm:order-none px-4 py-2 sm:py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-opacity hover:opacity-85 cursor-pointer"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />

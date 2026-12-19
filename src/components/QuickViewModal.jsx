@@ -7,7 +7,7 @@ import {
 import { SECTION_MAP } from "../config/sections.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { extractYouTubeId, readingTime, safeUrl, timeAgo } from "../lib/textUtils.js";
+import { extractYouTubeId, readableAccent, readingTime, safeUrl, timeAgo } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 import { VoiceControls } from "./VoiceControls.jsx";
 
@@ -148,7 +148,7 @@ export function QuickViewModal() {
                 )}
                 <span
                   className="px-2 py-0.5 rounded-xs font-bold uppercase"
-                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
+                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
                 >
                   {item.fuente}
                 </span>

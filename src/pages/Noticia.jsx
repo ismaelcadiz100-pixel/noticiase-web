@@ -24,6 +24,7 @@ import {
   formatDateLong,
   readingTime,
   safeUrl,
+  readableAccent,
 } from "../lib/textUtils.js";
 
 function YouTubeEmbed({ videoId, title }) {
@@ -201,10 +202,12 @@ export default function Noticia() {
 
       <main id="contenido-principal" className="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10">
         {loading ? (
-          <div
-            className="h-80 rounded-xl animate-pulse border"
-            style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-          />
+          <div className="min-h-[75vh]" aria-busy="true" aria-label="Cargando noticia">
+            <div
+              className="h-80 rounded-xl animate-pulse border"
+              style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+            />
+          </div>
         ) : !article ? (
           <div
             className="text-center py-16 px-6 rounded-xl border"
@@ -231,7 +234,7 @@ export default function Noticia() {
               <span>/</span>
               {section && (
                 <>
-                  <Link to={`/${section.slug}`} className="hover:underline" style={{ color: accent }}>
+                  <Link to={`/${section.slug}`} className="hover:underline" style={{ color: readableAccent(accent) }}>
                     {section.label}
                   </Link>
                   <span>/</span>
@@ -253,7 +256,7 @@ export default function Noticia() {
                 <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
                   <span
                     className="px-2.5 py-0.5 rounded-xs font-bold uppercase"
-                    style={{ backgroundColor: `${accent}20`, color: accent }}
+                    style={{ backgroundColor: `${accent}20`, color: readableAccent(accent) }}
                   >
                     {article.fuente}
                   </span>
@@ -354,11 +357,8 @@ export default function Noticia() {
               ) : null}
 
               <p className="font-serif reader-prose mb-6" style={{ color: "var(--text-secondary)" }}>
-                {article.descripcion || "Pulsa el botón inferior para leer el reportaje completo en el medio original."}
+                {article.descripcion || `Titular publicado por ${article.fuente}. La noticia completa está en su web: tienes el enlace justo debajo.`}
               </p>
-
-              <HilltopSlot name="banner300x100Mobile" />
-              <HilltopSlot name="banner300x250" />
 
               {Array.isArray(article.tags) && article.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-6">
@@ -428,6 +428,10 @@ export default function Noticia() {
                 </a>
               </div>
 
+              {/* Publicidad después del enlace al medio: el lector ve primero lo que ha venido a buscar. */}
+              <HilltopSlot name="banner300x100Mobile" />
+              <HilltopSlot name="banner300x250" />
+
               {/* Compartir + silenciar medio */}
               <div
                 className="mt-5 pt-4 border-t flex flex-wrap items-center justify-between gap-3"
@@ -441,7 +445,8 @@ export default function Noticia() {
                     href={`https://wa.me/?text=${encodeURIComponent(`${article.titulo} ${pageUrl}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-md border font-mono text-xs text-[#25D366] border-[#25D366]/40 hover:bg-[#25D366]/10"
+                    className="px-3 py-1.5 rounded-md border font-mono text-xs border-[#25D366]/40 hover:bg-[#25D366]/10"
+                    style={{ color: readableAccent("#25D366") }}
                   >
                     WhatsApp
                   </a>
@@ -458,7 +463,8 @@ export default function Noticia() {
                     href={`https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(article.titulo)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-md border font-mono text-xs text-[#229ED9] border-[#229ED9]/40 hover:bg-[#229ED9]/10"
+                    className="px-3 py-1.5 rounded-md border font-mono text-xs border-[#229ED9]/40 hover:bg-[#229ED9]/10"
+                    style={{ color: readableAccent("#229ED9") }}
                   >
                     Telegram
                   </a>
