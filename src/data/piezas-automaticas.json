@@ -1,5 +1,173 @@
 [
   {
+    "slug": "precio-luz-2026-12-20",
+    "titulo": "Precio de la luz del domingo 20 de diciembre: la hora más barata es de 09 a 10 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el domingo 20 de diciembre es de 0,1067 €/kWh, según Red Eléctrica. La hora más barata, de 09-10 h, cuesta 0,0732 €/kWh y la más cara, de 21-22 h, 0,2005 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-19T20:49:04.113Z",
+    "fechaActualizacion": "2026-12-19T20:49:04.113Z",
+    "tiempoLectura": "2 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 09-10 h (0,0732 €/kWh), 11-12 h (0,0764 €/kWh), 12-13 h (0,0760 €/kWh).",
+      "Horas más caras: 19-20 h (0,1752 €/kWh), 20-21 h (0,1970 €/kWh), 21-22 h (0,2005 €/kWh).",
+      "La media baja un 6,2 % respecto al día anterior (0,1138 €/kWh)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el domingo 20 de diciembre. El precio medio del día es de 0,1067 €/kWh, con un mínimo de 0,0732 €/kWh entre las 09-10 h y un máximo de 0,2005 €/kWh entre las 21-22 h. La media baja un 6,2 % respecto al día anterior (0,1138 €/kWh).",
+      "La diferencia entre la hora más cara y la más barata es de 0,1273 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el domingo 20 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,0898",
+          "Cara"
+        ],
+        [
+          "01-02 h",
+          "0,0813",
+          "Media"
+        ],
+        [
+          "02-03 h",
+          "0,0864",
+          "Media"
+        ],
+        [
+          "03-04 h",
+          "0,0879",
+          "Media"
+        ],
+        [
+          "04-05 h",
+          "0,0881",
+          "Cara"
+        ],
+        [
+          "05-06 h",
+          "0,0875",
+          "Media"
+        ],
+        [
+          "06-07 h",
+          "0,0868",
+          "Media"
+        ],
+        [
+          "07-08 h",
+          "0,0797",
+          "Barata"
+        ],
+        [
+          "08-09 h",
+          "0,0798",
+          "Barata"
+        ],
+        [
+          "09-10 h",
+          "0,0732",
+          "Barata"
+        ],
+        [
+          "10-11 h",
+          "0,0785",
+          "Barata"
+        ],
+        [
+          "11-12 h",
+          "0,0764",
+          "Barata"
+        ],
+        [
+          "12-13 h",
+          "0,0760",
+          "Barata"
+        ],
+        [
+          "13-14 h",
+          "0,0775",
+          "Barata"
+        ],
+        [
+          "14-15 h",
+          "0,0774",
+          "Barata"
+        ],
+        [
+          "15-16 h",
+          "0,0796",
+          "Barata"
+        ],
+        [
+          "16-17 h",
+          "0,0829",
+          "Media"
+        ],
+        [
+          "17-18 h",
+          "0,1275",
+          "Cara"
+        ],
+        [
+          "18-19 h",
+          "0,1624",
+          "Cara"
+        ],
+        [
+          "19-20 h",
+          "0,1752",
+          "Cara"
+        ],
+        [
+          "20-21 h",
+          "0,1970",
+          "Cara"
+        ],
+        [
+          "21-22 h",
+          "0,2005",
+          "Cara"
+        ],
+        [
+          "22-23 h",
+          "0,1664",
+          "Cara"
+        ],
+        [
+          "23-24 h",
+          "0,1438",
+          "Cara"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-20",
+      "media": 0.1067,
+      "min": 0.0732,
+      "max": 0.2005
+    }
+  },
+  {
     "slug": "boe-2026-12-19",
     "titulo": "BOE del sábado 19 de diciembre: 219 publicaciones, 4 de ellas disposiciones generales",
     "resumen": "El Boletín Oficial del Estado n.º 314 del sábado 19 de diciembre publica 219 textos. En disposiciones generales hay 4; la primera es: «Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de…».",
