@@ -140,11 +140,14 @@ const KINDS = [
 /** Orientación deducida de la sección, el idioma y palabras del titular. No es información verificada. */
 export function describeTarget({ categoria, lang, titulo }) {
   const k = KINDS.find((x) => x.re.test(String(titulo || "")));
+  const kindId = k?.kind || "Información de actualidad";
   const base = AUDIENCE[categoria] || "Público general interesado en la actualidad";
   return {
     audience: lang && lang !== "es" ? `${base} (cobertura en otro idioma: lector con dominio de «${lang}»)` : base,
     kind: k?.kind || "Información de actualidad",
     goal: k?.goal || "Informar de un hecho de actualidad",
+    problem: PROBLEMS[kindId] || PROBLEMS.default,
+    kindId,
   };
 }
 
@@ -190,4 +193,88 @@ export function likelyScenario(heads, outcome) {
   if (outlets >= 2 && sinceLastH <= 12) return { text: "La cobertura se mantiene sin crecer mucho", p: 1 - p24 };
   if (outlets >= 2) return { text: "La cobertura se apaga: es poco probable que haya titulares nuevos", p: 1 - p24 };
   return { text: "Se queda en un solo medio, sin que otros la recojan", p: 1 - p24 };
+}
+
+// ---------- Análisis manual: problema, soluciones y preferencia del lector ----------
+// Todo orientativo y deducido del tipo de noticia; no son hechos verificados de cada caso.
+const PROBLEMS = {
+  "Suceso": "Hay personas afectadas y faltan por aclarar las causas y las responsabilidades.",
+  "Decisión institucional": "Una decisión pública afecta a personas y puede dejar dudas sobre su alcance.",
+  "Aviso de seguridad": "Existe un riesgo para usuarios o empresas hasta que se corrija.",
+  "Dato económico": "Una cifra o tendencia puede afectar al bolsillo y a decisiones de ahorro o gasto.",
+  "Resultado o novedad deportiva": "Un resultado o novedad condiciona la competición y a su afición.",
+  "Estudio o hallazgo": "Un hallazgo necesita contraste y réplica antes de darse por firme.",
+  "Anuncio o novedad": "Una novedad que todavía tiene que demostrar su utilidad real.",
+  default: "Una situación de actualidad con puntos todavía por aclarar.",
+};
+
+const MEASURES = {
+  "Suceso": "Atención a las personas afectadas y una investigación con plazos",
+  "Decisión institucional": "Explicar la decisión y revisar su efecto con plazos",
+  "Aviso de seguridad": "Corregir el fallo y avisar a quien esté expuesto",
+  "Dato económico": "Medidas que protejan al ciudadano y a las empresas",
+  "Resultado o novedad deportiva": "Que la competición se decida con juego limpio y claridad",
+  "Estudio o hallazgo": "Que otros equipos lo repitan y lo confirmen",
+  "Anuncio o novedad": "Pruebas reales y garantías antes de adoptarlo",
+  default: "Medidas concretas con plazos claros",
+};
+
+export const SOLUTION_IDS = ["info", "responsables", "medidas", "esperar"];
+
+export function solutionOptions(kindId) {
+  return [
+    { id: "info", label: "Más información clara y verificada" },
+    { id: "responsables", label: "Que se asuman responsabilidades" },
+    { id: "medidas", label: MEASURES[kindId] || MEASURES.default },
+    { id: "esperar", label: "Esperar a ver cómo evoluciona" },
+  ];
+}
+
+/** Resultado esperado de la opción elegida, combinado con el estado real de la cobertura. */
+export function expectedResult(optionId, { scenario, outcome } = {}) {
+  const outlets = outcome?.outlets ?? 1;
+  const cobertura = outlets >= 3
+    ? `Ya la recogen ${outlets} medios, así que hay base para contrastarla`
+    : outlets === 2
+      ? "La recogen 2 medios: conviene que se sumen más para contrastarla"
+      : "Hoy la recoge un solo medio: lo primero es que otros la contrasten";
+  const porOpcion = {
+    info: "Es la vía con más opciones de cumplir el objetivo de la noticia: sin datos contrastados no se puede decidir bien.",
+    responsables: "Cumple el objetivo si hay decisiones o hechos comprobables detrás; sin ellos se queda en debate.",
+    medidas: "Cumple el objetivo cuando las medidas llevan plazos y alguien las revisa; por eso conviene seguir la noticia en los próximos días.",
+    esperar: "Es lo prudente si aún faltan datos; el seguimiento automático avisa de cambios en la cobertura.",
+  };
+  return {
+    escenario: scenario?.text || null,
+    cobertura,
+    opcion: porOpcion[optionId] || porOpcion.info,
+    auto: "Seguimiento automático: el análisis se recalcula solo en cada actualización (cada 2 h) mientras la noticia siga en la web.",
+  };
+}
+
+const VOTES_KEY = "noticiase-votos-v1";
+export function readVotes(storage = globalThis.localStorage) {
+  try {
+    const v = JSON.parse(storage?.getItem(VOTES_KEY) || "{}");
+    return v && typeof v === "object" ? v : {};
+  } catch { return {}; }
+}
+export function saveVote(articleId, optionId, kindId, storage = globalThis.localStorage) {
+  if (!SOLUTION_IDS.includes(optionId) || !articleId) return readVotes(storage);
+  const votes = readVotes(storage);
+  votes[articleId] = { option: optionId, kind: kindId, at: Date.now() };
+  // Se conservan solo los 200 votos más recientes.
+  const trimmed = Object.fromEntries(Object.entries(votes).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 200));
+  try { storage?.setItem(VOTES_KEY, JSON.stringify(trimmed)); } catch { /* sin almacenamiento */ }
+  return trimmed;
+}
+export function tallyByKind(votes, kindId) {
+  const tally = {};
+  let total = 0;
+  for (const v of Object.values(votes || {})) {
+    if (v?.kind !== kindId || !SOLUTION_IDS.includes(v.option)) continue;
+    tally[v.option] = (tally[v.option] || 0) + 1;
+    total += 1;
+  }
+  return { tally, total };
 }
