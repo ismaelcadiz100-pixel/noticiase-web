@@ -36,13 +36,22 @@ jobs:
           REPO: ${{ github.repository }}
           EVENTO: ${{ github.event_name }}
         run: |
+          # Respaldo programado: se salta si main cambió hace menos de 110 min.
+          # Lanzamiento a mano (tarea de Claude): se salta si main cambió hace menos de 20 min,
+          # porque esa compilación ya recogió las noticias y otro despliegue igual solo gasta
+          # cupo de Vercel (plan gratis: 100 despliegues al día).
           saltar=0
-          if [ "$EVENTO" = "schedule" ]; then
+          case "$EVENTO" in
+            schedule) limite=110 ;;
+            workflow_dispatch) limite=20 ;;
+            *) limite=0 ;;
+          esac
+          if [ "$limite" -gt 0 ]; then
             ultima=$(gh api "repos/$REPO/commits/main" --jq .commit.committer.date || echo "")
             if [ -n "$ultima" ]; then
               minutos=$(( ( $(date -u +%s) - $(date -u -d "$ultima" +%s) ) / 60 ))
-              echo "Último commit en main hace $minutos min"
-              if [ "$minutos" -lt 110 ]; then saltar=1; fi
+              echo "Último commit en main hace $minutos min (límite $limite)"
+              if [ "$minutos" -lt "$limite" ]; then saltar=1; fi
             fi
           fi
           echo "saltar=$saltar" >> "$GITHUB_OUTPUT"
