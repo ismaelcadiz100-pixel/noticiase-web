@@ -36,13 +36,32 @@ function readJsonSafe(relPath, fallback = null) {
   }
 }
 
+// Buscadores: <title> ≤ 70 caracteres y description ≤ 160 (se cortan en palabra).
+// og:/twitter: conservan el texto completo.
+const BRAND_SUFFIX = " | NOTICIASE 24 H";
+function seoTitle(title) {
+  const t = String(title || "").trim();
+  if (t.length <= 70) return t;
+  const bare = t.endsWith(BRAND_SUFFIX) ? t.slice(0, -BRAND_SUFFIX.length) : t;
+  return bare.length <= 70 ? bare : clampWords(bare, 70);
+}
+function seoDescription(desc) {
+  return clampWords(String(desc || "").trim(), 160);
+}
+function clampWords(text, max) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.«(—-]+$/u, "")}…`;
+}
+
 function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "website", jsonLd = null, bodyHtml = "", noindex = false, extraHead = "" }) {
   const fullUrl = routePath === "/" ? `${BASE_URL}/` : `${BASE_URL}${routePath}`;
   const fullImg = ogImage?.startsWith("http") ? ogImage : `${BASE_URL}${ogImage || "/og/portada.png"}`;
 
   let out = shellHtml
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`)
-    .replace(/<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${esc(desc)}" />`)
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(seoTitle(title))}</title>`)
+    .replace(/<meta\s+name="description"[^>]*>/i, `<meta name="description" content="${esc(seoDescription(desc))}" />`)
     .replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(fullUrl)}" />`)
     .replace(/<meta\s+property="og:type"[^>]*>/i, `<meta property="og:type" content="${esc(ogType)}" />`)
     .replace(/<meta\s+property="og:title"[^>]*>/i, `<meta property="og:title" content="${esc(title)}" />`)
@@ -138,7 +157,7 @@ function main() {
   writeRoute(
     "/",
     buildPageHtml(shellHtml, {
-      title: "NOTICIASE 24 H — Noticias de España, Consenso de Prensa y Fuentes Públicas",
+      title: "NOTICIASE 24 H — Noticias de España y datos públicos",
       desc: "Diario digital abierto con cobertura multi-fuente, crónicas propias y acceso a fuentes públicas. Los datos oficiales se muestran como actuales solo tras una comprobación satisfactoria.",
       routePath: "/",
       ogImage: "/og/portada.png",

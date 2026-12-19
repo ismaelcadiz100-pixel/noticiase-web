@@ -6,7 +6,26 @@ const BASE_URL = SITE_CONFIG.baseUrl;
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og/portada.png`;
 const DEFAULT_ROBOTS = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
+// Igual que scripts/prerender.mjs: <title> ≤ 70 y description ≤ 160 caracteres,
+// cortados en palabra. og:/twitter: conservan el texto completo.
+function clampWords(text, max) {
+  const t = String(text || "").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.«(—-]+$/u, "")}…`;
+}
+
+function setTitle(title) {
+  const t = String(title || "").trim();
+  const suffix = ` | ${BRAND}`;
+  if (t.length <= 70) { document.title = t; return; }
+  const bare = t.endsWith(suffix) ? t.slice(0, -suffix.length) : t;
+  document.title = clampWords(bare, 70);
+}
+
 function setMeta(name, content, attr = "name") {
+  if (name === "description" && attr === "name" && content) content = clampWords(content, 160);
   let el = document.querySelector(`meta[${attr}="${name}"]`);
   if (!content) {
     if (el) el.remove();
@@ -59,9 +78,9 @@ function safeIso(dateStr) {
 
 export function applyHomeSEO({ noindex = false } = {}) {
   clearDynamicSEO(noindex);
-  const title = `${BRAND} — Noticias de España, Consenso de Prensa y Fuentes Públicas`;
+  const title = `${BRAND} — Noticias de España y datos públicos`;
   const desc = "Proyecto editorial individual de acceso abierto: crónicas propias, titulares externos enlazados a sus fuentes y paneles públicos que muestran su estado de verificación.";
-  document.title = title;
+  setTitle(title);
   setMeta("description", desc);
   setCanonical(`${BASE_URL}/`);
   setMeta("og:type", "website", "property");
@@ -83,7 +102,7 @@ export function applySectionSEO({ title, description, path, section, count, noin
       : `${BASE_URL}${ogImage}`
     : DEFAULT_OG_IMAGE;
 
-  document.title = title;
+  setTitle(title);
   setMeta("description", description);
   setCanonical(url);
   setMeta("og:type", "website", "property");
@@ -119,7 +138,7 @@ export function applySectionSEO({ title, description, path, section, count, noin
 export function applyArticleSEO(article) {
   if (!article) {
     clearDynamicSEO(true);
-    document.title = `Noticia no disponible | ${BRAND}`;
+    setTitle(`Noticia no disponible | ${BRAND}`);
     return;
   }
   clearDynamicSEO(true);
@@ -128,7 +147,7 @@ export function applyArticleSEO(article) {
   const desc = (article.descripcion || article.titulo || "").slice(0, 155);
   const iso = safeIso(article.fecha_publicacion);
 
-  document.title = title;
+  setTitle(title);
   setMeta("description", desc);
   setCanonical(url);
   setMeta("og:type", "article", "property");

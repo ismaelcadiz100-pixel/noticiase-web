@@ -155,8 +155,7 @@ export default function ResumenExpres() {
               onClick={handleCopyWhatsApp}
               disabled={!briefingFresh}
               title={!briefingFresh ? "Edición caducada; espera una nueva actualización validada" : undefined}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-md border font-mono text-xs font-bold cursor-pointer hover:opacity-85"
-              style={{ borderColor: "#25D366", color: "#25D366" }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-md border border-[#25D366] text-[#25D366] font-mono text-xs font-bold cursor-pointer hover:opacity-85"
             >
               {copiedWa ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copiedWa ? "¡Edición copiada!" : "Copiar para Canal WhatsApp"}</span>

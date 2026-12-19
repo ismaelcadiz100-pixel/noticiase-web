@@ -280,6 +280,8 @@ html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#0284c7\] { co
 html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#059669\] { color: #046c4e; }
 html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#d97706\] { color: #92480a; }
 html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#f97316\] { color: #b3400a; }
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#c8102e\] { color: #a50d26; }
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#25D366\] { color: #0b6b34; }
 
 /* Áreas táctiles mínimas de 24 px en los enlaces del pie (WCAG 2.2 AA, 2.5.8). */
 @layer base {
@@ -390,6 +392,7 @@ html[data-theme="dark"] .text-\[\#059669\], html[data-theme="amoled"] .text-\[\#
 html[data-theme="dark"] .text-\[\#7c3aed\], html[data-theme="amoled"] .text-\[\#7c3aed\] { color: #a78bfa; }
 html[data-theme="dark"] .text-\[\#d97706\], html[data-theme="amoled"] .text-\[\#d97706\] { color: #fbbf24; }
 html[data-theme="dark"] .text-\[\#0070ba\], html[data-theme="amoled"] .text-\[\#0070ba\] { color: #60a5fa; }
+html[data-theme="dark"] .text-\[\#c8102e\], html[data-theme="amoled"] .text-\[\#c8102e\] { color: #f87171; }
 html[data-theme="dark"], html[data-theme="amoled"] { --on-brand: #0b1a30; }
 .masthead, .ink-zone { --on-brand: #0b1a30; }
 
