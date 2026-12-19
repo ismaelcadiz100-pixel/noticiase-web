@@ -8,7 +8,7 @@ import { resolveSmartlink, resolvePopunderLink, resolveHilltopScripts, resolveHi
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
-test("HilltopAds: enlaces patrocinados y sin formatos de otras redes", () => {
+test("HilltopAds: popunder por enlace directo y sin formatos de otras redes", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.equal(config.provider, "HilltopAds");
   assert.deepEqual(config.allowedScriptHosts, ["upset-judgment.com"]);
@@ -18,7 +18,10 @@ test("HilltopAds: enlaces patrocinados y sin formatos de otras redes", () => {
   assert.equal(resolveSmartlink({ ...config, formats: { smartlink: { url: "https://evil.example/r6hNXz" } } }), null);
   assert.equal(resolveSmartlink({ ...config, formats: { smartlink: { url: "https://massive-hall.com/r6hNXz?x=1" } } }), null);
   assert.equal(resolvePopunderLink(config, { consentGranted: false }), null);
-  assert.equal(resolvePopunderLink(config, { consentGranted: true }), null);
+  assert.deepEqual(resolvePopunderLink(config, { consentGranted: true }), {
+    url: "https://massive-hall.com/bA3_V.0/P-3jpJvMb/mxVhJyZGDz0K3VNqzZQV3ENpDoMd3/L_TgcG3UNhD/cs0mNvDAEU",
+    frequencyMs: 24 * 3600 * 1000,
+  });
   assert.doesNotMatch(read("public/ads.config.json"), /bauval|abscloud|araplhn/);
   for (const file of ["vercel.json", "public/_headers", "functions/_middleware.js"]) {
     assert.doesNotMatch(read(file).split("/ad-frame")[0], /bauval|abscloud/, file);
@@ -40,14 +43,6 @@ test("el popunder rechaza hosts no permitidos, http, parámetros y frecuencias f
   assert.match(component, /"noopener"/);
 });
 
-test("Google News: sin popunder ni avisos tipo notificación (experiencias abusivas de Chrome)", () => {
-  const config = JSON.parse(read("public/ads.config.json"));
-  assert.equal(config.formats.popunderLink, undefined);
-  assert.equal(config.formats.inPagePush, undefined);
-  assert.equal(resolvePopunderLink(config, { consentGranted: true }), null);
-  assert.doesNotMatch(read("src/App.jsx"), /<PopunderLink\b/);
-});
-
 test("no quedan huecos de banner vacíos en las páginas; el enlace patrocinado va rotulado", () => {
   for (const page of ["Home", "Noticia", "SectionPage", "Actualidad", "Estadisticas", "Guardados"]) {
     assert.doesNotMatch(read(`src/pages/${page}.jsx`), /<AdSlot\b/, page);
@@ -60,7 +55,7 @@ test("no quedan huecos de banner vacíos en las páginas; el enlace patrocinado 
 test("HilltopAds: multitag global y banners solo con consentimiento y host permitido", () => {
   const config = JSON.parse(read("public/ads.config.json"));
   assert.deepEqual(resolveHilltopScripts(config, { consentGranted: false }), []);
-  assert.deepEqual(resolveHilltopScripts(config, { consentGranted: true }).map((s) => s.name), ["videoSlider"]);
+  assert.deepEqual(resolveHilltopScripts(config, { consentGranted: true }).map((s) => s.name), ["inPagePush", "videoSlider"]);
   for (const { src } of resolveHilltopScripts(config, { consentGranted: true })) assert.match(src, /^https:\/\/upset-judgment\.com\//);
   assert.equal(resolveHilltopSlot(config, "banner300x100Mobile", { consentGranted: false }), null);
   assert.equal(resolveHilltopSlot(config, "banner300x100Mobile", { consentGranted: true }).mobileOnly, true);
