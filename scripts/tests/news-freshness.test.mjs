@@ -56,12 +56,12 @@ test("news snapshot freshness rejects stale declarations and future timestamps",
   assert.equal(future.fresh, false);
 });
 
-test("la portada conserva solo noticias verificables de los últimos 7 días", async () => {
+test("la web conserva solo noticias verificables de los últimos 3 meses (90 días)", async () => {
   const { filterFreshNewsItems } = await import("../../src/lib/newsFreshness.js");
   const items = [
     { id: "recent", fecha_publicacion: "2026-12-11T11:00:00.000Z" },
-    { id: "siete-dias", fecha_publicacion: "2026-12-04T13:00:00.000Z" },
-    { id: "old", fecha_publicacion: "2026-12-04T11:59:59.000Z" },
+    { id: "siete-dias", fecha_publicacion: "2026-09-12T12:00:00.000Z" },
+    { id: "old", fecha_publicacion: "2026-09-12T11:59:59.000Z" },
     { id: "future", fecha_publicacion: "2026-12-11T12:20:00.000Z" },
     { id: "invalid", fecha_publicacion: "no-es-fecha" },
   ];

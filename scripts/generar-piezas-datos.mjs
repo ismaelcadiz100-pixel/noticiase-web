@@ -17,8 +17,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_FILE = path.resolve(__dirname, "../src/data/piezas-automaticas.json");
 const TZ = "Europe/Madrid";
-// Ismael (18/12): las piezas automáticas, como el resto de noticias, duran 7 días (19/12).
-export const RETENTION_DAYS = 7;
+// Ismael (19/12): las piezas automáticas, como el resto de noticias, duran 3 meses (90 días).
+export const RETENTION_DAYS = 90;
 
 const AUTOR = "NOTICIASE Datos";
 const CARGO = "Pieza automática con datos oficiales";

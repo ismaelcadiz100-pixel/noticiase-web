@@ -22,7 +22,7 @@ test("Vercel aplica las mismas políticas de seguridad que public/_headers", () 
 });
 
 test("las rutas sin página propia van a la aplicación y el resto da 404", () => {
-  assert.deepEqual(config.rewrites.map((r) => r.source), ["/noticia/:id", "/guardados"]);
+  assert.deepEqual(config.rewrites.map((r) => r.source), ["/noticia/:id", "/guardados", "/archivo/:dia"]);
   assert.match(read("public/404.html"), /noindex/);
 });
 

@@ -27,7 +27,7 @@ test("la ruta de sección limpia los titulares anteriores antes de cambiar de se
 
 test("el generador del RSS principal solo distribuye artículos dentro de la ventana fresca", () => {
   const generator = read("scripts/fetch-news.mjs");
-  assert.match(generator, /const rssEligibleArticles = freshness\.stale \? \[\] : deduped/);
+  assert.match(generator, /const rssEligibleArticles = freshness\.stale \? \[\] : recent/);
   assert.match(generator, /published >= freshnessCutoff && published <= Date\.now\(\) \+ 10 \* 60 \* 1000/);
   assert.match(generator, /for \(const item of rssEligibleArticles\)/);
 });

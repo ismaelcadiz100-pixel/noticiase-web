@@ -86,13 +86,66 @@ export async function fetchMeta(opts) {
   return await fetchJson("/data/meta.json", opts);
 }
 
+// Archivo de 90 días: un JSON por día (hora de Madrid) y un índice id → día por fragmentos.
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isArchiveDay(day) {
+  return typeof day === "string" && DAY_RE.test(day);
+}
+
+export async function fetchArchiveIndex(opts) {
+  try {
+    const data = await fetchJson("/data/archivo/index.json", opts);
+    return data && Array.isArray(data.days) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchArchiveDay(day, opts) {
+  if (!isArchiveDay(day)) return [];
+  try {
+    const data = await fetchJson(`/data/archivo/${day}.json`, opts);
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function archiveShard(id) {
+  const s = String(id || "").toLowerCase().replace(/[^0-9a-z]/g, "");
+  return (s.slice(0, 2) || "00").padEnd(2, "0");
+}
+
+export async function fetchArchiveDayForId(id, opts) {
+  try {
+    const map = await fetchJson(`/data/archivo/ids/${archiveShard(id)}.json`, opts);
+    const day = map && typeof map === "object" ? map[id] : null;
+    return isArchiveDay(day) ? day : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchArticleById(id, opts) {
   const [all, clusters] = await Promise.all([
     fetchAllNews(opts),
     fetchClusters(opts).catch(() => []),
   ]);
-  const recentItems = filterFreshNewsItems(all);
-  const article = recentItems.find((item) => item.id === id) || null;
+  let recentItems = filterFreshNewsItems(all);
+  let article = recentItems.find((item) => item.id === id) || null;
+  if (!article) {
+    // Titulares de hasta 3 meses atrás: se buscan en el archivo del día correspondiente.
+    const day = await fetchArchiveDayForId(id, opts);
+    if (day) {
+      const dayItems = filterFreshNewsItems(await fetchArchiveDay(day, opts));
+      const found = dayItems.find((item) => item.id === id) || null;
+      if (found) {
+        recentItems = dayItems;
+        article = found;
+      }
+    }
+  }
   if (!article) {
     return { article: null, related: [], prevArticle: null, nextArticle: null, cluster: null, clusterMembers: [] };
   }
