@@ -282,7 +282,8 @@ const EN_SOURCES_GLOBAL = new Set([
   "Motorsport F1", "Crash.net F1", "CoinDesk", "Decrypt"
 ]);
 
-function detectArticleLang(fuente, titulo, descripcion = "") {
+function detectArticleLang(fuente, titulo, descripcion = "", feedLang = "") {
+  if (feedLang === "en" || feedLang === "es") return feedLang;
   if (EN_SOURCES_GLOBAL.has(fuente)) return "en";
   const text = `${titulo || ""} ${descripcion || ""}`;
   if (/[áéíóúñ¿¡]/i.test(text)) return "es";
@@ -300,8 +301,11 @@ function parseFeedXml(rawXml, feed) {
     ? /<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi
     : /<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi;
 
+  // Los feeds de última hora (agencias, portadas) publican más de 22 piezas entre dos lecturas:
+  // pueden pedir hasta 60 con `max`.
+  const perFeedLimit = Math.min(60, Math.max(1, Number(feed.max) || MAX_PER_FEED));
   let m;
-  while ((m = blockRe.exec(xml)) !== null && items.length < MAX_PER_FEED) {
+  while ((m = blockRe.exec(xml)) !== null && items.length < perFeedLimit) {
     const block = m[1];
     const titulo = cleanText(extractTag(block, "title"), 220);
     if (!titulo || titulo.length < 10) continue;
@@ -337,7 +341,7 @@ function parseFeedXml(rawXml, feed) {
     if (!fecha_publicacion) continue;
     const cls = classifyArticle(titulo, descripcion, feed.categoria);
 
-    const lang = detectArticleLang(feed.fuente, titulo, descripcion);
+    const lang = detectArticleLang(feed.fuente, titulo, descripcion, feed.lang);
     // Art. 32.2 y 129 bis LPI: de los medios externos solo se publica titular, medio, hora y enlace.
     // El resumen y la imagen del feed se usan para clasificar, pero no se guardan ni se muestran.
     items.push({
