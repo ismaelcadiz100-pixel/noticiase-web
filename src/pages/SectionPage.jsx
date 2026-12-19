@@ -15,7 +15,7 @@ import { fetchSectionNews, fetchMeta } from "../lib/newsApi.js";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems } from "../lib/newsFreshness.js";
-import { matchesKeyword, readableAccent } from "../lib/textUtils.js";
+import { matchesKeyword, readableAccent, badgeBg } from "../lib/textUtils.js";
 import { sectionFeedPath } from "../lib/feedLinks.js";
 import { SITE_CONFIG } from "../config/site.js";
 
@@ -385,7 +385,7 @@ export default function SectionPage({ slug }) {
                 style={{
                   borderColor: sourceFilter === "all" ? config.accent : "var(--border-subtle)",
                   backgroundColor: sourceFilter === "all" ? `${config.accent}20` : "transparent",
-                  color: sourceFilter === "all" ? config.accent : "var(--text-secondary)",
+                  color: sourceFilter === "all" ? "var(--text-primary)" : "var(--text-secondary)",
                 }}
               >
                 Todos
@@ -404,7 +404,7 @@ export default function SectionPage({ slug }) {
                     style={{
                       borderColor: active ? config.accent : "var(--border-subtle)",
                       backgroundColor: active ? `${config.accent}20` : "transparent",
-                      color: active ? config.accent : "var(--text-secondary)",
+                      color: active ? "var(--text-primary)" : "var(--text-secondary)",
                     }}
                   >
                     {src} ({count})
@@ -454,8 +454,8 @@ export default function SectionPage({ slug }) {
                     if (prefs.hideRead) setHideRead(false);
                     setQuery("");
                   }}
-                  className="px-4 py-2 rounded-md font-mono text-xs font-bold text-white uppercase cursor-pointer"
-                  style={{ backgroundColor: config.accent }}
+                  className="px-4 py-2 rounded-md font-mono text-xs font-bold uppercase cursor-pointer"
+                  style={{ backgroundColor: badgeBg(config.accent), color: "#ffffff" }}
                 >
                   Quitar filtros
                 </button>
@@ -519,8 +519,8 @@ export default function SectionPage({ slug }) {
             <button
               type="button"
               onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
-              className="px-7 py-3 min-h-[44px] rounded-md text-white font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
-              style={{ backgroundColor: config.accent }}
+              className="px-7 py-3 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+              style={{ backgroundColor: badgeBg(config.accent), color: "#ffffff" }}
             >
               Cargar más ({filtered.length - visibleCount} restantes)
             </button>

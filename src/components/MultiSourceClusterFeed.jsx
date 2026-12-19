@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import { Link } from "react-router";
 import { Sparkles, ExternalLink, ArrowRight } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
-import { readableAccent, safeUrl, timeAgo } from "../lib/textUtils.js";
+import { readableAccent, safeUrl, timeAgo, badgeBg } from "../lib/textUtils.js";
 
 export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clusters = [] }) {
   const [expandedId, setExpandedId] = useState(null);
@@ -44,8 +44,8 @@ export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clu
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2 font-mono text-[10px]">
                   <span
-                    className="px-2 py-0.5 rounded-xs font-bold uppercase text-white"
-                    style={{ backgroundColor: accent }}
+                    className="px-2 py-0.5 rounded-xs font-bold uppercase"
+                    style={{ backgroundColor: badgeBg(accent), color: "#ffffff" }}
                   >
                     Cobertura en {cl.sourceCount} medios
                   </span>

@@ -115,3 +115,20 @@ export function readableAccent(accent) {
   if (!accent) return "var(--brand-accent)";
   return `color-mix(in srgb, ${accent} 52%, var(--text-primary))`;
 }
+
+/** Fondo sólido para etiquetas con texto blanco: oscurece el color de la sección hasta contraste AA (≥ 4,5:1). */
+export function badgeBg(color) {
+  const m = String(color || "").trim().match(/^#?([0-9a-f]{6})$/i);
+  if (!m) return `color-mix(in srgb, ${color || "var(--brand-accent)"} 58%, #000)`;
+  let [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16));
+  const lum = (v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  for (let i = 0; i < 20; i++) {
+    const L = 0.2126 * lum(r) + 0.7152 * lum(g) + 0.0722 * lum(b);
+    if (1.05 / (L + 0.05) >= 4.6) break;
+    [r, g, b] = [r, g, b].map((v) => Math.round(v * 0.9));
+  }
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}

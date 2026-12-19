@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { extractYouTubeId, formatTimeShort, isBreakingNews, readableAccent, readingTime, timeAgo } from "../lib/textUtils.js";
+import { extractYouTubeId, formatTimeShort, isBreakingNews, readableAccent, readingTime, timeAgo, badgeBg } from "../lib/textUtils.js";
 
 export const NewsCard = memo(function NewsCard({
   item,
@@ -80,15 +80,15 @@ export const NewsCard = memo(function NewsCard({
               <div className="flex items-center gap-2 flex-wrap">
                 {!hasVisual && (
                   <span
-                    className="px-2 py-0.5 font-bold uppercase tracking-widest text-white rounded-xs"
-                    style={{ backgroundColor: breaking ? "var(--brand-accent)" : accent }}
+                    className="px-2 py-0.5 font-bold uppercase tracking-widest rounded-xs"
+                    style={{ backgroundColor: badgeBg(breaking ? "var(--brand-accent)" : accent), color: "#ffffff" }}
                   >
                     {breaking ? "URGENTE" : "DESTACADO"}
                   </span>
                 )}
                 <span
                   className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs"
-                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
+                  style={{ backgroundColor: `color-mix(in srgb, ${accent} 16%, transparent)`, color: "var(--text-primary)" }}
                 >
                   {item.fuente}
                 </span>
@@ -181,8 +181,8 @@ export const NewsCard = memo(function NewsCard({
             />
             {section && (
               <span
-                className="absolute bottom-2 left-2 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase text-white"
-                style={{ backgroundColor: accent }}
+                className="absolute bottom-2 left-2 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase"
+                style={{ backgroundColor: badgeBg(accent), color: "#ffffff" }}
               >
                 {section.label}
               </span>
@@ -195,7 +195,7 @@ export const NewsCard = memo(function NewsCard({
               <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <span
                   className="px-2 py-0.5 font-bold uppercase rounded-xs truncate"
-                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
+                  style={{ backgroundColor: `color-mix(in srgb, ${accent} 16%, transparent)`, color: "var(--text-primary)" }}
                 >
                   {item.fuente}
                 </span>
@@ -278,7 +278,7 @@ export const NewsCard = memo(function NewsCard({
             </span>
             <span
               className="px-1.5 py-0.5 rounded-xs font-bold uppercase truncate max-w-[160px] sm:max-w-none"
-              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
+              style={{ backgroundColor: `color-mix(in srgb, ${accent} 16%, transparent)`, color: "var(--text-primary)" }}
             >
               {item.fuente}
             </span>
@@ -362,8 +362,8 @@ export const NewsCard = memo(function NewsCard({
           />
           {section && (
             <span
-              className="absolute bottom-2 left-2 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase text-white"
-              style={{ backgroundColor: accent }}
+              className="absolute bottom-2 left-2 px-2 py-0.5 rounded-xs font-mono text-[9px] font-bold uppercase"
+              style={{ backgroundColor: badgeBg(accent), color: "#ffffff" }}
             >
               {section.label}
             </span>
@@ -376,7 +376,7 @@ export const NewsCard = memo(function NewsCard({
           <div className="flex items-center gap-1.5 min-w-0 max-w-[68%]">
             <span
               className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs truncate"
-              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
+              style={{ backgroundColor: `color-mix(in srgb, ${accent} 16%, transparent)`, color: "var(--text-primary)" }}
             >
               {item.fuente}
             </span>

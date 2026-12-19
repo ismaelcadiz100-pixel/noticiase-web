@@ -42,12 +42,26 @@ export function parseEcbCsvSeries(csv) {
     .sort((a, b) => a.period.localeCompare(b.period));
 }
 
+async function fetchWithRetry(url, opts, attempts = 2) {
+  let lastError = null;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await safeFetchText(url, opts);
+    } catch (error) {
+      lastError = error;
+      if (/HTTP 4\d\d/.test(String(error?.message))) break;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
+  throw lastError;
+}
+
 async function fetchEcbEuribor() {
   const base = "https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM";
-  const opts = { timeoutMs: 12000, headers: { Accept: "text/csv" } };
+  const opts = { timeoutMs: 25000, headers: { Accept: "text/csv" } };
   const [y1, m3] = await Promise.all([
-    safeFetchText(`${base}.EURIBOR1YD_.HSTA?lastNObservations=13&format=csvdata`, opts),
-    safeFetchText(`${base}.EURIBOR3MD_.HSTA?lastNObservations=1&format=csvdata`, opts).catch(() => ""),
+    fetchWithRetry(`${base}.EURIBOR1YD_.HSTA?lastNObservations=13&detail=dataonly&format=csvdata`, opts),
+    fetchWithRetry(`${base}.EURIBOR3MD_.HSTA?lastNObservations=1&detail=dataonly&format=csvdata`, opts).catch(() => ""),
   ]);
   const serie = parseEcbCsvSeries(y1);
   if (!serie.length) throw new Error("El BCE no devolvió la serie del Euríbor 12 meses.");
@@ -125,9 +139,10 @@ export function summarizeCarburantes(json, prevProvinces = []) {
 }
 
 async function fetchCarburantes(prev) {
-  const raw = await safeFetchText(
+  const raw = await fetchWithRetry(
     "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
     { timeoutMs: 45000, headers: { Accept: "application/json" } },
+    3,
   );
   return summarizeCarburantes(JSON.parse(raw), prev?.provinces || []);
 }

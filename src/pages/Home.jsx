@@ -14,6 +14,7 @@ import { HilltopSlot } from "../components/HilltopAds.jsx";
 import { VastVideo } from "../components/VastVideo.jsx";
 import { repeatingSlotAfter } from "../lib/adPlacement.js";
 import { SectionIcon } from "../components/Icons.jsx";
+import DailyHub from "../components/DailyHub.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
 import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta } from "../lib/newsApi.js";
@@ -192,8 +193,7 @@ export default function Home() {
   }, [loadData]);
 
   useEffect(() => {
-    if (!prefs.autoRefresh) return;
-    const iv = setInterval(async () => {
+    const check = async () => {
       if (document.hidden) return;
       try {
         const latestMeta = await fetchManifest({ force: true });
@@ -201,8 +201,14 @@ export default function Home() {
           setHasNewUpdate(true);
         }
       } catch {}
-    }, 3 * 60 * 1000);
-    return () => clearInterval(iv);
+    };
+    // Al volver a la pestaña siempre se comprueba; el sondeo periódico respeta la preferencia.
+    document.addEventListener("visibilitychange", check);
+    const iv = prefs.autoRefresh ? setInterval(check, 3 * 60 * 1000) : null;
+    return () => {
+      document.removeEventListener("visibilitychange", check);
+      if (iv) clearInterval(iv);
+    };
   }, [prefs.autoRefresh]);
 
   useEffect(() => {
@@ -449,14 +455,16 @@ export default function Home() {
       />
 
       {hasNewUpdate && (
-        <div className="bg-brand text-white font-mono text-xs py-2 px-4 text-center flex items-center justify-center gap-3 flex-wrap">
-          <span>Hay nuevas noticias disponibles en la corredera</span>
+        <div className="fixed left-1/2 -translate-x-1/2 top-3 z-[70]" role="status">
           <button
             type="button"
-            onClick={() => loadData({ force: true })}
-            className="underline font-bold inline-flex items-center gap-1 cursor-pointer"
+            onClick={() => {
+              loadData({ force: true });
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-brand text-white font-mono text-xs font-bold uppercase shadow-lg cursor-pointer"
           >
-            <RefreshCw className="w-3.5 h-3.5" /> Actualizar ahora
+            <RefreshCw className="w-4 h-4" aria-hidden="true" /> Hay titulares nuevos · Ver
           </button>
         </div>
       )}
@@ -532,6 +540,8 @@ export default function Home() {
       )}
 
       <div
+        role="region"
+        aria-label="Pestañas y filtros de la portada"
         className="border-b"
         style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
       >
@@ -984,6 +994,7 @@ export default function Home() {
           </section>
         )}
 
+        {!query && !loading && tab === "portada" && clusters.length >= 3 && <DailyHub clusters={clusters} />}
         {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
 
         {loading ? (

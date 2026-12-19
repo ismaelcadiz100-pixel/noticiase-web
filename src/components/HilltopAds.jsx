@@ -103,7 +103,7 @@ export function HilltopSlot({ name, className = "" }) {
 
   if (!show) return null;
   return (
-    <aside aria-label="Publicidad" className={`my-6 flex flex-col items-center ${className}`}>
+    <div data-ad-label="Publicidad" className={`my-6 flex flex-col items-center ${className}`}>
       <span className="font-mono text-[10px] uppercase tracking-widest mb-1" style={{ color: "var(--text-muted)" }}>
         Publicidad
       </span>
@@ -113,6 +113,6 @@ export function HilltopSlot({ name, className = "" }) {
         className="ad-slot-box"
         style={{ width: spec.width, height: spec.height, maxWidth: "100%", overflow: "hidden" }}
       />
-    </aside>
+    </div>
   );
 }
