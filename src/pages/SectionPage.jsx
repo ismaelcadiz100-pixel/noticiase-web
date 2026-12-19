@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, Fragment } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp, Rss } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -11,8 +11,9 @@ import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { fetchSectionNews, fetchMeta, fetchArchiveIndex, fetchArchiveDay } from "../lib/newsApi.js";
-import { belongsToSection, mergeNewsById, nextArchiveDays, formatArchiveDay } from "../lib/archive.js";
+import { fetchSectionNews, fetchMeta } from "../lib/newsApi.js";
+import { DATE_RANGES, DEFAULT_RANGE_ID, findRange, inRange, rangeCutoff, rangeFromParam, rangeToParam } from "../lib/dateRanges.js";
+import { useArchiveRange } from "../hooks/useArchiveRange.js";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems } from "../lib/newsFreshness.js";
@@ -21,16 +22,9 @@ import { sectionFeedPath } from "../lib/feedLinks.js";
 import { SITE_CONFIG } from "../config/site.js";
 
 const PAGE_SIZE = 24;
-// Ismael (19/12): noticias desde 3 meses atrás. La sección trae primero las más recientes
-// y «Cargar días anteriores» suma el archivo día a día hasta 90 días.
-const DATE_FILTERS = [
-  { id: "all", label: "3 meses" },
-  { id: "7d", label: "7 días", ms: 7 * 24 * 60 * 60 * 1000 },
-  { id: "48h", label: "48 h", ms: 48 * 60 * 60 * 1000 },
-  { id: "24h", label: "24 h", ms: 24 * 60 * 60 * 1000 },
-];
-// Días de archivo que se revisan como máximo en cada pulsación (para secciones con pocos titulares).
-const ARCHIVE_DAYS_PER_CLICK = 12;
+// Ismael (19/12): en cada sección se elige el rango: 24 h, 48 h, 7, 14, 30, 60 o 90 días.
+// La sección trae primero sus titulares más recientes y, si el rango pide más, el archivo
+// de esa sección se va bajando día a día según se pulsa «Cargar más» (rendimiento).
 
 export default function SectionPage({ slug }) {
   const config = SECTION_MAP[slug];
@@ -44,20 +38,30 @@ export default function SectionPage({ slug }) {
   const [refreshing, setRefreshing] = useState(false);
   const [subcat, setSubcat] = useState("all");
   const [sourceFilter, setSourceFilter] = useState("all");
-  const [dateFilter, setDateFilter] = useState("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const dateFilter = rangeFromParam(searchParams.get("dias")) || DEFAULT_RANGE_ID;
+  const setDateFilter = useCallback(
+    (id) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (id === DEFAULT_RANGE_ID) next.delete("dias");
+          else next.set("dias", rangeToParam(id));
+          return next;
+        },
+        { replace: true, preventScrollReset: true }
+      );
+    },
+    [setSearchParams]
+  );
   const [langFilter, setLangFilter] = useState(prefs.defaultLang || "all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showTop, setShowTop] = useState(false);
-  const [archiveLoadedDays, setArchiveLoadedDays] = useState(() => new Set());
-  const [archiveLoading, setArchiveLoading] = useState(false);
-  const [archiveDone, setArchiveDone] = useState(false);
-  const [archiveStatus, setArchiveStatus] = useState("");
 
   useEffect(() => {
     setSubcat("all");
     setSourceFilter("all");
-    setDateFilter("all");
     setLangFilter(prefs.defaultLang || "all");
     setQuery("");
     setVisibleCount(PAGE_SIZE);
@@ -76,9 +80,6 @@ export default function SectionPage({ slug }) {
         setItems([]);
         setDataFresh(false);
         setLoadedSlug(null);
-        setArchiveLoadedDays(new Set());
-        setArchiveDone(false);
-        setArchiveStatus("");
         setMeta((current) => ({ ...(current || {}), freshness: { ...(current?.freshness || {}), stale: true } }));
         if (force) setRefreshing(true);
         setLoading(true);
@@ -116,51 +117,19 @@ export default function SectionPage({ slug }) {
     return () => ctrl.abort();
   }, [load]);
 
-  const loadOlderDays = useCallback(async () => {
-    if (archiveLoading) return;
-    setArchiveLoading(true);
-    setArchiveStatus("Cargando días anteriores…");
-    try {
-      const index = await fetchArchiveIndex();
-      const loaded = new Set(archiveLoadedDays);
-      let oldestShown = items.length ? items[items.length - 1].fecha_publicacion : null;
-      let added = [];
-      let scanned = 0;
-      let lastDay = null;
-      while (scanned < ARCHIVE_DAYS_PER_CLICK) {
-        const days = nextArchiveDays(index?.days, { oldestShown, loadedDays: loaded, batch: 3 });
-        if (days.length === 0) break;
-        const lists = await Promise.all(days.map((day) => fetchArchiveDay(day)));
-        days.forEach((day) => loaded.add(day));
-        scanned += days.length;
-        lastDay = days[days.length - 1];
-        const known = new Set(items.map((it) => it.id));
-        const fresh = filterFreshNewsItems(lists.flat()).filter((it) => belongsToSection(it, slug) && !known.has(it.id));
-        added = added.concat(fresh);
-        if (added.length >= 6) break;
-        // Si este lote no trajo nada de la sección, se sigue por el día siguiente más antiguo.
-        oldestShown = `${lastDay}T12:00:00Z`;
-      }
-      setArchiveLoadedDays(loaded);
-      const remaining = nextArchiveDays(index?.days, { oldestShown: lastDay ? `${lastDay}T12:00:00Z` : oldestShown, loadedDays: loaded, batch: 1 });
-      if (!index || remaining.length === 0) setArchiveDone(true);
-      if (added.length) {
-        setItems((current) => mergeNewsById(current, added));
-        setVisibleCount((v) => v + Math.max(PAGE_SIZE, added.length > 200 ? 200 : added.length));
-        setArchiveStatus(`Se han añadido ${added.length} noticias${lastDay ? ` hasta el ${formatArchiveDay(lastDay)}` : ""}.`);
-      } else {
-        setArchiveStatus(index ? "No hay más noticias de esta sección en el archivo de 3 meses." : "El archivo no está disponible ahora mismo. Inténtalo más tarde.");
-      }
-    } catch {
-      setArchiveStatus("No se pudo cargar el archivo. Inténtalo de nuevo.");
-    } finally {
-      setArchiveLoading(false);
-    }
-  }, [archiveLoading, archiveLoadedDays, items, slug]);
-
   const sectionIsLoaded = loadedSlug === slug;
-  const currentItems = sectionIsLoaded ? items : [];
+  const baseItems = sectionIsLoaded ? items : [];
   const currentSectionFresh = sectionIsLoaded && dataFresh;
+  const cutoffMs = useMemo(() => rangeCutoff(dateFilter), [dateFilter]);
+  const [needMore, setNeedMore] = useState(false);
+  const archiveRange = useArchiveRange({
+    scope: slug === "ultima-hora" ? null : slug,
+    baseItems,
+    cutoffMs,
+    needMore,
+    enabled: currentSectionFresh && slug !== "mas-leidas",
+  });
+  const currentItems = archiveRange.items;
 
   useEffect(() => {
     if (!config) return;
@@ -202,7 +171,6 @@ export default function SectionPage({ slug }) {
   }, [currentItems, prefs.mutedSources]);
 
   const filtered = useMemo(() => {
-    const now = Date.now();
     const readSet = prefs.hideRead && prefs.readIds.length ? new Set(prefs.readIds) : null;
 
     let list = currentItems.filter((item) => {
@@ -210,11 +178,7 @@ export default function SectionPage({ slug }) {
       if (readSet && readSet.has(item.id)) return false;
       if (langFilter !== "all" && (item.lang || "es") !== langFilter) return false;
       if (sourceFilter !== "all" && item.fuente !== sourceFilter) return false;
-      if (dateFilter !== "all") {
-        const ts = new Date(item.fecha_publicacion).getTime();
-        const maxAge = DATE_FILTERS.find((df) => df.id === dateFilter)?.ms ?? 48 * 60 * 60 * 1000;
-        if (Number.isNaN(ts) || now - ts > maxAge) return false;
-      }
+      if (!inRange(item, cutoffMs)) return false;
       if (subcat !== "all") {
         const sc = config?.subcats?.find((s) => s.id === subcat);
         if (sc?.keys?.length) {
@@ -236,11 +200,17 @@ export default function SectionPage({ slug }) {
     prefs.readIds,
     langFilter,
     sourceFilter,
-    dateFilter,
+    cutoffMs,
     subcat,
     query,
     config,
   ]);
+
+  // Se bajan más días del archivo solo si faltan titulares para llenar lo que se ve.
+  const wantMore = filtered.length <= visibleCount;
+  useEffect(() => {
+    setNeedMore(wantMore);
+  }, [wantMore]);
 
   if (!config) return null;
 
@@ -249,7 +219,13 @@ export default function SectionPage({ slug }) {
   const hasActiveFilter =
     subcat !== "all" ||
     sourceFilter !== "all" ||
-    dateFilter !== "all" ||
+    dateFilter !== DEFAULT_RANGE_ID ||
+    langFilter !== (prefs.defaultLang || "all") ||
+    Boolean(query.trim());
+
+  const hasActiveFilterExceptRange =
+    subcat !== "all" ||
+    sourceFilter !== "all" ||
     langFilter !== (prefs.defaultLang || "all") ||
     Boolean(query.trim());
 
@@ -331,27 +307,34 @@ export default function SectionPage({ slug }) {
                 </button>
               )}
 
-              {DATE_FILTERS.map((df) => (
-                <button
-                  key={df.id}
-                  type="button"
-                  onClick={() => {
-                    setDateFilter(df.id);
-                    setVisibleCount(PAGE_SIZE);
-                  }}
-                  aria-pressed={dateFilter === df.id}
-                  className="px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] uppercase cursor-pointer"
-                  style={{
-                    borderColor: dateFilter === df.id ? config.accent : "var(--border-subtle)",
-                    backgroundColor: dateFilter === df.id ? `${config.accent}20` : "transparent",
-                    color: dateFilter === df.id ? "var(--text-primary)" : "var(--text-secondary)",
-                    fontWeight: dateFilter === df.id ? 700 : 500,
-                  }}
-                >
-                  {df.label}
-                </button>
-              ))}
             </div>
+          </div>
+
+          <div role="group" aria-label="Rango de días" className="mt-4 flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+            <span className="shrink-0 font-mono text-[11px] uppercase mr-1" style={{ color: "var(--text-secondary)" }}>
+              Días:
+            </span>
+            {DATE_RANGES.map((df) => (
+              <button
+                key={df.id}
+                type="button"
+                onClick={() => {
+                  setDateFilter(df.id);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                aria-pressed={dateFilter === df.id}
+                title={`Noticias de ${df.longLabel}`}
+                className="shrink-0 px-2.5 sm:px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] uppercase cursor-pointer whitespace-nowrap"
+                style={{
+                  borderColor: dateFilter === df.id ? config.accent : "var(--border-subtle)",
+                  backgroundColor: dateFilter === df.id ? `${config.accent}20` : "transparent",
+                  color: dateFilter === df.id ? "var(--text-primary)" : "var(--text-secondary)",
+                  fontWeight: dateFilter === df.id ? 700 : 500,
+                }}
+              >
+                {df.label}
+              </button>
+            ))}
           </div>
 
           {config.disclaimer && (
@@ -490,6 +473,10 @@ export default function SectionPage({ slug }) {
               />
             ))}
           </div>
+        ) : visibleItems.length === 0 && archiveRange.loading ? (
+          <p role="status" className="font-mono text-sm py-16 text-center" style={{ color: "var(--text-secondary)" }}>
+            Buscando noticias de {findRange(dateFilter)?.longLabel}…
+          </p>
         ) : visibleItems.length === 0 ? (
           <div
             className="text-center py-16 px-4 rounded-xl border"
@@ -505,7 +492,7 @@ export default function SectionPage({ slug }) {
                   onClick={() => {
                     setSubcat("all");
                     setSourceFilter("all");
-                    setDateFilter("all");
+                    setDateFilter(DEFAULT_RANGE_ID);
                     setLangFilter(prefs.defaultLang || "all");
                     if (prefs.hideRead) setHideRead(false);
                     setQuery("");
@@ -570,39 +557,41 @@ export default function SectionPage({ slug }) {
           </div>
         )}
 
-        {filtered.length > visibleCount && (
+        {!loading && currentSectionFresh && (filtered.length > visibleCount || archiveRange.hasMore) && (
           <div className="flex justify-center mt-8">
             <button
               type="button"
               onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
-              className="px-7 py-3 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+              disabled={archiveRange.loading}
+              aria-busy={archiveRange.loading}
+              className="px-7 py-3 min-h-[44px] rounded-md font-mono text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-70 disabled:cursor-wait"
               style={{ backgroundColor: badgeBg(config.accent), color: "#ffffff" }}
             >
-              Cargar más ({filtered.length - visibleCount} restantes)
+              {archiveRange.loading
+                ? "Cargando días anteriores…"
+                : archiveRange.hasMore
+                  ? "Cargar más"
+                  : `Cargar más (${filtered.length - visibleCount} restantes)`}
             </button>
           </div>
         )}
 
-        {!loading && currentSectionFresh && slug !== "mas-leidas" && dateFilter === "all" && filtered.length <= visibleCount && (
-          <div className="flex flex-col items-center gap-2 mt-8 text-center">
-            {!archiveDone && (
-              <button
-                type="button"
-                onClick={loadOlderDays}
-                disabled={archiveLoading}
-                aria-busy={archiveLoading}
-                className="px-7 py-3 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-60 disabled:cursor-wait"
-                style={{ borderColor: config.accent, color: "var(--text-primary)" }}
-              >
-                {archiveLoading ? "Cargando…" : "Cargar días anteriores (hasta 3 meses)"}
-              </button>
-            )}
+        {!loading && currentSectionFresh && (
+          <div className="flex flex-col items-center gap-2 mt-6 text-center">
             <p role="status" aria-live="polite" className="text-xs min-h-[1rem]" style={{ color: "var(--text-secondary)" }}>
-              {archiveStatus}
+              {archiveRange.loading
+                ? "Cargando noticias de días anteriores…"
+                : `Mostrando ${Math.min(visibleCount, filtered.length).toLocaleString("es-ES")} de ${
+                    archiveRange.hasMore && archiveRange.rangeTotal && !hasActiveFilterExceptRange
+                      ? `unas ${Math.max(archiveRange.rangeTotal, filtered.length).toLocaleString("es-ES")}`
+                      : filtered.length.toLocaleString("es-ES")
+                  } noticias de ${findRange(dateFilter)?.longLabel || "los últimos 90 días"}.`}
             </p>
-            <Link to="/archivo" className="text-xs underline" style={{ color: "var(--text-secondary)" }}>
-              Ver el archivo completo día a día
-            </Link>
+            {slug !== "mas-leidas" && (
+              <Link to="/archivo" className="text-xs underline" style={{ color: "var(--text-secondary)" }}>
+                Ver el archivo completo día a día
+              </Link>
+            )}
           </div>
         )}
 

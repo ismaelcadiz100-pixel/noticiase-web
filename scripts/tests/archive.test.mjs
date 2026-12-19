@@ -115,3 +115,24 @@ test("la web enlaza el archivo y la compilación lo genera", () => {
   assert.match(read("scripts/prerender.mjs"), /"\/archivo"/);
   assert.match(read(".gitignore"), /public\/data\/archivo\//);
 });
+
+test("el archivo se reparte por sección para los filtros de días", async () => {
+  const { buildSectionArchives } = await import("../lib/archive.mjs");
+  const NOW2 = Date.parse("2026-12-19T10:00:00Z");
+  const mk = (id, iso, categoria, categorias = []) => ({ id, titulo: `Titular ${id}`, enlace: `https://ejemplo.es/${id}`, fuente: "Ejemplo", categoria, categorias, fecha_publicacion: iso });
+  const archive = buildArchive([
+    mk("seccion0001", "2026-12-19T08:00:00Z", "politica", ["espana"]),
+    mk("seccion0002", "2026-12-18T08:00:00Z", "deportes"),
+    mk("seccion0003", "2026-12-10T08:00:00Z", "politica"),
+  ], { nowMs: NOW2 });
+  const sections = buildSectionArchives(archive);
+  assert.deepEqual([...sections.get("politica").keys()].sort(), ["2026-12-10", "2026-12-19"]);
+  assert.equal(sections.get("espana").get("2026-12-19").length, 1);
+  assert.equal(sections.get("deportes").get("2026-12-18")[0].id, "seccion0002");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arch-sec-"));
+  writeArchive(archive, dir);
+  const idx = JSON.parse(fs.readFileSync(path.join(dir, "secciones", "politica", "index.json"), "utf8"));
+  assert.equal(idx.total, 2);
+  assert.deepEqual(idx.days.map((d) => d.day), ["2026-12-19", "2026-12-10"]);
+  assert.ok(fs.existsSync(path.join(dir, "secciones", "politica", "2026-12-10.json")));
+});

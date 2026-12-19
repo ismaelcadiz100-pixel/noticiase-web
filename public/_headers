@@ -37,12 +37,15 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=60
   Access-Control-Allow-Origin: *
 
-/data/manifest.json
-  Cache-Control: public, max-age=60, must-revalidate
-  X-Robots-Tag: noindex
-
 /data/*
   Cache-Control: public, max-age=120, stale-while-revalidate=600
+  X-Robots-Tag: noindex
+
+# Cloudflare suma las cabeceras de todas las reglas que coinciden: «!» quita la de /data/*.
+/data/manifest.json
+  ! Cache-Control
+  ! X-Robots-Tag
+  Cache-Control: public, max-age=60, must-revalidate
   X-Robots-Tag: noindex
 
 /feed.xml

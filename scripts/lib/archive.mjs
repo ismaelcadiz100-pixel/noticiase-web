@@ -9,6 +9,9 @@
 //   /data/archivo/index.json          → { version, updatedAt, windowDays, total, days: [{ day, count }] }
 //   /data/archivo/AAAA-MM-DD.json     → titulares de ese día (hora de Madrid), del más nuevo al más antiguo
 //   /data/archivo/ids/<xx>.json       → { id: "AAAA-MM-DD" } para abrir /noticia/:id de cualquier día
+//   /data/archivo/secciones/<sección>/index.json y /<AAAA-MM-DD>.json → lo mismo, solo de esa sección
+//     (para los filtros de 24 h a 90 días de cada sección sin descargar el archivo entero).
+//     Se generan en cada compilación a partir de los días; no se descargan del sitio publicado.
 //
 // Solo titular, medio, hora, enlace, sección y vídeo (nunca resúmenes ni fotos de otros medios).
 
@@ -99,6 +102,49 @@ export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_W
   return { index, days, idShards };
 }
 
+const SECTION_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
+
+/** Reparte los días del archivo por sección (categoría principal y secundarias). */
+export function buildSectionArchives(archive) {
+  const sections = new Map();
+  for (const [day, list] of archive.days) {
+    for (const item of list) {
+      const slugs = new Set([item.categoria, ...(Array.isArray(item.categorias) ? item.categorias : [])]);
+      for (const slug of slugs) {
+        if (typeof slug !== "string" || !SECTION_SLUG_RE.test(slug)) continue;
+        if (!sections.has(slug)) sections.set(slug, new Map());
+        const days = sections.get(slug);
+        if (!days.has(day)) days.set(day, []);
+        days.get(day).push(item);
+      }
+    }
+  }
+  return sections;
+}
+
+function writeSectionArchives(archive, dir) {
+  const root = path.join(dir, "secciones");
+  fs.rmSync(root, { recursive: true, force: true });
+  for (const [slug, days] of buildSectionArchives(archive)) {
+    const secDir = path.join(root, slug);
+    fs.mkdirSync(secDir, { recursive: true });
+    let total = 0;
+    for (const [day, list] of days) {
+      fs.writeFileSync(path.join(secDir, `${day}.json`), JSON.stringify(list));
+      total += list.length;
+    }
+    const index = {
+      version: ARCHIVE_VERSION,
+      updatedAt: archive.index.updatedAt,
+      windowDays: archive.index.windowDays,
+      section: slug,
+      total,
+      days: [...days.entries()].map(([day, list]) => ({ day, count: list.length })),
+    };
+    fs.writeFileSync(path.join(secDir, "index.json"), JSON.stringify(index));
+  }
+}
+
 /** Escribe el archivo en disco y borra los días que ya salieron de la ventana. */
 export function writeArchive(archive, dir) {
   const idsDir = path.join(dir, "ids");
@@ -113,6 +159,7 @@ export function writeArchive(archive, dir) {
   }
   for (const [day, list] of archive.days) fs.writeFileSync(path.join(dir, `${day}.json`), JSON.stringify(list));
   for (const [shard, map] of archive.idShards) fs.writeFileSync(path.join(idsDir, `${shard}.json`), JSON.stringify(map));
+  writeSectionArchives(archive, dir);
   fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(archive.index));
 }
 

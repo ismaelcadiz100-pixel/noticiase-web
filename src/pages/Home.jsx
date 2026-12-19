@@ -27,6 +27,8 @@ import { applyHomeSEO } from "../lib/seo.js";
 import { PREVIOUS_VISIT_MS, isNewSinceLastVisit, touchVisit, readLastTab, saveLastTab } from "../lib/visitTracker.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems, MIN_FRESH_ARTICLES } from "../lib/newsFreshness.js";
 import { shouldRenderTrailingDonate } from "../lib/homeLayout.js";
+import { DATE_RANGES } from "../lib/dateRanges.js";
+import { useArchiveRange } from "../hooks/useArchiveRange.js";
 import {
   extractYouTubeId,
   foldAccents,
@@ -37,12 +39,14 @@ import {
 } from "../lib/textUtils.js";
 
 const PAGE_SIZE = 24;
+// Ismael (19/12): rangos de 24 h a 90 días (más 1 h y 6 h de última hora).
+// Hasta 7 días sale de news.json; 14, 30, 60 y 90 días se completan con el archivo bajo demanda.
+const HOME_DEFAULT_WINDOW = "7d";
+const RECENT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const TIME_WINDOWS = [
-  { id: "all", label: "7 días" },
-  { id: "48h", label: "48 h", ms: 48 * 60 * 60 * 1000 },
-  { id: "1h", label: "1 h", ms: 60 * 60 * 1000 },
-  { id: "6h", label: "6 h", ms: 6 * 60 * 60 * 1000 },
-  { id: "24h", label: "24 h", ms: 24 * 60 * 60 * 1000 },
+  { id: "1h", label: "1 h", longLabel: "la última hora", ms: 60 * 60 * 1000 },
+  { id: "6h", label: "6 h", longLabel: "las últimas 6 horas", ms: 6 * 60 * 60 * 1000 },
+  ...DATE_RANGES,
 ];
 
 export default function Home() {
@@ -72,7 +76,7 @@ export default function Home() {
   const [tab, setTab] = useState(() => readLastTab());
   // Sin fotos de medios externos (art. 32.2 LPI): el filtro «Con foto» ya no aplica.
   const onlyWithPhoto = false;
-  const [timeWindow, setTimeWindow] = useState("all");
+  const [timeWindow, setTimeWindow] = useState(HOME_DEFAULT_WINDOW);
   const [sourceFilter, setSourceFilter] = useState("all");
   const [langFilter, setLangFilter] = useState(prefs.defaultLang || "all");
   const [queryInput, setQueryInput] = useState(urlQuery);
@@ -287,6 +291,27 @@ export default function Home() {
     return news.filter((item) => !muted.has(item.fuente));
   }, [news, prefs.mutedSources]);
 
+  const activeWindow = TIME_WINDOWS.find((w) => w.id === timeWindow) || null;
+  const extendedRange = Boolean(activeWindow && activeWindow.ms > RECENT_WINDOW_MS);
+  const extendedCutoff = useMemo(
+    () => (extendedRange ? Date.now() - activeWindow.ms : null),
+    [extendedRange, timeWindow]
+  );
+  const [needMoreArchive, setNeedMoreArchive] = useState(false);
+  const archiveRange = useArchiveRange({
+    scope: tab !== "portada" && tab !== "parati" && SECTION_MAP[tab] ? tab : null,
+    baseItems: activeNews,
+    cutoffMs: extendedCutoff,
+    needMore: needMoreArchive,
+    enabled: extendedRange && !snapshotStale,
+  });
+  const rangeNews = useMemo(() => {
+    if (!extendedRange) return activeNews;
+    if (!prefs.mutedSources.length) return archiveRange.items;
+    const muted = new Set(prefs.mutedSources);
+    return archiveRange.items.filter((item) => !muted.has(item.fuente));
+  }, [extendedRange, activeNews, archiveRange.items, prefs.mutedSources]);
+
   const newSinceVisitCount = useMemo(
     () => activeNews.filter((i) => isNewSinceLastVisit(i.fecha_publicacion)).length,
     [activeNews]
@@ -319,7 +344,7 @@ export default function Home() {
   const tickerItems = useMemo(() => activeNews.slice(0, 14), [activeNews]);
 
   const filtered = useMemo(() => {
-    let list = activeNews;
+    let list = rangeNews;
     if (tab === "parati") {
       const favs = new Set(personalizedSlugs);
       list = list.filter(
@@ -345,7 +370,7 @@ export default function Home() {
 
     if (timeWindow === "nuevas") {
       list = list.filter((i) => isNewSinceLastVisit(i.fecha_publicacion));
-    } else if (timeWindow !== "all") {
+    } else {
       const win = TIME_WINDOWS.find((w) => w.id === timeWindow);
       if (win?.ms) {
         const cutoff = Date.now() - win.ms;
@@ -358,7 +383,7 @@ export default function Home() {
     }
 
     if (query.trim()) {
-      if (Array.isArray(workerSearchIds)) {
+      if (Array.isArray(workerSearchIds) && !extendedRange) {
         const orderMap = new Map(workerSearchIds.map((id, idx) => [id, idx]));
         list = list.filter((i) => orderMap.has(i.id)).sort((a, b) => orderMap.get(a.id) - orderMap.get(b.id));
       } else {
@@ -367,7 +392,8 @@ export default function Home() {
     }
     return list;
   }, [
-    activeNews,
+    rangeNews,
+    extendedRange,
     tab,
     personalizedSlugs,
     prefs.hideRead,
@@ -383,7 +409,7 @@ export default function Home() {
   const hasCustomFilter = Boolean(
     query.trim() ||
     onlyWithPhoto ||
-    timeWindow !== "all" ||
+    timeWindow !== HOME_DEFAULT_WINDOW ||
     sourceFilter !== "all" ||
     langFilter !== (prefs.defaultLang || "all")
   );
@@ -420,6 +446,10 @@ export default function Home() {
   }, [showHero, heroLead, heroSide, heroExtras, filtered, visibleCount]);
 
   const remainingCount = Math.max(0, filtered.length - (showHero ? 6 + heroExtras.length : 0) - feedItems.length);
+  const wantMoreArchive = extendedRange && remainingCount === 0;
+  useEffect(() => {
+    setNeedMoreArchive(wantMoreArchive);
+  }, [wantMoreArchive]);
 
   const spotlights = useMemo(() => {
     if (activeNews.length === 0) return [];
@@ -623,7 +653,9 @@ export default function Home() {
                     setTimeWindow(tw.id);
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase cursor-pointer"
+                  aria-pressed={active}
+                  title={tw.longLabel ? `Noticias de ${tw.longLabel}` : undefined}
+                  className="shrink-0 px-2.5 py-1.5 min-h-[32px] rounded-md border font-mono text-[10px] uppercase cursor-pointer whitespace-nowrap"
                   style={{
                     borderColor: active ? "var(--brand-accent)" : "var(--border-subtle)",
                     backgroundColor: active ? "color-mix(in srgb, var(--brand-accent) 13%, transparent)" : "transparent",
@@ -639,9 +671,9 @@ export default function Home() {
               to="/archivo"
               className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
-              title="Archivo de noticias de los últimos 3 meses, día a día"
+              title="Archivo de noticias de los últimos 90 días, día a día"
             >
-              3 meses ›
+              Archivo ›
             </Link>
 
             {[
@@ -815,7 +847,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => {
-                setTimeWindow("all");
+                setTimeWindow(HOME_DEFAULT_WINDOW);
                 setSourceFilter("all");
                 setLangFilter(prefs.defaultLang || "all");
                 if (prefs.hideRead) setHideRead(false);
@@ -1040,7 +1072,7 @@ export default function Home() {
                 type="button"
                 onClick={() => {
                   setTab("portada");
-                  setTimeWindow("all");
+                  setTimeWindow(HOME_DEFAULT_WINDOW);
                   setSourceFilter("all");
                   setLangFilter(prefs.defaultLang || "all");
                   if (prefs.hideRead) setHideRead(false);
@@ -1110,6 +1142,28 @@ export default function Home() {
           </div>
         )}
 
+        {extendedRange && !loading && (
+          <p role="status" aria-live="polite" className="mt-6 text-center text-xs" style={{ color: "var(--text-secondary)" }}>
+            {archiveRange.loading
+              ? `Cargando noticias de ${activeWindow.longLabel}…`
+              : archiveRange.hasMore
+                ? `Noticias de ${activeWindow.longLabel}: se cargan más días al pulsar «Cargar más».`
+                : `${filtered.length.toLocaleString("es-ES")} noticias de ${activeWindow.longLabel}.`}
+          </p>
+        )}
+
+        {remainingCount === 0 && extendedRange && archiveRange.hasMore && !archiveRange.loading && (
+          <div className="flex justify-center mt-4">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
+              className="px-7 py-3 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 cursor-pointer"
+            >
+              Cargar más noticias
+            </button>
+          </div>
+        )}
+
         {remainingCount > 0 && (
           <div className="flex justify-center mt-8">
             <button
@@ -1122,11 +1176,11 @@ export default function Home() {
           </div>
         )}
 
-        {remainingCount === 0 && !query && feedItems.length > 0 && (
+        {remainingCount === 0 && !query && feedItems.length > 0 && !(extendedRange && archiveRange.hasMore) && (
           <p className="mt-6 text-center text-xs" style={{ color: "var(--text-secondary)" }}>
             ¿Buscas algo de días anteriores?{" "}
             {tab !== "portada" && tab !== "parati" && SECTIONS.some((sec) => sec.slug === tab) ? (
-              <Link to={`/${tab}`} className="underline">Ver los 3 meses de {SECTIONS.find((sec) => sec.slug === tab).label}</Link>
+              <Link to={`/${tab}`} className="underline">Ver los 90 días de {SECTIONS.find((sec) => sec.slug === tab).label}</Link>
             ) : (
               <Link to="/archivo" className="underline">Consulta el archivo de los últimos 3 meses</Link>
             )}

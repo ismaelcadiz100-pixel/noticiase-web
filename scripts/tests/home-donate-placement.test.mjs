@@ -41,12 +41,25 @@ test("la portada distingue una edición caducada de un filtro sin resultados", (
   assert.match(home, /No hay noticias que coincidan con este filtro/);
 });
 
-test("las páginas de sección respetan la ventana activa de 3 meses y cargan días anteriores del archivo", () => {
+test("las secciones ofrecen 24 h, 48 h, 7, 14, 30, 60 y 90 días y bajan el archivo solo cuando hace falta", () => {
   const section = read("src/pages/SectionPage.jsx");
+  const ranges = read("src/lib/dateRanges.js");
+  const hook = read("src/hooks/useArchiveRange.js");
   assert.match(section, /filterFreshNewsItems\(sectionData\)/);
-  assert.match(section, /label: "3 meses"/);
-  assert.match(section, /Cargar días anteriores \(hasta 3 meses\)/);
-  assert.match(section, /filterFreshNewsItems\(lists\.flat\(\)\)/);
-  assert.doesNotMatch(section, /label: "30 días"/);
+  for (const label of ["24 h", "48 h", "7 días", "14 días", "30 días", "60 días", "90 días"]) {
+    assert.match(ranges, new RegExp(`label: "${label}"`));
+  }
+  assert.match(section, /DATE_RANGES\.map/);
+  assert.match(section, /useArchiveRange\(/);
+  assert.match(hook, /filterFreshNewsItems\(lists\.flat\(\)\)/);
+  assert.match(hook, /fetchSectionArchiveDay/);
   assert.match(section, /noindex: !currentSectionFresh \|\| currentItems\.length === 0/);
+});
+
+test("la portada y el archivo también permiten elegir de 24 h a 90 días", () => {
+  const home = read("src/pages/Home.jsx");
+  const archivo = read("src/pages/Archivo.jsx");
+  assert.match(home, /\.\.\.DATE_RANGES/);
+  assert.match(home, /useArchiveRange\(/);
+  assert.match(archivo, /DATE_RANGES\.map/);
 });

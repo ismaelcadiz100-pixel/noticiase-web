@@ -112,6 +112,29 @@ export async function fetchArchiveDay(day, opts) {
   }
 }
 
+// Archivo por sección (para los filtros de 24 h a 90 días). Si aún no existe, se usa el general.
+const SECTION_SLUG_RE = /^[a-z0-9][a-z0-9-]{0,40}$/;
+
+export async function fetchSectionArchiveIndex(slug, opts) {
+  if (!SECTION_SLUG_RE.test(String(slug || ""))) return null;
+  try {
+    const data = await fetchJson(`/data/archivo/secciones/${slug}/index.json`, opts);
+    return data && Array.isArray(data.days) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchSectionArchiveDay(slug, day, opts) {
+  if (!SECTION_SLUG_RE.test(String(slug || "")) || !isArchiveDay(day)) return [];
+  try {
+    const data = await fetchJson(`/data/archivo/secciones/${slug}/${day}.json`, opts);
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
 function archiveShard(id) {
   const s = String(id || "").toLowerCase().replace(/[^0-9a-z]/g, "");
   return (s.slice(0, 2) || "00").padEnd(2, "0");
