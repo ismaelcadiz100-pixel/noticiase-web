@@ -17,6 +17,24 @@ function createMultitagScript(id, src) {
 }
 
 /**
+ * Los marcos que insertan los anuncios llegan sin «title» (fallo de accesibilidad WCAG 4.1.2):
+ * se les pone «Publicidad» en cuanto aparecen. No cambia el anuncio.
+ */
+function labelAdFrames(root) {
+  const frames = root.tagName === "IFRAME" ? [root] : root.querySelectorAll?.("iframe") || [];
+  for (const f of frames) if (!f.getAttribute("title")) f.setAttribute("title", "Publicidad");
+}
+
+function watchAdFrames() {
+  labelAdFrames(document.body);
+  const obs = new MutationObserver((records) => {
+    for (const r of records) for (const n of r.addedNodes) if (n.nodeType === 1) labelAdFrames(n);
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+  return obs;
+}
+
+/**
  * In-page push y video slider de HilltopAds. Se cargan una vez por visita y solo
  * después de aceptar la publicidad; si se retira el consentimiento, se recarga la página.
  */
@@ -31,6 +49,7 @@ export function HilltopGlobalScripts() {
       return undefined;
     }
     let cancelled = false;
+    const frameObserver = watchAdFrames();
     loadAdsConfig().then((config) => {
       if (cancelled) return;
       for (const { name, src } of resolveHilltopScripts(config, { consentGranted: true })) {
@@ -42,6 +61,7 @@ export function HilltopGlobalScripts() {
     });
     return () => {
       cancelled = true;
+      frameObserver.disconnect();
     };
   }, [consent?.ads]);
 
