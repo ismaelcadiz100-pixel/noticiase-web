@@ -7,6 +7,7 @@ import {
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
+import { NewsInsights } from "../components/NewsInsights.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { HilltopSlot } from "../components/HilltopAds.jsx";
@@ -77,6 +78,7 @@ export default function Noticia() {
   const [prevArticle, setPrevArticle] = useState(null);
   const [nextArticle, setNextArticle] = useState(null);
   const [cluster, setCluster] = useState(null);
+  const [clusterMembers, setClusterMembers] = useState([]);
   const [meta, setMeta] = useState(null);
   const [snapshotUnavailable, setSnapshotUnavailable] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -130,6 +132,7 @@ export default function Noticia() {
         setPrevArticle(res.prevArticle || null);
         setNextArticle(res.nextArticle || null);
         setCluster(res.cluster || null);
+        setClusterMembers(res.clusterMembers || []);
         applyArticleSEO(resolved);
         if (resolved) markRead(resolved.id, resolved.categoria);
       } catch {
@@ -402,6 +405,8 @@ export default function Noticia() {
                   </div>
                 </div>
               )}
+
+              <NewsInsights article={article} members={clusterMembers} />
 
               {/* CTA principal con dominio verificado */}
               <div

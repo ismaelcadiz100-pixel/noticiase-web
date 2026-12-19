@@ -1,0 +1,110 @@
+import { useEffect, useMemo, useState } from "react";
+import { fetchInsightsModel } from "../lib/newsApi.js";
+import {
+  HEADS, describeOutcome, describeTarget, featureVector, likelyScenario,
+  predictHeads, probabilityBand, storyState,
+} from "../lib/insights.js";
+
+const pct = (p) => (p == null ? "—" : `${Math.round(p * 100)} %`);
+const fmtH = (h) => (h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : `${h < 10 ? h.toFixed(1).replace(".", ",") : Math.round(h)} h`);
+
+/**
+ * Análisis estadístico automático de cada noticia. Se calcula en el navegador con el modelo que
+ * la web reentrena sola en cada actualización (insights-model.json). Solo usa medio, hora y sección.
+ */
+export function NewsInsights({ article, members }) {
+  const [model, setModel] = useState(undefined);
+  useEffect(() => {
+    let alive = true;
+    fetchInsightsModel().then((m) => { if (alive) setModel(m); });
+    return () => { alive = false; };
+  }, []);
+
+  const data = useMemo(() => {
+    if (!article) return null;
+    const now = Date.now();
+    const list = (members?.length ? members : [article]).map((m) => ({
+      id: m.id, fuente: m.fuente, titulo: m.titulo, enlace: m.enlace, ms: Date.parse(m.fecha_publicacion),
+    })).filter((m) => Number.isFinite(m.ms));
+    if (!list.length) return null;
+    const state = storyState(list, now);
+    const heads = model ? predictHeads(model, featureVector(state, article.categoria, now), article.categoria) : null;
+    const outcome = describeOutcome(list, now);
+    return { heads, outcome, scenario: heads ? likelyScenario(heads, outcome) : null, target: describeTarget(article) };
+  }, [article, members, model]);
+
+  if (!data) return null;
+  const { heads, outcome, scenario, target } = data;
+  const reliable = model && HEADS.some((h) => model.metrics?.[h.id]?.reliable);
+
+  return (
+    <section
+      className="mb-5 p-4 rounded-lg border space-y-3"
+      style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
+      aria-label="Análisis estadístico de la noticia"
+      data-testid="news-insights"
+    >
+      <h2 className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand">
+        Análisis estadístico automático
+      </h2>
+
+      {outcome && (
+        <div className="text-xs space-y-1" style={{ color: "var(--text-secondary)" }}>
+          <p className="font-bold" style={{ color: "var(--text-primary)" }}>Qué ha pasado hasta ahora</p>
+          <p>
+            La publicó primero <strong>{outcome.firstFuente}</strong>. La recogen {outcome.outlets}{" "}
+            {outcome.outlets === 1 ? "medio" : "medios"} ({outcome.articles} {outcome.articles === 1 ? "titular" : "titulares"})
+            {outcome.outlets > 1 ? `, repartidos en ${fmtH(outcome.spreadH)}` : ""}. Último titular hace {fmtH(outcome.sinceLastH)}.
+          </p>
+          <p><strong>Estado de la cobertura:</strong> {outcome.state}.</p>
+          {outcome.timeline.length > 1 && (
+            <ul className="list-disc pl-5">
+              {outcome.timeline.map((t) => (
+                <li key={`${t.fuente}-${t.offsetMin}`}>
+                  <span className="font-mono">{t.fuente}</span>: {t.offsetMin === 0 ? "primer titular" : `+${fmtH(t.offsetMin / 60)}`}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div className="text-xs space-y-1" style={{ color: "var(--text-secondary)" }}>
+        <p className="font-bold" style={{ color: "var(--text-primary)" }}>Lo más probable (red neuronal)</p>
+        {model === undefined && <p>Calculando…</p>}
+        {model === null && <p>El modelo se está actualizando; vuelve a mirar en unos minutos.</p>}
+        {heads && scenario && (
+          <>
+            <p>
+              <strong>{scenario.text}</strong> · probabilidad estimada {pct(scenario.p)} ({probabilityBand(scenario.p)}).
+            </p>
+            <ul className="list-disc pl-5">
+              {HEADS.map((h) => (
+                <li key={h.id}>
+                  Que se sume algún medio nuevo {h.label}: <strong>{pct(heads[h.id].p)}</strong>
+                  {heads[h.id].base != null && <> (media de su sección: {pct(heads[h.id].base)})</>}
+                </li>
+              ))}
+            </ul>
+            <p style={{ color: "var(--text-muted)" }}>
+              {reliable
+                ? `Modelo reentrenado ${new Date(model.trainedAt).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" })} con ${model.stories} historias de los últimos 7 días; acierto medido en datos que no vio al entrenar: ${model.metrics.h6?.auc != null ? `AUC ${String(model.metrics.h6.auc).replace(".", ",")}` : "n/d"}.`
+                : "Con los datos actuales el modelo aún no mejora a la tasa histórica de la sección, así que se muestra esa tasa como referencia."}
+            </p>
+          </>
+        )}
+      </div>
+
+      <div className="text-xs space-y-1" style={{ color: "var(--text-secondary)" }}>
+        <p className="font-bold" style={{ color: "var(--text-primary)" }}>Objetivo y a quién va dirigida (orientativo)</p>
+        <p><strong>Tipo:</strong> {target.kind}. <strong>Objetivo habitual:</strong> {target.goal}.</p>
+        <p><strong>Público probable:</strong> {target.audience}.</p>
+      </div>
+
+      <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+        Estimación estadística automática basada solo en medio, hora y sección de los titulares. Mide cuánta cobertura
+        puede tener una noticia, no predice hechos reales ni sustituye a la información verificada de la fuente original.
+      </p>
+    </section>
+  );
+}

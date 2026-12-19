@@ -73,6 +73,15 @@ export async function fetchSectionNews(slug, opts) {
   return Array.isArray(data) ? data : [];
 }
 
+export async function fetchInsightsModel(opts) {
+  try {
+    const data = await fetchJson("/data/insights-model.json", opts);
+    return data && data.heads ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchMeta(opts) {
   return await fetchJson("/data/meta.json", opts);
 }
@@ -85,7 +94,7 @@ export async function fetchArticleById(id, opts) {
   const recentItems = filterFreshNewsItems(all);
   const article = recentItems.find((item) => item.id === id) || null;
   if (!article) {
-    return { article: null, related: [], prevArticle: null, nextArticle: null, cluster: null };
+    return { article: null, related: [], prevArticle: null, nextArticle: null, cluster: null, clusterMembers: [] };
   }
 
   const rawCluster = article.clusterId
@@ -122,5 +131,9 @@ export async function fetchArticleById(id, opts) {
     .slice(0, 4)
     .map((x) => x.item);
 
-  return { article, related, prevArticle, nextArticle, cluster };
+  const clusterMembers = article.clusterId
+    ? recentItems.filter((item) => item.clusterId === article.clusterId)
+    : [article];
+
+  return { article, related, prevArticle, nextArticle, cluster, clusterMembers };
 }
