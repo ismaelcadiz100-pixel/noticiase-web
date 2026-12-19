@@ -1125,7 +1125,12 @@ export default function Home() {
         {remainingCount === 0 && !query && feedItems.length > 0 && (
           <p className="mt-6 text-center text-xs" style={{ color: "var(--text-secondary)" }}>
             ¿Buscas algo de días anteriores?{" "}
-            <Link to="/archivo" className="underline">Consulta el archivo de los últimos 3 meses</Link>.
+            {tab !== "portada" && tab !== "parati" && SECTIONS.some((sec) => sec.slug === tab) ? (
+              <Link to={`/${tab}`} className="underline">Ver los 3 meses de {SECTIONS.find((sec) => sec.slug === tab).label}</Link>
+            ) : (
+              <Link to="/archivo" className="underline">Consulta el archivo de los últimos 3 meses</Link>
+            )}
+            .
           </p>
         )}
 
