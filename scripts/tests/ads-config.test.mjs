@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveSmartlink, resolvePopunderLink, resolveHilltopScripts, resolveHilltopSlot } from "../../src/lib/adConfig.js";
+import { resolveSmartlink, resolvePopunderLink, resolveHilltopScripts, resolveHilltopSlot, resolveVastVideo } from "../../src/lib/adConfig.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -71,4 +71,23 @@ test("HilltopAds: multitag global y banners solo con consentimiento y host permi
   const component = read("src/components/HilltopAds.jsx");
   assert.match(component, /consent\?\.ads !== true/);
   assert.doesNotMatch(component, /innerHTML/);
+});
+
+test("vídeo VAST: solo con consentimiento, host permitido y marco aislado", () => {
+  const config = JSON.parse(read("public/ads.config.json"));
+  assert.equal(resolveVastVideo(config, { consentGranted: false }), null);
+  assert.deepEqual(resolveVastVideo(config, { consentGranted: true }), { host: "pitifulgap.com" });
+  assert.equal(resolveVastVideo({ ...config, formats: { vastVideo: { url: "https://evil.example/x" } } }, { consentGranted: true }), null);
+  assert.equal(resolveVastVideo({ ...config, formats: { vastVideo: { url: "http://pitifulgap.com/x" } } }, { consentGranted: true }), null);
+  assert.equal(resolveVastVideo({ ...config, enabled: false }, { consentGranted: true }), null);
+  const component = read("src/components/VastVideo.jsx");
+  assert.match(component, /consent\?\.ads === true/);
+  assert.match(component, /sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"/);
+  assert.doesNotMatch(component, /allow-same-origin/);
+  const player = read("public/ad-frame/vast-player.js");
+  assert.match(player, /askParentForConsent\(\)/);
+  assert.match(player, /allowedVastHosts/);
+  for (const file of ["vercel.json", "public/_headers"]) {
+    assert.doesNotMatch(read(file), /bauval/, file);
+  }
 });

@@ -14,7 +14,7 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=300
   X-Robots-Tag: noindex, nofollow
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-SeKLh0iuCqb2fL7bqZ+qV1W4EA+ulnrG27uifRy6Lo0=' https://bauval.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; connect-src 'self' https://bauval.org https:; frame-src https:; form-action https:; object-src 'none'; base-uri 'none'; frame-ancestors 'self';
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src https: data:; media-src https: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self';
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
