@@ -219,6 +219,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               {hours.map((h) => {
                 const ratio = Math.round((h.eurKwh / maxPvpc) * 100);
                 const tone = h.eurKwh <= 0.115 ? "#059669" : h.eurKwh >= 0.19 ? "#c8102e" : "#d97706";
+                // El texto usa clases con variante clara/oscura (index.css) para contraste AA.
+                const toneText = h.eurKwh <= 0.115 ? "text-[#059669]" : h.eurKwh >= 0.19 ? "text-[#c8102e]" : "text-[#d97706]";
                 return (
                   <div
                     key={h.hour}
@@ -229,7 +231,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                     <div className="flex-1 h-2.5 rounded-full overflow-hidden bg-black/20">
                       <div className="h-full rounded-full" style={{ width: `${ratio}%`, backgroundColor: tone }} />
                     </div>
-                    <span className="w-20 text-right font-bold" style={{ color: tone }}>
+                    <span className={`w-20 text-right font-bold ${toneText}`}>
                       {h.eurKwh.toFixed(4)} €
                     </span>
                   </div>
