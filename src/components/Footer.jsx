@@ -136,6 +136,9 @@ export function Footer() {
             <Link to="/cookies" className="hover:underline">
               Política de Cookies (AEPD)
             </Link>
+            <Link to="/archivo" className="hover:underline">
+              Archivo de noticias (3 meses)
+            </Link>
             <Link to="/estadisticas" className="hover:underline">
               Estadísticas y Salud RSS
             </Link>

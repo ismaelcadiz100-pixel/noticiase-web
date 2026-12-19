@@ -635,6 +635,14 @@ export default function Home() {
                 </button>
               );
             })}
+            <Link
+              to="/archivo"
+              className="shrink-0 px-2.5 py-1.5 rounded-md border font-mono text-[10px] uppercase"
+              style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+              title="Archivo de noticias de los últimos 3 meses, día a día"
+            >
+              3 meses ›
+            </Link>
 
             {[
               { id: "all", label: "ES+EN" },
@@ -1112,6 +1120,13 @@ export default function Home() {
               Cargar más noticias ({remainingCount} restantes)
             </button>
           </div>
+        )}
+
+        {remainingCount === 0 && !query && feedItems.length > 0 && (
+          <p className="mt-6 text-center text-xs" style={{ color: "var(--text-secondary)" }}>
+            ¿Buscas algo de días anteriores?{" "}
+            <Link to="/archivo" className="underline">Consulta el archivo de los últimos 3 meses</Link>.
+          </p>
         )}
 
         {shouldRenderTrailingDonate(prefs.density, feedItems.length) && <CoffeeDonateInline />}

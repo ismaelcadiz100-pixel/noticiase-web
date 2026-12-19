@@ -1,8 +1,8 @@
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
-// Ventana pública de titulares (Ismael, 19/12): actuales o de los últimos 7 días como máximo.
+// Ventana pública de titulares (Ismael, 19/12): desde 3 meses atrás (90 días) hasta lo más reciente.
 // La comprobación de «web viva» (latestArticleRecent) sigue exigiendo un titular de menos de 48 h.
-export const NEWS_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+export const NEWS_WINDOW_MS = 90 * 24 * 60 * 60 * 1000;
 const FUTURE_SKEW_MS = 5 * 60 * 1000;
 const ARTICLE_FUTURE_SKEW_MS = 10 * 60 * 1000;
 export const MIN_FRESH_ARTICLES = 5;
@@ -29,7 +29,7 @@ export function filterFreshNewsItems(items, nowMs = Date.now()) {
 
 /**
  * A multi-source card is publishable only when its lead and at least two
- * represented source articles are inside the same active 7-day window.
+ * represented source articles are inside the same active 90-day window.
  */
 export function filterFreshClusters(clusters, freshArticleIds) {
   if (!Array.isArray(clusters) || !(freshArticleIds instanceof Set)) return [];

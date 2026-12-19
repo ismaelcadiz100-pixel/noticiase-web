@@ -5,9 +5,9 @@ import NOTICIAS_PROPIAS from "./noticias-propias.json" with { type: "json" };
 
 // Las noticias propias se publican desde una incidencia de GitHub (plantilla «Nueva noticia propia»)
 // y se guardan en noticias-propias.json. Van primero, de la más reciente a la más antigua.
-// Ismael (19/12): en toda la web solo se muestran noticias de los últimos 7 días.
+// Ismael (19/12): en toda la web se muestran noticias desde 3 meses atrás (90 días) hasta hoy.
 // Las guías fijas no son noticias y no caducan.
-export const VENTANA_NOTICIAS_MS = 7 * 24 * 60 * 60 * 1000;
+export const VENTANA_NOTICIAS_MS = 90 * 24 * 60 * 60 * 1000;
 export function dentroDeVentana(art, nowMs = Date.now()) {
   const t = new Date(art?.fechaPublicacion || "").getTime();
   return Number.isFinite(t) && nowMs - t <= VENTANA_NOTICIAS_MS && t - nowMs <= 10 * 60 * 1000;

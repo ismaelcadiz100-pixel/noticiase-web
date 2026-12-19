@@ -391,6 +391,29 @@ function main() {
     count++;
   }
 
+  {
+    // Archivo de 90 días: el índice se prerrenderiza; cada día se pinta en el navegador.
+    const archiveIndex = readJsonSafe("data/archivo/index.json", null);
+    const archiveDays = Array.isArray(archiveIndex?.days) ? archiveIndex.days.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d?.day || "")) : [];
+    const fmtDay = (day) => {
+      const [y, m, d] = day.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("es-ES", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+    };
+    const daysHtml = archiveDays.map((d) => `<li><a href="/archivo/${esc(d.day)}">${esc(fmtDay(d.day))}</a> · ${Number(d.count) || 0} noticias</li>`).join("");
+    writeRoute(
+      "/archivo",
+      buildPageHtml(shellHtml, {
+        title: "Archivo de noticias de los últimos 3 meses, día a día | NOTICIASE 24 H",
+        desc: "Todas las noticias que ha recogido NOTICIASE en los últimos 90 días, ordenadas por día y por sección, con enlace a cada medio original.",
+        routePath: "/archivo",
+        ogImage: "/og/portada.png",
+        noindex: archiveDays.length === 0,
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>Archivo de noticias: últimos 3 meses</h1><p>Noticias recogidas en los últimos 90 días, día a día (hora de España). Cada titular enlaza a su medio original.</p>${archiveDays.length ? `<ul>${daysHtml}</ul>` : "<p>El archivo aún no está disponible.</p>"}</main>`,
+      })
+    );
+    count++;
+  }
+
   writeOwnFeed();
   const piezas = writeAutomaticPieces();
   console.log(`[Piezas automáticas] ${piezas} publicadas en /data/piezas/.`);

@@ -4,3 +4,6 @@ dist/
 .env.local
 .DS_Store
 *.log
+
+# Archivo de 90 días: lo genera cada compilación (fetch-news) a partir del publicado.
+public/data/archivo/

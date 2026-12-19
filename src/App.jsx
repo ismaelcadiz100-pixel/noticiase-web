@@ -23,6 +23,7 @@ const Actualidad = lazy(() => import("./pages/Actualidad.jsx"));
 const ResumenExpres = lazy(() => import("./pages/ResumenExpres.jsx"));
 const ServiciosEspana = lazy(() => import("./pages/ServiciosEspana.jsx"));
 const Suscribirse = lazy(() => import("./pages/Suscribirse.jsx"));
+const Archivo = lazy(() => import("./pages/Archivo.jsx"));
 
 // Modales pesados diferidos con React.lazy (ahorra ~49 KB de parseo JS en el arranque movil)
 const PersonalizeModal = lazy(() =>
@@ -91,6 +92,8 @@ export default function App() {
           <Route path="/noticia/:id" element={<Noticia />} />
           <Route path="/guardados" element={<Guardados />} />
           <Route path="/suscribirse" element={<Suscribirse />} />
+          <Route path="/archivo" element={<Archivo />} />
+          <Route path="/archivo/:dia" element={<Archivo />} />
           <Route path="/estadisticas" element={<Estadisticas />} />
           <Route path="/actualidad" element={<Actualidad />} />
           <Route path="/actualidad/:slug" element={<Actualidad />} />

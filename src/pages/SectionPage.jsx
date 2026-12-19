@@ -11,7 +11,8 @@ import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { fetchSectionNews, fetchMeta } from "../lib/newsApi.js";
+import { fetchSectionNews, fetchMeta, fetchArchiveIndex, fetchArchiveDay } from "../lib/newsApi.js";
+import { belongsToSection, mergeNewsById, nextArchiveDays, formatArchiveDay } from "../lib/archive.js";
 import { searchNewsFuzzy } from "../lib/searchEngine.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { evaluateNewsSnapshotFreshness, filterFreshNewsItems } from "../lib/newsFreshness.js";
@@ -20,11 +21,16 @@ import { sectionFeedPath } from "../lib/feedLinks.js";
 import { SITE_CONFIG } from "../config/site.js";
 
 const PAGE_SIZE = 24;
+// Ismael (19/12): noticias desde 3 meses atrás. La sección trae primero las más recientes
+// y «Cargar días anteriores» suma el archivo día a día hasta 90 días.
 const DATE_FILTERS = [
-  { id: "all", label: "Últimos 7 días" },
-  { id: "48h", label: "48 h" },
-  { id: "24h", label: "24 h" },
+  { id: "all", label: "3 meses" },
+  { id: "7d", label: "7 días", ms: 7 * 24 * 60 * 60 * 1000 },
+  { id: "48h", label: "48 h", ms: 48 * 60 * 60 * 1000 },
+  { id: "24h", label: "24 h", ms: 24 * 60 * 60 * 1000 },
 ];
+// Días de archivo que se revisan como máximo en cada pulsación (para secciones con pocos titulares).
+const ARCHIVE_DAYS_PER_CLICK = 12;
 
 export default function SectionPage({ slug }) {
   const config = SECTION_MAP[slug];
@@ -43,6 +49,10 @@ export default function SectionPage({ slug }) {
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showTop, setShowTop] = useState(false);
+  const [archiveLoadedDays, setArchiveLoadedDays] = useState(() => new Set());
+  const [archiveLoading, setArchiveLoading] = useState(false);
+  const [archiveDone, setArchiveDone] = useState(false);
+  const [archiveStatus, setArchiveStatus] = useState("");
 
   useEffect(() => {
     setSubcat("all");
@@ -66,6 +76,9 @@ export default function SectionPage({ slug }) {
         setItems([]);
         setDataFresh(false);
         setLoadedSlug(null);
+        setArchiveLoadedDays(new Set());
+        setArchiveDone(false);
+        setArchiveStatus("");
         setMeta((current) => ({ ...(current || {}), freshness: { ...(current?.freshness || {}), stale: true } }));
         if (force) setRefreshing(true);
         setLoading(true);
@@ -102,6 +115,48 @@ export default function SectionPage({ slug }) {
     load({ signal: ctrl.signal });
     return () => ctrl.abort();
   }, [load]);
+
+  const loadOlderDays = useCallback(async () => {
+    if (archiveLoading) return;
+    setArchiveLoading(true);
+    setArchiveStatus("Cargando días anteriores…");
+    try {
+      const index = await fetchArchiveIndex();
+      const loaded = new Set(archiveLoadedDays);
+      let oldestShown = items.length ? items[items.length - 1].fecha_publicacion : null;
+      let added = [];
+      let scanned = 0;
+      let lastDay = null;
+      while (scanned < ARCHIVE_DAYS_PER_CLICK) {
+        const days = nextArchiveDays(index?.days, { oldestShown, loadedDays: loaded, batch: 3 });
+        if (days.length === 0) break;
+        const lists = await Promise.all(days.map((day) => fetchArchiveDay(day)));
+        days.forEach((day) => loaded.add(day));
+        scanned += days.length;
+        lastDay = days[days.length - 1];
+        const known = new Set(items.map((it) => it.id));
+        const fresh = filterFreshNewsItems(lists.flat()).filter((it) => belongsToSection(it, slug) && !known.has(it.id));
+        added = added.concat(fresh);
+        if (added.length >= 6) break;
+        // Si este lote no trajo nada de la sección, se sigue por el día siguiente más antiguo.
+        oldestShown = `${lastDay}T12:00:00Z`;
+      }
+      setArchiveLoadedDays(loaded);
+      const remaining = nextArchiveDays(index?.days, { oldestShown: lastDay ? `${lastDay}T12:00:00Z` : oldestShown, loadedDays: loaded, batch: 1 });
+      if (!index || remaining.length === 0) setArchiveDone(true);
+      if (added.length) {
+        setItems((current) => mergeNewsById(current, added));
+        setVisibleCount((v) => v + Math.max(PAGE_SIZE, added.length > 200 ? 200 : added.length));
+        setArchiveStatus(`Se han añadido ${added.length} noticias${lastDay ? ` hasta el ${formatArchiveDay(lastDay)}` : ""}.`);
+      } else {
+        setArchiveStatus(index ? "No hay más noticias de esta sección en el archivo de 3 meses." : "El archivo no está disponible ahora mismo. Inténtalo más tarde.");
+      }
+    } catch {
+      setArchiveStatus("No se pudo cargar el archivo. Inténtalo de nuevo.");
+    } finally {
+      setArchiveLoading(false);
+    }
+  }, [archiveLoading, archiveLoadedDays, items, slug]);
 
   const sectionIsLoaded = loadedSlug === slug;
   const currentItems = sectionIsLoaded ? items : [];
@@ -157,7 +212,7 @@ export default function SectionPage({ slug }) {
       if (sourceFilter !== "all" && item.fuente !== sourceFilter) return false;
       if (dateFilter !== "all") {
         const ts = new Date(item.fecha_publicacion).getTime();
-        const maxAge = dateFilter === "24h" ? 24 * 60 * 60 * 1000 : 48 * 60 * 60 * 1000;
+        const maxAge = DATE_FILTERS.find((df) => df.id === dateFilter)?.ms ?? 48 * 60 * 60 * 1000;
         if (Number.isNaN(ts) || now - ts > maxAge) return false;
       }
       if (subcat !== "all") {
@@ -525,6 +580,29 @@ export default function SectionPage({ slug }) {
             >
               Cargar más ({filtered.length - visibleCount} restantes)
             </button>
+          </div>
+        )}
+
+        {!loading && currentSectionFresh && slug !== "mas-leidas" && dateFilter === "all" && filtered.length <= visibleCount && (
+          <div className="flex flex-col items-center gap-2 mt-8 text-center">
+            {!archiveDone && (
+              <button
+                type="button"
+                onClick={loadOlderDays}
+                disabled={archiveLoading}
+                aria-busy={archiveLoading}
+                className="px-7 py-3 min-h-[44px] rounded-md border font-mono text-xs font-bold uppercase tracking-wider cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                style={{ borderColor: config.accent, color: "var(--text-primary)" }}
+              >
+                {archiveLoading ? "Cargando…" : "Cargar días anteriores (hasta 3 meses)"}
+              </button>
+            )}
+            <p role="status" aria-live="polite" className="text-xs min-h-[1rem]" style={{ color: "var(--text-secondary)" }}>
+              {archiveStatus}
+            </p>
+            <Link to="/archivo" className="text-xs underline" style={{ color: "var(--text-secondary)" }}>
+              Ver el archivo completo día a día
+            </Link>
           </div>
         )}
 

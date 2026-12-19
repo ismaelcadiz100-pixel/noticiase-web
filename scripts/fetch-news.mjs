@@ -28,6 +28,7 @@ import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { filterFreshClusters } from "../src/lib/newsFreshness.js";
 import { SECTIONS } from "../src/config/sections.js";
 import { buildSectionFeeds } from "./lib/section-feeds.mjs";
+import { ARCHIVE_MAX_ARTICLES, ARCHIVE_WINDOW_DAYS, buildArchive, loadPublishedArchive, writeArchive } from "./lib/archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -37,9 +38,15 @@ const SECTIONS_DIR = path.join(DATA_DIR, "sections");
 
 const BASE_URL = (process.env.SITE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 if (!BASE_URL.startsWith("https://") && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(BASE_URL)) throw new Error(`SITE_URL debe usar HTTPS (excepto localhost): ${BASE_URL}`);
-const MAX_TOTAL_ARTICLES = 9000;
-// Ismael (19/12): solo noticias actuales o de los últimos 7 días, lo más reciente primero.
-const MAX_AGE_DAYS = 7;
+// Ismael (19/12): en toda la web, noticias desde 3 meses atrás (90 días) hasta lo más reciente.
+// news.json (portada) lleva solo la última semana para que cargue rápido en móviles;
+// el resto está en /data/archivo/ (un archivo por día) y en las secciones.
+const MAX_AGE_DAYS = ARCHIVE_WINDOW_DAYS;
+const MAX_TOTAL_ARTICLES = ARCHIVE_MAX_ARTICLES;
+const RECENT_DAYS = 7;
+const MAX_RECENT_ARTICLES = 9000;
+// De dónde se recupera el historial ya publicado (por defecto, la web en producción).
+const ARCHIVE_SOURCE_URL = (process.env.ARCHIVE_SOURCE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 const MAX_PER_FEED = 22;
 const CONCURRENCY = 18;
 const FETCH_TIMEOUT_MS = 8000;
@@ -492,11 +499,27 @@ async function main() {
   const existingMap = new Map();
   const minAllowedTs = Date.now() - MAX_AGE_DAYS * 86400000;
 
+  // Historial: archivo ya publicado en la web (90 días) + news.json local como respaldo.
+  const seedLists = [];
+  if (process.env.ARCHIVE_SOURCE_URL !== "off") {
+    const published = await loadPublishedArchive({
+      baseUrl: ARCHIVE_SOURCE_URL,
+      // En Vercel, si el archivo existe pero no se puede descargar entero, se aborta la compilación
+      // y sigue en línea el despliegue anterior: así nunca se pierde historial en silencio.
+      strict: process.env.VERCEL === "1",
+    });
+    console.log(`[archivo] historial recuperado de ${published.source}: ${published.items.length} titulares, ${published.daysLoaded} días`);
+    seedLists.push(published.items);
+  }
   if (fs.existsSync(newsPath)) {
+    try { seedLists.push(JSON.parse(fs.readFileSync(newsPath, "utf8"))); } catch {}
+  }
+  {
     try {
-      const prev = JSON.parse(fs.readFileSync(newsPath, "utf8"));
+      for (const prev of seedLists) {
       if (Array.isArray(prev)) {
         for (const item of prev) {
+          if (existingMap.has(item?.id)) continue;
           if (hasBrokenText(item)) continue; // se vuelve a descargar bien
           if (!item?.id || !item?.enlace || item.id.startsWith("demo") || isPromoOrCoupon(item.enlace, item.titulo)) continue;
           if (!item.lang) item.lang = detectArticleLang(item.fuente, item.titulo, item.descripcion);
@@ -507,6 +530,7 @@ async function main() {
           if (Number.isNaN(ts) || ts < minAllowedTs) continue;
           existingMap.set(item.id, item);
         }
+      }
       }
     } catch {}
   }
@@ -584,8 +608,22 @@ async function main() {
     throw new Error("No se obtuvo ningún artículo en este ciclo; abortando para proteger el archivo actual.");
   }
 
-  const { clusters, articleClusterMap } = buildStoryClusters(deduped, { maxItems: 600, threshold: 0.31 });
-  for (const item of deduped) {
+  // Archivo de 90 días (un JSON por día + índice id → día). Lo sirve la web y lo recupera
+  // la siguiente compilación, de modo que el historial crece aunque los RSS solo den lo reciente.
+  const archive = buildArchive(deduped, { nowMs: Date.now() });
+  writeArchive(archive, path.join(DATA_DIR, "archivo"));
+  console.log(`[archivo] ${archive.index.total} titulares en ${archive.index.days.length} días (${archive.index.oldestDay} → ${archive.index.newestDay})`);
+
+  // Portada y análisis: solo la última semana (rendimiento en móviles).
+  const recentCutoffTs = Date.now() - RECENT_DAYS * 86400000;
+  const recentFiltered = deduped
+    .filter((item) => new Date(item.fecha_publicacion).getTime() >= recentCutoffTs)
+    .slice(0, MAX_RECENT_ARTICLES);
+  const recent = recentFiltered.length ? recentFiltered : deduped.slice(0, 600);
+  const allArticles = deduped;
+
+  const { clusters, articleClusterMap } = buildStoryClusters(recent, { maxItems: 600, threshold: 0.31 });
+  for (const item of recent) {
     const cmeta = articleClusterMap.get(item.id);
     if (cmeta) {
       item.clusterCount = cmeta.sourceCount;
@@ -593,18 +631,18 @@ async function main() {
     }
   }
 
-  fs.writeFileSync(newsPath, JSON.stringify(deduped));
+  fs.writeFileSync(newsPath, JSON.stringify(recent));
 
   // Análisis estadístico por noticia: el modelo se reentrena solo en cada actualización
-  // con los titulares de los últimos 7 días (si falla, se conserva el modelo anterior).
+  // con los titulares de la última semana (si falla, se conserva el modelo anterior).
   try {
-    const insightsModel = trainInsightsModel(deduped, { nowMs: Date.now() });
+    const insightsModel = trainInsightsModel(recent, { nowMs: Date.now() });
     fs.writeFileSync(path.join(DATA_DIR, "insights-model.json"), JSON.stringify(insightsModel));
     console.log(`[insights] ${insightsModel.stories} historias, ${insightsModel.samples} muestras, métricas`, JSON.stringify(insightsModel.metrics));
   } catch (err) {
     console.warn("[insights] no se pudo reentrenar:", err.message);
   }
-  fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(deduped.slice(0, 180)));
+  fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(recent.slice(0, 180)));
 
   const nowIso = new Date().toISOString();
   const todayStr = nowIso.slice(0, 10);
@@ -619,7 +657,7 @@ async function main() {
 
   const byCategory = {};
   const bySource = {};
-  for (const item of deduped) {
+  for (const item of allArticles) {
     const cats = Array.isArray(item.categorias) && item.categorias.length ? item.categorias : [item.categoria];
     for (const c of cats) (byCategory[c] ||= []).push(item);
     bySource[item.fuente] = (bySource[item.fuente] || 0) + 1;
@@ -628,10 +666,10 @@ async function main() {
   for (const slug of ALL_SECTION_SLUGS) {
     let subset;
     if (slug === "ultima-hora") {
-      subset = deduped.slice(0, 400);
+      subset = allArticles.slice(0, 400);
     } else if (slug === "mas-leidas") {
       const seenSources = new Map();
-      subset = deduped
+      subset = recent
         .filter((item) => {
           const count = seenSources.get(item.fuente) || 0;
           if (count >= 3) return false;
@@ -646,14 +684,14 @@ async function main() {
     fs.writeFileSync(path.join(SECTIONS_DIR, `${slug}.json`), JSON.stringify(subset));
   }
 
-  const trendingTopics = extractTrendingTopics(deduped);
+  const trendingTopics = extractTrendingTopics(recent);
   const avgLatencyMs = okFeeds > 0
     ? Math.round(feedHealth.filter((f) => f.ok).reduce((acc, f) => acc + f.latencyMs, 0) / okFeeds)
     : 0;
 
   const categoryCounts = {
-    "ultima-hora": Math.min(150, deduped.length),
-    "mas-leidas": Math.min(120, deduped.length),
+    "ultima-hora": Math.min(150, allArticles.length),
+    "mas-leidas": Math.min(120, recent.length),
     ...Object.fromEntries(Object.entries(byCategory).map(([k, v]) => [k, v.length])),
   };
 
@@ -665,7 +703,7 @@ async function main() {
   const sortedHealth = feedHealth.sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items);
   const failureRatio = FEEDS.length > 0 ? Number((1 - okFeeds / FEEDS.length).toFixed(4)) : 0;
   const freshnessCutoff = Date.now() - 48 * 60 * 60 * 1000;
-  const freshArticles = deduped.filter((item) => {
+  const freshArticles = recent.filter((item) => {
     const published = new Date(item.fecha_publicacion).getTime();
     return Number.isFinite(published) && published <= Date.now() + 10 * 60 * 1000 && published >= freshnessCutoff;
   });
@@ -693,7 +731,9 @@ async function main() {
   const meta = {
     version: "22.1.2",
     updatedAt: nowIso,
-    totalArticles: deduped.length,
+    totalArticles: allArticles.length,
+    recentArticles: recent.length,
+    archive: { windowDays: archive.index.windowDays, total: archive.index.total, days: archive.index.days.length, oldestDay: archive.index.oldestDay, newestDay: archive.index.newestDay },
     totalClusters: topClusters.length,
     newInLastRun: newCount,
     feedsOk: okFeeds,
@@ -767,14 +807,14 @@ async function main() {
   };
   fs.writeFileSync(path.join(DATA_DIR, "express-briefing.json"), JSON.stringify(expressBriefing, null, 2));
 
-  const esLeadPool = deduped.filter((i) => (i.lang || "es") === "es");
-  const homeItems = (esLeadPool.length >= 40 ? esLeadPool : deduped).slice(0, 42);
+  const esLeadPool = recent.filter((i) => (i.lang || "es") === "es");
+  const homeItems = (esLeadPool.length >= 40 ? esLeadPool : recent).slice(0, 42);
   fs.writeFileSync(
     path.join(DATA_DIR, "home.json"),
     JSON.stringify({
       version: "22.1.2",
       updatedAt: nowIso,
-      totalArticles: deduped.length,
+      totalArticles: allArticles.length,
       trendingTopics,
       categoryCounts,
       topSources: topSources.slice(0, 20),
@@ -790,9 +830,9 @@ async function main() {
     JSON.stringify({
       version: "22.1.2",
       updatedAt: nowIso,
-      totalArticles: deduped.length,
+      totalArticles: allArticles.length,
       totalClusters: topClusters.length,
-      latestIds: deduped.slice(0, 10).map((i) => i.id),
+      latestIds: recent.slice(0, 10).map((i) => i.id),
       categoryCounts,
     })
   );
@@ -856,7 +896,7 @@ async function main() {
   fs.writeFileSync(path.join(PUBLIC_DIR, "sitemap-articles.xml"), articlesXml);
 
   let rssItems = "";
-  const rssEligibleArticles = freshness.stale ? [] : deduped
+  const rssEligibleArticles = freshness.stale ? [] : recent
     .filter((item) => !isPromoOrCoupon(item.enlace, item.titulo))
     .filter((item) => {
       const published = new Date(item.fecha_publicacion || "").getTime();
@@ -884,7 +924,7 @@ async function main() {
     baseUrl: BASE_URL,
     now: new Date(),
     isExcluded: (item) => isPromoOrCoupon(item.enlace, item.titulo),
-    cutoffMs: Date.now() - 7 * 24 * 60 * 60 * 1000,
+    cutoffMs: Date.now() - MAX_AGE_DAYS * 24 * 60 * 60 * 1000,
   });
   const FEEDS_OUT_DIR = path.join(PUBLIC_DIR, "feeds");
   fs.mkdirSync(FEEDS_OUT_DIR, { recursive: true });
@@ -928,6 +968,7 @@ async function main() {
   };
   // Editorial/institutional routes remain indexable independently from the RSS snapshot.
   addPageUrl("/actualidad");
+  addPageUrl("/archivo", lastmodFromSnapshot);
   addPageUrl("/suscribirse");
   for (const route of ["/quienes-somos", "/politica-editorial", "/aviso-legal", "/privacidad", "/cookies"]) addPageUrl(route);
   if (!freshness.stale && lastmodFromSnapshot) {

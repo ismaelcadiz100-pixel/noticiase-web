@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import {
   Shield, X, Download, SlidersHorizontal, Newspaper, Bookmark, BarChart3, Zap, Sparkles,
+  CalendarDays,
 } from "lucide-react";
 import { SECTIONS } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -171,6 +172,14 @@ export default function MobileDrawer({ meta, pwaPrompt, onInstall }) {
             <span className="px-2 py-0.5 rounded-full bg-brand text-white text-[10px]">
               {prefs.bookmarks.length}
             </span>
+          </Link>
+          <Link
+            to="/archivo"
+            aria-current={pathname.startsWith("/archivo") ? "page" : undefined}
+            className="flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
+            <CalendarDays className="w-4 h-4 text-brand" aria-hidden="true" /> Archivo: últimos 3 meses
           </Link>
           <Link
             to="/estadisticas"
