@@ -463,6 +463,8 @@ export default function Home() {
 
       {breakingItems.length > 0 && (
         <div
+          role="region"
+          aria-label="Alertas activas"
           className="border-b"
           style={{
             backgroundColor: "color-mix(in srgb, var(--brand-accent) 11%, var(--bg-surface))",
@@ -498,6 +500,8 @@ export default function Home() {
 
       {meta?.trendingTopics?.length > 0 && (
         <div
+          role="region"
+          aria-label="Tendencias"
           className="border-b"
           style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
         >

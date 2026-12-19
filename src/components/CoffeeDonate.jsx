@@ -121,9 +121,9 @@ export function CoffeeDonateInline({ compact = false }) {
             <p className="font-mono text-[10px] uppercase tracking-widest font-bold text-[#0070ba] flex items-center gap-1">
               <Heart className="w-3 h-3" aria-hidden="true" /> NOTICIASE 24 H · Lectura abierta y proyecto independiente
             </p>
-            <h3 className="font-display text-2xl sm:text-3xl tracking-wide leading-tight mt-0.5">
+            <h2 className="font-display text-2xl sm:text-3xl tracking-wide leading-tight mt-0.5">
               ¿Te resulta útil NOTICIASE 24 H? Instala la App y comparte el proyecto
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
               {donationsEnabled
                 ? "Portal gratuito sin muros de pago. Si te resulta útil, puedes invitarnos a un café con una aportación voluntaria por PayPal."
@@ -173,7 +173,7 @@ export function CoffeeDonateInline({ compact = false }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-md border font-mono text-xs font-bold hover:opacity-85 transition-opacity"
               style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
-              aria-label="Suscribirse al Feed RSS de NOTICIASE"
+              aria-label="Boletín RSS: suscribirse al feed de NOTICIASE"
             >
               <Radio className="w-3.5 h-3.5 text-[#f97316] shrink-0" aria-hidden="true" />
               <span>Boletín RSS</span>

@@ -27,6 +27,111 @@ async function safeFetchText(url, { timeoutMs = 6500, headers = {} } = {}) {
   }
 }
 
+// Serie mensual del BCE: FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA (12 meses) y EURIBOR3MD_ (3 meses).
+export function parseEcbCsvSeries(csv) {
+  const lines = String(csv || "").trim().split(/\r?\n/).filter(Boolean);
+  if (lines.length < 2) return [];
+  const header = lines[0].split(",").map((h) => h.replace(/"/g, "").trim());
+  const iTime = header.indexOf("TIME_PERIOD");
+  const iValue = header.indexOf("OBS_VALUE");
+  if (iTime < 0 || iValue < 0) return [];
+  return lines.slice(1)
+    .map((line) => line.split(",").map((c) => c.replace(/"/g, "").trim()))
+    .map((cells) => ({ period: cells[iTime], value: Number(cells[iValue]) }))
+    .filter((o) => /^\d{4}-\d{2}$/.test(o.period) && Number.isFinite(o.value) && o.value > -2 && o.value < 15)
+    .sort((a, b) => a.period.localeCompare(b.period));
+}
+
+async function fetchEcbEuribor() {
+  const base = "https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.RT.MM";
+  const opts = { timeoutMs: 12000, headers: { Accept: "text/csv" } };
+  const [y1, m3] = await Promise.all([
+    safeFetchText(`${base}.EURIBOR1YD_.HSTA?lastNObservations=13&format=csvdata`, opts),
+    safeFetchText(`${base}.EURIBOR3MD_.HSTA?lastNObservations=1&format=csvdata`, opts).catch(() => ""),
+  ]);
+  const serie = parseEcbCsvSeries(y1);
+  if (!serie.length) throw new Error("El BCE no devolvió la serie del Euríbor 12 meses.");
+  const last = serie[serie.length - 1];
+  const prevYear = serie.find((o) => o.period === `${Number(last.period.slice(0, 4)) - 1}${last.period.slice(4)}`);
+  const m3Last = parseEcbCsvSeries(m3).pop();
+  return {
+    euribor12m: Number(last.value.toFixed(3)),
+    euriborMonth: last.period,
+    ...(m3Last ? { euribor3m: Number(m3Last.value.toFixed(3)) } : {}),
+    ...(prevYear ? { euriborPrevYear: Number(prevYear.value.toFixed(3)) } : {}),
+  };
+}
+
+async function fetchBdeEuribor12m() {
+  const csv = await safeFetchText("https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/ti_1_7.csv");
+  const lines = csv.trim().split(/\r?\n/).filter((l) => /^\d{4}|^[A-Z]{3}/i.test(l.trim()));
+  for (const line of lines.slice().reverse()) {
+    const separator = line.includes(";") ? ";" : ",";
+    const nums = line.split(separator).slice(1)
+      .map((cell) => String(cell).trim().replace(/\s/g, "").replace(",", "."))
+      .filter((cell) => /^\d+(?:\.\d+)?$/.test(cell))
+      .map(Number)
+      .filter((n) => Number.isFinite(n) && n > 0 && n < 15);
+    if (nums.length) return Number(nums[nums.length - 1].toFixed(3));
+  }
+  return null;
+}
+
+// Fecha de hoy en Madrid (YYYY-MM-DD), que es la que usa el BOE.
+function madridYmd(date = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+}
+
+// ---------- Carburantes: API REST oficial del Ministerio (Geoportal de Hidrocarburos) ----------
+const parsePrecio = (v) => {
+  const n = Number(String(v || "").replace(",", "."));
+  return Number.isFinite(n) && n > 0.3 && n < 5 ? n : null;
+};
+const media = (arr) => (arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(3)) : null);
+
+export function summarizeCarburantes(json, prevProvinces = []) {
+  const lista = Array.isArray(json?.ListaEESSPrecio) ? json.ListaEESSPrecio : [];
+  if (lista.length < 1000) return null;
+  const nac = { g95: [], diesel: [], glp: [] };
+  const porProv = new Map();
+  for (const e of lista) {
+    const g95 = parsePrecio(e["Precio Gasolina 95 E5"]);
+    const diesel = parsePrecio(e["Precio Gasoleo A"]);
+    const glp = parsePrecio(e["Precio Gases licuados del petróleo"]);
+    if (g95) nac.g95.push(g95);
+    if (diesel) nac.diesel.push(diesel);
+    if (glp) nac.glp.push(glp);
+    const code = String(e.IDProvincia || "").padStart(2, "0");
+    if (!porProv.has(code)) porProv.set(code, { g95: [], diesel: [] });
+    if (g95) porProv.get(code).g95.push(g95);
+    if (diesel) porProv.get(code).diesel.push(diesel);
+  }
+  if (!nac.g95.length || !nac.diesel.length) return null;
+  const m = String(json?.Fecha || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  const date = m ? `${m[3]}-${m[2]}-${m[1]}` : madridYmd();
+  const provinces = prevProvinces.map((p) => {
+    const d = porProv.get(String(p.code).padStart(2, "0"));
+    return d ? { ...p, g95: media(d.g95) ?? p.g95, diesel: media(d.diesel) ?? p.diesel } : p;
+  });
+  return {
+    source: "MITECO Geoportal de Hidrocarburos (API REST oficial de precios de carburantes)",
+    date,
+    stations: lista.length,
+    nationalAvgG95: media(nac.g95),
+    nationalAvgDieselA: media(nac.diesel),
+    nationalAvgGLP: media(nac.glp),
+    provinces,
+  };
+}
+
+async function fetchCarburantes(prev) {
+  const raw = await safeFetchText(
+    "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+    { timeoutMs: 45000, headers: { Accept: "application/json" } },
+  );
+  return summarizeCarburantes(JSON.parse(raw), prev?.provinces || []);
+}
+
 async function fetchReePvpc(todayStr) {
   const url = `https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real?start_date=${todayStr}T00:00&end_date=${todayStr}T23:59&time_trunc=hour`;
   const raw = await safeFetchText(url, { headers: { Accept: "application/json" } });
@@ -92,24 +197,19 @@ async function fetchEcbAndBde(prev) {
   }
 
   try {
-    const csv = await safeFetchText("https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/ti_1_7.csv");
-    const lines = csv.trim().split(/\r?\n/).filter((l) => /^\d{4}|^[A-Z]{3}/i.test(l.trim()));
-    let parsedValue = null;
-    for (const line of lines.slice().reverse()) {
-      // El CSV español suele usar punto y coma como separador y coma decimal.
-      // No dividir por ambas marcas a la vez: 2,451 no puede convertirse en 2.
-      const separator = line.includes(";") ? ";" : ",";
-      const cells = line.split(separator).slice(1);
-      const nums = cells
-        .map((cell) => String(cell).trim().replace(/\s/g, "").replace(",", "."))
-        .filter((cell) => /^\d+(?:\.\d+)?$/.test(cell))
-        .map(Number)
-        .filter((n) => Number.isFinite(n) && n > 0 && n < 15);
-      if (nums.length) { parsedValue = Number(nums[nums.length - 1].toFixed(3)); break; }
+    // Euríbor oficial (media mensual que se usa para revisar hipotecas) desde el
+    // portal de datos del BCE; el CSV del Banco de España queda como respaldo.
+    let euribor = null;
+    try {
+      euribor = await fetchEcbEuribor();
+    } catch (ecbError) {
+      const bde = await fetchBdeEuribor12m().catch(() => null);
+      if (bde === null) throw ecbError;
+      euribor = { euribor12m: bde };
     }
-    if (parsedValue === null) throw new Error("No se pudo extraer el Euríbor 12M del CSV del Banco de España.");
-    out.euribor12m = parsedValue;
-    sourceStatus.euriborBde = { ok: true, checkedAt: new Date().toISOString() };
+    Object.assign(out, euribor);
+    out.source = "Banco Central Europeo (tipos de cambio eurofxref y Euríbor mensual del portal de datos del BCE)";
+    sourceStatus.euriborBde = { ok: true, checkedAt: new Date().toISOString(), sourceDate: euribor.euriborMonth || null };
   } catch (error) {
     sourceStatus.euriborBde = { ok: false, checkedAt: new Date().toISOString(), error: String(error?.message || error).slice(0, 140) };
   }
@@ -118,10 +218,26 @@ async function fetchEcbAndBde(prev) {
 }
 
 async function fetchBoeSummary() {
-  const d = new Date();
-  if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() - 1);
-  const ymd = d.toISOString().slice(0, 10).replace(/-/g, "");
+  // El BOE de hoy puede no estar publicado aún (madrugada) y no sale los domingos:
+  // se prueba hoy (hora de Madrid) y, si da 404, los días anteriores.
+  let lastError = null;
+  for (let back = 0; back < 5; back++) {
+    const d = new Date(Date.now() - back * 86400000);
+    const ymd = madridYmd(d).replace(/-/g, "");
+    try {
+      const summary = await fetchBoeSummaryFor(ymd);
+      if (summary) return summary;
+    } catch (error) {
+      lastError = error;
+      if (!/HTTP 404/.test(String(error?.message))) throw error;
+    }
+  }
+  throw lastError || new Error("No se encontró un sumario del BOE en los últimos días.");
+}
+
+async function fetchBoeSummaryFor(ymd) {
   const raw = await safeFetchText(`https://www.boe.es/datosabiertos/api/boe/sumario/${ymd}`, {
+    timeoutMs: 12000,
     headers: { Accept: "application/json" },
   });
   const parsed = JSON.parse(raw);
@@ -192,10 +308,11 @@ export async function refreshSpainUtilities() {
 
   const nowIso = new Date().toISOString();
   const todayStr = nowIso.slice(0, 10);
-  const [pvpcRes, ecbRes, boeRes] = await Promise.allSettled([
+  const [pvpcRes, ecbRes, boeRes, fuelRes] = await Promise.allSettled([
     fetchReePvpc(todayStr),
     fetchEcbAndBde(current.euriborFx),
     fetchBoeSummary(),
+    fetchCarburantes(current.carburantes),
   ]);
   const aemetWarn = checkAemetKeyExpiryAlert();
 
@@ -228,8 +345,9 @@ export async function refreshSpainUtilities() {
     lastDataDate: sourceStatus.euriborBde?.lastDataDate || null,
   };
   sourceStatus.boe = statusFromResult(boeRes, sourceStatus.boe, (v) => v && Array.isArray(v.highlights) && v.highlights.length > 0);
+  sourceStatus.carburantes = statusFromResult(fuelRes, sourceStatus.carburantes, (v) => v && v.nationalAvgG95 && v.nationalAvgDieselA);
   // Estas secciones no tienen aún una tarea de extracción activa en este conector.
-  for (const key of ["carburantes", "dgt", "aemet"]) {
+  for (const key of ["dgt", "aemet"]) {
     sourceStatus[key] = {
       automated: false,
       ok: null,
@@ -239,7 +357,7 @@ export async function refreshSpainUtilities() {
     };
   }
 
-  const successfulRefresh = [sourceStatus.pvpc, sourceStatus.fxBce, sourceStatus.euriborBde, sourceStatus.boe]
+  const successfulRefresh = [sourceStatus.pvpc, sourceStatus.fxBce, sourceStatus.euriborBde, sourceStatus.boe, sourceStatus.carburantes]
     .some((s) => s?.ok === true);
   const updated = {
     ...current,
@@ -251,6 +369,7 @@ export async function refreshSpainUtilities() {
     pvpc: pvpcRes.status === "fulfilled" && pvpcRes.value ? pvpcRes.value : current.pvpc,
     euriborFx: ecbData.data || current.euriborFx,
     boe: boeRes.status === "fulfilled" && boeRes.value ? boeRes.value : current.boe,
+    carburantes: sourceStatus.carburantes.ok ? fuelRes.value : current.carburantes,
     aemet: {
       ...(current.aemet || {}),
       ...(aemetWarn ? { expiryWarning: aemetWarn } : {}),

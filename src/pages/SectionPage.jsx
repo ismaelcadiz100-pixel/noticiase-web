@@ -217,6 +217,7 @@ export default function SectionPage({ slug }) {
       />
 
       <section
+        aria-label={`Cabecera de la sección ${config.label}`}
         className="border-b"
         style={{
           backgroundColor: "var(--bg-surface)",
@@ -253,9 +254,9 @@ export default function SectionPage({ slug }) {
                 rel="noopener noreferrer"
                 title={`RSS de ${config.label}`}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-md border font-mono text-[11px] font-bold uppercase"
-                style={{ borderColor: "var(--border-subtle)", color: "#f97316" }}
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
               >
-                <Rss className="w-3.5 h-3.5" aria-hidden="true" /> RSS
+                <Rss className="w-3.5 h-3.5 text-[#f97316]" aria-hidden="true" /> RSS
               </a>
               {slug !== "ultima-hora" && slug !== "mas-leidas" && (
                 <button
@@ -266,7 +267,7 @@ export default function SectionPage({ slug }) {
                   style={{
                     borderColor: isFav ? config.accent : "var(--border-subtle)",
                     backgroundColor: isFav ? `${config.accent}20` : "transparent",
-                    color: isFav ? config.accent : "var(--text-secondary)",
+                    color: isFav ? "var(--text-primary)" : "var(--text-secondary)",
                   }}
                 >
                   <Star className={`w-3.5 h-3.5 ${isFav ? "fill-current" : ""}`} aria-hidden="true" />
@@ -287,7 +288,7 @@ export default function SectionPage({ slug }) {
                   style={{
                     borderColor: dateFilter === df.id ? config.accent : "var(--border-subtle)",
                     backgroundColor: dateFilter === df.id ? `${config.accent}20` : "transparent",
-                    color: dateFilter === df.id ? config.accent : "var(--text-secondary)",
+                    color: dateFilter === df.id ? "var(--text-primary)" : "var(--text-secondary)",
                     fontWeight: dateFilter === df.id ? 700 : 500,
                   }}
                 >
@@ -326,8 +327,9 @@ export default function SectionPage({ slug }) {
                     aria-pressed={active}
                     className="shrink-0 px-3 py-2 min-h-[36px] rounded-md font-mono text-[11px] uppercase tracking-wider cursor-pointer"
                     style={{
-                      backgroundColor: active ? config.accent : "var(--bg-elevated)",
-                      color: active ? "#ffffff" : "var(--text-secondary)",
+                      backgroundColor: active ? `${config.accent}26` : "var(--bg-elevated)",
+                      boxShadow: active ? `inset 0 0 0 1.5px ${config.accent}` : "none",
+                      color: active ? "var(--text-primary)" : "var(--text-secondary)",
                       fontWeight: active ? 700 : 500,
                     }}
                   >
