@@ -69,6 +69,19 @@ https://:version.:project.pages.dev/*
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
 
+/feeds/noticiase.opml
+  ! Content-Type
+  ! Cache-Control
+  ! X-Robots-Tag
+  Content-Type: text/x-opml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/noticia/*
+  X-Robots-Tag: noindex, follow
+
+/guardados
+  X-Robots-Tag: noindex, follow
+
 /news-sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=300, must-revalidate

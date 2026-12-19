@@ -118,6 +118,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: gh workflow run quality-check.yml --repo "$REPO" --ref main
+      # Migración a Cloudflare Pages: solo si el titular la activó (variable CLOUDFLARE_PAGES_ACTIVO).
+      - name: Publicar también en Cloudflare Pages
+        if: vars.CLOUDFLARE_PAGES_ACTIVO == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run desplegar-cloudflare.yml --repo "$REPO" --ref main
 
   avisar-buscadores:
     # Avisa a Bing, Yandex, Seznam, Naver y demás buscadores de IndexNow de que la web ha cambiado.
