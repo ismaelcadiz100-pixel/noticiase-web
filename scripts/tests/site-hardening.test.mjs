@@ -58,10 +58,15 @@ test("no se carga RRM sin producto de suscripción y la política legal coincide
   assert.doesNotMatch(legal, /Google Reader Revenue Manager|mediante <strong>Stripe<\/strong>/);
 });
 
-test("CSP de páginas elimina orígenes generales https y elimina fuentes de terceros innecesarias", () => {
+test("CSP de páginas: anuncios de HilltopAds con dominios rotatorios, sin scripts en línea ni fuentes innecesarias", () => {
   const headers = read("public/_headers");
   const mainCsp = headers.split("/ad-frame/*")[0];
-  assert.doesNotMatch(mainCsp, /connect-src[^\n]*https:\s/);
+  // HilltopAds carga scripts (p. ej. belatedexternal.com), vídeos VAST, marcos y medidores de
+  // anunciantes desde dominios que rotan: script-src, connect-src, frame-src y media-src admiten https:.
+  for (const directive of ["script-src", "connect-src", "frame-src", "media-src"]) {
+    assert.match(mainCsp, new RegExp(`${directive} [^;]*https:[; ]`), directive);
+  }
+  assert.doesNotMatch(mainCsp, /script-src[^;]*('unsafe-inline'|'unsafe-eval'|http:)/);
   assert.doesNotMatch(mainCsp, /fonts\.googleapis|fonts\.gstatic/);
   assert.match(mainCsp, /object-src 'none'/);
 });
