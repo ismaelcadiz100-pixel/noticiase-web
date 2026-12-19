@@ -125,16 +125,8 @@ export default function Estadisticas() {
               <div key={lbl} className="p-3 rounded-lg border" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
                 <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>{lbl}</span>
                 <strong
-                  className="text-base"
-                  style={{
-                    color: !rumAllowed
-                      ? "var(--text-muted)"
-                      : rating === "poor"
-                        ? "#ef4444"
-                        : rating === "needs-improvement"
-                          ? "#f59e0b"
-                          : "#16a34a",
-                  }}
+                  className={`text-base ${!rumAllowed ? "" : rating === "poor" ? "text-[#c8102e]" : rating === "needs-improvement" ? "text-[#d97706]" : "text-[#059669]"}`}
+                  style={!rumAllowed ? { color: "var(--text-muted)" } : undefined}
                 >
                   {val}
                 </strong>
