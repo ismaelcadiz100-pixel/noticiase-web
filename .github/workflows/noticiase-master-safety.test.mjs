@@ -12,6 +12,7 @@ test("solo quedan los workflows en uso", () => {
   const ymls = fs.readdirSync(workflowDir).filter((n) => /\.ya?ml$/i.test(n)).sort();
   assert.deepEqual(ymls, [
     "actualizar-web.yml",
+    "desplegar-cloudflare.yml",
     "editorial-sources-audit.yml",
     "lighthouse-ci.yml",
     "publicar-noticia.yml",

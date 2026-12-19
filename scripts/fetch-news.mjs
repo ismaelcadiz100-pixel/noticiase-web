@@ -504,9 +504,9 @@ async function main() {
   if (process.env.ARCHIVE_SOURCE_URL !== "off") {
     const published = await loadPublishedArchive({
       baseUrl: ARCHIVE_SOURCE_URL,
-      // En Vercel, si el archivo existe pero no se puede descargar entero, se aborta la compilación
+      // En Vercel (y en el despliegue a Cloudflare, NOTICIASE_ARCHIVO_ESTRICTO=1), si el archivo existe pero no se puede descargar entero, se aborta la compilación
       // y sigue en línea el despliegue anterior: así nunca se pierde historial en silencio.
-      strict: process.env.VERCEL === "1",
+      strict: process.env.VERCEL === "1" || process.env.NOTICIASE_ARCHIVO_ESTRICTO === "1",
     });
     console.log(`[archivo] historial recuperado de ${published.source}: ${published.items.length} titulares, ${published.daysLoaded} días`);
     seedLists.push(published.items);

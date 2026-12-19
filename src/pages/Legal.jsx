@@ -1,10 +1,36 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { SITE_CONFIG } from "../config/site.js";
 import { useConsent } from "../context/ConsentContext.jsx";
 import { applySectionSEO } from "../lib/seo.js";
+
+// NIF y domicilio del titular (LSSI art. 10). En Vercel llegan al compilar (VITE_TITULAR_*).
+// En Cloudflare Pages se leen al visitar desde /api/titular, que devuelve las variables
+// cifradas del panel de Cloudflare: así nunca pasan por GitHub.
+function TitularDatos() {
+  const [datos, setDatos] = useState({ nif: SITE_CONFIG.titularNif, domicilio: SITE_CONFIG.titularDomicilio });
+  useEffect(() => {
+    if (SITE_CONFIG.titularNif || SITE_CONFIG.titularDomicilio) return undefined;
+    let vivo = true;
+    fetch("/api/titular", { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok && /json/i.test(r.headers.get("content-type") || "") ? r.json() : null))
+      .then((d) => {
+        if (!vivo || !d) return;
+        const limpio = (v) => (typeof v === "string" ? v.trim().slice(0, 200) : "");
+        setDatos({ nif: limpio(d.nif), domicilio: limpio(d.domicilio) });
+      })
+      .catch(() => {});
+    return () => { vivo = false; };
+  }, []);
+  return (
+    <>
+      {datos.nif ? <> NIF: {datos.nif}.</> : null}
+      {datos.domicilio ? <> Domicilio: {datos.domicilio}.</> : null}
+    </>
+  );
+}
 
 const PAGE_META = {
   "aviso-legal": {
@@ -93,8 +119,7 @@ export default function Legal({ mode = "aviso-legal" }) {
           <p>
             Titular y dirección editorial: <strong>{SITE_CONFIG.owner}</strong> ({SITE_CONFIG.location}) · Correo electrónico de contacto y rectificaciones:{" "}
             <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>.
-            {SITE_CONFIG.titularNif ? <> NIF: {SITE_CONFIG.titularNif}.</> : null}
-            {SITE_CONFIG.titularDomicilio ? <> Domicilio: {SITE_CONFIG.titularDomicilio}.</> : null}
+            <TitularDatos />
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             <strong>NOTICIASE 24 H</strong> (La Corredera de Noticias) es un <strong>proyecto editorial individual con finalidad no lucrativa</strong>, impulsado y desarrollado por su titular en su propio nombre. No constituye por sí mismo una asociación, fundación ni otra entidad con personalidad jurídica propia. Combina una capa de redacción propia (<strong>/actualidad</strong>) con un radar informativo automatizado que enlaza de forma directa, visible y transparente hacia las publicaciones de origen.

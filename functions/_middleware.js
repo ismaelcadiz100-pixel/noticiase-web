@@ -78,6 +78,25 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
 
+  // Datos del titular para el aviso legal (LSSI art. 10). Se guardan como variables
+  // cifradas en el panel de Cloudflare (TITULAR_NIF, TITULAR_DOMICILIO), nunca en GitHub.
+  if (url.pathname === "/api/titular") {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response(null, { status: 405, headers: { Allow: "GET, HEAD", "Cache-Control": "no-store" } });
+    }
+    const limpio = (v) => String(v || "").replace(/[\r\n\0]/g, " ").trim().slice(0, 200);
+    const body = JSON.stringify({ nif: limpio(env?.TITULAR_NIF), domicilio: limpio(env?.TITULAR_DOMICILIO) });
+    return new Response(request.method === "HEAD" ? null : body, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
   if (url.pathname === "/api/rum") {
     if (request.method !== "POST") {
       return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
@@ -188,97 +207,26 @@ export async function onRequest(context) {
     return next();
   }
 
+  // Vercel usa trailingSlash: false. Pages añadiría la barra final a las páginas
+  // prerrenderizadas (carpeta/index.html); aquí se quita para conservar las URL canónicas.
+  if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+    return Response.redirect(`${ORIGIN}${pathname}${url.search}`, 308);
+  }
+
   if (pathname === "/ccncert") return Response.redirect(`${ORIGIN}/ccn-cert`, 301);
   if (pathname === "/finanzas") return Response.redirect(`${ORIGIN}/economia`, 301);
   if (pathname === "/guia-indexacion") return Response.redirect(`${ORIGIN}/`, 301);
 
-  const articleMatch = pathname.match(/^\/noticia\/([a-z0-9_-]+)$/i);
-  if (articleMatch) {
-    const id = articleMatch[1];
+  // Igual que en Vercel (vercel.json): /noticia/:id y /archivo/:dia son rutas de la
+  // aplicación. Se sirve la carcasa y la propia página comprueba la frescura del
+  // archivo de 90 días; /noticia/* no se indexa.
+  if (/^\/noticia\/[^/]+$/i.test(pathname) || /^\/archivo\/[^/]+$/i.test(pathname)) {
     const indexRes = await loadIndexShell(env, ORIGIN);
     if (!indexRes.ok) return next();
-
-    let article = null;
-    let freshnessIsValid = false;
-    try {
-      const [dataRes, metaRes] = await Promise.all([
-        env.ASSETS.fetch(new URL("/data/news.json", ORIGIN)),
-        env.ASSETS.fetch(new URL("/data/meta.json", ORIGIN)),
-      ]);
-      if (dataRes.ok && metaRes.ok) {
-        const [items, meta] = await Promise.all([dataRes.json(), metaRes.json()]);
-        const now = Date.now();
-        const stamp = (value) => Date.parse(value || "");
-        const updated = stamp(meta?.updatedAt);
-        const checked = stamp(meta?.freshness?.lastCheckedAt);
-        const latest = stamp(meta?.freshness?.latestFreshArticleAt);
-        const freshCount = Number(meta?.freshness?.freshArticlesCount);
-        freshnessIsValid = meta?.freshness?.stale === false
-          && Number.isInteger(freshCount) && freshCount >= 5
-          && Number.isFinite(updated) && now - updated >= -300000 && now - updated <= 21600000
-          && Number.isFinite(checked) && now - checked >= -300000 && now - checked <= 21600000
-          && Number.isFinite(latest) && now - latest >= -600000 && now - latest <= 172800000;
-        if (freshnessIsValid && Array.isArray(items)) {
-          article = items.find((item) => item.id === id) || null;
-          const published = stamp(article?.fecha_publicacion);
-          if (!Number.isFinite(published) || published < now - 172800000 || published > now + 600000) article = null;
-        }
-      }
-    } catch {}
-
-    if (!freshnessIsValid) {
-      const staleHtml = injectHeadAndBody(await indexRes.text(), {
-        title: "Archivo de titulares temporalmente en pausa | NOTICIASE 24 H",
-        desc: "Los extractos de titulares externos permanecen ocultos hasta que se complete una actualización reciente y validada.",
-        url: `${canonicalOrigin}/`,
-        img: DEFAULT_IMG,
-        robots: "noindex, nofollow",
-        bodyHtml: `<main style="padding:2rem;max-width:720px;margin:0 auto;"><h1>Archivo temporalmente en pausa</h1><p>El snapshot editorial no ha superado los controles de frescura. No mostramos extractos antiguos como si fueran actuales.</p><p><a href="/">Volver a NOTICIASE</a></p></main>`,
-      });
-      return new Response(staleHtml, {
-        status: 503,
-        headers: applySecurityHeaders(indexRes.headers, "no-store", "noindex, nofollow"),
-      });
-    }
-
-    if (!article) {
-      const html404 = injectHeadAndBody(await indexRes.text(), {
-        title: "Noticia expirada del archivo reciente | NOTICIASE 24 H",
-        desc: "Esta referencia informativa ya no se encuentra en la ventana activa de NOTICIASE 24 H.",
-        url: `${canonicalOrigin}/`,
-        img: DEFAULT_IMG,
-        robots: "noindex, nofollow",
-        bodyHtml: `<main style="padding:2rem;max-width:720px;margin:0 auto;"><h1>Noticia no disponible en el archivo reciente</h1><p><a href="/">Volver a la portada de NOTICIASE 24 H</a></p></main>`,
-      });
-      return new Response(html404, {
-        status: 404,
-        headers: applySecurityHeaders(indexRes.headers, "no-store", "noindex, nofollow"),
-      });
-    }
-
-    const pageUrl = `${canonicalOrigin}/noticia/${encodeURIComponent(article.id)}`;
-    const title = `${article.titulo} | NOTICIASE 24 H`;
-    const desc = (article.descripcion || article.titulo || "").slice(0, 155);
-    const bodyHtml = `<main style="padding:1.5rem;max-width:800px;margin:0 auto;">
-      <p><a href="/">NOTICIASE 24 H</a> · Fuente original: <strong>${esc(article.fuente)}</strong></p>
-      <h1>${esc(article.titulo)}</h1>
-      <p>${esc(article.descripcion || "")}</p>
-      <p><a href="${esc(article.enlace)}" rel="noopener noreferrer">Leer artículo íntegro en ${esc(article.fuente)} →</a></p>
-    </main>`;
-
-    const html = injectHeadAndBody(await indexRes.text(), {
-      title,
-      desc,
-      url: pageUrl,
-      img: DEFAULT_IMG,
-      ogType: "article",
-      robots: "noindex, follow",
-      bodyHtml,
-    });
-
-    return new Response(html, {
+    const robots = pathname.startsWith("/noticia/") ? "noindex, follow" : "";
+    return new Response(request.method === "HEAD" ? null : indexRes.body, {
       status: 200,
-      headers: applySecurityHeaders(indexRes.headers, "public, max-age=0, must-revalidate", "noindex, follow"),
+      headers: applySecurityHeaders(indexRes.headers, "public, max-age=0, must-revalidate", robots),
     });
   }
 
