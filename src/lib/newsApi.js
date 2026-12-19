@@ -3,11 +3,40 @@ import { filterFreshClusters, filterFreshNewsItems } from "./newsFreshness.js";
 const memoryCache = new Map();
 const CACHE_TTL_MS = 2 * 60 * 1000;
 
-async function fetchJson(url, { force = false, signal } = {}) {
+// Peticiones en vuelo: dos componentes que piden el mismo JSON a la vez comparten una sola descarga.
+const inFlight = new Map();
+
+async function fetchJson(url, opts = {}) {
+  const { force = false } = opts;
   const cached = memoryCache.get(url);
   if (!force && cached && Date.now() - cached.ts < CACHE_TTL_MS) {
     return cached.data;
   }
+  if (force) return fetchJsonNetwork(url, opts);
+  let p = inFlight.get(url);
+  if (!p) {
+    // La descarga compartida no se cancela: si un lector cancela, el resultado queda en caché.
+    p = fetchJsonNetwork(url, {});
+    inFlight.set(url, p);
+    p.finally(() => inFlight.delete(url)).catch(() => {});
+  }
+  return withAbort(p, opts.signal);
+}
+
+function withAbort(promise, signal) {
+  if (!signal) return promise;
+  if (signal.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(new DOMException("Aborted", "AbortError"));
+    signal.addEventListener("abort", onAbort, { once: true });
+    promise.then(
+      (v) => { signal.removeEventListener("abort", onAbort); resolve(v); },
+      (e) => { signal.removeEventListener("abort", onAbort); reject(e); }
+    );
+  });
+}
+
+async function fetchJsonNetwork(url, { force = false, signal } = {}) {
   const sep = url.includes("?") ? "&" : "?";
   const reqUrl = force ? `${url}${sep}t=${Date.now()}` : url;
   const res = await fetch(reqUrl, { signal, cache: force ? "no-store" : "default" });
@@ -150,23 +179,44 @@ export async function fetchArchiveDayForId(id, opts) {
   }
 }
 
+function cachedJson(url) {
+  const cached = memoryCache.get(url);
+  return cached && Date.now() - cached.ts < CACHE_TTL_MS ? cached.data : null;
+}
+
+// Busca la noticia en el archivo de su día (índice id → día de ~1 KB y un JSON por día),
+// mucho más ligero que news.json (~1 MB comprimido) para quien entra directo a una noticia.
+async function findInArchiveDay(id, opts) {
+  const day = await fetchArchiveDayForId(id, opts);
+  if (!day) return null;
+  const dayItems = filterFreshNewsItems(await fetchArchiveDay(day, opts));
+  const found = dayItems.find((item) => item.id === id) || null;
+  return found ? { article: found, items: dayItems } : null;
+}
+
 export async function fetchArticleById(id, opts) {
-  const [all, clusters] = await Promise.all([
-    fetchAllNews(opts),
-    fetchClusters(opts).catch(() => []),
-  ]);
-  let recentItems = filterFreshNewsItems(all);
-  let article = recentItems.find((item) => item.id === id) || null;
+  const clustersPromise = fetchClusters(opts).catch(() => []);
+  let recentItems = [];
+  let article = null;
+  const cachedAll = cachedJson("/data/news.json");
+  if (!cachedAll && !opts?.force) {
+    const hit = await findInArchiveDay(id, opts).catch(() => null);
+    if (hit) {
+      recentItems = hit.items;
+      article = hit.article;
+    }
+  }
+  if (!article) {
+    recentItems = filterFreshNewsItems(cachedAll || (await fetchAllNews(opts)));
+    article = recentItems.find((item) => item.id === id) || null;
+  }
+  const clusters = await clustersPromise;
   if (!article) {
     // Titulares de hasta 3 meses atrás: se buscan en el archivo del día correspondiente.
-    const day = await fetchArchiveDayForId(id, opts);
-    if (day) {
-      const dayItems = filterFreshNewsItems(await fetchArchiveDay(day, opts));
-      const found = dayItems.find((item) => item.id === id) || null;
-      if (found) {
-        recentItems = dayItems;
-        article = found;
-      }
+    const hit = await findInArchiveDay(id, opts).catch(() => null);
+    if (hit) {
+      recentItems = hit.items;
+      article = hit.article;
     }
   }
   if (!article) {
