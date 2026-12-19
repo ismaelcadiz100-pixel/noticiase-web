@@ -12,6 +12,7 @@ import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { HilltopSlot } from "../components/HilltopAds.jsx";
 import { VastVideo } from "../components/VastVideo.jsx";
+import { repeatingSlotAfter } from "../lib/adPlacement.js";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
@@ -29,6 +30,7 @@ import {
   extractYouTubeId,
   foldAccents,
   isBreakingNews,
+  readableAccent,
   readingTime,
   timeAgo,
 } from "../lib/textUtils.js";
@@ -394,15 +396,23 @@ export default function Home() {
     [showHero, heroLead, filtered]
   );
 
+  // Sin foto, la pieza de portada queda corta frente al Top 5: se completa con tres titulares más.
+  const heroNeedsExtras = showHero && heroLead && !(prefs.showImages && heroLead.imagen);
+  const heroExtras = useMemo(() => {
+    if (!heroNeedsExtras) return [];
+    const skip = new Set([heroLead.id, ...heroSide.map((i) => i.id)]);
+    return filtered.filter((i) => !skip.has(i.id)).slice(0, 3);
+  }, [heroNeedsExtras, heroLead, heroSide, filtered]);
+
   const feedItems = useMemo(() => {
     if (showHero && heroLead) {
-      const skip = new Set([heroLead.id, ...heroSide.map((i) => i.id)]);
+      const skip = new Set([heroLead.id, ...heroSide.map((i) => i.id), ...heroExtras.map((i) => i.id)]);
       return filtered.filter((i) => !skip.has(i.id)).slice(0, visibleCount);
     }
     return filtered.slice(0, visibleCount);
-  }, [showHero, heroLead, heroSide, filtered, visibleCount]);
+  }, [showHero, heroLead, heroSide, heroExtras, filtered, visibleCount]);
 
-  const remainingCount = Math.max(0, filtered.length - (showHero ? 6 : 0) - feedItems.length);
+  const remainingCount = Math.max(0, filtered.length - (showHero ? 6 + heroExtras.length : 0) - feedItems.length);
 
   const spotlights = useMemo(() => {
     if (activeNews.length === 0) return [];
@@ -435,7 +445,7 @@ export default function Home() {
         onRefresh={() => loadData({ force: true })}
         refreshing={refreshing}
         meta={meta}
-        tickerItems={tickerItems}
+        tickerItems={loading || tickerItems.length > 0 ? tickerItems : null}
       />
 
       {hasNewUpdate && (
@@ -459,16 +469,16 @@ export default function Home() {
             borderColor: "var(--border-subtle)",
           }}
         >
-          <div className="layout-shell py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div className="layout-shell py-2 flex items-center gap-3 sm:gap-4">
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-brand shrink-0">
-              <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" /> Alertas activas
+              <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" /> Alertas<span className="hidden sm:inline"> activas</span>
             </span>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 overflow-x-auto scrollbar-none">
+            <div className="flex items-center gap-5 overflow-x-auto scrollbar-none snap-x">
               {breakingItems.map((item) => (
                 <Link
                   key={item.id}
                   to={`/noticia/${item.id}`}
-                  className="text-xs font-medium hover:underline truncate max-w-full sm:max-w-md"
+                  className="text-xs font-medium hover:underline truncate shrink-0 max-w-[78vw] sm:max-w-md snap-start py-1"
                 >
                   • {item.titulo}
                 </Link>
@@ -476,6 +486,14 @@ export default function Home() {
             </div>
           </div>
         </div>
+      )}
+
+      {loading && (
+        <div
+          className="border-b h-[41px]"
+          style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}
+          aria-hidden="true"
+        />
       )}
 
       {meta?.trendingTopics?.length > 0 && (
@@ -713,6 +731,27 @@ export default function Home() {
           <AudioBriefingBar items={activeNews.slice(0, 5)} />
         )}
 
+        {/* Mientras cargan los titulares se reserva el sitio del audio y de la portada:
+            al llegar los datos, el resto de la página no da saltos. */}
+        {loading && !query && tab === "portada" && (
+          <div aria-hidden="true">
+            <div
+              className="mb-5 h-[131px] lg:h-[57px] rounded-xl border animate-pulse"
+              style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+            />
+            <div className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div
+                className="lg:col-span-8 h-[560px] lg:h-[522px] rounded-xl border animate-pulse"
+                style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+              />
+              <div
+                className="hidden lg:block lg:col-span-4 h-[522px] rounded-xl border animate-pulse"
+                style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+              />
+            </div>
+          </div>
+        )}
+
         {tab === "parati" && (
           <div
             className="mb-5 p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -753,7 +792,6 @@ export default function Home() {
             <button
               type="button"
               onClick={() => {
-                setOnlyWithPhoto(false);
                 setTimeWindow("all");
                 setSourceFilter("all");
                 setLangFilter(prefs.defaultLang || "all");
@@ -767,12 +805,10 @@ export default function Home() {
           </div>
         )}
 
-        {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
-
         {showHero && heroLead && (
           <section className="mb-7 grid grid-cols-1 lg:grid-cols-12 gap-4" aria-label="Portada editorial">
             <article
-              className={`lg:col-span-8 rounded-xl overflow-hidden border flex flex-col group ${showHeroVisual ? "justify-between" : "justify-center"}`}
+              className="lg:col-span-8 rounded-xl overflow-hidden border flex flex-col justify-between group"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-subtle)",
@@ -810,7 +846,7 @@ export default function Home() {
                 </Link>
               )}
 
-              <div className={showHeroVisual ? "p-4 sm:p-6" : "p-4 sm:p-8 lg:p-10"}>
+              <div className={showHeroVisual ? "p-4 sm:p-6" : "p-4 sm:p-7 lg:p-8"}>
                 <div className="flex items-center justify-between gap-2 mb-2.5 font-mono text-xs">
                   <div className="flex items-center gap-2 flex-wrap">
                     {!showHeroVisual && (
@@ -867,6 +903,28 @@ export default function Home() {
                   Leer noticia completa <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
+              {!showHeroVisual && heroExtras.length > 0 && (
+                <ul
+                  className="grid grid-cols-1 sm:grid-cols-3 border-t"
+                  style={{ borderColor: "var(--border-subtle)" }}
+                  aria-label="Más titulares de portada"
+                >
+                  {heroExtras.map((item, i) => (
+                    <li
+                      key={item.id}
+                      className={`p-4 sm:p-5 ${i > 0 ? "border-t sm:border-t-0 sm:border-l" : ""}`}
+                      style={{ borderColor: "var(--border-subtle)" }}
+                    >
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-brand mb-1">
+                        {item.fuente} <span style={{ color: "var(--text-muted)" }}>· {timeAgo(item.fecha_publicacion)}</span>
+                      </p>
+                      <Link to={`/noticia/${item.id}`} className="block font-semibold leading-snug hover-text-brand transition-colors">
+                        {item.titulo}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </article>
 
             <aside
@@ -906,7 +964,7 @@ export default function Home() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2 mb-1 font-mono text-[10px]">
-                          <span className="font-bold uppercase truncate" style={{ color: sec?.accent || "var(--brand-accent)" }}>
+                          <span className="font-bold uppercase truncate" style={{ color: readableAccent(sec?.accent) }}>
                             {item.fuente}
                           </span>
                           <span className="shrink-0" style={{ color: "var(--text-muted)" }}>{timeAgo(item.fecha_publicacion)}</span>
@@ -921,6 +979,8 @@ export default function Home() {
             </aside>
           </section>
         )}
+
+        {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
 
         {loading ? (
           <div className={gridColsClass}>
@@ -956,7 +1016,6 @@ export default function Home() {
                 type="button"
                 onClick={() => {
                   setTab("portada");
-                  setOnlyWithPhoto(false);
                   setTimeWindow("all");
                   setSourceFilter("all");
                   setLangFilter(prefs.defaultLang || "all");
@@ -982,6 +1041,7 @@ export default function Home() {
                 {idx === 9 && <HilltopSlot name="banner300x250" className="px-4" />}
                 {idx === 13 && <HilltopSlot name="banner300x100Mobile" className="px-4" />}
                 {idx === 17 && <HilltopSlot name="banner300x250" className="px-4" />}
+                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} className="px-4" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1001,6 +1061,7 @@ export default function Home() {
                 {idx === 11 && <CoffeeDonateInline />}
                 {idx === 14 && <HilltopSlot name="banner300x250" />}
                 {idx === 18 && <HilltopSlot name="banner300x100Mobile" />}
+                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} />}
               </Fragment>
             ))}
           </div>
@@ -1014,6 +1075,7 @@ export default function Home() {
                 {idx === 8 && <HilltopSlot name="banner300x250" className="col-span-full" />}
                 {idx === 11 && <HilltopSlot name="banner300x100Mobile" className="col-span-full" />}
                 {idx === 19 && <HilltopSlot name="banner300x250" className="col-span-full" />}
+                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />
@@ -1119,7 +1181,7 @@ export default function Home() {
                       <Link
                         to={`/${section.slug}`}
                         className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider hover:underline"
-                        style={{ color: section.accent }}
+                        style={{ color: readableAccent(section.accent) }}
                       >
                         <SectionIcon name={section.icon} className="w-4 h-4" style={{ color: section.accent }} />
                         {section.label}

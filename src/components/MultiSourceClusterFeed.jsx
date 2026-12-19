@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import { Link } from "react-router";
 import { Sparkles, ExternalLink, ArrowRight } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
-import { safeUrl, timeAgo } from "../lib/textUtils.js";
+import { readableAccent, safeUrl, timeAgo } from "../lib/textUtils.js";
 
 export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clusters = [] }) {
   const [expandedId, setExpandedId] = useState(null);
@@ -26,7 +26,7 @@ export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clu
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        {clusters.slice(0, 6).map((cl) => {
+        {clusters.slice(0, 6).map((cl, idx) => {
           const sec = SECTION_MAP[cl.categoria];
           const accent = sec?.accent || "var(--brand-accent)";
           const isOpen = expandedId === cl.clusterId;
@@ -34,7 +34,7 @@ export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clu
           return (
             <article
               key={cl.clusterId}
-              className="rounded-xl border p-4 flex flex-col justify-between transition-shadow hover:shadow-md"
+              className={`rounded-xl border p-4 flex-col justify-between transition-shadow hover:shadow-md ${idx >= 3 ? "hidden md:flex" : "flex"}`}
               style={{
                 backgroundColor: "var(--bg-surface)",
                 borderColor: "var(--border-subtle)",
@@ -87,7 +87,7 @@ export const MultiSourceClusterFeed = memo(function MultiSourceClusterFeed({ clu
                     {(cl.sources || []).map((s) => (
                       <div key={s.id} className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <span className="font-mono text-[10px] font-bold uppercase block" style={{ color: accent }}>
+                          <span className="font-mono text-[10px] font-bold uppercase block" style={{ color: readableAccent(accent) }}>
                             {s.fuente}
                           </span>
                           <a

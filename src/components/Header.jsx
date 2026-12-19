@@ -29,7 +29,7 @@ export function Header({
   onRefresh,
   refreshing = false,
   meta = null,
-  tickerItems = [],
+  tickerItems = null,
 }) {
   const {
     prefs,
@@ -121,11 +121,15 @@ export function Header({
 
   const themeLabel = `Tema actual: ${prefs.theme} (pulsar para cambiar)`;
 
+  // La corredera reserva su altura desde el primer pintado en las páginas que la usan
+  // (tickerItems es un array, aunque aún esté vacío): así no empuja la página al llegar los titulares.
+  const tickerList = Array.isArray(tickerItems) ? tickerItems : [];
+  const tickerReserved = Array.isArray(tickerItems) && !prefs.calmMode && !prefs.tickerHidden;
   let tickerLoop = [];
-  if (tickerItems.length > 0 && !prefs.calmMode) {
+  if (tickerList.length > 0 && !prefs.calmMode) {
     const minTrack = [];
-    while (minTrack.length < 8) minTrack.push(...tickerItems);
-    const baseSlice = minTrack.slice(0, Math.max(8, tickerItems.length));
+    while (minTrack.length < 8) minTrack.push(...tickerList);
+    const baseSlice = minTrack.slice(0, Math.max(8, tickerList.length));
     tickerLoop = [...baseSlice, ...baseSlice];
   }
 
@@ -159,7 +163,7 @@ export function Header({
         Saltar al contenido principal
       </a>
 
-      {tickerLoop.length > 0 && !prefs.tickerHidden && (
+      {tickerReserved && (
         <div
           role="region"
           aria-label="Corredera de titulares recientes de NOTICIASE 24 H"
@@ -197,6 +201,11 @@ export function Header({
           </div>
 
           <div className="overflow-hidden flex-1">
+            {tickerLoop.length === 0 && (
+              <span className="font-mono text-[11px] px-4 text-[#88a8cf]" aria-hidden="true">
+                Cargando titulares…
+              </span>
+            )}
             <div className={`flex whitespace-nowrap animate-ticker ${prefs.tickerPaused ? "is-paused" : ""}`}>
               {tickerLoop.map((item, idx) => {
                 const isDecorativeDuplicate = idx >= tickerLoop.length / 2;
@@ -234,13 +243,13 @@ export function Header({
         className="border-b text-[10px] font-mono"
         style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
       >
-        <div className="layout-shell py-1.5 flex items-center justify-between gap-2 flex-wrap">
+        <div className="layout-shell py-1.5 flex items-center justify-between gap-2">
           <span className="whitespace-nowrap">
             <strong className="text-brand">NOTICIASE 24 H</strong> ·{" "}
             <strong style={{ color: "var(--text-secondary)" }}>{getEditionLabel()}</strong>
             <span className="hidden md:inline capitalize"> · {today}</span>
           </span>
-          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={toggleCalmMode}
@@ -252,7 +261,7 @@ export function Header({
               <Eye className="w-3 h-3" aria-hidden="true" />
               <span>{prefs.calmMode ? "Calma: ON" : "Modo Calma"}</span>
             </button>
-            {prefs.tickerHidden && tickerItems.length > 0 && !prefs.calmMode && (
+            {prefs.tickerHidden && tickerList.length > 0 && !prefs.calmMode && (
               <button
                 type="button"
                 onClick={toggleTickerHidden}
@@ -262,7 +271,7 @@ export function Header({
               </button>
             )}
             {meta?.updatedAt && <span className="hidden lg:inline">Actualizado {timeAgo(meta.updatedAt)}</span>}
-            <Link to="/estadisticas" className="inline-flex items-center gap-1 hover:underline text-brand whitespace-nowrap">
+            <Link to="/estadisticas" className="hidden sm:inline-flex items-center gap-1 hover:underline text-brand whitespace-nowrap">
               <BarChart3 className="w-3 h-3" aria-hidden="true" /> CWV & RSS
             </Link>
           </div>

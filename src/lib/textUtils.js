@@ -105,3 +105,13 @@ export function matchesKeyword(text, keyword) {
 export function isBreakingNews(item) {
   return Boolean(item && item.urgencia === "alta");
 }
+
+/**
+ * Color de acento legible como TEXTO en cualquier tema: mezcla el color de la sección
+ * con el color de texto principal (oscurece en temas claros y aclara en oscuros) para
+ * cumplir el contraste AA sin perder el tono de cada sección.
+ */
+export function readableAccent(accent) {
+  if (!accent) return "var(--brand-accent)";
+  return `color-mix(in srgb, ${accent} 52%, var(--text-primary))`;
+}

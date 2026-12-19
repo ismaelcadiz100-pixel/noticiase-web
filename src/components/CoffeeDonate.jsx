@@ -105,15 +105,15 @@ export function CoffeeDonateInline({ compact = false }) {
       id={donateContainerId}
       data-donate-container="true"
       aria-label="Instalar aplicación, seguir y compartir NOTICIASE"
-      className="rounded-xl border p-5 sm:p-6 my-6 space-y-4"
+      className="@container rounded-xl border p-5 sm:p-6 my-6 space-y-4"
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-subtle)",
         borderLeft: "4px solid #0070ba",
       }}
     >
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div className="flex items-start gap-3">
+      <div className="flex flex-col @4xl:flex-row @4xl:items-center @4xl:justify-between gap-5">
+        <div className="flex items-start gap-3 min-w-0 @4xl:max-w-md">
           <div className="w-11 h-11 rounded-lg bg-[#0070ba]/15 text-[#0070ba] flex items-center justify-center shrink-0">
             <Coffee className="w-6 h-6" aria-hidden="true" />
           </div>
@@ -132,7 +132,7 @@ export function CoffeeDonateInline({ compact = false }) {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2.5 shrink-0">
+        <div className="flex flex-col @xl:flex-row @xl:flex-wrap gap-2.5 @4xl:shrink-0">
           <div className="flex flex-wrap items-center gap-2">
             {!isInstalled && (
               <button

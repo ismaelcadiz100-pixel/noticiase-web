@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { extractYouTubeId, formatTimeShort, isBreakingNews, readingTime, timeAgo } from "../lib/textUtils.js";
+import { extractYouTubeId, formatTimeShort, isBreakingNews, readableAccent, readingTime, timeAgo } from "../lib/textUtils.js";
 
 export const NewsCard = memo(function NewsCard({
   item,
@@ -88,7 +88,7 @@ export const NewsCard = memo(function NewsCard({
                 )}
                 <span
                   className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs"
-                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
+                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
                 >
                   {item.fuente}
                 </span>
@@ -144,7 +144,7 @@ export const NewsCard = memo(function NewsCard({
             <Link
               to={`/noticia/${item.id}`}
               className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider hover:underline"
-              style={{ color: accent }}
+              style={{ color: readableAccent(accent) }}
             >
               Leer ficha completa <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
@@ -195,7 +195,7 @@ export const NewsCard = memo(function NewsCard({
               <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <span
                   className="px-2 py-0.5 font-bold uppercase rounded-xs truncate"
-                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
+                  style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
                 >
                   {item.fuente}
                 </span>
@@ -251,7 +251,7 @@ export const NewsCard = memo(function NewsCard({
             </Link>
           </div>
           <div className="mt-3 pt-2 border-t flex items-center justify-between font-mono text-[11px]" style={{ borderColor: "var(--border-subtle)" }}>
-            <Link to={`/noticia/${item.id}`} className="inline-flex items-center gap-1 font-bold hover:underline" style={{ color: accent }}>
+            <Link to={`/noticia/${item.id}`} className="inline-flex items-center gap-1 font-bold hover:underline" style={{ color: readableAccent(accent) }}>
               Leer ficha <ArrowRight className="w-3 h-3" />
             </Link>
             <span style={{ color: "var(--text-muted)" }}>{rt}</span>
@@ -278,7 +278,7 @@ export const NewsCard = memo(function NewsCard({
             </span>
             <span
               className="px-1.5 py-0.5 rounded-xs font-bold uppercase truncate max-w-[160px] sm:max-w-none"
-              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
+              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
             >
               {item.fuente}
             </span>
@@ -376,7 +376,7 @@ export const NewsCard = memo(function NewsCard({
           <div className="flex items-center gap-1.5 min-w-0 max-w-[68%]">
             <span
               className="px-2 py-0.5 font-bold uppercase tracking-wider rounded-xs truncate"
-              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: accent }}
+              style={{ backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)", color: readableAccent(accent) }}
             >
               {item.fuente}
             </span>
@@ -416,7 +416,7 @@ export const NewsCard = memo(function NewsCard({
           <Link
             to={`/noticia/${item.id}`}
             className="inline-flex items-center gap-1 font-bold hover:underline"
-            style={{ color: accent }}
+            style={{ color: readableAccent(accent) }}
           >
             Leer ficha <ArrowRight className="w-3 h-3" aria-hidden="true" />
           </Link>

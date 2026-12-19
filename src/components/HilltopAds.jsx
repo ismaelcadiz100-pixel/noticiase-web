@@ -57,11 +57,34 @@ export function HilltopSlot({ name, className = "" }) {
   const spec = HILLTOP_SLOTS[name];
   const [isMobile] = useState(() => typeof window !== "undefined" && window.matchMedia?.(MOBILE_QUERY).matches === true);
   const [failed, setFailed] = useState(false);
+  const [near, setNear] = useState(false);
   const box = useRef(null);
   const show = ADS_ENABLED && consent?.ads === true && !!spec && (!spec.mobileOnly || isMobile) && !failed;
 
+  // El hueco ocupa su sitio desde el principio, pero el anuncio se pide cuando el lector
+  // se acerca (unas dos pantallas antes): la página carga antes y el anuncio se ve de verdad.
   useEffect(() => {
-    if (!show) return undefined;
+    if (!show || near) return undefined;
+    const el = box.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [show, near]);
+
+  useEffect(() => {
+    if (!show || !near) return undefined;
     let cancelled = false;
     loadAdsConfig().then((config) => {
       if (cancelled || !box.current) return;
@@ -76,7 +99,7 @@ export function HilltopSlot({ name, className = "" }) {
       cancelled = true;
       box.current?.replaceChildren();
     };
-  }, [show, name]);
+  }, [show, near, name]);
 
   if (!show) return null;
   return (
@@ -87,6 +110,7 @@ export function HilltopSlot({ name, className = "" }) {
       <div
         ref={box}
         data-no-popunder
+        className="ad-slot-box"
         style={{ width: spec.width, height: spec.height, maxWidth: "100%", overflow: "hidden" }}
       />
     </aside>
