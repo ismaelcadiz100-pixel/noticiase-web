@@ -60,3 +60,20 @@ test("la página de noticia muestra el análisis y el build reentrena el modelo"
   assert.match(fs.readFileSync("src/pages/Noticia.jsx", "utf8"), /<NewsInsights article=\{article\}/);
   assert.match(fs.readFileSync("scripts/fetch-news.mjs", "utf8"), /insights-model\.json/);
 });
+
+test("el análisis manual guarda el voto solo en el dispositivo y da un resultado coherente", async () => {
+  const { solutionOptions, saveVote, readVotes, tallyByKind, expectedResult, describeTarget } = await import("../../src/lib/insights.js");
+  const mem = new Map();
+  const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  assert.equal(solutionOptions("Suceso").length, 4);
+  saveVote("n1", "info", "Suceso", storage);
+  saveVote("n2", "inventada", "Suceso", storage); // opción no válida: se ignora
+  saveVote("n3", "medidas", "Suceso", storage);
+  const votes = readVotes(storage);
+  assert.deepEqual(Object.keys(votes).sort(), ["n1", "n3"]);
+  assert.equal(tallyByKind(votes, "Suceso").total, 2);
+  const r = expectedResult("info", { scenario: { text: "X" }, outcome: { outlets: 1 } });
+  assert.match(r.cobertura, /un solo medio/);
+  assert.match(r.auto, /cada 2 h/);
+  assert.ok(describeTarget({ categoria: "sucesos", lang: "es", titulo: "Detenido un hombre" }).problem.length > 10);
+});

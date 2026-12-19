@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchInsightsModel } from "../lib/newsApi.js";
 import {
-  HEADS, describeOutcome, describeTarget, featureVector, likelyScenario,
-  predictHeads, probabilityBand, storyState,
+  HEADS, describeOutcome, describeTarget, expectedResult, featureVector, likelyScenario,
+  predictHeads, probabilityBand, readVotes, saveVote, solutionOptions, storyState, tallyByKind,
 } from "../lib/insights.js";
 
 const pct = (p) => (p == null ? "—" : `${Math.round(p * 100)} %`);
@@ -20,6 +20,7 @@ export function NewsInsights({ article, members }) {
     return () => { alive = false; };
   }, []);
 
+  const [votes, setVotes] = useState(() => readVotes());
   const data = useMemo(() => {
     if (!article) return null;
     const now = Date.now();
@@ -35,6 +36,10 @@ export function NewsInsights({ article, members }) {
 
   if (!data) return null;
   const { heads, outcome, scenario, target } = data;
+  const options = solutionOptions(target.kindId);
+  const chosen = votes[article.id]?.option || null;
+  const { tally, total } = tallyByKind(votes, target.kindId);
+  const result = chosen ? expectedResult(chosen, { scenario, outcome }) : null;
   const reliable = model && HEADS.some((h) => model.metrics?.[h.id]?.reliable);
 
   return (
@@ -101,6 +106,44 @@ export function NewsInsights({ article, members }) {
         <p className="font-bold" style={{ color: "var(--text-primary)" }}>Objetivo y a quién va dirigida (orientativo)</p>
         <p><strong>Tipo:</strong> {target.kind}. <strong>Objetivo habitual:</strong> {target.goal}.</p>
         <p><strong>Público probable:</strong> {target.audience}.</p>
+      </div>
+
+      <div className="text-xs space-y-2" style={{ color: "var(--text-secondary)" }} data-testid="manual-analysis">
+        <p className="font-bold" style={{ color: "var(--text-primary)" }}>Análisis manual: tú eliges</p>
+        <p><strong>Problema (orientativo):</strong> {target.problem}</p>
+        <p id={`sol-${article.id}`}><strong>¿Qué prefieres que pase con esta noticia?</strong> Pulsa una opción:</p>
+        <div role="group" aria-labelledby={`sol-${article.id}`} className="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+          {options.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={chosen === o.id}
+              onClick={() => setVotes(saveVote(article.id, o.id, target.kindId))}
+              className="text-left px-3 py-2 min-h-[44px] rounded-md border text-xs"
+              style={{
+                borderColor: chosen === o.id ? "var(--brand-accent)" : "var(--border-subtle)",
+                backgroundColor: chosen === o.id ? "var(--bg-card)" : "transparent",
+                color: "var(--text-primary)",
+                fontWeight: chosen === o.id ? 700 : 500,
+              }}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+        {result && (
+          <div className="space-y-1" role="status" aria-live="polite">
+            <p className="font-bold" style={{ color: "var(--text-primary)" }}>Resultado esperado con tu elección</p>
+            {result.escenario && <p><strong>Escenario de cobertura más probable:</strong> {result.escenario}.</p>}
+            <p>{result.cobertura}. {result.opcion}</p>
+            <p>{result.auto}</p>
+            <p style={{ color: "var(--text-muted)" }}>
+              Tus votos en noticias de este tipo ({target.kindId}): {total}
+              {total > 0 && ` · ${options.filter((o) => tally[o.id]).map((o) => `${o.label.split(" ").slice(0, 3).join(" ")}… ${tally[o.id]}`).join(" · ")}`}.
+              Tu voto se guarda solo en este dispositivo; aún no hay recuento entre lectores.
+            </p>
+          </div>
+        )}
       </div>
 
       <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
