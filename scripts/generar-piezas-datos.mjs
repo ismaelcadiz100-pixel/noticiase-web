@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MIN_PALABRAS, palabrasPieza, tiempoLecturaMin, buildBoeSeccionPiece, SECCIONES_BOE, contarTipos, nombreOrganismo, parseGeneracion, buildGeneracionPiece, GENERACION_URL } from "./lib/piezas-largas.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_FILE = path.resolve(__dirname, "../src/data/piezas-automaticas.json");
@@ -129,6 +130,22 @@ export function buildPvpcPiece(ymd, hours, { previous = null, nowIso = new Date(
     })
     .filter(Boolean);
   const finDeSemana = porPeriodo.length === 1;
+  const FRANJAS = [["la madrugada", 0, 6], ["la mañana", 6, 12], ["el mediodía", 12, 16], ["la tarde", 16, 20], ["la noche", 20, 24]];
+  const franjas = FRANJAS.map(([nombre, a, b]) => {
+    const hs = hours.filter((x) => x.h >= a && x.h < b);
+    return hs.length ? { nombre, a, b, media: hs.reduce((t, x) => t + x.eurKwh, 0) / hs.length } : null;
+  }).filter(Boolean);
+  const fBarata = [...franjas].sort((x, y) => x.media - y.media)[0];
+  const fCara = [...franjas].sort((x, y) => y.media - x.media)[0];
+  const franjasTexto = `Por franjas del día, ${franjas.map((f) => `${f.nombre} (de ${f.a} a ${f.b} h) promedia ${eur(f.media)}`).join("; ")}. La franja más barata es ${fBarata.nombre}, con ${eur(fBarata.media)}, y la más cara es ${fCara.nombre}, con ${eur(fCara.media)}: una diferencia de ${eur(fCara.media - fBarata.media)} entre una y otra.`;
+  const top5b = sorted.slice(0, 5).sort((a, b) => a.h - b.h);
+  const top5c = sorted.slice(-5).sort((a, b) => a.h - b.h);
+  const tresB = sorted.slice(0, 3).reduce((t, x) => t + x.eurKwh, 0) / 3;
+  const tresC = sorted.slice(-3).reduce((t, x) => t + x.eurKwh, 0) / 3;
+  const rankingTexto = `Las cinco horas más baratas del día son ${top5b.map((x) => `${tramo(x.h)} (${eur(x.eurKwh)})`).join(", ")}; las cinco más caras, ${top5c.map((x) => `${tramo(x.h)} (${eur(x.eurKwh)})`).join(", ")}.`;
+  const ahorroTexto = `Un ejemplo con números: si un hogar concentra 3 kWh de consumo que se puede aplazar, como una lavadora, un lavavajillas y una plancha, en las tres horas más baratas en vez de en las tres más caras, el coste de la energía pasa de ${euros(3 * tresC)} a ${euros(3 * tresB)}, es decir, ${euros(3 * (tresC - tresB))} menos en un solo día. Repetido a lo largo de un mes, el hábito de mover consumos suma una cantidad apreciable, aunque nunca sustituye a contratar la tarifa que mejor encaje con cada hogar.`;
+  const pvpcTexto = "El PVPC (precio voluntario para el pequeño consumidor) es la tarifa regulada a la que pueden acogerse los hogares y pequeños negocios con hasta 10 kW de potencia contratada. Su precio cambia cada hora porque sigue el del mercado mayorista de electricidad y, desde 2024, incorpora de forma gradual una parte de precios de mercados a plazo, lo que suaviza las subidas y bajadas bruscas. Quienes tienen un contrato de mercado libre pagan el precio pactado con su comercializadora, que puede ser fijo o variable, y no se rigen por esta serie.";
+  const tablaTexto = "En la tabla de abajo figuran las 24 horas del día con su precio en euros por kilovatio hora, un nivel relativo (barata, media o cara, según el tercio del día en el que cae) y el periodo de la tarifa 2.0TD, que es el que determina los peajes que se aplican a cada hora.";
   const periodosTexto = finDeSemana
     ? `Al ser fin de semana, las 24 horas son periodo valle de la tarifa 2.0TD, que tiene los peajes y cargos más bajos.`
     : `Por periodos de la tarifa 2.0TD, la media es de ${porPeriodo.map((x) => `${eur(x.media)} en ${x.p.toLowerCase()} (${x.n} h)`).join(", ")}. El valle va de 0 a 8 h; la punta, de 10 a 14 h y de 18 a 22 h; el resto del día es llano.`;
@@ -156,7 +173,12 @@ export function buildPvpcPiece(ymd, hours, { previous = null, nowIso = new Date(
     parrafos: [
       `Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el ${dia}. El precio medio del día es de ${eur(avg)}, con un mínimo de ${eur(min.eurKwh)} entre las ${tramo(min.h)} y un máximo de ${eur(max.eurKwh)} entre las ${tramo(max.h)}.${comparacion ? ` ${comparacion}` : ""}`,
       periodosTexto,
+      franjasTexto,
+      rankingTexto,
       usosTexto,
+      ahorroTexto,
+      pvpcTexto,
+      tablaTexto,
       `La diferencia entre la hora más cara y la más barata es de ${eur(max.eurKwh - min.eurKwh)}. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.`,
       "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
       "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada.",
@@ -235,6 +257,17 @@ export function buildBoePiece(ymd, boe, { nowIso = new Date().toISOString() } = 
   const topOrganismos = [...porOrganismo.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es")).slice(0, 5);
   const num = boe.numero ? ` n.º ${boe.numero}` : "";
   const nGen = generales?.items.length || 0;
+  const todos = boe.secciones.flatMap((s) => s.items);
+  const tipos = contarTipos(todos);
+  const RESUMEN_SECCION = { I: "la I, de disposiciones generales", II: "la II, de autoridades y personal", III: "la III, de otras disposiciones", IV: "la IV, de la Administración de Justicia", V: "la V, de anuncios" };
+  const clavesPresentes = [...new Set(boe.secciones.filter((s) => s.items.length).map((s) => { const m = String(s.nombre).match(/^(I{1,3}|IV|V)\s*\./i); return m ? m[1].toUpperCase() : null; }).filter(Boolean))];
+  const destacadasTexto = `Entre las publicaciones destacadas del día figuran: ${destacadas.map((it) => `${it.departamento ? `${nombreOrganismo(it.departamento)}: ` : ""}«${recorta(it.titulo, 230)}»`).join("; ")}.`;
+  const tiposTexto = tipos.length
+    ? `Por tipo de texto, según el título oficial de cada publicación, el boletín del día incluye ${tipos.map(([n, c]) => `${c} ${n}`).join(", ")}. Un texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, así que las cifras no tienen por qué sumar el total.`
+    : "";
+  const seccionesTexto = clavesPresentes.length
+    ? `El BOE ordena lo que publica en secciones: ${clavesPresentes.map((k) => RESUMEN_SECCION[k]).filter(Boolean).join("; ")}. Cada una tiene su propia pieza automática del día, con los títulos oficiales organismo por organismo, cuando hay textos suficientes.`
+    : "";
 
   return {
     slug: `boe-${ymd}`,
@@ -259,8 +292,10 @@ export function buildBoePiece(ymd, boe, { nowIso = new Date().toISOString() } = 
       ...(topOrganismos.length > 1
         ? [`Los organismos con más publicaciones hoy son: ${topOrganismos.map(([n, c]) => `${n.charAt(0)}${n.slice(1).toLowerCase()} (${c})`).join(", ")}.`]
         : []),
-      "Las secciones del BOE ordenan lo publicado: la I recoge las disposiciones generales; la II, nombramientos, oposiciones y concursos; la III, otras disposiciones como convenios, subvenciones y ayudas; la IV, la Administración de Justicia, y la V, anuncios de licitaciones y otros avisos.",
-      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes.",
+      destacadasTexto,
+      ...(tiposTexto ? [tiposTexto] : []),
+      ...(seccionesTexto ? [seccionesTexto] : []),
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008.",
       "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente.",
     ],
     tabla: {
@@ -305,6 +340,15 @@ export function buildLuzSemanaPiece(lunes, dias, { anterior = null, nowIso = new
       ? `La media semanal es prácticamente igual a la de la semana anterior (${eur(mAnt)}).`
       : `La media semanal ${diff > 0 ? "sube" : "baja"} un ${pct(diff)} respecto a la semana anterior (${eur(mAnt)}).`;
   }
+  const esFinde = (d) => { const w = new Date(`${d.fecha}T12:00:00Z`).getUTCDay(); return w === 0 || w === 6; };
+  const lab = dias.filter((d) => !esFinde(d));
+  const fin = dias.filter(esFinde);
+  const mediaDe = (l) => l.reduce((a, b) => a + b.media, 0) / l.length;
+  const diaATexto = dias.map((d) => `el ${fechaLarga(d.fecha)} la media fue de ${eur(d.media)}, con horas entre ${eur(d.min)} y ${eur(d.max)}`).join("; ");
+  const laborablesTexto = `Los días laborables (de lunes a viernes) la media fue de ${eur(mediaDe(lab))} y el fin de semana, de ${eur(mediaDe(fin))}: ${Math.abs(mediaDe(fin) - mediaDe(lab)) < 0.0005 ? "prácticamente igual" : mediaDe(fin) < mediaDe(lab) ? `el fin de semana resultó ${eur(mediaDe(lab) - mediaDe(fin))} más barato` : `el fin de semana resultó ${eur(mediaDe(fin) - mediaDe(lab))} más caro`}. Conviene recordar que, en la tarifa 2.0TD, sábados y domingos todo el día es periodo valle, con los peajes más bajos, pero eso solo es una parte del precio: lo que más pesa en cada hora es el precio de la energía en el mercado.`;
+  const dispersion = Math.max(...dias.map((d) => d.max)) - Math.min(...dias.map((d) => d.min));
+  const dispersionTexto = `Entre la hora más barata y la más cara de toda la semana hubo ${eur(dispersion)} de diferencia, lo que da una idea de lo que se juega un hogar al elegir bien cuándo pone la lavadora, el horno o la carga del coche eléctrico. En la tabla de abajo se ven, día a día, la media, la hora más barata y la más cara.`;
+  const porQueTexto = "Los precios del PVPC cambian de un día a otro por varias razones a la vez: la demanda, que sube con el frío o el calor y baja en festivos y fines de semana; la producción renovable, ya que con mucho viento, sol o agua el mercado mayorista se abarata; y el precio del gas, que fija el precio en las horas en las que hace falta una central de ciclo combinado. Por eso un resumen semanal sirve para ver la tendencia y no solo el dato de un día aislado.";
   return {
     slug: `precio-luz-semana-${lunes}`,
     titulo: `La luz en la semana ${rango}: el día más barato fue el ${fechaLarga(barato.fecha)}`,
@@ -327,7 +371,11 @@ export function buildLuzSemanaPiece(lunes, dias, { anterior = null, nowIso = new
     parrafos: [
       `Con los precios horarios que Red Eléctrica publicó para cada día, el PVPC de la tarifa 2.0TD tuvo una media de ${eur(media)} en la semana ${rango}.${comparacion ? ` ${comparacion}` : ""}`,
       `La hora más barata de toda la semana costó ${eur(minimo.min)} (${fechaLarga(minimo.fecha)}) y la más cara, ${eur(maximo.max)} (${fechaLarga(maximo.fecha)}). Entre el día más barato y el más caro hubo ${eur(caro.media - barato.media)} de diferencia en la media diaria.`,
-      "Los fines de semana todo el día es periodo valle, con peajes más bajos, pero el precio de la energía depende sobre todo del mercado mayorista: de la demanda, del viento, del sol y del gas.",
+      `Día a día: ${diaATexto}.`,
+      laborablesTexto,
+      dispersionTexto,
+      porQueTexto,
+      `Qué puede hacer cada hogar con esta información: mirar el precio de las horas de la semana siguiente cuando Red Eléctrica lo publica, dejar para las horas baratas los consumos que no corren prisa, como la lavadora, el lavavajillas o la carga del coche eléctrico, y evitar las horas punta de lunes a viernes, de 10 a 14 h y de 18 a 22 h, para el uso del horno o la plancha. La media semanal de ${eur(media)} es una referencia útil para comparar con las semanas siguientes.`,
       "Esta pieza se genera automáticamente con las piezas diarias de NOTICIASE, que usan los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0). Si falta algún día de la semana, no se publica.",
     ],
     tabla: {
@@ -406,6 +454,19 @@ export function buildEuriborPiece(data, { nowIso = new Date().toISOString() } = 
     claveHipoteca = `Hipoteca de ejemplo (${capital.toLocaleString("es-ES")} €, ${anios} años, euríbor + ${String(diferencial).replace(".", ",")}): ${euros(ahora)} al mes frente a ${euros(antes)} hace un año.`;
   }
 
+  const max = [...serie].sort((a, b) => b.value - a.value)[0];
+  const min = [...serie].sort((a, b) => a.value - b.value)[0];
+  const mediaSerie = serie.reduce((a, b) => a + b.value, 0) / serie.length;
+  const serieTexto = `En los ${serie.length} meses de la serie, de ${mesLargo(serie[0].period)} a ${mes}, el euríbor a 12 meses ha oscilado entre un máximo del ${tasa(max.value)} (${mesLargo(max.period)}) y un mínimo del ${tasa(min.value)} (${mesLargo(min.period)}), con una media de ${tasa(mediaSerie)}. El dato de ${mes} está ${act.value >= mediaSerie ? "por encima" : "por debajo"} de esa media en ${pp(act.value - mediaSerie)}.`;
+  const { capital: cap, anios: an, diferencial: dif } = HIPOTECA;
+  const cuotaBase = cuotaHipoteca(cap, an, Math.max(0, act.value + dif));
+  const escenario = (delta) => {
+    const c = cuotaHipoteca(cap, an, Math.max(0, act.value + delta + dif));
+    return `con el euríbor en el ${tasa(act.value + delta)} la cuota sería de ${euros(c)} (${c >= cuotaBase ? "+" : "−"}${euros(Math.abs(c - cuotaBase))} al mes)`;
+  };
+  const escenariosTexto = `Para ver cuánto pesa cada décima, con la misma hipoteca de ejemplo (${cap.toLocaleString("es-ES")} € a ${an} años y euríbor más ${String(dif).replace(".", ",")}): ${escenario(0.25)}; ${escenario(-0.25)}; ${escenario(0.5)}; ${escenario(-0.5)}. Son cálculos de cuota con el sistema de amortización francés y sin comisiones ni seguros vinculados.`;
+  const tiposTexto = "Qué hipotecas se ven afectadas: las variables se revisan periódicamente sumando al euríbor un diferencial pactado, y por eso su cuota cambia con el índice; las fijas mantienen el mismo tipo durante todo el contrato y no se ven afectadas, y las mixtas combinan un primer tramo fijo con un segundo tramo variable. El euríbor que se aplica en cada revisión es el que indica la escritura, que suele ser el de uno o dos meses antes de la fecha de revisión.";
+  const calculoTexto = "El euríbor lo calcula el European Money Markets Institute (EMMI) a partir de datos de un panel de bancos y se publica para varios plazos: una semana, uno, tres, seis y doce meses. El valor que se usa en las hipotecas es el de 12 meses y, como tipo oficial de referencia, se toma su media mensual, que es la que recoge el Banco Central Europeo en esta pieza.";
   return {
     slug: `euribor-${act.period}`,
     titulo: `El euríbor a 12 meses ${verbo === "repite" ? "repite" : verbo === "sube" ? "sube" : "baja"} en ${mes} y queda en el ${tasa(act.value)}`,
@@ -429,6 +490,10 @@ export function buildEuriborPiece(data, { nowIso = new Date().toISOString() } = 
       `El Banco Central Europeo ha publicado la media mensual del euríbor a 12 meses de ${mes}: ${tasa(act.value)}. ${verbo === "repite" ? "Es el mismo valor que el mes anterior." : `${verbo === "sube" ? "Sube" : "Baja"} ${pp(dMes)} respecto a ${mesLargo(prev.period)}, cuando fue del ${tasa(prev.value)}.`}${hace12 ? ` Hace un año, en ${mesLargo(hace12.period)}, estaba en el ${tasa(hace12.value)}.` : ""}`,
       ...(hipoteca ? [hipoteca] : []),
       ...(data.m6 || data.m3 ? [`En los plazos más cortos, la media de ${mes} fue del ${[data.m6 && `${tasa(data.m6.value)} a seis meses`, data.m3 && `${tasa(data.m3.value)} a tres meses`].filter(Boolean).join(" y del ")}. Algunos préstamos y cuentas usan estos plazos como referencia.`] : []),
+      serieTexto,
+      escenariosTexto,
+      tiposTexto,
+      calculoTexto,
       "El euríbor a 12 meses es el índice de referencia de la mayoría de las hipotecas variables en España. Las hipotecas se revisan cada seis o doce meses con el último dato publicado, por eso el efecto llega con retraso y depende de la fecha de revisión de cada contrato.",
       "Esta pieza se genera automáticamente con el portal de datos del Banco Central Europeo (media mensual del euríbor), sin redacción humana. El dato oficial lo elabora el EMMI; el Banco de España publica también el valor como índice hipotecario oficial.",
     ],
@@ -454,12 +519,26 @@ export function prune(list, now = new Date()) {
   return list.filter((a) => new Date(a.fechaPublicacion).getTime() >= limit);
 }
 
-export async function generate(list, { now = new Date(), fetchers = { pvpc: fetchPvpc, boe: fetchBoe, euribor: fetchEuribor }, log = console.error } = {}) {
+export async function generate(list, { now = new Date(), fetchers = { pvpc: fetchPvpc, boe: fetchBoe, euribor: fetchEuribor, generacion: fetchGeneracion }, log = console.error } = {}) {
   const out = [...list];
   const has = (slug) => out.some((a) => a.slug === slug);
   const nowIso = now.toISOString();
   const today = madridYmd(now);
   let nuevas = 0;
+
+  // Regla de Ismael (20/12): ninguna pieza se publica con menos de MIN_PALABRAS palabras.
+  const agregar = (piece) => {
+    if (!piece) return false;
+    const n = palabrasPieza(piece);
+    if (n < MIN_PALABRAS) {
+      log(`[${piece.slug}] ${n} palabras: no llega a ${MIN_PALABRAS}, no se publica`);
+      return false;
+    }
+    piece.tiempoLectura = tiempoLecturaMin(n);
+    out.push(piece);
+    nuevas++;
+    return true;
+  };
 
   for (const ymd of [today, addDays(today, 1)]) {
     const slug = `precio-luz-${ymd}`;
@@ -468,22 +547,47 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
       const hours = await fetchers.pvpc(ymd);
       if (!hours) { log(`[luz ${ymd}] sin datos completos todavía`); continue; }
       const previous = out.find((a) => a.slug === `precio-luz-${addDays(ymd, -1)}`) || null;
-      out.push(buildPvpcPiece(ymd, hours, { previous, nowIso }));
-      nuevas++;
+      agregar(buildPvpcPiece(ymd, hours, { previous, nowIso }));
     } catch (e) {
       log(`[luz ${ymd}] ${e.message}`);
     }
   }
 
-  // El BOE no se publica los domingos.
+  // El BOE no se publica los domingos. Un resumen y una pieza por cada sección con textos suficientes.
   const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
-  if (weekday !== 0 && !has(`boe-${today}`)) {
-    try {
-      const boe = await fetchers.boe(today);
-      if (boe) { out.push(buildBoePiece(today, boe, { nowIso })); nuevas++; }
-      else log(`[BOE ${today}] sumario vacío`);
-    } catch (e) {
-      log(`[BOE ${today}] ${e.message}`);
+  if (weekday !== 0) {
+    const faltan = !has(`boe-${today}`) || Object.values(SECCIONES_BOE).some((m) => !has(`boe-${m.slug}-${today}`));
+    if (faltan) {
+      try {
+        const boe = await fetchers.boe(today);
+        if (!boe) log(`[BOE ${today}] sumario vacío`);
+        else {
+          if (!has(`boe-${today}`)) agregar(buildBoePiece(today, boe, { nowIso }));
+          for (const clave of Object.keys(SECCIONES_BOE)) {
+            if (has(`boe-${SECCIONES_BOE[clave].slug}-${today}`)) continue;
+            agregar(buildBoeSeccionPiece(today, boe, clave, { nowIso }));
+          }
+        }
+      } catch (e) {
+        log(`[BOE ${today}] ${e.message}`);
+      }
+    }
+  }
+
+  // Generación eléctrica del día anterior (el día completo ya está publicado).
+  if (fetchers.generacion) {
+    const ayer = addDays(today, -1);
+    if (!has(`generacion-${ayer}`)) {
+      try {
+        const data = await fetchers.generacion(ayer);
+        if (!data) log(`[generación ${ayer}] sin datos completos`);
+        else {
+          const previous = out.find((a) => a.slug === `generacion-${addDays(ayer, -1)}`) || null;
+          agregar(buildGeneracionPiece(ayer, data, { previous, nowIso }));
+        }
+      } catch (e) {
+        log(`[generación ${ayer}] ${e.message}`);
+      }
     }
   }
 
@@ -491,10 +595,7 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
   const lunesPasado = addDays(lunesDe(today), -7);
   if (!has(`precio-luz-semana-${lunesPasado}`)) {
     const dias = semanaDeLuz(out, lunesPasado);
-    if (dias) {
-      out.push(buildLuzSemanaPiece(lunesPasado, dias, { anterior: semanaDeLuz(out, addDays(lunesPasado, -7)), nowIso }));
-      nuevas++;
-    }
+    if (dias) agregar(buildLuzSemanaPiece(lunesPasado, dias, { anterior: semanaDeLuz(out, addDays(lunesPasado, -7)), nowIso }));
   }
 
   // Euríbor: una pieza por mes, en cuanto el BCE publica la media mensual.
@@ -502,7 +603,7 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
     try {
       const data = await fetchers.euribor();
       const ultimo = data?.serie?.[data.serie.length - 1]?.period;
-      if (ultimo && !has(`euribor-${ultimo}`)) { out.push(buildEuriborPiece(data, { nowIso })); nuevas++; }
+      if (ultimo && !has(`euribor-${ultimo}`)) agregar(buildEuriborPiece(data, { nowIso }));
     } catch (e) {
       log(`[euríbor] ${e.message}`);
     }
@@ -510,6 +611,10 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
 
   const final = prune(out, now).sort((a, b) => new Date(b.fechaPublicacion) - new Date(a.fechaPublicacion));
   return { list: final, nuevas, cambios: nuevas > 0 || final.length !== list.length };
+}
+
+async function fetchGeneracion(ymd) {
+  return parseGeneracion(JSON.parse(await fetchText(GENERACION_URL(ymd), { accept: "application/json", timeoutMs: 15000 })), ymd);
 }
 
 // realpath en los dos lados: en GitHub Actions la carpeta de trabajo es un enlace simbólico

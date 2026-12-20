@@ -456,8 +456,8 @@ function writeAutomaticPieces() {
   const dir = path.join(DIST, "data", "piezas");
   fs.mkdirSync(dir, { recursive: true });
   const sorted = [...AUTOMATIC_PIECES].sort((a, b) => new Date(b.fechaPublicacion) - new Date(a.fechaPublicacion));
-  // El índice solo lleva las 30 más recientes para que la portada lo cargue rápido.
-  fs.writeFileSync(path.join(dir, "indice.json"), JSON.stringify(sorted.slice(0, 30).map(lightPiece)));
+  // El índice solo lleva las 60 más recientes para que la portada lo cargue rápido.
+  fs.writeFileSync(path.join(dir, "indice.json"), JSON.stringify(sorted.slice(0, 60).map(lightPiece)));
   for (const p of sorted) {
     if (/^[a-z0-9-]+$/.test(p.slug)) fs.writeFileSync(path.join(dir, `${p.slug}.json`), JSON.stringify(p));
   }
