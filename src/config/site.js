@@ -51,6 +51,12 @@ export const SITE_CONFIG = {
   paypalDonationsEnabled: true,
   paypalSuggestedAmount: 1,
   paypalCurrency: "EUR",
+  // Google AdSense. ID público de editor (ca-pub-…) que da el panel de AdSense.
+  // Vacío = la web no carga nada de Google Ads, no hay ads.txt y el aviso de cookies sigue como hoy.
+  adsenseClient: "",
+  // IDs de los bloques de anuncio manuales (data-ad-slot). Vacíos = no se pinta ningún hueco.
+  adsenseSlots: { portada: "", noticia: "" },
+
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
 
