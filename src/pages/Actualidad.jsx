@@ -239,6 +239,7 @@ export default function Actualidad() {
                 {article.parrafos.map((p, idx) => (
                   <Fragment key={idx}>
                     <p style={{ color: "var(--text-primary)" }}>{p}</p>
+                    {idx === 1 && article.parrafos.length >= 4 && <AdSlot name="inArticle" format="inArticle" />}
                   </Fragment>
                 ))}
               </div>
@@ -357,6 +358,8 @@ export default function Actualidad() {
             <AdSlot name="noticia" />
 
             <CoffeeDonateInline />
+
+            <AdSlot name="multiplex" format="multiplex" />
 
             <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline">
               <ChevronLeft className="w-4 h-4" /> Volver a Redacción Propia

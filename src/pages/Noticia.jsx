@@ -624,6 +624,8 @@ export default function Noticia() {
                 </div>
               </section>
             )}
+
+            <AdSlot name="multiplex" format="multiplex" />
           </article>
         )}
       </main>
