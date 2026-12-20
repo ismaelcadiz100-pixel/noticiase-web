@@ -157,7 +157,15 @@ export default function Legal({ mode = "aviso-legal" }) {
             2. Autor y responsable editorial
           </h2>
           <p>
-            <strong>{SITE_CONFIG.owner}</strong> es el titular, director y único redactor de NOTICIASE 24 H. Escribe, verifica y firma todas las piezas de <Link to="/actualidad" className="underline text-brand">Redacción Propia</Link>, decide qué se publica y responde de su contenido. Cada pieza indica su fecha de publicación y, si cambia, la de actualización, y enlaza las fuentes oficiales consultadas.
+            <strong>{SITE_CONFIG.owner}</strong> es el titular y director de NOTICIASE 24 H, decide qué se publica y responde de su contenido. NOTICIASE tiene tres tipos de contenido, y cada uno se identifica en la propia web:
+          </p>
+          <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+            <li><strong>Redacción Propia:</strong> crónicas y guías escritas, verificadas y firmadas por su titular, con fuentes primarias enlazadas.</li>
+            <li><strong>Piezas automáticas:</strong> datos oficiales (luz, BOE, euríbor…) convertidos en texto por un programa del proyecto. Llevan la etiqueta «Automática», no van firmadas por una persona y explican su método en cada pieza.</li>
+            <li><strong>Corredera de titulares:</strong> enlaces a medios externos, ordenados automáticamente; el contenido es del medio de origen.</li>
+          </ul>
+          <p>
+            Cada pieza indica su fecha de publicación y, si cambia, la de actualización, y enlaza las fuentes consultadas. Quien quiera saber más del proyecto o proponer mejoras puede escribir por la página de <Link to="/contacto" className="underline text-brand">contacto</Link>.
           </p>
           <p>
             NOTICIASE no pertenece a ningún grupo de comunicación, partido político ni empresa, y no recibe dinero público. Los anunciantes no intervienen en la selección ni en la redacción de las noticias. Contacto directo con el autor, también para rectificaciones:{" "}
@@ -171,10 +179,10 @@ export default function Legal({ mode = "aviso-legal" }) {
           </h2>
           <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
             <li>
-              <strong>Doble capa informativa:</strong> las piezas de <em>Redacción Propia</em> están firmadas, documentadas con fuentes primarias oficiales y supervisadas editorialmente; las tarjetas de la corredera externa muestran titular, hora, medio de origen y enlace directo al editor original.
+              <strong>Doble capa informativa:</strong> las piezas de <em>Redacción Propia</em> están firmadas y documentadas con fuentes primarias oficiales; las piezas automáticas se identifican como tales; las tarjetas de la corredera externa muestran titular, hora, medio de origen y enlace directo al editor original.
             </li>
             <li>
-              <strong>Uso transparente de automatización:</strong> utilizamos procesos automáticos únicamente para ordenar feeds públicos, depurar duplicados y clasificar secciones; toda guía o crónica propia firmada cuenta con revisión y responsabilidad editorial humana.
+              <strong>Uso transparente de automatización:</strong> usamos procesos automáticos para ordenar feeds públicos, depurar duplicados, clasificar secciones y generar las piezas automáticas descritas abajo. Las crónicas y guías firmadas las escribe y revisa su titular.
             </li>
             <li id="piezas-automaticas">
               <strong>Piezas automáticas con datos oficiales:</strong> se publican solas, marcadas como «Automática»: cada día, el precio horario de la luz (PVPC) y la generación eléctrica del día anterior con los datos de Red Eléctrica, y el sumario del BOE con su API de datos abiertos, con una pieza por cada sección que tenga textos suficientes; cada lunes, el resumen de la luz de la semana anterior, y cada mes, el euríbor a 12 meses con la media oficial del Banco Central Europeo y una hipoteca de ejemplo. Se generan sin redacción humana, solo con cifras y títulos oficiales y cálculos explicados, tienen un mínimo de 550 palabras, enlazan siempre a la fuente y no se publican si la fuente no da datos completos o si no llegan a ese mínimo. Se conservan 90 días.
