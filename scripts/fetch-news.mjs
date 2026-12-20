@@ -976,7 +976,7 @@ async function main() {
   addPageUrl("/actualidad");
   addPageUrl("/archivo", lastmodFromSnapshot);
   addPageUrl("/suscribirse");
-  for (const route of ["/quienes-somos", "/politica-editorial", "/aviso-legal", "/privacidad", "/cookies"]) addPageUrl(route);
+  for (const route of ["/quienes-somos", "/contacto", "/politica-editorial", "/aviso-legal", "/privacidad", "/cookies"]) addPageUrl(route);
   if (!freshness.stale && lastmodFromSnapshot) {
     addPageUrl("/", lastmodFromSnapshot);
     addPageUrl("/resumen-expres", lastmodFromSnapshot);

@@ -120,7 +120,8 @@ function renderNavHtml() {
     <a href="/carburantes">Panel de carburantes</a> ·
     <a href="/euribor-hoy">Panel Euríbor</a> ·
     <a href="/boe-hoy">Panel BOE</a> ·
-    <a href="/quienes-somos">Quiénes Somos</a>
+    <a href="/quienes-somos">Quiénes Somos</a> ·
+    <a href="/contacto">Contacto</a>
   </nav></header>`;
 }
 
@@ -357,6 +358,7 @@ function main() {
   const legalPages = [
     ["/quienes-somos", "Quiénes Somos y Equipo Editorial | NOTICIASE 24 H", "Dirección editorial (Ismael Recio Romero), misión de acceso abierto y transparencia de NOTICIASE 24 H en España."],
     ["/politica-editorial", "Política Editorial, Verificación y Correcciones (48 h) | NOTICIASE 24 H", "Estándares de verificación con fuentes primarias, separación de capas informativas y protocolo de rectificación en 48 horas."],
+    ["/contacto", "Contacto | NOTICIASE 24 H", "Cómo escribir a NOTICIASE: rectificaciones, sugerencias, derechos de protección de datos y plazos de respuesta."],
     ["/aviso-legal", "Aviso Legal (LSSI-CE y Art. 129 bis LPI) | NOTICIASE 24 H", "Información legal obligatoria conforme a la Ley 34/2002 (LSSI-CE) y respeto a editores conforme al Art. 129 bis LPI."],
     ["/privacidad", "Política de Privacidad y Protección de Datos (RGPD) | NOTICIASE 24 H", "Tratamiento responsable sin perfiles comerciales propios, analítica sin cookies y ejercicio de derechos RGPD."],
     ["/cookies", "Política de Cookies y Almacenamiento Local (Guía AEPD) | NOTICIASE 24 H", "Detalle técnico de preferencias locales exentas y consentimiento previo AEPD con caducidad máxima de 24 meses."],
