@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { ALL_ARTICLES as ACTUALIDAD_ARTICLES, AUTOMATIC_PIECES } from "./lib/all-articles.mjs";
 import { SECTIONS } from "../src/config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated, absoluteUrl } from "../src/lib/ownArticles.js";
+import { swgHeadTags } from "../src/lib/swg.js";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { evaluateNewsSnapshotFreshness } from "../src/lib/newsFreshness.js";
 import { GENERAL_FEEDS, sectionFeedPath } from "./lib/section-feeds.mjs";
@@ -239,6 +240,7 @@ function main() {
         ogImage: articleImage(art),
         ogType: "article",
         jsonLd: buildArticleJsonLd(art, { baseUrl: BASE_URL, sectionLabel: sec?.label }),
+        extraHead: swgHeadTags(),
         bodyHtml: artBody,
       })
     );

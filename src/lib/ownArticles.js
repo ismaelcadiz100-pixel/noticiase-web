@@ -1,6 +1,8 @@
 // Utilidades compartidas por la página de Redacción Propia (navegador) y el prerenderizado (Node):
 // imagen principal, datos estructurados NewsArticle, artículos relacionados y enlaces para compartir.
 
+import { SITE_CONFIG } from "../config/site.js";
+import { swgIsPartOf } from "./swg.js";
 const FALLBACK_IMAGE = "/og/discover-16x9.png";
 
 export function absoluteUrl(baseUrl, pathOrUrl) {
@@ -60,6 +62,7 @@ export function buildArticleJsonLd(art, { baseUrl, sectionLabel } = {}) {
         },
     publisher,
   };
+  if (SITE_CONFIG.swgProductId) article.isPartOf = swgIsPartOf();
   if (art.fuentes?.length) {
     article.citation = art.fuentes.map((f) => ({ "@type": "CreativeWork", name: f.nombre, url: f.url }));
   }
