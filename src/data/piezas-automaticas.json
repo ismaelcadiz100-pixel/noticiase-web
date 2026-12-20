@@ -1,5 +1,1279 @@
 [
   {
+    "slug": "precio-luz-2026-12-18",
+    "titulo": "Precio de la luz del viernes 18 de diciembre: la hora más barata es de 04 a 05 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el viernes 18 de diciembre es de 0,2287 €/kWh, según Red Eléctrica. La hora más barata, de 04-05 h, cuesta 0,1384 €/kWh y la más cara, de 20-21 h, 0,3129 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 03-04 h (0,1408 €/kWh), 04-05 h (0,1384 €/kWh), 05-06 h (0,1473 €/kWh).",
+      "Horas más caras: 19-20 h (0,3114 €/kWh), 20-21 h (0,3129 €/kWh), 21-22 h (0,3117 €/kWh).",
+      "Precio medio del día: 0,2287 €/kWh."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el viernes 18 de diciembre. El precio medio del día es de 0,2287 €/kWh, con un mínimo de 0,1384 €/kWh entre las 04-05 h y un máximo de 0,3129 €/kWh entre las 20-21 h.",
+      "Por periodos de la tarifa 2.0TD, la media es de 0,1613 €/kWh en valle (8 h), 0,2279 €/kWh en llano (8 h), 0,2967 €/kWh en punta (8 h). El valle va de 0 a 8 h; la punta, de 10 a 14 h y de 18 a 22 h; el resto del día es llano.",
+      "Por franjas del día, la madrugada (de 0 a 6 h) promedia 0,1510 €/kWh; la mañana (de 6 a 12 h) promedia 0,2409 €/kWh; el mediodía (de 12 a 16 h) promedia 0,2489 €/kWh; la tarde (de 16 a 20 h) promedia 0,2750 €/kWh; la noche (de 20 a 24 h) promedia 0,2602 €/kWh. La franja más barata es la madrugada, con 0,1510 €/kWh, y la más cara es la tarde, con 0,2750 €/kWh: una diferencia de 0,1239 €/kWh entre una y otra.",
+      "Las cinco horas más baratas del día son 01-02 h (0,1603 €/kWh), 02-03 h (0,1492 €/kWh), 03-04 h (0,1408 €/kWh), 04-05 h (0,1384 €/kWh), 05-06 h (0,1473 €/kWh); las cinco más caras, 10-11 h (0,2916 €/kWh), 18-19 h (0,3108 €/kWh), 19-20 h (0,3114 €/kWh), 20-21 h (0,3129 €/kWh), 21-22 h (0,3117 €/kWh).",
+      "Traducido a euros, solo por el término de energía: un lavado de lavadora (unos 1 kWh) cuesta 0,14 € en la hora más barata y 0,31 € en la más cara; un lavavajillas (unos 1,2 kWh) cuesta 0,17 € en la hora más barata y 0,38 € en la más cara; una recarga de coche eléctrico (unos 10 kWh) cuesta 1,38 € en la hora más barata y 3,13 € en la más cara. Son consumos orientativos: el gasto real depende del aparato y del programa.",
+      "Un ejemplo con números: si un hogar concentra 3 kWh de consumo que se puede aplazar, como una lavadora, un lavavajillas y una plancha, en las tres horas más baratas en vez de en las tres más caras, el coste de la energía pasa de 0,94 € a 0,43 €, es decir, 0,51 € menos en un solo día. Repetido a lo largo de un mes, el hábito de mover consumos suma una cantidad apreciable, aunque nunca sustituye a contratar la tarifa que mejor encaje con cada hogar.",
+      "El PVPC (precio voluntario para el pequeño consumidor) es la tarifa regulada a la que pueden acogerse los hogares y pequeños negocios con hasta 10 kW de potencia contratada. Su precio cambia cada hora porque sigue el del mercado mayorista de electricidad y, desde 2024, incorpora de forma gradual una parte de precios de mercados a plazo, lo que suaviza las subidas y bajadas bruscas. Quienes tienen un contrato de mercado libre pagan el precio pactado con su comercializadora, que puede ser fijo o variable, y no se rigen por esta serie.",
+      "En la tabla de abajo figuran las 24 horas del día con su precio en euros por kilovatio hora, un nivel relativo (barata, media o cara, según el tercio del día en el que cae) y el periodo de la tarifa 2.0TD, que es el que determina los peajes que se aplican a cada hora.",
+      "La diferencia entre la hora más cara y la más barata es de 0,1745 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el viernes 18 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel",
+        "Periodo 2.0TD"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,1701",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "01-02 h",
+          "0,1603",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "02-03 h",
+          "0,1492",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "03-04 h",
+          "0,1408",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "04-05 h",
+          "0,1384",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "05-06 h",
+          "0,1473",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "06-07 h",
+          "0,1732",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "07-08 h",
+          "0,2113",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "08-09 h",
+          "0,2473",
+          "Cara",
+          "Llano"
+        ],
+        [
+          "09-10 h",
+          "0,2397",
+          "Media",
+          "Llano"
+        ],
+        [
+          "10-11 h",
+          "0,2916",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "11-12 h",
+          "0,2822",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "12-13 h",
+          "0,2778",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "13-14 h",
+          "0,2754",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "14-15 h",
+          "0,2147",
+          "Media",
+          "Llano"
+        ],
+        [
+          "15-16 h",
+          "0,2279",
+          "Media",
+          "Llano"
+        ],
+        [
+          "16-17 h",
+          "0,2384",
+          "Media",
+          "Llano"
+        ],
+        [
+          "17-18 h",
+          "0,2392",
+          "Media",
+          "Llano"
+        ],
+        [
+          "18-19 h",
+          "0,3108",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "19-20 h",
+          "0,3114",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "20-21 h",
+          "0,3129",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "21-22 h",
+          "0,3117",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "22-23 h",
+          "0,2261",
+          "Media",
+          "Llano"
+        ],
+        [
+          "23-24 h",
+          "0,1900",
+          "Barata",
+          "Llano"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      },
+      {
+        "nombre": "CNMC — Circular 3/2020, periodos horarios de los peajes (2.0TD)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "media": 0.2287,
+      "min": 0.1384,
+      "max": 0.3129
+    }
+  },
+  {
+    "slug": "precio-luz-2026-12-19",
+    "titulo": "Precio de la luz del sábado 19 de diciembre: la hora más barata es de 14 a 15 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el sábado 19 de diciembre es de 0,1138 €/kWh, según Red Eléctrica. La hora más barata, de 14-15 h, cuesta 0,0659 €/kWh y la más cara, de 20-21 h, 0,1633 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 12-13 h (0,0686 €/kWh), 13-14 h (0,0673 €/kWh), 14-15 h (0,0659 €/kWh).",
+      "Horas más caras: 00-01 h (0,1612 €/kWh), 19-20 h (0,1548 €/kWh), 20-21 h (0,1633 €/kWh).",
+      "La media baja un 50,2 % respecto al día anterior (0,2287 €/kWh)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el sábado 19 de diciembre. El precio medio del día es de 0,1138 €/kWh, con un mínimo de 0,0659 €/kWh entre las 14-15 h y un máximo de 0,1633 €/kWh entre las 20-21 h. La media baja un 50,2 % respecto al día anterior (0,2287 €/kWh).",
+      "Al ser fin de semana, las 24 horas son periodo valle de la tarifa 2.0TD, que tiene los peajes y cargos más bajos.",
+      "Por franjas del día, la madrugada (de 0 a 6 h) promedia 0,1180 €/kWh; la mañana (de 6 a 12 h) promedia 0,1076 €/kWh; el mediodía (de 12 a 16 h) promedia 0,0678 €/kWh; la tarde (de 16 a 20 h) promedia 0,1316 €/kWh; la noche (de 20 a 24 h) promedia 0,1448 €/kWh. La franja más barata es el mediodía, con 0,0678 €/kWh, y la más cara es la noche, con 0,1448 €/kWh: una diferencia de 0,0770 €/kWh entre una y otra.",
+      "Las cinco horas más baratas del día son 06-07 h (0,0777 €/kWh), 12-13 h (0,0686 €/kWh), 13-14 h (0,0673 €/kWh), 14-15 h (0,0659 €/kWh), 15-16 h (0,0696 €/kWh); las cinco más caras, 00-01 h (0,1612 €/kWh), 18-19 h (0,1486 €/kWh), 19-20 h (0,1548 €/kWh), 20-21 h (0,1633 €/kWh), 21-22 h (0,1488 €/kWh).",
+      "Traducido a euros, solo por el término de energía: un lavado de lavadora (unos 1 kWh) cuesta 0,07 € en la hora más barata y 0,16 € en la más cara; un lavavajillas (unos 1,2 kWh) cuesta 0,08 € en la hora más barata y 0,20 € en la más cara; una recarga de coche eléctrico (unos 10 kWh) cuesta 0,66 € en la hora más barata y 1,63 € en la más cara. Son consumos orientativos: el gasto real depende del aparato y del programa.",
+      "Un ejemplo con números: si un hogar concentra 3 kWh de consumo que se puede aplazar, como una lavadora, un lavavajillas y una plancha, en las tres horas más baratas en vez de en las tres más caras, el coste de la energía pasa de 0,48 € a 0,20 €, es decir, 0,28 € menos en un solo día. Repetido a lo largo de un mes, el hábito de mover consumos suma una cantidad apreciable, aunque nunca sustituye a contratar la tarifa que mejor encaje con cada hogar.",
+      "El PVPC (precio voluntario para el pequeño consumidor) es la tarifa regulada a la que pueden acogerse los hogares y pequeños negocios con hasta 10 kW de potencia contratada. Su precio cambia cada hora porque sigue el del mercado mayorista de electricidad y, desde 2024, incorpora de forma gradual una parte de precios de mercados a plazo, lo que suaviza las subidas y bajadas bruscas. Quienes tienen un contrato de mercado libre pagan el precio pactado con su comercializadora, que puede ser fijo o variable, y no se rigen por esta serie.",
+      "En la tabla de abajo figuran las 24 horas del día con su precio en euros por kilovatio hora, un nivel relativo (barata, media o cara, según el tercio del día en el que cae) y el periodo de la tarifa 2.0TD, que es el que determina los peajes que se aplican a cada hora.",
+      "La diferencia entre la hora más cara y la más barata es de 0,0974 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el sábado 19 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel",
+        "Periodo 2.0TD"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,1612",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "01-02 h",
+          "0,1326",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "02-03 h",
+          "0,1365",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "03-04 h",
+          "0,1060",
+          "Media",
+          "Valle"
+        ],
+        [
+          "04-05 h",
+          "0,0894",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "05-06 h",
+          "0,0825",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "06-07 h",
+          "0,0777",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "07-08 h",
+          "0,1082",
+          "Media",
+          "Valle"
+        ],
+        [
+          "08-09 h",
+          "0,1140",
+          "Media",
+          "Valle"
+        ],
+        [
+          "09-10 h",
+          "0,1325",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "10-11 h",
+          "0,1149",
+          "Media",
+          "Valle"
+        ],
+        [
+          "11-12 h",
+          "0,0984",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "12-13 h",
+          "0,0686",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "13-14 h",
+          "0,0673",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "14-15 h",
+          "0,0659",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "15-16 h",
+          "0,0696",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "16-17 h",
+          "0,0943",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "17-18 h",
+          "0,1285",
+          "Media",
+          "Valle"
+        ],
+        [
+          "18-19 h",
+          "0,1486",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "19-20 h",
+          "0,1548",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "20-21 h",
+          "0,1633",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "21-22 h",
+          "0,1488",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "22-23 h",
+          "0,1430",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "23-24 h",
+          "0,1243",
+          "Media",
+          "Valle"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      },
+      {
+        "nombre": "CNMC — Circular 3/2020, periodos horarios de los peajes (2.0TD)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "media": 0.1138,
+      "min": 0.0659,
+      "max": 0.1633
+    }
+  },
+  {
+    "slug": "precio-luz-2026-12-20",
+    "titulo": "Precio de la luz del domingo 20 de diciembre: la hora más barata es de 09 a 10 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el domingo 20 de diciembre es de 0,1067 €/kWh, según Red Eléctrica. La hora más barata, de 09-10 h, cuesta 0,0732 €/kWh y la más cara, de 21-22 h, 0,2005 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 09-10 h (0,0732 €/kWh), 11-12 h (0,0764 €/kWh), 12-13 h (0,0760 €/kWh).",
+      "Horas más caras: 19-20 h (0,1752 €/kWh), 20-21 h (0,1970 €/kWh), 21-22 h (0,2005 €/kWh).",
+      "La media baja un 6,2 % respecto al día anterior (0,1138 €/kWh)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el domingo 20 de diciembre. El precio medio del día es de 0,1067 €/kWh, con un mínimo de 0,0732 €/kWh entre las 09-10 h y un máximo de 0,2005 €/kWh entre las 21-22 h. La media baja un 6,2 % respecto al día anterior (0,1138 €/kWh).",
+      "Al ser fin de semana, las 24 horas son periodo valle de la tarifa 2.0TD, que tiene los peajes y cargos más bajos.",
+      "Por franjas del día, la madrugada (de 0 a 6 h) promedia 0,0868 €/kWh; la mañana (de 6 a 12 h) promedia 0,0791 €/kWh; el mediodía (de 12 a 16 h) promedia 0,0776 €/kWh; la tarde (de 16 a 20 h) promedia 0,1370 €/kWh; la noche (de 20 a 24 h) promedia 0,1769 €/kWh. La franja más barata es el mediodía, con 0,0776 €/kWh, y la más cara es la noche, con 0,1769 €/kWh: una diferencia de 0,0993 €/kWh entre una y otra.",
+      "Las cinco horas más baratas del día son 09-10 h (0,0732 €/kWh), 11-12 h (0,0764 €/kWh), 12-13 h (0,0760 €/kWh), 13-14 h (0,0775 €/kWh), 14-15 h (0,0774 €/kWh); las cinco más caras, 18-19 h (0,1624 €/kWh), 19-20 h (0,1752 €/kWh), 20-21 h (0,1970 €/kWh), 21-22 h (0,2005 €/kWh), 22-23 h (0,1664 €/kWh).",
+      "Traducido a euros, solo por el término de energía: un lavado de lavadora (unos 1 kWh) cuesta 0,07 € en la hora más barata y 0,20 € en la más cara; un lavavajillas (unos 1,2 kWh) cuesta 0,09 € en la hora más barata y 0,24 € en la más cara; una recarga de coche eléctrico (unos 10 kWh) cuesta 0,73 € en la hora más barata y 2,00 € en la más cara. Son consumos orientativos: el gasto real depende del aparato y del programa.",
+      "Un ejemplo con números: si un hogar concentra 3 kWh de consumo que se puede aplazar, como una lavadora, un lavavajillas y una plancha, en las tres horas más baratas en vez de en las tres más caras, el coste de la energía pasa de 0,57 € a 0,23 €, es decir, 0,35 € menos en un solo día. Repetido a lo largo de un mes, el hábito de mover consumos suma una cantidad apreciable, aunque nunca sustituye a contratar la tarifa que mejor encaje con cada hogar.",
+      "El PVPC (precio voluntario para el pequeño consumidor) es la tarifa regulada a la que pueden acogerse los hogares y pequeños negocios con hasta 10 kW de potencia contratada. Su precio cambia cada hora porque sigue el del mercado mayorista de electricidad y, desde 2024, incorpora de forma gradual una parte de precios de mercados a plazo, lo que suaviza las subidas y bajadas bruscas. Quienes tienen un contrato de mercado libre pagan el precio pactado con su comercializadora, que puede ser fijo o variable, y no se rigen por esta serie.",
+      "En la tabla de abajo figuran las 24 horas del día con su precio en euros por kilovatio hora, un nivel relativo (barata, media o cara, según el tercio del día en el que cae) y el periodo de la tarifa 2.0TD, que es el que determina los peajes que se aplican a cada hora.",
+      "La diferencia entre la hora más cara y la más barata es de 0,1273 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el domingo 20 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel",
+        "Periodo 2.0TD"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,0898",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "01-02 h",
+          "0,0813",
+          "Media",
+          "Valle"
+        ],
+        [
+          "02-03 h",
+          "0,0864",
+          "Media",
+          "Valle"
+        ],
+        [
+          "03-04 h",
+          "0,0879",
+          "Media",
+          "Valle"
+        ],
+        [
+          "04-05 h",
+          "0,0881",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "05-06 h",
+          "0,0875",
+          "Media",
+          "Valle"
+        ],
+        [
+          "06-07 h",
+          "0,0868",
+          "Media",
+          "Valle"
+        ],
+        [
+          "07-08 h",
+          "0,0797",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "08-09 h",
+          "0,0798",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "09-10 h",
+          "0,0732",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "10-11 h",
+          "0,0785",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "11-12 h",
+          "0,0764",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "12-13 h",
+          "0,0760",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "13-14 h",
+          "0,0775",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "14-15 h",
+          "0,0774",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "15-16 h",
+          "0,0796",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "16-17 h",
+          "0,0829",
+          "Media",
+          "Valle"
+        ],
+        [
+          "17-18 h",
+          "0,1275",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "18-19 h",
+          "0,1624",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "19-20 h",
+          "0,1752",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "20-21 h",
+          "0,1970",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "21-22 h",
+          "0,2005",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "22-23 h",
+          "0,1664",
+          "Cara",
+          "Valle"
+        ],
+        [
+          "23-24 h",
+          "0,1438",
+          "Cara",
+          "Valle"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      },
+      {
+        "nombre": "CNMC — Circular 3/2020, periodos horarios de los peajes (2.0TD)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-20",
+      "media": 0.1067,
+      "min": 0.0732,
+      "max": 0.2005
+    }
+  },
+  {
+    "slug": "boe-ii-2026-12-18",
+    "titulo": "BOE del viernes 18 de diciembre: 50 publicaciones en «Autoridades y personal»",
+    "resumen": "El BOE n.º 313 del viernes 18 de diciembre publica 50 textos en la sección II («Autoridades y personal») de 14 organismos; el primero es «Resolución de 9 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "7 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "50 textos publicados en la sección II (Autoridades y personal).",
+      "Organismos con más textos: Administración Local (14), Universidades (14), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (4).",
+      "Tipos más frecuentes: 48 resoluciones, 1 reales decretos, 1 convenios."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 313 del viernes 18 de diciembre publica 50 textos en la sección II, «Autoridades y personal», repartidos entre 14 organismos. Los que más firman son Administración Local (14), Universidades (14), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (4).",
+      "La sección II se divide en dos apartados: el A recoge nombramientos, situaciones e incidencias del personal de las administraciones, y el B, las oposiciones y concursos, con sus convocatorias, listas de admitidos y tribunales. Es la sección que miran quienes preparan unas oposiciones, porque los plazos de solicitud empiezan a contar desde la publicación en el BOE.",
+      "Por tipo de texto, según el título oficial de cada publicación: 1 reales decretos, 48 resoluciones, 1 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Administración Local publica 14 textos: «Resolución de 11 de diciembre de 2026, de la Diputación Provincial de Badajoz, referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso»; «Resolución de 3 de diciembre de 2026, del Ayuntamiento de Vinalesa (Valencia/València), que deja parcialmente sin efecto la de 9 de julio de 2026, referente a la convocatoria para proveer varias plazas»; «Resolución de 10 de diciembre de 2026, del Ayuntamiento de Madrid, referente a la convocatoria para proveer varias plazas»; «Resolución de 10 de diciembre de 2026, del Ayuntamiento de Salamanca, referente a la convocatoria para proveer varias plazas»; y 10 más.",
+      "Universidades publica 14 textos: «Resolución de 4 de diciembre de 2026, de la Universitat Politècnica de València, por la que se nombran Catedráticas y Catedráticos de Universidad»; «Resolución de 4 de diciembre de 2026, de la Universidad de Granada, por la que se nombran Catedráticas y Catedráticos de Universidad»; «Resolución de 4 de diciembre de 2026, de la Universidad de Granada, por la que se nombran Profesoras y Profesores Titulares de Universidad»; «Resolución de 4 de diciembre de 2026, de la Universitat Politècnica de València, por la que se nombran Profesoras y Profesores Titulares de Universidad»; y 10 más.",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 4 textos: «Resolución de 9 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 22 de octubre de 2026»; «Resolución de 9 de diciembre de 2026, de la Dirección General para la Eficiencia del Servicio Público de Justicia, por la que se declara la jubilación de don Abel del Carmelo Andrade Ortiz, Fiscal con destino en la Fiscalía Provincial de Barcelona»; «Resolución de 9 de diciembre de 2026, de la Dirección General para la Eficiencia del Servicio Público de Justicia, por la que se declara la jubilación de don Jesús Jiménez Soria, Teniente Fiscal con destino en la Fiscalía Provincial de Huelva»; «Resolución de 9 de diciembre de 2026, de la Dirección General para la Eficiencia del Servicio Público de Justicia, por la que se declara la jubilación de don Luis Antonio Brun Aznar, Fiscal con destino en la Fiscalía Provincial de Barcelona».",
+      "Ministerio de Sanidad publica 4 textos: «Resolución de 9 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Especialista en Ciencias de la Salud: Pediatría de Atención Primaria»; «Resolución de 9 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Especialista en Ciencias de la Salud: Medicina Intensiva»; «Resolución de 9 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Especialista en Ciencias de la Salud: Medicina Interna»; «Resolución de 9 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Medio de la Función Administrativa».",
+      "Ministerio de Cultura publica 2 textos: «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 27 de octubre de 2026»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se modifica la composición del órgano de selección del proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala Auxiliar de Archivos,…».",
+      "Ministerio de Hacienda publica 2 textos: «Resolución de 11 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 8 de noviembre de 2026»; «Resolución de 15 de diciembre de 2026, del Consorcio de la Ciudad de Santiago de Compostela, por la que se publica la relación definitiva de personas admitidas y excluidas, y se anuncia fecha, hora y lugar de celebración de las audiciones y se designa a los…».",
+      "Ministerio de Inclusión, Seguridad Social y Migraciones publica 2 textos: «Resolución de 9 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 28 de octubre de 2026»; «Resolución de 9 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 30 de octubre de 2026».",
+      "Ministerio del Interior publica 2 textos: «Resolución de 15 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para acceso, por promoción interna, al Cuerpo Especial de Instituciones Penitenciarias»; «Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo Especial de Instituciones Penitenciarias».",
+      "Comunidad Autónoma de Cataluña publica 1 texto: «Resolución de 11 de diciembre de 2026, del Departamento de Justicia y Calidad Democrática, por la que se modifica la de 20 de noviembre de 2026, por la que se publica la relación de plazas correspondientes al ámbito de Cataluña, que se ofrecen a las personas…».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección II del BOE del viernes 18 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Administración Local",
+          "14"
+        ],
+        [
+          "Universidades",
+          "14"
+        ],
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "4"
+        ],
+        [
+          "Ministerio de Sanidad",
+          "4"
+        ],
+        [
+          "Ministerio de Cultura",
+          "2"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "2"
+        ],
+        [
+          "Ministerio de Inclusión, Seguridad Social y Migraciones",
+          "2"
+        ],
+        [
+          "Ministerio del Interior",
+          "2"
+        ],
+        [
+          "Comunidad Autónoma de Cataluña",
+          "1"
+        ],
+        [
+          "Comunitat Valenciana",
+          "1"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "1"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "1"
+        ],
+        [
+          "Ministerio de Defensa",
+          "1"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 313 (viernes 18 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/18/"
+      },
+      {
+        "nombre": "Resolución de 9 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26480"
+      },
+      {
+        "nombre": "Resolución de 9 de diciembre de 2026, de la Dirección General para la Eficiencia del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26481"
+      },
+      {
+        "nombre": "Resolución de 9 de diciembre de 2026, de la Dirección General para la Eficiencia del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26482"
+      },
+      {
+        "nombre": "Resolución de 9 de diciembre de 2026, de la Dirección General para la Eficiencia del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26483"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "seccion": "II",
+      "total": 50
+    }
+  },
+  {
+    "slug": "boe-iii-2026-12-18",
+    "titulo": "BOE del viernes 18 de diciembre: 48 publicaciones en «Otras disposiciones»",
+    "resumen": "El BOE n.º 313 del viernes 18 de diciembre publica 48 textos en la sección III («Otras disposiciones») de 13 organismos; el primero es «Acuerdo de 1 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de la Sala de…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "7 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "48 textos publicados en la sección III (Otras disposiciones).",
+      "Organismos con más textos: Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (17), Universidades (6), Ministerio de Defensa (4).",
+      "Tipos más frecuentes: 38 resoluciones, 13 convenios, 5 órdenes."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 313 del viernes 18 de diciembre publica 48 textos en la sección III, «Otras disposiciones», repartidos entre 13 organismos. Los que más firman son Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (17), Universidades (6), Ministerio de Defensa (4).",
+      "La sección III agrupa lo que no es una norma general ni una cuestión de personal: convenios entre administraciones, resoluciones de ayudas y subvenciones, premios, convenios colectivos, homologaciones, registros y correcciones de errores. Son textos de menor alcance general, pero a menudo muy concretos para quien los necesita, como las empresas incluidas en un convenio o los beneficiarios de una ayuda.",
+      "Por tipo de texto, según el título oficial de cada publicación: 4 reales decretos, 5 órdenes, 38 resoluciones, 13 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 17 textos: «Resolución de 11 de diciembre de 2026, de la Gerencia del Consejo de Administración del Patrimonio Nacional, por la que se publica el Convenio con Acciona, SA, y Acciona Medio Ambiente, SA, para la restauración del Laberinto de los Jardines en el Real Sitio…»; «Resolución de 11 de diciembre de 2026, de la Gerencia del Consejo de Administración del Patrimonio Nacional, por la que se publica el Convenio con la Fundación Banco Santander, para la exposición «Felipe II, creador de las Colecciones Reales»»; «Resolución de 1 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación del registrador de la propiedad de Elche n.º 2, por la que se suspende la inmatriculación de una finca»; «Resolución de 1 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la negativa del registrador de la propiedad de Murcia n.º 7 a rectificar el valor a efectos de subasta en virtud de instancia…»; y 13 más.",
+      "Universidades publica 6 textos: «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Graduado o Graduada en Derecho/Bachelor in Law»; «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Graduado o Graduada en Ilustración y Diseño Audiovisual»; «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Graduado o Graduada en Ingeniería en Organización Industrial/Bachelor in Industrial Organization Engineering»; «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Graduado o Graduada en Logopedia»; y 2 más.",
+      "Ministerio de Defensa publica 4 textos: «Real Decreto 1101/2026, de 16 de diciembre, por el que se concede la Gran Cruz de la Real y Militar Orden de San Hermenegildo a los Oficiales Generales que se citan»; «Real Decreto 1102/2026, de 16 de diciembre, por el que se concede la Gran Cruz del Mérito Militar con distintivo blanco a las personas que se citan»; «Real Decreto 1103/2026, de 16 de diciembre, por el que se concede la Gran Cruz del Mérito Naval con distintivo blanco a las personas que se citan»; «Real Decreto 1104/2026, de 16 de diciembre, por el que se concede la Gran Cruz del Mérito Aeronáutico con distintivo blanco a las personas que se citan».",
+      "Ministerio de Educación, Formación Profesional y Deportes publica 4 textos: «Resolución de 10 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del Centro Integrado de Formación Profesional Reina Victoria Eugenia de Melilla»; «Resolución de 10 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Centro Integrado de Formación Profesional Reina Victoria Eugenia de Melilla»; «Resolución de 10 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Centro Integrado de Formación Profesional Reina Victoria Eugenia de Melilla»; «Resolución de 10 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Centro Integrado de Formación Profesional Reina Victoria Eugenia de Melilla».",
+      "Banco de España publica 3 textos: «Resolución de 9 de diciembre de 2026, del Banco de España, por la que se publican sanciones impuestas por la comisión de infracciones graves y muy graves»; «Resolución de 17 de diciembre de 2026, del Banco de España, por la que se publican los cambios del euro correspondientes al día 17 de diciembre de 2026, publicados por el Banco Central Europeo, que tendrán la consideración de cambios oficiales, de acuerdo…»; «Resolución de 17 de diciembre de 2026, del Banco de España, por la que se publican determinados tipos de interés oficiales de referencia del mercado hipotecario».",
+      "Ministerio de Cultura publica 3 textos: «Resolución de 4 de diciembre de 2026, del Museo Nacional Centro de Arte Reina Sofía, por la que se publica el Convenio con el Museo de Arte Moderno de Varsovia, para la coorganización y cocomisariado de una exposición temporal»; «Orden CLT/1369/2026, de 9 de diciembre, por la que se otorga la garantía del Estado a la pintura de Pedro Pablo Rubens «El martirio de san Andrés», ca. 1638-1639, para su exhibición en el ámbito de la exposición permanente del Museo Nacional del Prado»; «Orden CLT/1370/2026, de 9 de diciembre, por la que se otorga la garantía del Estado a trescientas treinta obras de la Colección Carmen Thyssen-Bornemisza, para su exhibición en la exposición permanente del Museo Nacional Thyssen-Bornemisza».",
+      "Ministerio de Ciencia, Innovación y Universidades publica 2 textos: «Resolución de 10 de diciembre de 2026, de la Secretaría General de Investigación, por la que se publica el Convenio con la Junta de Andalucía, para la participación de España en el Consorcio de Infraestructura de Investigación Europeas LifeWatch ERIC,…»; «Resolución de 9 de diciembre de 2026, de la Universidad Internacional Menéndez Pelayo, O.A., por la que se publica el Convenio con Riusa II, SA, para la realización de prácticas académicas externas por parte de estudiantes de postgrado».",
+      "Ministerio de Hacienda publica 2 textos: «Orden HAC/1366/2026, de 11 de diciembre, sobre delegación de la gestión censal del Impuesto sobre Actividades Económicas»; «Orden HAC/1367/2026, de 11 de diciembre, sobre delegación de la inspección del Impuesto sobre Actividades Económicas».",
+      "Ministerio de Trabajo y Economía Social publica 2 textos: «Resolución de 2 de diciembre de 2026, de la Dirección General de Trabajo, por la que se registra y publica el Convenio colectivo de Verallia Spain, SA, Fábricas»; «Resolución de 9 de diciembre de 2026, de la Dirección General de Trabajo, por la que se registra y publica el II Convenio colectivo de Partnerwork Solution, SLU».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección III del BOE del viernes 18 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "17"
+        ],
+        [
+          "Universidades",
+          "6"
+        ],
+        [
+          "Ministerio de Defensa",
+          "4"
+        ],
+        [
+          "Ministerio de Educación, Formación Profesional y Deportes",
+          "4"
+        ],
+        [
+          "Banco de España",
+          "3"
+        ],
+        [
+          "Ministerio de Cultura",
+          "3"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "2"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Ministerio de Transportes y Movilidad Sostenible",
+          "2"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "1"
+        ],
+        [
+          "Ministerio de Política Territorial y Memoria Democrática",
+          "1"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 313 (viernes 18 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/18/"
+      },
+      {
+        "nombre": "Acuerdo de 1 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26530"
+      },
+      {
+        "nombre": "Resolución de 11 de diciembre de 2026, de la Gerencia del Consejo de Administración del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26531"
+      },
+      {
+        "nombre": "Resolución de 11 de diciembre de 2026, de la Gerencia del Consejo de Administración del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26532"
+      },
+      {
+        "nombre": "Resolución de 1 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26533"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "seccion": "III",
+      "total": 48
+    }
+  },
+  {
+    "slug": "boe-v-2026-12-18",
+    "titulo": "BOE del viernes 18 de diciembre: 124 publicaciones en «Anuncios»",
+    "resumen": "El BOE n.º 313 del viernes 18 de diciembre publica 124 textos en la sección V («Anuncios») de 21 organismos; el primero es «Anuncio de formalización de contratos de: Dirección de Adquisiciones del Mando de Apoyo Logístico del Ejército del Aire y del Espacio. Objeto:…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "8 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "124 textos publicados en la sección V (Anuncios).",
+      "Organismos con más textos: Ministerio para la Transición Ecológica y el Reto Demográfico (43), Ministerio de Defensa (29), Ministerio de Transportes y Movilidad Sostenible (13).",
+      "Tipos más frecuentes: 121 anuncios, 1 resoluciones."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 313 del viernes 18 de diciembre publica 124 textos en la sección V, «Anuncios», repartidos entre 21 organismos. Los que más firman son Ministerio para la Transición Ecológica y el Reto Demográfico (43), Ministerio de Defensa (29), Ministerio de Transportes y Movilidad Sostenible (13).",
+      "La sección V recoge los anuncios, en tres apartados: el A, de licitaciones y adjudicaciones de contratos públicos; el B, de otros anuncios oficiales, como subastas, información pública o expropiaciones, y el C, de anuncios particulares, como convocatorias de juntas o avisos mercantiles. Muchas empresas la consultan para saber qué contratos públicos se licitan.",
+      "Por tipo de texto, según el título oficial de cada publicación: 1 resoluciones, 121 anuncios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio para la Transición Ecológica y el Reto Demográfico publica 43 textos: «Anuncio de licitación de: Junta de Contratación del Ministerio para la Transición Ecológica y el Reto Demográfico. Objeto: Servicio de recogida y gestión de residuos y destrucción de documentación confidencial generados en algunas dependencias del Ministerio…»; «Anuncio de formalización de contratos de: Presidencia de la Confederación Hidrográfica del Tajo. Objeto: Obras de emergencia para la reparación de la Presa de Gabriel y Galán como consecuencia de las avenidas de enero y febrero de 2026 (Cáceres). Expediente:…»; «Anuncio de formalización de contratos de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de consultoría para la redacción del proyecto de mejora de la calidad del agua bruta en las ETAP de Sierra de la Espada, Campotéjar y…»; «Anuncio de la Comisaría de Aguas de la Confederación Hidrográfica del Ebro sobre la resolución del expediente de concesión de un aprovechamiento de aguas públicas, de referencia 2023-A-77 en el término municipal de Andosilla (Navarra)»; y 39 más.",
+      "Ministerio de Defensa publica 29 textos: «Anuncio de formalización de contratos de: Dirección de Adquisiciones del Mando de Apoyo Logístico del Ejército del Aire y del Espacio. Objeto: 20266347 Adquisición de carretillas autoportables y aerotransportables. Expediente: 2026/EA02/00001150E»; «Anuncio de licitación de: Dirección de Asuntos Económicos del Ejército. Objeto: Acuerdo Marco Campamentos Juveniles personal del Ejército Tierra año 2027. Expediente: 2026/ETSAE0921/00002294E»; «Anuncio de formalización de contratos de: Jefatura de la Sección Económico Administrativa 15 Agrupación del Cuartel General del Ejército del Aire. Objeto: Adquisición de material de productos de celulosa para la Casa del Suboficial. Expediente:…»; «Anuncio de formalización de contratos de: Jefatura de la Sección Económico Administrativa 15 Agrupación del Cuartel General del Ejército del Aire. Objeto: Suministro e instalación medios técnicos zona acceso restringido JEMA en el CGEA. Expediente:…»; y 25 más.",
+      "Ministerio de Transportes y Movilidad Sostenible publica 13 textos: «Anuncio de formalización de contratos de: Presidencia de la Autoridad Portuaria de Huelva. Objeto: Prestación del Servicio de Limpieza de Edificios de la Autoridad Portuaria de Huelva. Expediente: ORD/0240/EX»; «Anuncio de formalización de contratos de: Dirección General de Aviación Civil. Objeto: Servicios de transporte aéreo sometidos a obligaciones de servicio público en las rutas Badajoz-Madrid y Badajoz-Barcelona. Expediente: 001A2026»; «Anuncio de formalización de contratos de: Secretaría de Estado de Planificacion e Infraestructuras - Demarcación de Carreteras del Estado en la Comunidad Valenciana. Objeto: EC-V-26011-L1 Medios extraordinarios empleados desde el 15 de mayo de 2026 para…»; «Anuncio de formalización de contratos de: ADIF -Consejo de Administración. Objeto: Servicio de gestión integral de las instalaciones de protección y seguridad en soterramiento de Córdoba, Málaga y túneles de las líneas de Alta Velocidad Córdoba-Málaga y…»; y 9 más.",
+      "Ministerio de Ciencia, Innovación y Universidades publica 5 textos: «Anuncio de formalización de contratos de: Dirección General del Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas (CIEMAT). Objeto: Obras de adecuación, renovación, pruebas y legalización integral de las salas de calderas y sus equipos,…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Suministro e instalación de un equipo de deposición de láminas delgadas por pulverización catódica con sistema de…»; «Anuncio de licitación de: Dirección General del Centro para el Desarrollo Tecnológico y la Innovación, E.P.E. Objeto: Servicios de delegado de protección de datos (DPD) y consultoría en materia de protección de datos del Centro para el Desarrollo Tecnológico…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de mantenimiento del equipo Autoanalizador Quaatro (4 canales), muestreador AS2 y jeringuilla autodiluidora,…»; y otro más.",
+      "Ministerio de Inclusión, Seguridad Social y Migraciones publica 5 textos: «Anuncio de formalización de contratos de: TGSS-Dirección provincial de Segovia. Objeto: Suministro, instalación, configuración, puesta en marcha y pruebas de funcionamiento de un Sistema de Alimentación Ininterrumpida (SAI) trifásico de 120 kVA para la sede…»; «Anuncio de formalización de contratos de: INSS-Dirección provincial de Segovia. Objeto: Ejecución de los servicios de limpieza de los Centros de Atención e Información de la Seguridad Social (CAISS) ubicados en Cuéllar y Santa María la Real de Nieva para los…»; «Anuncio de licitación de: TGSS-Dirección provincial de Zaragoza. Objeto: Servicio de vigilancia y seguridad, así como del servicio de custodia de llaves y acudas, en las dependencias de la Dirección Provincial de la Tesorería General de la Seguridad Social…»; «Anuncio de formalización de contratos de: INSS-Dirección Provincial de A Coruña. Objeto: Servicios de seguridad y vigilancia de las dependencias de la Dirección Provincial del Instituto Nacional de la Seguridad Social de A Coruña y sus centros dependientes…»; y otro más.",
+      "Otros Entes publica 5 textos: «Anuncio de la Comunidad de Regantes de Isso sobre la convocatoria de la Asamblea General Ordinaria»; «Anuncio de la Comunidad de Regantes Santa Bárbara de Macastre sobre convocatoria de Junta»; «Anuncio de la Comunidad de Regantes de las Villas de Río Antiguo del Iregua sobre convocatoria de Junta»; «Anuncio de la Comunidad de Augas de Mosteiro 2 sobre convocatoria de Junta»; y otro más.",
+      "Ministerio de Cultura publica 4 textos: «Anuncio de licitación de: Dirección del Museo Nacional Centro de Arte Reina Sofía. Objeto: Servicio de montaje, mantenimiento y desmontaje museográfico de la exposición temporal \"La Ribot\" del MNCARS. Expediente: 202600000406»; «Anuncio de formalización de contratos de: Junta de Contratación del Ministerio de Cultura . Objeto: Suministro de las medallas al Mérito en las Bellas Artes -categoría oro- para su entrega a los galardonados en la edición de 2025. Expediente: NS260043»; «Anuncio de formalización de contratos de: Junta de Contratación del Ministerio de Cultura . Objeto: Suministro de gasóleo \"C\" de calefacción para determinadas dependencias del Ministerio de Cultura. Expediente: JS260068»; «Anuncio de formalización de contratos de: Dirección General del Instituto Nacional de las Artes Escénicas y de la Música. Objeto: Suministro, en régimen de adquisición, de ropa laboral para el personal artístico (bailarinas y bailarines) de la Compañía…».",
+      "Comunidad Autónoma de Extremadura publica 2 textos: «Corrección de errores del Anuncio del Servicio de Ordenación Industrial, Energética y Minera, sobre admisión definitiva de la solicitud del Permiso de Investigación para recursos de la Sección C) (especialmente grafito), denominado \"Jola\", Nº 10C10347-00, en…»; «Anuncio del Servicio de Ordenación Industrial, Energética y Minera, de la Dirección General de Industria, Energía y Minas por el que se cita a los interesados para el levantamiento de actas previas a la ocupación en el Proyecto denominado Ejecución de nuevas…».",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 2 textos: «Resolución de la Dirección General para la Eficiencia del Servicio Público de Justicia sobre la prescripción por abandono de depósitos y consignaciones judiciales»; «Anuncio de la Subsecretaría (División de Derechos de Gracia y otros Derechos), sobre solicitud de sucesión como Condesa de Latores, con Grandeza de España».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección V del BOE del viernes 18 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "43"
+        ],
+        [
+          "Ministerio de Defensa",
+          "29"
+        ],
+        [
+          "Ministerio de Transportes y Movilidad Sostenible",
+          "13"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "5"
+        ],
+        [
+          "Ministerio de Inclusión, Seguridad Social y Migraciones",
+          "5"
+        ],
+        [
+          "Otros Entes",
+          "5"
+        ],
+        [
+          "Ministerio de Cultura",
+          "4"
+        ],
+        [
+          "Comunidad Autónoma de Extremadura",
+          "2"
+        ],
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "2"
+        ],
+        [
+          "Ministerio de Sanidad",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Ministerio del Interior",
+          "2"
+        ],
+        [
+          "Universidades",
+          "2"
+        ],
+        [
+          "Comisión Nacional de los Mercados y la Competencia",
+          "1"
+        ],
+        [
+          "Comunidad Autónoma de Castilla-la Mancha",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 313 (viernes 18 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/18/"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Dirección de Adquisiciones del Mando de Apoyo…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41429"
+      },
+      {
+        "nombre": "Anuncio de licitación de: Dirección de Asuntos Económicos del Ejército. Objeto: Acuerdo…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41430"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Jefatura de la Sección Económico…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41431"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Jefatura de la Sección Económico…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41432"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "seccion": "V",
+      "total": 124
+    }
+  },
+  {
+    "slug": "boe-2026-12-19",
+    "titulo": "BOE del sábado 19 de diciembre: 219 publicaciones, 4 de ellas disposiciones generales",
+    "resumen": "El Boletín Oficial del Estado n.º 314 del sábado 19 de diciembre publica 219 textos. En disposiciones generales hay 4; la primera es: «Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "MINISTERIO DE HACIENDA: Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en…",
+      "COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS: Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo",
+      "COMUNIDAD DE MADRID: Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de…"
+    ],
+    "parrafos": [
+      "El BOE n.º 314 del sábado 19 de diciembre reúne 219 publicaciones. Por secciones: I. Disposiciones generales (4); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (10); II. Autoridades y personal. - B. Oposiciones y concursos (31); III. Otras disposiciones (33); IV. Administración de Justicia (109); V. Anuncios. - B. Otros anuncios oficiales (32).",
+      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
+      "Los organismos con más publicaciones hoy son: Tribunales de instancia. sección civil y de instrucción (45), Tribunales de instancia. sección civil (44), Administración local (43), Ministerio de hacienda (20), Ministerio de la presidencia, justicia y relaciones con las cortes (17).",
+      "Entre las publicaciones destacadas del día figuran: Ministerio de Hacienda: «Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en Expendedurías de Tabaco y Timbre…»; Comunidad Autónoma de las Illes Balears: «Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo»; Comunidad de Madrid: «Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de Arrendamiento de la Comunidad de…»; Comunidad de Madrid: «Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid».",
+      "Por tipo de texto, según el título oficial de cada publicación, el boletín del día incluye 2 leyes, 2 órdenes, 71 resoluciones, 16 convenios. Un texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, así que las cifras no tienen por qué sumar el total.",
+      "El BOE ordena lo que publica en secciones: la I, de disposiciones generales; la II, de autoridades y personal; la III, de otras disposiciones; la IV, de la Administración de Justicia; la V, de anuncios. Cada una tiene su propia pieza automática del día, con los títulos oficiales organismo por organismo, cuando hay textos suficientes.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del sábado 19 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "MINISTERIO DE HACIENDA",
+          "Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en Expendedurías de Tabaco y Timbre del área del Monopolio"
+        ],
+        [
+          "COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS",
+          "Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo"
+        ],
+        [
+          "COMUNIDAD DE MADRID",
+          "Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de Arrendamiento de la Comunidad de Madrid"
+        ],
+        [
+          "COMUNIDAD DE MADRID",
+          "Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 314 (sábado 19 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/19/"
+      },
+      {
+        "nombre": "Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26578"
+      },
+      {
+        "nombre": "Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26579"
+      },
+      {
+        "nombre": "Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio,…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26580"
+      },
+      {
+        "nombre": "Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26581"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "numero": "314",
+      "total": 219
+    }
+  },
+  {
+    "slug": "boe-ii-2026-12-19",
+    "titulo": "BOE del sábado 19 de diciembre: 41 publicaciones en «Autoridades y personal»",
+    "resumen": "El BOE n.º 314 del sábado 19 de diciembre publica 41 textos en la sección II («Autoridades y personal») de 4 organismos; el primero es «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación forzosa…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "41 textos publicados en la sección II (Autoridades y personal).",
+      "Organismos con más textos: Administración Local (29), Universidades (9), Consejo General del Poder Judicial (2).",
+      "Tipos más frecuentes: 39 resoluciones."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 314 del sábado 19 de diciembre publica 41 textos en la sección II, «Autoridades y personal», repartidos entre 4 organismos. Los que más firman son Administración Local (29), Universidades (9), Consejo General del Poder Judicial (2).",
+      "La sección II se divide en dos apartados: el A recoge nombramientos, situaciones e incidencias del personal de las administraciones, y el B, las oposiciones y concursos, con sus convocatorias, listas de admitidos y tribunales. Es la sección que miran quienes preparan unas oposiciones, porque los plazos de solicitud empiezan a contar desde la publicación en el BOE.",
+      "Por tipo de texto, según el título oficial de cada publicación: 39 resoluciones. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Administración Local publica 29 textos: «Resolución de 10 de diciembre de 2026, del Ayuntamiento de Alcobendas (Madrid), referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso»; «Resolución de 11 de diciembre de 2026, del Ayuntamiento de Sopela (Bizkaia), referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso»; «Resolución de 12 de diciembre de 2026, de la Diputación Provincial de Badajoz, referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso»; «Resolución de 12 de noviembre de 2026, del Ayuntamiento de Sant Vicent del Raspeig/San Vicente del Raspeig (Alicante/Alacant), referente a la convocatoria para proveer varias plazas»; y 25 más.",
+      "Universidades publica 9 textos: «Resolución de 4 de diciembre de 2026, de la Universidad de Girona, por la que se nombra Catedrático de Universidad a don Jaume Puig i Bargués»; «Resolución de 4 de diciembre de 2026, de la Universidad de Girona, por la que se nombra Catedrático de Universidad a don Joan Colomer Llinas»; «Resolución de 4 de diciembre de 2026, de la Universidad de Girona, por la que se nombra Catedrático de Universidad a don Joaquim Meléndez Frigola»; «Resolución de 9 de diciembre de 2026, de la Universidad de Valladolid, por la que se nombra Profesora Titular de Universidad a doña Teresa Pilar Fernández Crespo»; y 5 más.",
+      "Consejo General del Poder Judicial publica 2 textos: «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación forzosa del Magistrado don Felipe Fresneda Plaza»; «Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se publica la relación de aspirantes que ingresarán en la Escuela Judicial tras haber superado la primera fase del proceso selectivo convocado por Acuerdo de 29…».",
+      "Ministerio de Hacienda publica 1 texto: «Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se corrigen errores en la de 10 de diciembre de 2026, por la que se convoca la provisión de puestos de trabajo por el sistema de libre designación».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección II del BOE del sábado 19 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Administración Local",
+          "29"
+        ],
+        [
+          "Universidades",
+          "9"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "2"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 314 (sábado 19 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/19/"
+      },
+      {
+        "nombre": "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26582"
+      },
+      {
+        "nombre": "Resolución de 4 de diciembre de 2026, de la Universidad de Girona, por la que se nombra…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26583"
+      },
+      {
+        "nombre": "Resolución de 4 de diciembre de 2026, de la Universidad de Girona, por la que se nombra…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26584"
+      },
+      {
+        "nombre": "Resolución de 4 de diciembre de 2026, de la Universidad de Girona, por la que se nombra…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26585"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "seccion": "II",
+      "total": 41
+    }
+  },
+  {
+    "slug": "boe-iii-2026-12-19",
+    "titulo": "BOE del sábado 19 de diciembre: 33 publicaciones en «Otras disposiciones»",
+    "resumen": "El BOE n.º 314 del sábado 19 de diciembre publica 33 textos en la sección III («Otras disposiciones») de 9 organismos; el primero es «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio de asistencia jurídica entre la Abogacía General del…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T18:32:55.363Z",
+    "fechaActualizacion": "2026-12-20T18:32:55.363Z",
+    "tiempoLectura": "7 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "33 textos publicados en la sección III (Otras disposiciones).",
+      "Organismos con más textos: Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (17), Ministerio para la Transición Ecológica y el Reto Demográfico (4), Ministerio de Educación, Formación Profesional y Deportes (3).",
+      "Tipos más frecuentes: 31 resoluciones, 16 convenios, 2 órdenes."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 314 del sábado 19 de diciembre publica 33 textos en la sección III, «Otras disposiciones», repartidos entre 9 organismos. Los que más firman son Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (17), Ministerio para la Transición Ecológica y el Reto Demográfico (4), Ministerio de Educación, Formación Profesional y Deportes (3).",
+      "La sección III agrupa lo que no es una norma general ni una cuestión de personal: convenios entre administraciones, resoluciones de ayudas y subvenciones, premios, convenios colectivos, homologaciones, registros y correcciones de errores. Son textos de menor alcance general, pero a menudo muy concretos para quien los necesita, como las empresas incluidas en un convenio o los beneficiarios de una ayuda.",
+      "Por tipo de texto, según el título oficial de cada publicación: 2 órdenes, 31 resoluciones, 16 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 17 textos: «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio de asistencia jurídica entre la Abogacía General del Estado y la Autoridad Administrativa Independiente para la Investigación Técnica de Accidentes e Incidentes…»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio entre el Ministerio de Cultura, el Ministerio de Hacienda y la Fundació Sitges, Festival Internacional de Cinema de Catalunya, para la creación de la Comisión…»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio entre el Ministerio de Defensa y el Organismo Autónomo Centro Nacional de Información Geográfica, relativo a la formulación de los mecanismos operativos para la…»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio entre el Ministerio de Inclusión, Seguridad Social y Migraciones y la Universidad Nacional de Educación a Distancia, para la creación del Museo Virtual de la…»; y 13 más.",
+      "Ministerio para la Transición Ecológica y el Reto Demográfico publica 4 textos: «Resolución de 10 de diciembre de 2026, de la Dirección General de Políticas contra la Despoblación, por la que se publica la Adenda de modificación del Convenio con la Diputación Provincial de Cáceres, para el desarrollo del Centro de Innovación Territorial»; «Resolución de 10 de diciembre de 2026, de la Presidencia de la Confederación Hidrográfica del Júcar, O. A., por la que se publica el Convenio con el Ayuntamiento de Benagéber, para la elaboración de material científico-divulgativo de caracterización de los…»; «Resolución de 3 de diciembre de 2026, de la Dirección General de Calidad y Evaluación Ambiental, por la que se formula informe de impacto ambiental del proyecto «Módulos de almacenamiento de energía \"BESS El Salt\" y \"BESS Helicón\", y parte de su…»; «Resolución de 3 de diciembre de 2026, de la Dirección General de Calidad y Evaluación Ambiental, por la que se formula informe de impacto ambiental del proyecto «Nueva línea subterránea de media tensión 20 KV múltiple circuito de las líneas…».",
+      "Ministerio de Educación, Formación Profesional y Deportes publica 3 textos: «Orden EFD/1372/2026, de 7 de diciembre, por la que se extingue la autorización de apertura y funcionamiento del centro privado de educación infantil «África» de Ceuta y se autoriza la apertura y funcionamiento de un nuevo centro docente privado con la misma…»; «Resolución de 10 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se publica el Convenio con la Universidad Camilo José Cela, para el desarrollo del proyecto «Circuito Multidominio Clínico RED-S en Salud Ginecológica y…»; «Resolución de 10 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, sobre la relación de deportistas de alto nivel correspondiente al tercer listado del año 2026».",
+      "Comunidad Autónoma del Principado de Asturias publica 2 textos: «Resolución de 18 de noviembre de 2026, de la Consejería de Cultura, Política Llingüística y Deporte, por la que se incoa expediente para la declaración de la «Cultura asturiana de la gaita» como bien de interés cultural de carácter inmaterial»; «Resolución de 18 de noviembre de 2026, de la Consejería de Cultura, Política Llingüística y Deporte, por la que se incoa expediente para la declaración de las «Mascaradas de Invierno en Asturias» como bien de interés cultural de carácter inmaterial».",
+      "Ministerio de Trabajo y Economía Social publica 2 textos: «Resolución de 9 de diciembre de 2026, de la Dirección General de Trabajo, por la que se registra y publica el Acuerdo de modificación del X Convenio colectivo de Iberia LAE, SA, Operadora y sus tripulantes pilotos»; «Resolución de 9 de diciembre de 2026, de la Dirección General de Trabajo, por la que se registra y publica el Convenio colectivo de Zurich Insurance Europe AG, Sucursal en España; Zurich Vida, Compañía de Seguros y Reaseguros, SA, Sociedad Unipersonal;…».",
+      "Ministerio del Interior publica 2 textos: «Resolución de 14 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica Adenda de prórroga del Convenio entre la Secretaría General de Instituciones Penitenciarias y la Ciudad de Ceuta, a través del Plan sobre Drogas y otras Conductas…»; «Resolución de 14 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica la Adenda de prórroga al Convenio entre el Ayuntamiento de Cáceres y la Entidad Estatal de Derecho Público Trabajo Penitenciario y Formación para el Empleo, para…».",
+      "Banco de España publica 1 texto: «Resolución de 18 de diciembre de 2026, del Banco de España, por la que se publican los cambios del euro correspondientes al día 18 de diciembre de 2026, publicados por el Banco Central Europeo, que tendrán la consideración de cambios oficiales, de acuerdo…».",
+      "Ministerio de Ciencia, Innovación y Universidades publica 1 texto: «Resolución de 10 de diciembre de 2026, de la Secretaría General de Universidades, por la que se aprueba la convocatoria de evaluación de la actividad investigadora».",
+      "Ministerio de Inclusión, Seguridad Social y Migraciones publica 1 texto: «Resolución de 11 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica la Adenda de modicación del Convenio con la Asociación Española Primera de Socorros Mutuos, sobre la prestación de asistencia sanitaria subvencionada a los…».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección III del BOE del sábado 19 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "17"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "4"
+        ],
+        [
+          "Ministerio de Educación, Formación Profesional y Deportes",
+          "3"
+        ],
+        [
+          "Comunidad Autónoma del Principado de Asturias",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Ministerio del Interior",
+          "2"
+        ],
+        [
+          "Banco de España",
+          "1"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "1"
+        ],
+        [
+          "Ministerio de Inclusión, Seguridad Social y Migraciones",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 314 (sábado 19 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/19/"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26623"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26624"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26625"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26626"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "seccion": "III",
+      "total": 33
+    }
+  },
+  {
     "slug": "euribor-2026-11",
     "titulo": "El euríbor a 12 meses sube en noviembre de 2026 y queda en el 3,314 %",
     "resumen": "La media mensual del euríbor a 12 meses en noviembre de 2026 fue del 3,314 %, según el Banco Central Europeo: sube 0,075 puntos respecto a octubre de 2026 (3,239 %).",
@@ -118,649 +1392,6 @@
       "mes": "2026-11",
       "valor": 3.3139048,
       "anterior": 3.2385909
-    }
-  },
-  {
-    "slug": "precio-luz-2026-12-20",
-    "titulo": "Precio de la luz del domingo 20 de diciembre: la hora más barata es de 09 a 10 h",
-    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el domingo 20 de diciembre es de 0,1067 €/kWh, según Red Eléctrica. La hora más barata, de 09-10 h, cuesta 0,0732 €/kWh y la más cara, de 21-22 h, 0,2005 €/kWh.",
-    "categoria": "economia",
-    "etiqueta": "Datos · Precio de la luz",
-    "autor": "NOTICIASE Datos",
-    "cargoAutor": "Pieza automática con datos oficiales",
-    "automatica": true,
-    "esNoticia": true,
-    "fechaPublicacion": "2026-12-19T20:49:04.113Z",
-    "fechaActualizacion": "2026-12-19T20:49:04.113Z",
-    "tiempoLectura": "2 min",
-    "imagen": "/og/servicios-espana.png",
-    "claves": [
-      "Horas más baratas: 09-10 h (0,0732 €/kWh), 11-12 h (0,0764 €/kWh), 12-13 h (0,0760 €/kWh).",
-      "Horas más caras: 19-20 h (0,1752 €/kWh), 20-21 h (0,1970 €/kWh), 21-22 h (0,2005 €/kWh).",
-      "La media baja un 6,2 % respecto al día anterior (0,1138 €/kWh)."
-    ],
-    "parrafos": [
-      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el domingo 20 de diciembre. El precio medio del día es de 0,1067 €/kWh, con un mínimo de 0,0732 €/kWh entre las 09-10 h y un máximo de 0,2005 €/kWh entre las 21-22 h. La media baja un 6,2 % respecto al día anterior (0,1138 €/kWh).",
-      "La diferencia entre la hora más cara y la más barata es de 0,1273 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
-      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
-      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
-    ],
-    "tabla": {
-      "caption": "Precio horario del PVPC (2.0TD) el domingo 20 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
-      "headers": [
-        "Hora",
-        "Precio (€/kWh)",
-        "Nivel"
-      ],
-      "rows": [
-        [
-          "00-01 h",
-          "0,0898",
-          "Cara"
-        ],
-        [
-          "01-02 h",
-          "0,0813",
-          "Media"
-        ],
-        [
-          "02-03 h",
-          "0,0864",
-          "Media"
-        ],
-        [
-          "03-04 h",
-          "0,0879",
-          "Media"
-        ],
-        [
-          "04-05 h",
-          "0,0881",
-          "Cara"
-        ],
-        [
-          "05-06 h",
-          "0,0875",
-          "Media"
-        ],
-        [
-          "06-07 h",
-          "0,0868",
-          "Media"
-        ],
-        [
-          "07-08 h",
-          "0,0797",
-          "Barata"
-        ],
-        [
-          "08-09 h",
-          "0,0798",
-          "Barata"
-        ],
-        [
-          "09-10 h",
-          "0,0732",
-          "Barata"
-        ],
-        [
-          "10-11 h",
-          "0,0785",
-          "Barata"
-        ],
-        [
-          "11-12 h",
-          "0,0764",
-          "Barata"
-        ],
-        [
-          "12-13 h",
-          "0,0760",
-          "Barata"
-        ],
-        [
-          "13-14 h",
-          "0,0775",
-          "Barata"
-        ],
-        [
-          "14-15 h",
-          "0,0774",
-          "Barata"
-        ],
-        [
-          "15-16 h",
-          "0,0796",
-          "Barata"
-        ],
-        [
-          "16-17 h",
-          "0,0829",
-          "Media"
-        ],
-        [
-          "17-18 h",
-          "0,1275",
-          "Cara"
-        ],
-        [
-          "18-19 h",
-          "0,1624",
-          "Cara"
-        ],
-        [
-          "19-20 h",
-          "0,1752",
-          "Cara"
-        ],
-        [
-          "20-21 h",
-          "0,1970",
-          "Cara"
-        ],
-        [
-          "21-22 h",
-          "0,2005",
-          "Cara"
-        ],
-        [
-          "22-23 h",
-          "0,1664",
-          "Cara"
-        ],
-        [
-          "23-24 h",
-          "0,1438",
-          "Cara"
-        ]
-      ]
-    },
-    "fuentes": [
-      {
-        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
-        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
-      }
-    ],
-    "datos": {
-      "fecha": "2026-12-20",
-      "media": 0.1067,
-      "min": 0.0732,
-      "max": 0.2005
-    }
-  },
-  {
-    "slug": "boe-2026-12-19",
-    "titulo": "BOE del sábado 19 de diciembre: 219 publicaciones, 4 de ellas disposiciones generales",
-    "resumen": "El Boletín Oficial del Estado n.º 314 del sábado 19 de diciembre publica 219 textos. En disposiciones generales hay 4; la primera es: «Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de…».",
-    "categoria": "politica",
-    "etiqueta": "Datos · BOE",
-    "autor": "NOTICIASE Datos",
-    "cargoAutor": "Pieza automática con datos oficiales",
-    "automatica": true,
-    "esNoticia": true,
-    "fechaPublicacion": "2026-12-19T06:48:52.304Z",
-    "fechaActualizacion": "2026-12-19T06:48:52.304Z",
-    "tiempoLectura": "2 min",
-    "imagen": "/og/servicios-espana.png",
-    "claves": [
-      "MINISTERIO DE HACIENDA: Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en…",
-      "COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS: Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo",
-      "COMUNIDAD DE MADRID: Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de…"
-    ],
-    "parrafos": [
-      "El BOE n.º 314 del sábado 19 de diciembre reúne 219 publicaciones. Por secciones: I. Disposiciones generales (4); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (10); II. Autoridades y personal. - B. Oposiciones y concursos (31); III. Otras disposiciones (33); IV. Administración de Justicia (109); V. Anuncios. - B. Otros anuncios oficiales (32).",
-      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
-      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes.",
-      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
-    ],
-    "tabla": {
-      "caption": "Publicaciones destacadas del BOE del sábado 19 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
-      "headers": [
-        "Organismo",
-        "Publicación"
-      ],
-      "rows": [
-        [
-          "MINISTERIO DE HACIENDA",
-          "Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado de Tabacos, por la que se publican los precios de venta al público de determinadas labores de tabaco en Expendedurías de Tabaco y Timbre del área del Monopolio"
-        ],
-        [
-          "COMUNIDAD AUTÓNOMA DE LAS ILLES BALEARS",
-          "Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el calendario de días inhábiles para el año 2027 a efectos del cómputo administrativo"
-        ],
-        [
-          "COMUNIDAD DE MADRID",
-          "Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio, Reguladora de las Actuaciones Inspectoras y de la Potestad Sancionadora en Materia de Depósito de Fianzas de Arrendamiento de la Comunidad de Madrid"
-        ],
-        [
-          "COMUNIDAD DE MADRID",
-          "Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid"
-        ]
-      ]
-    },
-    "fuentes": [
-      {
-        "nombre": "Sumario del BOE n.º 314 (sábado 19 de diciembre)",
-        "url": "https://www.boe.es/boe/dias/2026/12/19/"
-      },
-      {
-        "nombre": "Resolución de 18 de diciembre de 2026, de la Presidencia del Comisionado para el Mercado…",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26578"
-      },
-      {
-        "nombre": "Acuerdo de 27 de noviembre de 2026, del Consejo de Gobierno, por el que se fija el…",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26579"
-      },
-      {
-        "nombre": "Ley 6/2026, de 7 de octubre, por la que se modifica la Ley 12/1997, de 4 de junio,…",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26580"
-      },
-      {
-        "nombre": "Ley 7/2026, de 3 de noviembre, de Defensa del Contribuyente de la Comunidad de Madrid",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26581"
-      }
-    ],
-    "datos": {
-      "fecha": "2026-12-19",
-      "numero": "314",
-      "total": 219
-    }
-  },
-  {
-    "slug": "precio-luz-2026-12-18",
-    "titulo": "Precio de la luz del viernes 18 de diciembre: la hora más barata es de 04 a 05 h",
-    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el viernes 18 de diciembre es de 0,2287 €/kWh, según Red Eléctrica. La hora más barata, de 04-05 h, cuesta 0,1384 €/kWh y la más cara, de 20-21 h, 0,3129 €/kWh.",
-    "categoria": "economia",
-    "etiqueta": "Datos · Precio de la luz",
-    "autor": "NOTICIASE Datos",
-    "cargoAutor": "Pieza automática con datos oficiales",
-    "automatica": true,
-    "esNoticia": true,
-    "fechaPublicacion": "2026-12-18T19:26:45.877Z",
-    "fechaActualizacion": "2026-12-18T19:26:45.877Z",
-    "tiempoLectura": "2 min",
-    "imagen": "/og/servicios-espana.png",
-    "claves": [
-      "Horas más baratas: 03-04 h (0,1408 €/kWh), 04-05 h (0,1384 €/kWh), 05-06 h (0,1473 €/kWh).",
-      "Horas más caras: 19-20 h (0,3114 €/kWh), 20-21 h (0,3129 €/kWh), 21-22 h (0,3117 €/kWh).",
-      "Precio medio del día: 0,2287 €/kWh."
-    ],
-    "parrafos": [
-      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el viernes 18 de diciembre. El precio medio del día es de 0,2287 €/kWh, con un mínimo de 0,1384 €/kWh entre las 04-05 h y un máximo de 0,3129 €/kWh entre las 20-21 h.",
-      "La diferencia entre la hora más cara y la más barata es de 0,1745 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
-      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
-      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
-    ],
-    "tabla": {
-      "caption": "Precio horario del PVPC (2.0TD) el viernes 18 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
-      "headers": [
-        "Hora",
-        "Precio (€/kWh)",
-        "Nivel"
-      ],
-      "rows": [
-        [
-          "00-01 h",
-          "0,1701",
-          "Barata"
-        ],
-        [
-          "01-02 h",
-          "0,1603",
-          "Barata"
-        ],
-        [
-          "02-03 h",
-          "0,1492",
-          "Barata"
-        ],
-        [
-          "03-04 h",
-          "0,1408",
-          "Barata"
-        ],
-        [
-          "04-05 h",
-          "0,1384",
-          "Barata"
-        ],
-        [
-          "05-06 h",
-          "0,1473",
-          "Barata"
-        ],
-        [
-          "06-07 h",
-          "0,1732",
-          "Barata"
-        ],
-        [
-          "07-08 h",
-          "0,2113",
-          "Barata"
-        ],
-        [
-          "08-09 h",
-          "0,2473",
-          "Cara"
-        ],
-        [
-          "09-10 h",
-          "0,2397",
-          "Media"
-        ],
-        [
-          "10-11 h",
-          "0,2916",
-          "Cara"
-        ],
-        [
-          "11-12 h",
-          "0,2822",
-          "Cara"
-        ],
-        [
-          "12-13 h",
-          "0,2778",
-          "Cara"
-        ],
-        [
-          "13-14 h",
-          "0,2754",
-          "Cara"
-        ],
-        [
-          "14-15 h",
-          "0,2147",
-          "Media"
-        ],
-        [
-          "15-16 h",
-          "0,2279",
-          "Media"
-        ],
-        [
-          "16-17 h",
-          "0,2384",
-          "Media"
-        ],
-        [
-          "17-18 h",
-          "0,2392",
-          "Media"
-        ],
-        [
-          "18-19 h",
-          "0,3108",
-          "Cara"
-        ],
-        [
-          "19-20 h",
-          "0,3114",
-          "Cara"
-        ],
-        [
-          "20-21 h",
-          "0,3129",
-          "Cara"
-        ],
-        [
-          "21-22 h",
-          "0,3117",
-          "Cara"
-        ],
-        [
-          "22-23 h",
-          "0,2261",
-          "Media"
-        ],
-        [
-          "23-24 h",
-          "0,1900",
-          "Barata"
-        ]
-      ]
-    },
-    "fuentes": [
-      {
-        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
-        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
-      }
-    ],
-    "datos": {
-      "fecha": "2026-12-18",
-      "media": 0.2287,
-      "min": 0.1384,
-      "max": 0.3129
-    }
-  },
-  {
-    "slug": "precio-luz-2026-12-19",
-    "titulo": "Precio de la luz del sábado 19 de diciembre: la hora más barata es de 14 a 15 h",
-    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el sábado 19 de diciembre es de 0,1138 €/kWh, según Red Eléctrica. La hora más barata, de 14-15 h, cuesta 0,0659 €/kWh y la más cara, de 20-21 h, 0,1633 €/kWh.",
-    "categoria": "economia",
-    "etiqueta": "Datos · Precio de la luz",
-    "autor": "NOTICIASE Datos",
-    "cargoAutor": "Pieza automática con datos oficiales",
-    "automatica": true,
-    "esNoticia": true,
-    "fechaPublicacion": "2026-12-18T19:26:45.877Z",
-    "fechaActualizacion": "2026-12-18T19:26:45.877Z",
-    "tiempoLectura": "2 min",
-    "imagen": "/og/servicios-espana.png",
-    "claves": [
-      "Horas más baratas: 12-13 h (0,0686 €/kWh), 13-14 h (0,0673 €/kWh), 14-15 h (0,0659 €/kWh).",
-      "Horas más caras: 00-01 h (0,1612 €/kWh), 19-20 h (0,1548 €/kWh), 20-21 h (0,1633 €/kWh).",
-      "La media baja un 50,2 % respecto al día anterior (0,2287 €/kWh)."
-    ],
-    "parrafos": [
-      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el sábado 19 de diciembre. El precio medio del día es de 0,1138 €/kWh, con un mínimo de 0,0659 €/kWh entre las 14-15 h y un máximo de 0,1633 €/kWh entre las 20-21 h. La media baja un 50,2 % respecto al día anterior (0,2287 €/kWh).",
-      "La diferencia entre la hora más cara y la más barata es de 0,0974 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
-      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
-      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
-    ],
-    "tabla": {
-      "caption": "Precio horario del PVPC (2.0TD) el sábado 19 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
-      "headers": [
-        "Hora",
-        "Precio (€/kWh)",
-        "Nivel"
-      ],
-      "rows": [
-        [
-          "00-01 h",
-          "0,1612",
-          "Cara"
-        ],
-        [
-          "01-02 h",
-          "0,1326",
-          "Cara"
-        ],
-        [
-          "02-03 h",
-          "0,1365",
-          "Cara"
-        ],
-        [
-          "03-04 h",
-          "0,1060",
-          "Media"
-        ],
-        [
-          "04-05 h",
-          "0,0894",
-          "Barata"
-        ],
-        [
-          "05-06 h",
-          "0,0825",
-          "Barata"
-        ],
-        [
-          "06-07 h",
-          "0,0777",
-          "Barata"
-        ],
-        [
-          "07-08 h",
-          "0,1082",
-          "Media"
-        ],
-        [
-          "08-09 h",
-          "0,1140",
-          "Media"
-        ],
-        [
-          "09-10 h",
-          "0,1325",
-          "Cara"
-        ],
-        [
-          "10-11 h",
-          "0,1149",
-          "Media"
-        ],
-        [
-          "11-12 h",
-          "0,0984",
-          "Barata"
-        ],
-        [
-          "12-13 h",
-          "0,0686",
-          "Barata"
-        ],
-        [
-          "13-14 h",
-          "0,0673",
-          "Barata"
-        ],
-        [
-          "14-15 h",
-          "0,0659",
-          "Barata"
-        ],
-        [
-          "15-16 h",
-          "0,0696",
-          "Barata"
-        ],
-        [
-          "16-17 h",
-          "0,0943",
-          "Barata"
-        ],
-        [
-          "17-18 h",
-          "0,1285",
-          "Media"
-        ],
-        [
-          "18-19 h",
-          "0,1486",
-          "Cara"
-        ],
-        [
-          "19-20 h",
-          "0,1548",
-          "Cara"
-        ],
-        [
-          "20-21 h",
-          "0,1633",
-          "Cara"
-        ],
-        [
-          "21-22 h",
-          "0,1488",
-          "Cara"
-        ],
-        [
-          "22-23 h",
-          "0,1430",
-          "Cara"
-        ],
-        [
-          "23-24 h",
-          "0,1243",
-          "Media"
-        ]
-      ]
-    },
-    "fuentes": [
-      {
-        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
-        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
-      }
-    ],
-    "datos": {
-      "fecha": "2026-12-19",
-      "media": 0.1138,
-      "min": 0.0659,
-      "max": 0.1633
-    }
-  },
-  {
-    "slug": "boe-2026-12-18",
-    "titulo": "BOE del viernes 18 de diciembre: 224 publicaciones, 2 de ellas disposiciones generales",
-    "resumen": "El Boletín Oficial del Estado n.º 313 del viernes 18 de diciembre publica 224 textos. En disposiciones generales hay 2; la primera es: «Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero.».",
-    "categoria": "politica",
-    "etiqueta": "Datos · BOE",
-    "autor": "NOTICIASE Datos",
-    "cargoAutor": "Pieza automática con datos oficiales",
-    "automatica": true,
-    "esNoticia": true,
-    "fechaPublicacion": "2026-12-18T19:26:45.877Z",
-    "fechaActualizacion": "2026-12-18T19:26:45.877Z",
-    "tiempoLectura": "2 min",
-    "imagen": "/og/servicios-espana.png",
-    "claves": [
-      "MINISTERIO DEL INTERIOR: Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero.",
-      "MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES: Resolución de 14 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se aprueba la lista de sustancias y métodos prohibidos en el deporte."
-    ],
-    "parrafos": [
-      "El BOE n.º 313 del viernes 18 de diciembre reúne 224 publicaciones. Por secciones: I. Disposiciones generales (2); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (25); II. Autoridades y personal. - B. Oposiciones y concursos (25); III. Otras disposiciones (48); V. Anuncios. - A. Contratación del Sector Público (63); V. Anuncios. - B. Otros anuncios oficiales (61).",
-      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
-      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes.",
-      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
-    ],
-    "tabla": {
-      "caption": "Publicaciones destacadas del BOE del viernes 18 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
-      "headers": [
-        "Organismo",
-        "Publicación"
-      ],
-      "rows": [
-        [
-          "MINISTERIO DEL INTERIOR",
-          "Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero."
-        ],
-        [
-          "MINISTERIO DE EDUCACIÓN, FORMACIÓN PROFESIONAL Y DEPORTES",
-          "Resolución de 14 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se aprueba la lista de sustancias y métodos prohibidos en el deporte."
-        ]
-      ]
-    },
-    "fuentes": [
-      {
-        "nombre": "Sumario del BOE n.º 313 (viernes 18 de diciembre)",
-        "url": "https://www.boe.es/boe/dias/2026/12/18/"
-      },
-      {
-        "nombre": "Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de…",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26478"
-      },
-      {
-        "nombre": "Resolución de 14 de diciembre de 2026, de la Presidencia del Consejo Superior de…",
-        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26479"
-      }
-    ],
-    "datos": {
-      "fecha": "2026-12-18",
-      "numero": "313",
-      "total": 224
     }
   }
 ]
