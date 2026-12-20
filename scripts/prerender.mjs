@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { ALL_ARTICLES as ACTUALIDAD_ARTICLES, AUTOMATIC_PIECES } from "./lib/all-articles.mjs";
 import { SECTIONS } from "../src/config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated, absoluteUrl } from "../src/lib/ownArticles.js";
-import { swgHeadTags } from "../src/lib/swg.js";
+import { swgHeadTags, swgNewsletterCtaHtml } from "../src/lib/swg.js";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { evaluateNewsSnapshotFreshness } from "../src/lib/newsFreshness.js";
 import { GENERAL_FEEDS, sectionFeedPath } from "./lib/section-feeds.mjs";
@@ -227,6 +227,7 @@ function main() {
       <ul>${(art.fuentes || []).map((f) => `<li><a href="${esc(f.url)}">${esc(f.nombre)}</a></li>`).join("")}</ul>
       ${art.correccion ? `<p role="note"><strong>Corregido${wasUpdated(art) ? ` el <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}:</strong> ${esc(art.correccion)}</p>` : ""}
       <p>¿Has visto un error? <a href="mailto:soporte@desarrollo-i-a.com?subject=${encodeURIComponent(`Rectificación: ${art.titulo}`)}">Solicitar rectificación</a> · Se revisa en 48 horas hábiles (<a href="/politica-editorial">política de correcciones</a>).</p>
+      ${swgNewsletterCtaHtml()}
     </article>
     ${related.length ? `<section><h2>Sigue leyendo</h2><ul>${related.map((r) => `<li><a href="/actualidad/${esc(r.slug)}">${esc(r.titulo)}</a></li>`).join("")}</ul></section>` : ""}
     </main>`;
