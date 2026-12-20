@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "../config/site.js";
+import { SECTION_MAP } from "../config/sections.js";
 
 const SITE = SITE_CONFIG.name;
 const BRAND = SITE_CONFIG.displayName || "NOTICIASE 24 H";
@@ -135,6 +136,30 @@ export function applySectionSEO({ title, description, path, section, count, noin
 }
 
 // Capa A (/noticia/:id): extractos RSS externos marcados siempre con noindex, follow (cumplimiento antispam 2026 y Art. 129 bis LPI)
+/**
+ * Título y descripción de cada titular de la corredera. Con texto propio de NOTICIASE (medio, fecha,
+ * sección y dónde leerla), nunca con el resumen de otro medio. Título ≤70 y descripción ≤160.
+ */
+export function articleTitleAndDescription(article) {
+  const titulo = String(article?.titulo || "").trim();
+  const fuente = String(article?.fuente || "").trim();
+  const seccion = SECTION_MAP[article?.categoria]?.label || "Actualidad";
+  const d = new Date(article?.fecha_publicacion);
+  const fecha = Number.isNaN(d.getTime())
+    ? ""
+    : d.toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "long" });
+  const conMedio = fuente ? `${titulo} — ${fuente} | ${BRAND}` : `${titulo} | ${BRAND}`;
+  const title = conMedio.length <= 70 ? conMedio : `${titulo} | ${BRAND}`;
+  if (article?.descripcion) return { title, desc: article.descripcion };
+  const first = `${fuente || "Un medio"} publica «${titulo}»${fecha ? ` el ${fecha}` : ""}, en ${seccion}.`;
+  const desc = [
+    `${first} Léela completa en ${fuente || "su web"} y compárala con otros medios en NOTICIASE.`,
+    `${first} Léela completa en ${fuente || "su web"}.`,
+    `${first} Enlace al medio.`,
+  ].find((t) => t.length <= 160) || first;
+  return { title, desc };
+}
+
 export function applyArticleSEO(article) {
   if (!article) {
     clearDynamicSEO(true);
@@ -143,8 +168,7 @@ export function applyArticleSEO(article) {
   }
   clearDynamicSEO(true);
   const url = `${BASE_URL}/noticia/${article.id}`;
-  const title = `${article.titulo} | ${BRAND}`;
-  const desc = (article.descripcion || article.titulo || "").slice(0, 155);
+  const { title, desc } = articleTitleAndDescription(article);
   const iso = safeIso(article.fecha_publicacion);
 
   setTitle(title);
