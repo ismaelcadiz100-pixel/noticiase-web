@@ -7,11 +7,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
-test("HilltopAds está retirado y Ezoic verifica el dominio desde <head>", () => {
-  const index = read("index.html");
-  assert.match(index, /<meta name="ezoic-site-verification" content="KybFDcgCPGc8p26rpmyQrT6B53pyaf" \/>/);
+test("HilltopAds y Ezoic están retirados", () => {
   for (const file of ["index.html", "public/_headers", "vercel.json", "src/App.jsx", "src/pages/Home.jsx", "src/pages/Noticia.jsx"]) {
-    assert.doesNotMatch(read(file), /hilltop|upset-judgment|massive-hall|pitifulgap/i, file);
+    assert.doesNotMatch(read(file), /hilltop|upset-judgment|massive-hall|pitifulgap|ezoic|ezojs|gatekeeperconsent/i, file);
   }
   assert.equal(fs.existsSync(path.join(ROOT, "public/ads.config.json")), false);
 });
