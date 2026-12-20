@@ -405,3 +405,61 @@ html { scroll-padding-top: 5.5rem; }
 /* Titulares: sin palabras huérfanas en la última línea cuando el navegador lo admite. */
 h1, h2, h3, .card-title-scale { text-wrap: balance; }
 .reader-prose, .card-desc-scale { text-wrap: pretty; }
+
+/* Arranque: el HTML estático prerenderizado (.ssr-shell) es para buscadores y para quien no tiene
+   JavaScript. Mientras la web arranca (lo normal, menos de 4 s) no se enseña ese texto sin diseño,
+   que en móvil se veía un instante como una pantalla negra llena de letra pequeña: en su lugar sale
+   la cabecera de la marca con una barra de carga. Si el JavaScript no llega, el texto aparece a los
+   4 s con un estilo legible; sin JavaScript se ve desde el principio. */
+#root > .ssr-shell {
+  visibility: hidden;
+  animation: ssr-reveal 0s linear 4s forwards;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@keyframes ssr-reveal { to { visibility: visible; } }
+@media (scripting: none) {
+  #root > .ssr-shell { visibility: visible; animation: none; }
+  #root:has(> .ssr-shell)::before, #root:has(> .ssr-shell)::after { display: none; }
+}
+#root > .ssr-shell h1 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; line-height: 1.2; margin: 1.25rem 0 0.5rem; }
+#root > .ssr-shell h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+#root > .ssr-shell h3 { font-size: 1.05rem; font-weight: 700; margin: 1rem 0 0.25rem; }
+#root > .ssr-shell p, #root > .ssr-shell li { margin: 0.35rem 0; }
+#root > .ssr-shell ul { padding-left: 1.25rem; list-style: disc; }
+#root > .ssr-shell a { color: var(--brand-accent); text-decoration: underline; }
+#root:has(> .ssr-shell)::before {
+  content: "NOTICIASE 24 H";
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  background: #0b1a30;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  animation: ssr-hide 0s linear 4s forwards;
+}
+#root:has(> .ssr-shell)::after {
+  content: "";
+  position: fixed;
+  top: 64px;
+  left: 0;
+  z-index: 1;
+  width: 40%;
+  height: 3px;
+  background: #f47a4c;
+  animation: ssr-bar 1.1s ease-in-out infinite, ssr-hide 0s linear 4s forwards;
+}
+@keyframes ssr-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes ssr-hide { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #root:has(> .ssr-shell)::after { animation: ssr-hide 0s linear 4s forwards; left: 30%; }
+}
