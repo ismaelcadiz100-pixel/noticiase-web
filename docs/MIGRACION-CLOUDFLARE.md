@@ -23,7 +23,7 @@
 | Actualización cada 2 h (un commit en main) | `actualizar-web.yml` y `publicar-noticia.yml` lanzan además `desplegar-cloudflare.yml` cuando está activado |
 | `*.vercel.app` | Las URL `*.pages.dev` llevan `noindex` (regla de `_headers`) |
 
-HilltopAds, PayPal, Search Console y Bing no cambian: el dominio sigue siendo el mismo y las metas y archivos de verificación se mantienen.
+PayPal, Search Console y Bing no cambian: el dominio sigue siendo el mismo y las metas y archivos de verificación se mantienen.
 
 ## Pasos para Ismael
 

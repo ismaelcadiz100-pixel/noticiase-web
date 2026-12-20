@@ -7,10 +7,13 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
-test("los anuncios siguen exigiendo activación explícita de build", () => {
-  const component = read("src/components/HilltopAds.jsx");
-  assert.match(read(".env.production"), /^VITE_ADS_ENABLED=true$/m);
-  assert.match(component, /VITE_ADS_ENABLED === "true"/);
+test("HilltopAds está retirado y Ezoic verifica el dominio desde <head>", () => {
+  const index = read("index.html");
+  assert.match(index, /<meta name="ezoic-site-verification" content="KybFDcgCPGc8p26rpmyQrT6B53pyaf" \/>/);
+  for (const file of ["index.html", "public/_headers", "vercel.json", "src/App.jsx", "src/pages/Home.jsx", "src/pages/Noticia.jsx"]) {
+    assert.doesNotMatch(read(file), /hilltop|upset-judgment|massive-hall|pitifulgap/i, file);
+  }
+  assert.equal(fs.existsSync(path.join(ROOT, "public/ads.config.json")), false);
 });
 
 test("la etiqueta rel=sitemap anuncia el índice canónico y robots.txt anuncia el mismo índice", () => {

@@ -1,6 +1,6 @@
 /**
  * NOTICIASE v17.0 — Service Worker con versionado automatico por hash de compilacion
- * - Excluye de raiz *.xml, *.txt, *.webmanifest, /ad-frame/ y origenes externos (fin del 404 SPA sobre sitemaps)
+ * - Excluye de raiz *.xml, *.txt, *.webmanifest y origenes externos (fin del 404 SPA sobre sitemaps)
  * - Purga automatica de caches obsoletas al activar
  */
 const BUILD_HASH = "__SW_BUILD_HASH__";
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/ad-frame") || url.pathname.startsWith("/api/") || url.pathname.startsWith("/og/")) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/og/")) return;
   if (/\.(xml|txt|ico|webmanifest)$/i.test(url.pathname)) return;
   if (url.pathname.startsWith("/google") && url.pathname.endsWith(".html")) return;
 

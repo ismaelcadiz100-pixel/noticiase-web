@@ -14,11 +14,10 @@ test("Vercel recoge noticias actuales antes de compilar con la puerta de publica
 
 test("Vercel aplica las mismas políticas de seguridad que public/_headers", () => {
   const headers = read("public/_headers");
-  for (const source of ["/((?!ad-frame).*)", "/ad-frame/(.*)"]) {
+  for (const source of ["/(.*)"]) {
     const csp = value(source, "Content-Security-Policy");
     assert.ok(csp && headers.includes(csp), `CSP distinta en ${source}`);
   }
-  assert.equal(value("/ads.config.json", "Access-Control-Allow-Origin"), "*");
 });
 
 test("las rutas sin página propia van a la aplicación y el resto da 404", () => {

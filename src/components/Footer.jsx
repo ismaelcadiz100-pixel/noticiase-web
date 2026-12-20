@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { SponsoredLink } from "./SponsoredLink.jsx";
 import { Shield, Cookie, SlidersHorizontal, Bookmark, Star, Newspaper } from "lucide-react";
 import { SECTIONS } from "../config/sections.js";
 import { SITE_CONFIG } from "../config/site.js";
@@ -158,7 +157,6 @@ export function Footer() {
             <Link to="/suscribirse" className="hover:underline text-[#f97316]">
               Suscribirse por RSS
             </Link>
-            <SponsoredLink variant="inline" />
             <button
               type="button"
               onClick={openPreferences}

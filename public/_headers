@@ -8,13 +8,7 @@ https://:version.:project.pages.dev/*
   Referrer-Policy: no-referrer-when-downgrade
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-mRx8nTDiZUszZ/fbcM51I5WIAiKC74qXQy94L0qeR2Q=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://upset-judgment.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';
-
-/ad-frame/*
-  Cache-Control: public, max-age=300
-  X-Robots-Tag: noindex, nofollow
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src https: data:; media-src https: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-mRx8nTDiZUszZ/fbcM51I5WIAiKC74qXQy94L0qeR2Q=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -32,10 +26,6 @@ https://:version.:project.pages.dev/*
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=600
   X-Robots-Tag: noindex
-
-/ads.config.json
-  Cache-Control: public, max-age=60
-  Access-Control-Allow-Origin: *
 
 /data/*
   Cache-Control: public, max-age=120, stale-while-revalidate=600

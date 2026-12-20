@@ -19,6 +19,16 @@
       "source": "/guia-indexacion",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/rss",
+      "destination": "/feed.xml",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -37,7 +47,7 @@
   ],
   "headers": [
     {
-      "source": "/((?!ad-frame).*)",
+      "source": "/(.*)",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -65,41 +75,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-mRx8nTDiZUszZ/fbcM51I5WIAiKC74qXQy94L0qeR2Q=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://upset-judgment.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';"
-        }
-      ]
-    },
-    {
-      "source": "/ad-frame/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src https: data:; media-src https: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self';"
-        }
-      ]
-    },
-    {
-      "source": "/ad-frame",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src https: data:; media-src https: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self';"
+          "value": "default-src 'self'; script-src 'self' 'sha256-mRx8nTDiZUszZ/fbcM51I5WIAiKC74qXQy94L0qeR2Q=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';"
         }
       ]
     },
@@ -153,19 +129,6 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
-        }
-      ]
-    },
-    {
-      "source": "/ads.config.json",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=60"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
         }
       ]
     },

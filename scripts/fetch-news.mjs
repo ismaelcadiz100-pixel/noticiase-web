@@ -1019,7 +1019,7 @@ async function main() {
     "User-agent: Bytespider", "Disallow: /", "",
     "User-agent: Meta-ExternalAgent", "Disallow: /", "",
     "User-agent: Applebot-Extended", "Disallow: /", "",
-    "User-agent: *", "Allow: /", "Disallow: /ad-frame/", "Disallow: /guardados", "",
+    "User-agent: *", "Allow: /", "Disallow: /guardados", "",
     `Sitemap: ${BASE_URL}/sitemap-index.xml`,
     ""
   ].join("\n");

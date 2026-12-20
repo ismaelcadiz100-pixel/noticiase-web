@@ -1,3 +1,5 @@
 /ccncert /ccn-cert 301
 /finanzas /economia 301
 /guia-indexacion / 301
+/rss.xml /feed.xml 301
+/rss /feed.xml 301

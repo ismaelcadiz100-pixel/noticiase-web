@@ -6,8 +6,6 @@ import {
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { HilltopSlot } from "../components/HilltopAds.jsx";
-import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndex, useAutomaticPiece } from "../lib/automaticPieces.js";
 import { SITE_CONFIG } from "../config/site.js";
@@ -65,6 +63,17 @@ export default function Actualidad() {
       };
     }
 
+    if (slug && !pieceLoading) {
+      applySectionSEO({
+        title: "Crónica no encontrada (404) | NOTICIASE 24 H",
+        description: "Esa crónica de Redacción Propia no existe o ya no está disponible. Consulta todas las crónicas, guías y análisis de NOTICIASE.",
+        path: "/actualidad",
+        section: "Redacción Propia",
+        noindex: true,
+      });
+      return undefined;
+    }
+
     applySectionSEO({
       title: "Redacción Propia — Crónicas, Análisis y Guías | NOTICIASE 24 H",
       description: "Artículos originales, guías prácticas y resúmenes verificados elaborados por la redacción de NOTICIASE en España.",
@@ -72,7 +81,7 @@ export default function Actualidad() {
       section: "Redacción Propia",
       count: ACTUALIDAD_ARTICLES.length,
     });
-  }, [article]);
+  }, [article, slug, pieceLoading]);
 
   function handleSpeak() {
     if (!article || !isTtsSupported()) return;
@@ -95,10 +104,10 @@ export default function Actualidad() {
           </p>
         ) : slug && !article ? (
           <div className="text-center py-16 rounded-xl border" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
-            <p className="font-display text-5xl text-brand">404</p>
-            <p className="font-mono text-sm mt-2" style={{ color: "var(--text-secondary)" }}>
+            <p className="font-display text-5xl text-brand" aria-hidden="true">404</p>
+            <h1 className="font-mono text-sm mt-2 font-normal" style={{ color: "var(--text-secondary)" }}>
               No hemos encontrado esa crónica de Redacción Propia.
-            </p>
+            </h1>
             <Link to="/actualidad" className="inline-block mt-5 px-5 py-2.5 rounded-md bg-brand text-white font-mono text-xs font-bold uppercase">
               Ver todas las crónicas
             </Link>
@@ -212,12 +221,10 @@ export default function Actualidad() {
                 {article.parrafos.map((p, idx) => (
                   <Fragment key={idx}>
                     <p style={{ color: "var(--text-primary)" }}>{p}</p>
-                    {idx === 1 && <HilltopSlot name="banner300x250" />}
                   </Fragment>
                 ))}
               </div>
 
-              <HilltopSlot name="banner300x100Mobile" />
 
               {article.tabla && (
                 <div className="overflow-x-auto rounded-lg border p-3.5" tabIndex={0} role="region" aria-label="Tabla desplazable" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
@@ -325,8 +332,6 @@ export default function Actualidad() {
 
             <FollowOwnNews />
 
-            <HilltopSlot name="banner300x250" />
-            <SponsoredLink />
             <CoffeeDonateInline />
 
             <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline">
