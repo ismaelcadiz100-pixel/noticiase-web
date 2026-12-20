@@ -38,3 +38,11 @@ test("la CSP deja cargar AdSense y su aviso de privacidad (https:)", () => {
   const csp = read("public/_headers").split("/assets/*")[0];
   for (const d of ["script-src", "frame-src", "connect-src", "img-src"]) assert.match(csp, new RegExp(`${d} [^;]*https:[; ]`), d);
 });
+
+test("los bloques de AdSense de la web (display, Multiplex, In-article) tienen ID válido", async () => {
+  const { SITE_CONFIG } = await import("../../src/config/site.js");
+  const { adsenseSlot } = await import("../../src/lib/adsense.js");
+  for (const name of ["portada", "noticia", "multiplex", "inArticle"]) {
+    assert.match(adsenseSlot(name, SITE_CONFIG), /^\d{10}$/, name);
+  }
+});
