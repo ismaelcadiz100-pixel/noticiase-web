@@ -11,7 +11,7 @@
         try {
           var raw = localStorage.getItem("noticiase-prefs-v5") || localStorage.getItem("noticiase-prefs-v4") || localStorage.getItem("noticiase-prefs-v3");
           var p = raw ? JSON.parse(raw) : {};
-          var prefTheme = p && ["light", "sepia", "dark", "amoled", "system"].indexOf(p.theme) !== -1 ? p.theme : "dark";
+          var prefTheme = p && ["light", "sepia", "dark", "amoled", "system"].indexOf(p.theme) !== -1 ? p.theme : "system";
           var resolved = prefTheme;
           if (prefTheme === "system") {
             resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
