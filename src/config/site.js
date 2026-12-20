@@ -60,7 +60,7 @@ export const SITE_CONFIG = {
   swgNewsletterCtaId: "9a162f88-c453-4b29-b583-7a49b283dc9c",
   adsenseClient: "ca-pub-4456218927175878",
   // IDs de los bloques de anuncio manuales (data-ad-slot). Vacíos = no se pinta ningún hueco.
-  adsenseSlots: { portada: "", noticia: "" },
+  adsenseSlots: { portada: "3270133225", noticia: "3270133225" },
 
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
