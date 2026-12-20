@@ -218,6 +218,21 @@ export default function Actualidad() {
               </div>
               )}
 
+              {article.automatica && (
+                <div className="rounded-lg border-l-4 border p-4 space-y-1.5 text-sm" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeftColor: "var(--brand-accent)" }}>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand">Cómo se hizo esta pieza</p>
+                  <p>
+                    Esta pieza se genera de forma automática a partir de datos publicados por organismos oficiales
+                    {article.fuentes?.length > 0 ? " (enlazados al final de la pieza)" : ""}.
+                    Los datos y las cifras se leen tal como se publican; los textos explicativos son plantillas redactadas por la redacción de NOTICIASE.
+                    No es una noticia firmada por una persona.{" "}
+                    <Link to="/politica-editorial#piezas-automaticas" className="underline font-bold text-brand">Más sobre el método</Link>
+                    {" · "}
+                    <Link to="/contacto" className="underline font-bold text-brand">Avisar de un error</Link>.
+                  </p>
+                </div>
+              )}
+
               <div className="space-y-4 font-serif reader-prose">
                 {article.parrafos.map((p, idx) => (
                   <Fragment key={idx}>
