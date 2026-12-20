@@ -1,5 +1,126 @@
 [
   {
+    "slug": "euribor-2026-11",
+    "titulo": "El euríbor a 12 meses sube en noviembre de 2026 y queda en el 3,314 %",
+    "resumen": "La media mensual del euríbor a 12 meses en noviembre de 2026 fue del 3,314 %, según el Banco Central Europeo: sube 0,075 puntos respecto a octubre de 2026 (3,239 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Euríbor",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T17:48:57.139Z",
+    "fechaActualizacion": "2026-12-20T17:48:57.139Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Euríbor a 12 meses en noviembre de 2026: 3,314 % (octubre de 2026: 3,239 %).",
+      "Hace un año (noviembre de 2025) estaba en el 2,217 %: sube 1,097 puntos en doce meses.",
+      "Hipoteca de ejemplo (150.000 €, 25 años, euríbor + 0,8): 801,22 € al mes frente a 712,64 € hace un año."
+    ],
+    "parrafos": [
+      "El Banco Central Europeo ha publicado la media mensual del euríbor a 12 meses de noviembre de 2026: 3,314 %. Sube 0,075 puntos respecto a octubre de 2026, cuando fue del 3,239 %. Hace un año, en noviembre de 2025, estaba en el 2,217 %.",
+      "Para una hipoteca variable de 150.000 € pendientes a 25 años con un diferencial de 0,8 puntos que se revise ahora con este dato, la cuota mensual pasaría de 712,64 € (con el euríbor de noviembre de 2025, 2,217 %) a 801,22 €: unos 88,58 € más al mes, 1063,00 € al año. Es un ejemplo orientativo: cada banco aplica su diferencial, su fecha de revisión y sus redondeos.",
+      "En los plazos más cortos, la media de noviembre de 2026 fue del 3,033 % a seis meses y del 2,787 % a tres meses. Algunos préstamos y cuentas usan estos plazos como referencia.",
+      "En los 13 meses de la serie, de noviembre de 2025 a noviembre de 2026, el euríbor a 12 meses ha oscilado entre un máximo del 3,314 % (noviembre de 2026) y un mínimo del 2,217 % (noviembre de 2025), con una media de 2,729 %. El dato de noviembre de 2026 está por encima de esa media en 0,585 puntos.",
+      "Para ver cuánto pesa cada décima, con la misma hipoteca de ejemplo (150.000 € a 25 años y euríbor más 0,8): con el euríbor en el 3,564 % la cuota sería de 822,20 € (+20,98 € al mes); con el euríbor en el 3,064 % la cuota sería de 780,53 € (−20,69 € al mes); con el euríbor en el 3,814 % la cuota sería de 843,48 € (+42,26 € al mes); con el euríbor en el 2,814 % la cuota sería de 760,13 € (−41,09 € al mes). Son cálculos de cuota con el sistema de amortización francés y sin comisiones ni seguros vinculados.",
+      "Qué hipotecas se ven afectadas: las variables se revisan periódicamente sumando al euríbor un diferencial pactado, y por eso su cuota cambia con el índice; las fijas mantienen el mismo tipo durante todo el contrato y no se ven afectadas, y las mixtas combinan un primer tramo fijo con un segundo tramo variable. El euríbor que se aplica en cada revisión es el que indica la escritura, que suele ser el de uno o dos meses antes de la fecha de revisión.",
+      "El euríbor lo calcula el European Money Markets Institute (EMMI) a partir de datos de un panel de bancos y se publica para varios plazos: una semana, uno, tres, seis y doce meses. El valor que se usa en las hipotecas es el de 12 meses y, como tipo oficial de referencia, se toma su media mensual, que es la que recoge el Banco Central Europeo en esta pieza.",
+      "El euríbor a 12 meses es el índice de referencia de la mayoría de las hipotecas variables en España. Las hipotecas se revisan cada seis o doce meses con el último dato publicado, por eso el efecto llega con retraso y depende de la fecha de revisión de cada contrato.",
+      "Esta pieza se genera automáticamente con el portal de datos del Banco Central Europeo (media mensual del euríbor), sin redacción humana. El dato oficial lo elabora el EMMI; el Banco de España publica también el valor como índice hipotecario oficial."
+    ],
+    "tabla": {
+      "caption": "Euríbor a 12 meses, media mensual (%). Fuente: Banco Central Europeo.",
+      "headers": [
+        "Mes",
+        "Euríbor 12 meses",
+        "Cambio mensual"
+      ],
+      "rows": [
+        [
+          "noviembre de 2026",
+          "3,314 %",
+          "+0,075"
+        ],
+        [
+          "octubre de 2026",
+          "3,239 %",
+          "−0,008"
+        ],
+        [
+          "septiembre de 2026",
+          "3,247 %",
+          "+0,293"
+        ],
+        [
+          "agosto de 2026",
+          "2,954 %",
+          "+0,099"
+        ],
+        [
+          "julio de 2026",
+          "2,855 %",
+          "+0,057"
+        ],
+        [
+          "junio de 2026",
+          "2,798 %",
+          "−0,007"
+        ],
+        [
+          "mayo de 2026",
+          "2,804 %",
+          "+0,057"
+        ],
+        [
+          "abril de 2026",
+          "2,747 %",
+          "+0,182"
+        ],
+        [
+          "marzo de 2026",
+          "2,565 %",
+          "+0,344"
+        ],
+        [
+          "febrero de 2026",
+          "2,221 %",
+          "−0,024"
+        ],
+        [
+          "enero de 2026",
+          "2,245 %",
+          "−0,022"
+        ],
+        [
+          "diciembre de 2025",
+          "2,267 %",
+          "+0,050"
+        ],
+        [
+          "noviembre de 2025",
+          "2,217 %",
+          "—"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Banco Central Europeo — Data Portal, euríbor a 12 meses (FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA)",
+        "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA"
+      },
+      {
+        "nombre": "Banco de España — Tipos de interés de referencia hipotecaria",
+        "url": "https://www.bde.es/wbe/es/estadisticas/temas/tipos-interes/"
+      }
+    ],
+    "datos": {
+      "mes": "2026-11",
+      "valor": 3.3139048,
+      "anterior": 3.2385909
+    }
+  },
+  {
     "slug": "precio-luz-2026-12-20",
     "titulo": "Precio de la luz del domingo 20 de diciembre: la hora más barata es de 09 a 10 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el domingo 20 de diciembre es de 0,1067 €/kWh, según Red Eléctrica. La hora más barata, de 09-10 h, cuesta 0,0732 €/kWh y la más cara, de 21-22 h, 0,2005 €/kWh.",
