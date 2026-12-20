@@ -14,6 +14,22 @@ test("HilltopAds y Ezoic están retirados", () => {
   assert.equal(fs.existsSync(path.join(ROOT, "public/ads.config.json")), false);
 });
 
+test("la única red de publicidad es Google AdSense (sin restos de otras redes en código, CSP ni textos)", () => {
+  const OTRAS = /hilltop|upset-judgment|massive-hall|pitifulgap|ezoic|ezojs|gatekeeperconsent|adsterra|highperformanceformat|effectivegatecpm|profitablecpm|monetag|propellerads|media\.net|setupad|clickio|popads|adcash/i;
+  const files = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      const rel = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!["data", "og", "icons", "marca"].includes(e.name)) walk(rel); }
+      else if (/\.(jsx?|mjs|html|json|txt|css|xml)$|^_headers$|^_redirects$/.test(e.name)) files.push(rel);
+    }
+  };
+  for (const dir of ["src", "public", "functions"]) walk(dir);
+  for (const file of [...files, "index.html", "vite.config.js", "vercel.json"]) assert.doesNotMatch(read(file), OTRAS, file);
+  const site = read("src/config/site.js");
+  assert.match(site, /adsenseClient: "ca-pub-\d{16}"/);
+});
+
 test("la etiqueta rel=sitemap anuncia el índice canónico y robots.txt anuncia el mismo índice", () => {
   const index = read("index.html");
   const robots = read("public/robots.txt");

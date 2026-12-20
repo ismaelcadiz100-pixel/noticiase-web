@@ -51,7 +51,7 @@ Los navegadores no son buscadores ni tienen un registro universal de sitios para
 
 ## Publicidad y donaciones
 
-- Publicidad: HilltopAds y Ezoic se retiraron del código el 20/12 (también sus metas de verificación). No hay ninguna red activa. Los scripts de una red nueva deben cargarse solo tras el consentimiento de publicidad.
+- Publicidad: solo Google AdSense (aprobado el 20/12, anuncios automáticos). HilltopAds, Adsterra y Ezoic se retiraron del código el 20/12 (también sus metas de verificación). El consentimiento de publicidad lo gestiona el aviso de privacidad de Google (CMP certificada TCF); no se añaden otras redes.
 - Popunder, in-page push, social bar e interstitial están retirados por las políticas de Chrome y Google News. No reactivarlos sin decisión expresa del titular.
 - `public/ads.txt` no debe inventarse. Solo incorporar la línea literal de vendedor que proporcione la red de anuncios (o la redirección de ads.txt que indique su panel); después comprobar HTTP 200 y `text/plain`.
 - PayPal conserva el botón alojado actual `8TS2PD4ND9BSC`. La web presenta 1 EUR como referencia de apoyo voluntario («un café»), pero el importe real, la moneda y la periodicidad se configuran dentro de PayPal. El botón alojado se debe revisar en PayPal → botones guardados; no añadir parámetros de importe a la URL para intentar forzarlo. El importe final debe ser visible antes de confirmar y no debe existir una suscripción/cargo recurrente no solicitado.
