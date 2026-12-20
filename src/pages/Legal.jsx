@@ -58,6 +58,12 @@ const PAGE_META = {
     desc: "Dirección editorial, transparencia, modelo de financiación abierta y contacto oficial de NOTICIASE.",
     path: "/quienes-somos",
   },
+  contacto: {
+    title: "Contacto | NOTICIASE 24 H",
+    h1: "CONTACTO",
+    desc: "Cómo escribir a NOTICIASE: rectificaciones, sugerencias, derechos de protección de datos y plazos de respuesta.",
+    path: "/contacto",
+  },
   "politica-editorial": {
     title: "Política Editorial, Verificación y Correcciones | NOTICIASE 24 H",
     h1: "POLÍTICA EDITORIAL, VERIFICACIÓN Y CORRECCIONES",
@@ -112,6 +118,25 @@ export default function Legal({ mode = "aviso-legal" }) {
             Actualizado el 19 de diciembre de 2026 · LSSI-CE (Ley 34/2002), LPI (arts. 32 y 129 bis), LOPDGDD y RGPD (UE)
           </p>
         </div>
+
+        {mode === "contacto" && (
+          <section id="contacto" className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
+            <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">Escríbenos</h2>
+            <p>
+              El único canal de contacto de NOTICIASE es el correo electrónico{" "}
+              <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand font-bold">{SITE_CONFIG.email}</a>. Lo atiende directamente el titular, {SITE_CONFIG.owner}.
+            </p>
+            <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+              <li><strong>Rectificaciones y errores:</strong> indica el enlace de la pieza y el dato que crees que está mal. Se revisa en un máximo de 48 horas hábiles y, si procede, se corrige con la nota «Corregido el…».</li>
+              <li><strong>Medios y fuentes:</strong> si eres editor de un medio enlazado en la corredera y quieres que se retire tu fuente, escribe desde un correo de tu medio.</li>
+              <li><strong>Protección de datos:</strong> para ejercer tus derechos de acceso, rectificación, supresión u oposición, explica qué pides; no hace falta adjuntar documentos salvo que haya dudas sobre tu identidad.</li>
+              <li><strong>Sugerencias y publicidad:</strong> propuestas de fuentes, mejoras o anuncios inadecuados que hayas visto en la web.</li>
+            </ul>
+            <p style={{ color: "var(--text-secondary)" }}>
+              Más información en <Link to="/quienes-somos" className="underline">Quiénes somos</Link> y en la <Link to="/politica-editorial" className="underline">Política editorial</Link>.
+            </p>
+          </section>
+        )}
 
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">

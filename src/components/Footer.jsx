@@ -123,6 +123,9 @@ export function Footer() {
             <Link to="/quienes-somos" className="hover:underline">
               Quiénes somos
             </Link>
+            <Link to="/contacto" className="hover:underline">
+              Contacto
+            </Link>
             <Link to="/politica-editorial" className="hover:underline">
               Política Editorial y Correcciones
             </Link>
