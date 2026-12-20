@@ -141,7 +141,7 @@ export function CookieConsent() {
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span>
-                <strong>Publicidad</strong> — La web puede mostrar anuncios de Ezoic, rotulados como publicidad. Solo se cargan si aceptas esta categoría.
+                <strong>Publicidad</strong> — La web puede mostrar anuncios de terceros, rotulados como publicidad. Solo se cargan si aceptas esta categoría.
               </span>
               <input
                 type="checkbox"

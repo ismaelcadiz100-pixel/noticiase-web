@@ -53,7 +53,7 @@ React 19 + Vite 6 + Tailwind 4.
 - `scripts/lib/decode-feed.mjs`: codificación y enlaces relativos.
 - `src/data/actualidad.js`: artículos de redacción propia.
 - `src/config/site.js`: datos del sitio y botón de PayPal.
-- Publicidad: Ezoic (meta de verificación en `index.html`); HilltopAds retirado el 20/12.
+- Publicidad: ninguna red activa. HilltopAds y Ezoic retirados el 20/12.
 
 Pruebas:
 

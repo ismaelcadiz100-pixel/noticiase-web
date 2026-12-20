@@ -61,7 +61,7 @@ test("no se carga RRM sin producto de suscripción y la política legal coincide
 test("CSP de páginas: anuncios de terceros con dominios rotatorios, sin scripts en línea ni fuentes innecesarias", () => {
   const headers = read("public/_headers");
   const mainCsp = headers.split("/assets/*")[0];
-  // Las redes de anuncios (Ezoic) cargan scripts, vídeos, marcos y medidores de
+  // Las redes de anuncios cargan scripts, vídeos, marcos y medidores de
   // anunciantes desde dominios que rotan: script-src, connect-src, frame-src y media-src admiten https:.
   for (const directive of ["script-src", "connect-src", "frame-src", "media-src"]) {
     assert.match(mainCsp, new RegExp(`${directive} [^;]*https:[; ]`), directive);
