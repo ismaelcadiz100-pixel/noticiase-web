@@ -53,7 +53,7 @@ export const SITE_CONFIG = {
   paypalCurrency: "EUR",
   // Google AdSense. ID público de editor (ca-pub-…) que da el panel de AdSense.
   // Vacío = la web no carga nada de Google Ads, no hay ads.txt y el aviso de cookies sigue como hoy.
-  adsenseClient: "",
+  adsenseClient: "ca-pub-4456218927175878",
   // IDs de los bloques de anuncio manuales (data-ad-slot). Vacíos = no se pinta ningún hueco.
   adsenseSlots: { portada: "", noticia: "" },
 
