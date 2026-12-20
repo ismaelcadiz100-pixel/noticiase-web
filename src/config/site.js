@@ -56,6 +56,8 @@ export const SITE_CONFIG = {
   // Google Reader Revenue Manager (Suscribirse con Google, acceso abierto). ID público de producto
   // que da Publisher Center. Vacío = no se carga swg-basic.js ni se añade isPartOf a los datos estructurados.
   swgProductId: "CAow2Y_PDA:openaccess",
+  // CTA insertada «Suscripción a la newsletter» de Reader Revenue Manager (la suscripción la recoge Google).
+  swgNewsletterCtaId: "9a162f88-c453-4b29-b583-7a49b283dc9c",
   adsenseClient: "ca-pub-4456218927175878",
   // IDs de los bloques de anuncio manuales (data-ad-slot). Vacíos = no se pinta ningún hueco.
   adsenseSlots: { portada: "", noticia: "" },

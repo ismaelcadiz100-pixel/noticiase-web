@@ -20,3 +20,10 @@ test("el HTML prerenderizado carga swg-basic.js y el arranque sin script en lín
   assert.match(init, /isPartOfProductId: "CAow2Y_PDA:openaccess"/);
   assert.match(init, /type: "NewsArticle"/);
 });
+
+test("la CTA insertada del boletín va al final de cada pieza", async () => {
+  const { swgNewsletterCtaHtml } = await import("../../src/lib/swg.js");
+  assert.equal(swgNewsletterCtaHtml(), '<div rrm-inline-cta="9a162f88-c453-4b29-b583-7a49b283dc9c"></div>');
+  const page = fs.readFileSync(new URL("../../src/pages/Actualidad.jsx", import.meta.url), "utf8");
+  assert.match(page, /rrm-inline-cta=\{SITE_CONFIG\.swgNewsletterCtaId\}/);
+});

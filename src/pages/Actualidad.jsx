@@ -318,6 +318,10 @@ export default function Actualidad() {
 
             <ShareBar url={articleUrl} title={article.titulo} />
 
+            {SITE_CONFIG.swgProductId && SITE_CONFIG.swgNewsletterCtaId && (
+              <div key={`rrm-${article.slug}`} rrm-inline-cta={SITE_CONFIG.swgNewsletterCtaId} />
+            )}
+
             {related.length > 0 && (
               <section aria-label="Sigue leyendo" className="space-y-3">
                 <div className="flex items-center gap-2">

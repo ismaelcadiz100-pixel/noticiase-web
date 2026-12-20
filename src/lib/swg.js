@@ -21,6 +21,12 @@ export function swgHeadTags() {
   return `<script async type="application/javascript" src="${SWG_SCRIPT_URL}"></script>\n    <script src="${SWG_INIT_PATH}" defer></script>`;
 }
 
+// Hueco de la CTA insertada del boletín: swg-basic.js lo rellena con el formulario de Google.
+export function swgNewsletterCtaHtml() {
+  const id = SITE_CONFIG.swgNewsletterCtaId;
+  return swgEnabled() && id ? `<div rrm-inline-cta="${id}"></div>` : "";
+}
+
 // En la navegación dentro de la web (React), añade los dos scripts si aún no están.
 export function loadSwgBasic(doc = typeof document !== "undefined" ? document : null) {
   if (!doc || !swgEnabled()) return false;
