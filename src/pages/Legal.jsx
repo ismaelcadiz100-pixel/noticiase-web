@@ -332,6 +332,9 @@ export default function Legal({ mode = "aviso-legal" }) {
               </li>
             )}
             <li>
+              <strong>Suscribirse con Google (Reader Revenue Manager):</strong> en las páginas de artículo se carga el código oficial de Google (news.google.com) que permite seguir NOTICIASE o suscribirte a su boletín con tu cuenta de Google, si tú lo pides. NOTICIASE no recibe datos de tu cuenta salvo los que aceptes compartir en ese paso. Google lo gestiona según su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">política de privacidad</a> y respeta tu elección del aviso de privacidad de Google.
+            </li>
+            <li>
               <strong>Qué se guarda en tu dispositivo:</strong> tus preferencias de lectura, las noticias leídas y guardadas, los temas que lees a menudo (para completar «Para ti») y la fecha de tu última visita (para marcar las noticias nuevas). No salen de tu dispositivo. Puedes verlo y borrarlo en «Personalizar», o vaciando los datos del sitio en tu navegador.
             </li>
             <li>

@@ -53,6 +53,9 @@ export const SITE_CONFIG = {
   paypalCurrency: "EUR",
   // Google AdSense. ID público de editor (ca-pub-…) que da el panel de AdSense.
   // Vacío = la web no carga nada de Google Ads, no hay ads.txt y el aviso de cookies sigue como hoy.
+  // Google Reader Revenue Manager (Suscribirse con Google, acceso abierto). ID público de producto
+  // que da Publisher Center. Vacío = no se carga swg-basic.js ni se añade isPartOf a los datos estructurados.
+  swgProductId: "CAow2Y_PDA:openaccess",
   adsenseClient: "ca-pub-4456218927175878",
   // IDs de los bloques de anuncio manuales (data-ad-slot). Vacíos = no se pinta ningún hueco.
   adsenseSlots: { portada: "", noticia: "" },

@@ -9,6 +9,7 @@ import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import AdSlot from "../components/AdSlot.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndex, useAutomaticPiece } from "../lib/automaticPieces.js";
+import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong } from "../lib/textUtils.js";
@@ -58,6 +59,7 @@ export default function Actualidad() {
         document.head.appendChild(el);
       }
       el.textContent = JSON.stringify(buildArticleJsonLd(article, { baseUrl: SITE_CONFIG.baseUrl, sectionLabel: section?.label }));
+      loadSwgBasic();
       return () => {
         const node = document.getElementById(ldId);
         if (node) node.remove();
