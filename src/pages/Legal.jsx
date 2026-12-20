@@ -156,6 +156,10 @@ export default function Legal({ mode = "aviso-legal" }) {
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
             2. Autor y responsable editorial
           </h2>
+          <figure className="flex items-center gap-4">
+            <img src="/ismael.jpg" alt={`Foto de ${SITE_CONFIG.owner}, titular de NOTICIASE`} width="120" height="164" loading="lazy" decoding="async" className="rounded-lg border object-cover w-24 h-auto" style={{ borderColor: "var(--border-subtle)" }} />
+            <figcaption className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>{SITE_CONFIG.owner}, titular y director</figcaption>
+          </figure>
           <p>
             <strong>{SITE_CONFIG.owner}</strong> es el titular y director de NOTICIASE 24 H, decide qué se publica y responde de su contenido. Es desarrollador y trabaja con inteligencia artificial: por eso NOTICIASE usa la automatización de forma abierta y la señala siempre que interviene. NOTICIASE tiene tres tipos de contenido, y cada uno se identifica en la propia web:
           </p>
