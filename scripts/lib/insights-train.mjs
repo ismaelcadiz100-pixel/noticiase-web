@@ -105,14 +105,35 @@ const roundW = (w) => ({
   W1: w.W1.map((r) => r.map(round)), b1: w.b1.map(round), W2: w.W2.map(round), b2: round(w.b2),
 });
 
-export function trainInsightsModel(articles, { nowMs = Date.now(), seed = 20261219 } = {}) {
-  const stories = buildStories(articles).sort((a, b) => a.first - b.first);
+/** Muestra determinista de como mucho `max` elementos (el entrenamiento en JS puro no admite 500.000). */
+function subsample(list, max, seed) {
+  if (list.length <= max) return list;
+  const rand = rng(seed);
+  const out = [];
+  // Muestreo por reservorio: cada elemento tiene la misma probabilidad de entrar.
+  for (let i = 0; i < list.length; i++) {
+    if (out.length < max) out.push(list[i]);
+    else { const j = Math.floor(rand() * (i + 1)); if (j < max) out[j] = list[i]; }
+  }
+  return out;
+}
+
+// Con 500+ fuentes llegan ~8.000 titulares al día: news.json (9.000) solo cubre un día y con 3.000
+// titulares agrupados casi todas las historias parecían de un solo medio. El modelo se entrena ahora
+// con los 7 días del archivo, agrupando todos los titulares y limitando las muestras de entrenamiento.
+export function trainInsightsModel(articles, { nowMs = Date.now(), seed = 20261219, windowDays = 7, maxItems = 80000, maxTrain = 40000, maxTest = 15000 } = {}) {
+  const since = nowMs - windowDays * 24 * HOUR;
+  const pool = articles
+    .filter((a) => { const ms = Date.parse(a?.fecha_publicacion); return Number.isFinite(ms) && ms >= since && ms <= nowMs + HOUR; })
+    .sort((a, b) => Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion));
+  const stories = buildStories(pool, { maxItems }).sort((a, b) => a.first - b.first);
   const samples = buildSamples(stories, nowMs);
   const cut = stories.length ? stories[Math.floor(stories.length * 0.75)].first : 0;
   const model = {
-    version: 1,
+    version: 2,
     trainedAt: new Date(nowMs).toISOString(),
-    windowDays: 7,
+    windowDays,
+    articles: Math.min(pool.length, maxItems),
     stories: stories.length,
     multiOutletStories: stories.filter((s) => new Set(s.members.map((m) => m.fuente)).size >= 2).length,
     samples: samples.length,
@@ -120,8 +141,12 @@ export function trainInsightsModel(articles, { nowMs = Date.now(), seed = 202612
   };
   for (const head of HEADS) {
     const all = samples.filter((s) => s.y[head.id] !== undefined).map((s) => ({ x: s.x, y: s.y[head.id], first: s.first, categoria: s.categoria }));
-    const train = all.filter((s) => s.first < cut);
-    const test = all.filter((s) => s.first >= cut);
+    // Corte temporal propio de cada horizonte: el 25 % más reciente de las muestras que ya tienen
+    // resultado observable (a 24 h, las de hace más de un día) se reserva para medir el acierto.
+    const firsts = all.map((s) => s.first).sort((a, b) => a - b);
+    const headCut = firsts.length ? firsts[Math.floor(firsts.length * 0.75)] : cut;
+    const train = subsample(all.filter((s) => s.first < headCut), maxTrain, seed + 7);
+    const test = subsample(all.filter((s) => s.first >= headCut), maxTest, seed + 11);
     const rate = all.length ? all.filter((s) => s.y).length / all.length : 0;
     model.baseRate[head.id] = round(rate);
     for (const c of [...INSIGHT_CATS, "otros"]) {
@@ -144,7 +169,7 @@ export function trainInsightsModel(articles, { nowMs = Date.now(), seed = 202612
       reliable: a != null && a >= 0.6 && brier < brierBase,
     };
     // El modelo publicado se reentrena con todos los datos disponibles.
-    model.heads[head.id] = roundW(trainHead(all, seed + 1));
+    model.heads[head.id] = roundW(trainHead(subsample(all, maxTrain, seed + 13), seed + 1));
   }
   return model;
 }

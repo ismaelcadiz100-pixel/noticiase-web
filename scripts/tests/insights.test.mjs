@@ -77,3 +77,20 @@ test("el análisis manual guarda el voto solo en el dispositivo y da un resultad
   assert.match(r.auto, /cada 2 h/);
   assert.ok(describeTarget({ categoria: "sucesos", lang: "es", titulo: "Detenido un hombre" }).problem.length > 10);
 });
+
+test("cada noticia dice para qué le sirve al lector y las opciones encajan con su tipo", async () => {
+  const { describeTarget, solutionOptions } = await import("../../src/lib/insights.js");
+  const t = describeTarget({ categoria: "deportes", titulo: "Sergio Scariolo regresa a los banquillos como entrenador del Hapoel Tel Aviv" });
+  assert.equal(t.kindId, "Resultado o novedad deportiva");
+  assert.match(t.purpose, /^Te sirve para .+\.$/);
+  assert.ok(!solutionOptions(t.kindId).some((o) => /responsabilidades/.test(o.label)));
+  assert.match(describeTarget({ categoria: "politica", titulo: "Algo pasa" }).purpose, /^Te sirve para/);
+});
+
+test("el modelo solo entrena con los últimos días pedidos y declara la ventana", () => {
+  const T = Date.parse("2026-12-20T12:00:00Z");
+  const old = { id: "viejo", fuente: "A", titulo: "x", categoria: "politica", fecha_publicacion: new Date(T - 30 * 864e5).toISOString() };
+  const m = trainInsightsModel([old], { nowMs: T, windowDays: 7 });
+  assert.equal(m.windowDays, 7);
+  assert.equal(m.stories, 0);
+});

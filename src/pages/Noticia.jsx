@@ -8,6 +8,7 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { NewsInsights } from "../components/NewsInsights.jsx";
+import { describeTarget } from "../lib/insights.js";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import AdSlot from "../components/AdSlot.jsx";
 import { SECTION_MAP } from "../config/sections.js";
@@ -25,6 +26,66 @@ import {
   safeUrl,
   readableAccent,
 } from "../lib/textUtils.js";
+
+/**
+ * Ficha de cada titular de la corredera: qué es, de quién, cuándo, en qué sección, para qué le
+ * sirve al lector y dónde leerlo entero. De los medios externos solo se muestran titular, medio,
+ * hora y enlace (art. 32.2 LPI); el resto lo deduce NOTICIASE y se marca como orientativo.
+ */
+function NewsFicha({ article, section, outlets, originalUrl, newTab }) {
+  const target = describeTarget(article);
+  const fecha = new Date(article.fecha_publicacion);
+  const hora = Number.isNaN(fecha.getTime())
+    ? ""
+    : fecha.toLocaleString("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const row = "grid grid-cols-[7.5rem_1fr] gap-2 py-1.5 border-b last:border-b-0";
+  return (
+    <section
+      className="mb-6 p-4 rounded-lg border text-sm"
+      style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+      aria-label="Ficha de la noticia"
+      data-testid="news-ficha"
+    >
+      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-brand mb-2">Ficha de la noticia · corredera</p>
+      <dl style={{ color: "var(--text-secondary)" }}>
+        <div className={row} style={{ borderColor: "var(--border-subtle)" }}>
+          <dt className="font-bold" style={{ color: "var(--text-primary)" }}>Qué es</dt>
+          <dd>Un titular de <strong>{article.fuente}</strong> que NOTICIASE recoge y enlaza. La noticia completa está en su web.</dd>
+        </div>
+        {hora && (
+          <div className={row} style={{ borderColor: "var(--border-subtle)" }}>
+            <dt className="font-bold" style={{ color: "var(--text-primary)" }}>Publicada</dt>
+            <dd>{hora} (hora peninsular)</dd>
+          </div>
+        )}
+        <div className={row} style={{ borderColor: "var(--border-subtle)" }}>
+          <dt className="font-bold" style={{ color: "var(--text-primary)" }}>Sección</dt>
+          <dd>{section ? <Link to={`/${section.slug}`} className="underline">{section.label}</Link> : "Actualidad"}</dd>
+        </div>
+        <div className={row} style={{ borderColor: "var(--border-subtle)" }}>
+          <dt className="font-bold" style={{ color: "var(--text-primary)" }}>Tipo</dt>
+          <dd>{target.kind} <span style={{ color: "var(--text-muted)" }}>(orientativo)</span></dd>
+        </div>
+        <div className={row} style={{ borderColor: "var(--border-subtle)" }}>
+          <dt className="font-bold" style={{ color: "var(--text-primary)" }}>Para qué te sirve</dt>
+          <dd>{target.purpose}</dd>
+        </div>
+        <div className={row} style={{ borderColor: "var(--border-subtle)" }}>
+          <dt className="font-bold" style={{ color: "var(--text-primary)" }}>La cuentan</dt>
+          <dd>{outlets > 1 ? `${outlets} medios (los tienes más abajo para comparar)` : "De momento, solo este medio"}</dd>
+        </div>
+      </dl>
+      <a
+        href={originalUrl}
+        target={newTab ? "_blank" : "_self"}
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 min-h-[44px] rounded-md bg-brand text-white font-mono text-xs font-bold uppercase"
+      >
+        Leer la noticia completa en {article.fuente} <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+      </a>
+    </section>
+  );
+}
 
 function YouTubeEmbed({ videoId, title }) {
   const [playing, setPlaying] = useState(false);
@@ -264,9 +325,11 @@ export default function Noticia() {
                   <span className="inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
                     <Calendar className="w-3.5 h-3.5" aria-hidden="true" /> {formatDateLong(article.fecha_publicacion)}
                   </span>
-                  <span className="inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {readingTime(article.descripcion)}
-                  </span>
+                  {article.descripcion && (
+                    <span className="inline-flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {readingTime(article.descripcion)}
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -357,9 +420,17 @@ export default function Noticia() {
                 </div>
               ) : null}
 
-              <p className="font-serif reader-prose mb-6" style={{ color: "var(--text-secondary)" }}>
-                {article.descripcion || `Titular publicado por ${article.fuente}. La noticia completa está en su web: tienes el enlace justo debajo.`}
-              </p>
+              {article.descripcion ? (
+                <p className="font-serif reader-prose mb-6" style={{ color: "var(--text-secondary)" }}>{article.descripcion}</p>
+              ) : (
+                <NewsFicha
+                  article={article}
+                  section={section}
+                  outlets={new Set((clusterMembers.length ? clusterMembers : [article]).map((m) => m.fuente)).size}
+                  originalUrl={originalUrl}
+                  newTab={prefs.openExternalNewTab}
+                />
+              )}
 
               {Array.isArray(article.tags) && article.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-6">

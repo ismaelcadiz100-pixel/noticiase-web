@@ -64,7 +64,7 @@ const TOPIC_RULES = {
   cni: ["ciberespionaje", "otan", "defensa nacional", "armada española", "fuerzas armadas", "geopolítica", "contrainteligencia"],
   tecnologia: ["inteligencia artificial", "openai", "chatgpt", "nvidia", "smartphone", "iphone", "android", "semiconductores", "computación cuántica"],
   economia: ["ibex 35", "inflación", "tipos de interés", "banco central europeo", "reserva federal", "bolsa española", "aranceles", "déficit"],
-  deportes: ["champions league", "laliga", "real madrid", "fc barcelona", "atlético de madrid", "baloncesto", "nba", "wimbledon", "roland garros"],
+  deportes: ["champions league", "laliga", "real madrid", "fc barcelona", "atlético de madrid", "baloncesto", "nba", "wimbledon", "roland garros", "entrenador", "seleccionador", "futbolista", "fútbol", "euroliga", "liga endesa", "balonmano", "ciclismo", "tenista", "fichaje", "goleada", "jornada de liga"],
   ciencia: ["investigación científica", "física cuántica", "csic", "descubrimiento científico", "telescopio", "arqueología"],
   salud: ["ministerio de sanidad", "vacuna", "hospital", "salud mental", "nutrición", "epidemia"],
   biomedicina: ["ensayo clínico", "crispr", "terapia génica", "oncología", "inmunoterapia", "genoma", "cáncer", "alzhéimer", "alzheimer", "biomédica", "células madre", "fármaco"],
@@ -204,6 +204,9 @@ function extractTag(block, tagName) {
   return m ? (m[1] ?? m[2] ?? "").trim() : "";
 }
 
+const GENERALIST_BASES = new Set(["politica", "internacional"]);
+const THEMATIC_CATS = new Set(["deportes", "motor", "tecnologia", "ciencia", "espacio", "cultura", "gastronomia", "moda", "criptomonedas", "ccn-cert", "biomedicina", "renovables"]);
+
 function classifyArticle(titulo, descripcion, baseCategoria) {
   const haystack = `${titulo} ${descripcion}`;
   const scores = new Map([[baseCategoria, 3]]);
@@ -233,9 +236,18 @@ function classifyArticle(titulo, descripcion, baseCategoria) {
   if (HIGH_URGENCY_RE.test(haystack)) urgencia = "alta";
   else if (MED_URGENCY_RE.test(haystack)) urgencia = "media";
 
+  // Los feeds generalistas (portadas) entran como «política» o «internacional». Si el titular y el
+  // resumen apuntan con claridad a otra sección temática, la noticia pasa a esa sección (así un
+  // fichaje de baloncesto no aparece en Política ni se analiza como noticia política).
+  let categoria = baseCategoria;
+  if (GENERALIST_BASES.has(baseCategoria)) {
+    const [best, bestScore] = [...scores.entries()].filter(([c]) => c !== baseCategoria).sort((a, b) => b[1] - a[1])[0] || [];
+    if (best && (bestScore >= 4 || (bestScore >= 2 && THEMATIC_CATS.has(best)))) categoria = best;
+  }
+
   return {
-    categoria: baseCategoria,
-    categorias: ranked,
+    categoria,
+    categorias: categoria === baseCategoria ? ranked : [categoria, ...ranked.filter((c) => c !== categoria)].slice(0, 2),
     tags: matchedTags,
     urgencia,
   };
@@ -626,7 +638,7 @@ async function main() {
   const recent = recentFiltered.length ? recentFiltered : deduped.slice(0, 600);
   const allArticles = deduped;
 
-  const { clusters, articleClusterMap } = buildStoryClusters(recent, { maxItems: 600, threshold: 0.31 });
+  const { clusters, articleClusterMap } = buildStoryClusters(recent, { maxItems: 9000, threshold: 0.31 });
   for (const item of recent) {
     const cmeta = articleClusterMap.get(item.id);
     if (cmeta) {
@@ -638,9 +650,9 @@ async function main() {
   fs.writeFileSync(newsPath, JSON.stringify(recent));
 
   // Análisis estadístico por noticia: el modelo se reentrena solo en cada actualización
-  // con los titulares de la última semana (si falla, se conserva el modelo anterior).
+  // con los titulares de los últimos 7 días del archivo (si falla, se conserva el modelo anterior).
   try {
-    const insightsModel = trainInsightsModel(recent, { nowMs: Date.now() });
+    const insightsModel = trainInsightsModel(deduped, { nowMs: Date.now() });
     fs.writeFileSync(path.join(DATA_DIR, "insights-model.json"), JSON.stringify(insightsModel));
     console.log(`[insights] ${insightsModel.stories} historias, ${insightsModel.samples} muestras, métricas`, JSON.stringify(insightsModel.metrics));
   } catch (err) {

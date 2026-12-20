@@ -132,10 +132,22 @@ const KINDS = [
   { re: /\b(aprueba|aprobar|boe|decreto|ley|gobierno|ministerio|congreso|sentencia|tribunal|multa|sancion)/i, kind: "Decisión institucional", goal: "Dar a conocer una decisión oficial y a quién afecta" },
   { re: /\b(vulnerabilidad|ransomware|ciberataque|malware|brecha|phishing|cve-)/i, kind: "Aviso de seguridad", goal: "Alertar de un riesgo y animar a protegerse" },
   { re: /\b(precio|bolsa|ibex|inflaci|euríbor|euribor|tipos de inter|hipoteca|salario|subida|bajada|\d+ ?%)/i, kind: "Dato económico", goal: "Informar de una cifra o tendencia que afecta al bolsillo" },
-  { re: /\b(gana|vence|derrota|empate|gol|fichaje|final|campeon|liga|champions)/i, kind: "Resultado o novedad deportiva", goal: "Contar un resultado, un fichaje o una competición" },
+  { re: /\b(gana|vence|derrota|empate|gol|fichaje|final|campeon|liga|champions|entrenador|banquillo|seleccionador|jugador|partido de|clasifica)/i, kind: "Resultado o novedad deportiva", goal: "Contar un resultado, un fichaje o una competición" },
   { re: /\b(estudio|investigaci|descubr|cient[ií]fic|revela un|hallazgo)/i, kind: "Estudio o hallazgo", goal: "Divulgar un resultado de investigación" },
   { re: /\b(lanza|presenta|estrena|anuncia|nuevo|nueva)/i, kind: "Anuncio o novedad", goal: "Dar a conocer un lanzamiento o anuncio" },
 ];
+
+// «Para qué te sirve»: el objetivo de la noticia contado al lector, según su tipo. Orientativo.
+const PURPOSE = {
+  "Suceso": "saber qué ha pasado, dónde y a quién afecta, y seguir cómo se aclara",
+  "Decisión institucional": "saber qué se ha decidido, desde cuándo se aplica y si te afecta",
+  "Aviso de seguridad": "comprobar si estás expuesto y qué hacer para protegerte",
+  "Dato económico": "entender una cifra que puede afectar a tu bolsillo, tu ahorro o tu trabajo",
+  "Resultado o novedad deportiva": "conocer el resultado, el fichaje o el cambio y cómo queda la competición",
+  "Estudio o hallazgo": "conocer un resultado de investigación y en qué punto está",
+  "Anuncio o novedad": "conocer un lanzamiento o anuncio y valorar si te interesa",
+  default: "estar al día de un hecho de actualidad y saber dónde leerlo completo",
+};
 
 /** Orientación deducida de la sección, el idioma y palabras del titular. No es información verificada. */
 export function describeTarget({ categoria, lang, titulo }) {
@@ -147,6 +159,7 @@ export function describeTarget({ categoria, lang, titulo }) {
     kind: k?.kind || "Información de actualidad",
     goal: k?.goal || "Informar de un hecho de actualidad",
     problem: PROBLEMS[kindId] || PROBLEMS.default,
+    purpose: `Te sirve para ${PURPOSE[kindId] || PURPOSE.default}.`,
     kindId,
   };
 }
@@ -221,10 +234,21 @@ const MEASURES = {
 
 export const SOLUTION_IDS = ["info", "responsables", "medidas", "esperar"];
 
+const ACCOUNTABILITY = {
+  "Suceso": "Que se aclaren las causas y las responsabilidades",
+  "Decisión institucional": "Que quien decide lo explique y rinda cuentas",
+  "Aviso de seguridad": "Que el fabricante o la empresa responda",
+  "Dato económico": "Que las instituciones expliquen la cifra",
+  "Resultado o novedad deportiva": "Que el club o la federación lo explique",
+  "Estudio o hallazgo": "Que los autores publiquen los datos completos",
+  "Anuncio o novedad": "Que la empresa aclare precio, plazos y garantías",
+  default: "Que se asuman responsabilidades",
+};
+
 export function solutionOptions(kindId) {
   return [
     { id: "info", label: "Más información clara y verificada" },
-    { id: "responsables", label: "Que se asuman responsabilidades" },
+    { id: "responsables", label: ACCOUNTABILITY[kindId] || ACCOUNTABILITY.default },
     { id: "medidas", label: MEASURES[kindId] || MEASURES.default },
     { id: "esperar", label: "Esperar a ver cómo evoluciona" },
   ];
