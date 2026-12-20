@@ -359,11 +359,11 @@ export default function Actualidad() {
               <section className="rounded-xl border p-5 sm:p-6 mb-4" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }} aria-labelledby="datos-del-dia">
                 <h2 id="datos-del-dia" className="font-mono text-xs font-bold uppercase tracking-widest text-brand mb-1">Datos del día · piezas automáticas</h2>
                 <p className="font-mono text-[11px] mb-3" style={{ color: "var(--text-muted)" }}>
-                  Precio de la luz (Red Eléctrica) y sumario del BOE, generados solos con datos oficiales.{" "}
+                  Precio y generación de la luz (Red Eléctrica), euríbor (Banco Central Europeo) y BOE por secciones, generados solos con datos oficiales.{" "}
                   <Link to="/politica-editorial#piezas-automaticas" className="underline">Cómo se hacen</Link>
                 </p>
                 <ul>
-                  {automaticIndex.slice(0, 8).map((art) => (
+                  {automaticIndex.slice(0, 12).map((art) => (
                     <li key={art.slug} className="py-2.5 border-b last:border-b-0" style={{ borderColor: "var(--border-subtle)" }}>
                       <Link to={`/actualidad/${art.slug}`} className="font-bold leading-snug hover:underline">{art.titulo}</Link>
                       <div className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>
