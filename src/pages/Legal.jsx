@@ -157,7 +157,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             2. Autor y responsable editorial
           </h2>
           <p>
-            <strong>{SITE_CONFIG.owner}</strong> es el titular y director de NOTICIASE 24 H, decide qué se publica y responde de su contenido. NOTICIASE tiene tres tipos de contenido, y cada uno se identifica en la propia web:
+            <strong>{SITE_CONFIG.owner}</strong> es el titular y director de NOTICIASE 24 H, decide qué se publica y responde de su contenido. Es desarrollador y trabaja con inteligencia artificial: por eso NOTICIASE usa la automatización de forma abierta y la señala siempre que interviene. NOTICIASE tiene tres tipos de contenido, y cada uno se identifica en la propia web:
           </p>
           <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
             <li><strong>Redacción Propia:</strong> crónicas y guías escritas, verificadas y firmadas por su titular, con fuentes primarias enlazadas.</li>
