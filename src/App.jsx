@@ -101,6 +101,7 @@ export default function App() {
           <Route path="/quienes-somos" element={<Legal mode="quienes-somos" />} />
           <Route path="/contacto" element={<Legal mode="contacto" />} />
           <Route path="/politica-editorial" element={<Legal mode="politica-editorial" />} />
+          <Route path="/boletin" element={<Legal mode="boletin" />} />
           {SECTIONS.map((sec) => (
             <Route key={sec.slug} path={`/${sec.slug}`} element={<SectionPage slug={sec.slug} />} />
           ))}

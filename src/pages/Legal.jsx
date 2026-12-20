@@ -64,6 +64,12 @@ const PAGE_META = {
     desc: "Cómo escribir a NOTICIASE: rectificaciones, sugerencias, derechos de protección de datos y plazos de respuesta.",
     path: "/contacto",
   },
+  boletin: {
+    title: "Boletín por correo: privacidad, consentimiento y baja | NOTICIASE 24 H",
+    h1: "BOLETÍN POR CORREO · PRIVACIDAD Y CONDICIONES",
+    desc: "Condiciones del boletín de NOTICIASE por correo electrónico: qué datos se piden, consentimiento con doble confirmación, baja en un clic y derechos RGPD.",
+    path: "/boletin",
+  },
   "politica-editorial": {
     title: "Política Editorial, Verificación y Correcciones | NOTICIASE 24 H",
     h1: "POLÍTICA EDITORIAL, VERIFICACIÓN Y CORRECCIONES",
@@ -71,6 +77,80 @@ const PAGE_META = {
     path: "/politica-editorial",
   },
 };
+
+// Texto exacto que acompaña a la casilla de alta del boletín. Se exporta para que el
+// formulario, cuando exista, muestre la misma redacción que esta página.
+export const BOLETIN_CONSENTIMIENTO =
+  "Quiero recibir el boletín gratuito de NOTICIASE en este correo. He leído la información sobre privacidad del boletín. " +
+  "Puedo darme de baja cuando quiera con el enlace que lleva cada envío.";
+
+function BoletinLegal() {
+  const box = { backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" };
+  const sec = "rounded-xl border p-6 space-y-3 text-sm leading-relaxed";
+  const h2 = "font-mono text-xs font-bold uppercase tracking-widest text-brand";
+  const mail = <a href={`mailto:${SITE_CONFIG.email}`} className="underline text-brand">{SITE_CONFIG.email}</a>;
+  return (
+    <>
+      <section id="boletin-estado" className={sec} style={box}>
+        <h2 className={h2}>Estado del servicio</h2>
+        <p style={{ color: "var(--text-secondary)" }}>
+          El boletín por correo de NOTICIASE es gratuito y se recibe solo si lo pides. Mientras no aparezca en la web un formulario
+          de alta, el boletín por correo no está activo y no se recoge ninguna dirección de correo. Puedes seguir las mismas
+          noticias sin dar ningún dato en los <Link to="/suscribirse" className="underline">canales RSS</Link>.
+        </p>
+      </section>
+
+      <section id="boletin-privacidad" className={sec} style={box}>
+        <h2 className={h2}>A. Información sobre protección de datos del boletín (arts. 13 RGPD y 11 LOPDGDD)</h2>
+        <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+          <li><strong>Responsable:</strong> {SITE_CONFIG.owner}, titular de NOTICIASE ({SITE_CONFIG.location}). Contacto: {mail}. Los demás datos identificativos están en el apartado 1 de esta página.</li>
+          <li><strong>Finalidad:</strong> enviarte el boletín de NOTICIASE (titulares y piezas propias del día o de la semana, con sus enlaces) y gestionar tu alta y tu baja. No se usa tu correo para nada más, no se elaboran perfiles y no se toman decisiones automatizadas sobre ti.</li>
+          <li><strong>Datos que se tratan:</strong> solo tu dirección de correo y, como prueba de tu consentimiento (art. 7.1 RGPD), la fecha y hora del alta y de la confirmación y la dirección IP desde la que se hicieron. No se pide nombre, edad ni ningún otro dato. Los envíos no llevan píxeles de seguimiento de aperturas ni enlaces que registren tus clics.</li>
+          <li><strong>Base jurídica:</strong> tu consentimiento (art. 6.1.a RGPD), que das marcando la casilla y confirmando con el enlace que llega a tu correo (doble confirmación). Puedes retirarlo cuando quieras, sin que afecte a los envíos anteriores. Si un boletín incluyera publicidad de terceros, iría rotulada como «Publicidad» y quedaría amparada por este mismo consentimiento expreso (art. 21 LSSI-CE).</li>
+          <li><strong>Edad:</strong> el boletín es para mayores de 14 años (art. 7 LOPDGDD). Si tienes menos, necesitas el consentimiento de tu madre, padre o tutor.</li>
+          <li><strong>Destinatarios:</strong> tu correo no se cede ni se vende a nadie. Para hacer los envíos se usará un proveedor de correo que actuará como encargado del tratamiento, con un contrato que le obliga a usar los datos solo para enviar el boletín (art. 28 RGPD). Su nombre, su país y, si trata datos fuera del Espacio Económico Europeo, las garantías aplicables (por ejemplo, cláusulas contractuales tipo) se indicarán aquí antes de que el boletín se active.</li>
+          <li><strong>Conservación:</strong> mientras sigas suscrito. Si no confirmas el alta en 30 días, tu correo se borra. Cuando te das de baja, tu correo se elimina de la lista de envío; la prueba del consentimiento se guarda bloqueada solo el tiempo necesario para atender posibles reclamaciones (hasta 3 años) y después se suprime (art. 32 LOPDGDD).</li>
+          <li><strong>Derechos:</strong> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a {mail}. Si crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" className="underline">www.aepd.es</a>).</li>
+        </ul>
+      </section>
+
+      <section id="boletin-consentimiento" className={sec} style={box}>
+        <h2 className={h2}>B. Texto de consentimiento del formulario de alta</h2>
+        <p style={{ color: "var(--text-secondary)" }}>
+          La casilla del formulario aparece siempre sin marcar y el alta no se completa hasta que confirmas desde tu correo. Este es su texto:
+        </p>
+        <blockquote className="border-l-4 pl-4 italic" style={{ borderColor: "var(--brand-accent)", color: "var(--text-primary)" }}>
+          ☐ {BOLETIN_CONSENTIMIENTO}
+        </blockquote>
+        <p style={{ color: "var(--text-secondary)" }}>
+          Junto a la casilla se muestra este resumen (información básica, art. 11 LOPDGDD): «Responsable: {SITE_CONFIG.owner}. Finalidad: enviarte
+          el boletín de NOTICIASE. Base: tu consentimiento. Destinatarios: no se ceden datos; el proveedor de envío solo los usa por encargo.
+          Derechos: acceso, rectificación, supresión y otros, en {SITE_CONFIG.email}. Más información en noticiase.xyz/boletin».
+        </p>
+      </section>
+
+      <section id="boletin-baja" className={sec} style={box}>
+        <h2 className={h2}>C. Cómo darte de baja</h2>
+        <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+          <li>Cada boletín lleva al pie un enlace «Darme de baja» que funciona con un solo clic, sin contraseña ni datos adicionales y sin coste (art. 22.1 LSSI-CE).</li>
+          <li>También puedes pedir la baja respondiendo a cualquier boletín o escribiendo a {mail}. Se atiende en un máximo de 48 horas hábiles.</li>
+          <li>Tras la baja no recibirás más boletines. Solo puede llegarte, si lo pides, un último correo que confirma la baja.</li>
+        </ul>
+      </section>
+
+      <section id="boletin-condiciones" className={sec} style={box}>
+        <h2 className={h2}>D. Condiciones del boletín</h2>
+        <ul className="list-disc pl-5 space-y-2" style={{ color: "var(--text-secondary)" }}>
+          <li><strong>Gratuito:</strong> el boletín no tiene coste ni da acceso a contenidos de pago. Aportar un café no cambia nada del boletín.</li>
+          <li><strong>Contenido:</strong> una selección de titulares con enlace a la fuente original y de piezas de NOTICIASE, con los mismos criterios de la <Link to="/politica-editorial" className="underline">política editorial</Link>. Las piezas automáticas van marcadas como tales también en el correo.</li>
+          <li><strong>Frecuencia:</strong> como máximo un envío al día. Si cambia la frecuencia, se avisa en el propio boletín.</li>
+          <li><strong>Uso personal:</strong> el boletín es para tu uso personal. Los titulares y textos de otros medios pertenecen a sus autores; los textos propios de NOTICIASE pueden citarse con enlace a la fuente.</li>
+          <li><strong>Cambios y cierre:</strong> NOTICIASE puede cambiar estas condiciones o dejar de enviar el boletín. Si un cambio afecta a tus datos, se te avisará por correo antes de aplicarlo y podrás darte de baja. Si el boletín se cierra, la lista de correos se borra.</li>
+        </ul>
+      </section>
+    </>
+  );
+}
 
 export default function Legal({ mode = "aviso-legal" }) {
   const { openPreferences } = useConsent();
@@ -137,6 +217,8 @@ export default function Legal({ mode = "aviso-legal" }) {
             </p>
           </section>
         )}
+
+        {mode === "boletin" && <BoletinLegal />}
 
         <section className="rounded-xl border p-6 space-y-3 text-sm leading-relaxed" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}>
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-brand">
@@ -212,7 +294,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             5. Privacidad, suscripción voluntaria y derechos RGPD
           </h2>
           <p style={{ color: "var(--text-secondary)" }}>
-            NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura, las noticias guardadas, el progreso de «Tu día» (claves leídas y racha de días seguidos), tus votos de «Análisis manual» en cada noticia y la fecha de tu última visita se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>); no se envían a ningún servidor y puedes borrarlos desde Personalizar o desde tu navegador. Puedes apoyar el proyecto con una aportación voluntaria mediante <strong>PayPal</strong>: el botón «Donar para un café» (importe fijo de 1 €) se muestra con el código oficial de PayPal, que se descarga de paypalobjects.com cuando el botón se acerca a tu pantalla, y abre PayPal para que revises las condiciones antes de confirmar. PayPal gestiona el pago según su propia política de privacidad y comunica al titular del proyecto los datos de la operación, como tu nombre y correo; NOTICIASE no recibe los datos de tu tarjeta. La aportación no da acceso a contenidos de pago. NOTICIASE no incorpora actualmente una suscripción de pago.
+            NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura, las noticias guardadas, el progreso de «Tu día» (claves leídas y racha de días seguidos), tus votos de «Análisis manual» en cada noticia y la fecha de tu última visita se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>); no se envían a ningún servidor y puedes borrarlos desde Personalizar o desde tu navegador. Puedes apoyar el proyecto con una aportación voluntaria mediante <strong>PayPal</strong>: el botón «Donar para un café» (importe fijo de 1 €) se muestra con el código oficial de PayPal, que se descarga de paypalobjects.com cuando el botón se acerca a tu pantalla, y abre PayPal para que revises las condiciones antes de confirmar. PayPal gestiona el pago según su propia política de privacidad y comunica al titular del proyecto los datos de la operación, como tu nombre y correo; NOTICIASE no recibe los datos de tu tarjeta. La aportación no da acceso a contenidos de pago. NOTICIASE no incorpora actualmente una suscripción de pago. El boletín gratuito por correo tiene sus propias condiciones de privacidad, consentimiento y baja en la página del <Link to="/boletin" className="underline">boletín por correo</Link>.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             <strong>Quién recibe datos y por qué:</strong> Cloudflare aloja la web y registra datos técnicos de conexión (como la dirección IP) por seguridad, con base en el interés legítimo. Solo si aceptas la categoría correspondiente: Google (Google Analytics 4) recibe métricas de uso y{adsenseEnabled() ? " Google (AdSense), la red de publicidad, recibe tu IP, los datos de tu navegador y la página visitada para mostrar anuncios" : ", si en el futuro hay una red de publicidad, esta recibiría tu IP, los datos de tu navegador y la página visitada para mostrar anuncios"}; la base es tu consentimiento previo (art. 6.1.a RGPD y art. 22.2 LSSI-CE), que puedes retirar en cualquier momento con la misma facilidad con la que lo diste, sin que ello afecte a lo tratado antes. Sin tu consentimiento no se carga ningún script publicitario ni se hace ninguna petición a la red de anuncios. PayPal trata los datos de quien hace una aportación. Si escribes por correo, tus datos se usan solo para responderte. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (por ejemplo, cláusulas contractuales tipo); los detalles están en sus políticas de privacidad. NOTICIASE no vende datos ni crea perfiles propios.
