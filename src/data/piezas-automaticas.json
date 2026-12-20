@@ -1,5 +1,488 @@
 [
   {
+    "slug": "precio-luz-2026-12-21",
+    "titulo": "Precio de la luz del lunes 21 de diciembre: la hora más barata es de 03 a 04 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el lunes 21 de diciembre es de 0,2173 €/kWh, según Red Eléctrica. La hora más barata, de 03-04 h, cuesta 0,1408 €/kWh y la más cara, de 20-21 h, 0,2979 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T22:56:26.908Z",
+    "fechaActualizacion": "2026-12-20T22:56:26.908Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Horas más baratas: 02-03 h (0,1433 €/kWh), 03-04 h (0,1408 €/kWh), 04-05 h (0,1439 €/kWh).",
+      "Horas más caras: 18-19 h (0,2936 €/kWh), 20-21 h (0,2979 €/kWh), 21-22 h (0,2963 €/kWh).",
+      "La media sube un 103,6 % respecto al día anterior (0,1067 €/kWh)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el lunes 21 de diciembre. El precio medio del día es de 0,2173 €/kWh, con un mínimo de 0,1408 €/kWh entre las 03-04 h y un máximo de 0,2979 €/kWh entre las 20-21 h. La media sube un 103,6 % respecto al día anterior (0,1067 €/kWh).",
+      "Por periodos de la tarifa 2.0TD, la media es de 0,1541 €/kWh en valle (8 h), 0,2114 €/kWh en llano (8 h), 0,2864 €/kWh en punta (8 h). El valle va de 0 a 8 h; la punta, de 10 a 14 h y de 18 a 22 h; el resto del día es llano.",
+      "Por franjas del día, la madrugada (de 0 a 6 h) promedia 0,1496 €/kWh; la mañana (de 6 a 12 h) promedia 0,2258 €/kWh; el mediodía (de 12 a 16 h) promedia 0,2338 €/kWh; la tarde (de 16 a 20 h) promedia 0,2573 €/kWh; la noche (de 20 a 24 h) promedia 0,2496 €/kWh. La franja más barata es la madrugada, con 0,1496 €/kWh, y la más cara es la tarde, con 0,2573 €/kWh: una diferencia de 0,1077 €/kWh entre una y otra.",
+      "Las cinco horas más baratas del día son 01-02 h (0,1462 €/kWh), 02-03 h (0,1433 €/kWh), 03-04 h (0,1408 €/kWh), 04-05 h (0,1439 €/kWh), 05-06 h (0,1484 €/kWh); las cinco más caras, 10-11 h (0,2886 €/kWh), 18-19 h (0,2936 €/kWh), 19-20 h (0,2928 €/kWh), 20-21 h (0,2979 €/kWh), 21-22 h (0,2963 €/kWh).",
+      "Traducido a euros, solo por el término de energía: un lavado de lavadora (unos 1 kWh) cuesta 0,14 € en la hora más barata y 0,30 € en la más cara; un lavavajillas (unos 1,2 kWh) cuesta 0,17 € en la hora más barata y 0,36 € en la más cara; una recarga de coche eléctrico (unos 10 kWh) cuesta 1,41 € en la hora más barata y 2,98 € en la más cara. Son consumos orientativos: el gasto real depende del aparato y del programa.",
+      "Un ejemplo con números: si un hogar concentra 3 kWh de consumo que se puede aplazar, como una lavadora, un lavavajillas y una plancha, en las tres horas más baratas en vez de en las tres más caras, el coste de la energía pasa de 0,89 € a 0,43 €, es decir, 0,46 € menos en un solo día. Repetido a lo largo de un mes, el hábito de mover consumos suma una cantidad apreciable, aunque nunca sustituye a contratar la tarifa que mejor encaje con cada hogar.",
+      "El PVPC (precio voluntario para el pequeño consumidor) es la tarifa regulada a la que pueden acogerse los hogares y pequeños negocios con hasta 10 kW de potencia contratada. Su precio cambia cada hora porque sigue el del mercado mayorista de electricidad y, desde 2024, incorpora de forma gradual una parte de precios de mercados a plazo, lo que suaviza las subidas y bajadas bruscas. Quienes tienen un contrato de mercado libre pagan el precio pactado con su comercializadora, que puede ser fijo o variable, y no se rigen por esta serie.",
+      "En la tabla de abajo figuran las 24 horas del día con su precio en euros por kilovatio hora, un nivel relativo (barata, media o cara, según el tercio del día en el que cae) y el periodo de la tarifa 2.0TD, que es el que determina los peajes que se aplican a cada hora.",
+      "La diferencia entre la hora más cara y la más barata es de 0,1571 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el lunes 21 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel",
+        "Periodo 2.0TD"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,1749",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "01-02 h",
+          "0,1462",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "02-03 h",
+          "0,1433",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "03-04 h",
+          "0,1408",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "04-05 h",
+          "0,1439",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "05-06 h",
+          "0,1484",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "06-07 h",
+          "0,1492",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "07-08 h",
+          "0,1864",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "08-09 h",
+          "0,2240",
+          "Cara",
+          "Llano"
+        ],
+        [
+          "09-10 h",
+          "0,2230",
+          "Media",
+          "Llano"
+        ],
+        [
+          "10-11 h",
+          "0,2886",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "11-12 h",
+          "0,2834",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "12-13 h",
+          "0,2697",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "13-14 h",
+          "0,2686",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "14-15 h",
+          "0,1944",
+          "Media",
+          "Llano"
+        ],
+        [
+          "15-16 h",
+          "0,2025",
+          "Media",
+          "Llano"
+        ],
+        [
+          "16-17 h",
+          "0,2188",
+          "Media",
+          "Llano"
+        ],
+        [
+          "17-18 h",
+          "0,2239",
+          "Media",
+          "Llano"
+        ],
+        [
+          "18-19 h",
+          "0,2936",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "19-20 h",
+          "0,2928",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "20-21 h",
+          "0,2979",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "21-22 h",
+          "0,2963",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "22-23 h",
+          "0,2173",
+          "Media",
+          "Llano"
+        ],
+        [
+          "23-24 h",
+          "0,1869",
+          "Barata",
+          "Llano"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      },
+      {
+        "nombre": "CNMC — Circular 3/2020, periodos horarios de los peajes (2.0TD)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-21",
+      "media": 0.2173,
+      "min": 0.1408,
+      "max": 0.2979
+    }
+  },
+  {
+    "slug": "generacion-2026-12-17",
+    "titulo": "Generación eléctrica del jueves 17 de diciembre: las renovables aportaron el 39,0 %",
+    "resumen": "Según Red Eléctrica, la generación eléctrica del jueves 17 de diciembre fue de 878,3 GWh, con un 39,0 % de renovables. La primera tecnología fue Ciclo combinado (36,4 %), por delante de Eólica (23,1 %) y Nuclear (16,6 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Generación eléctrica",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T22:56:26.908Z",
+    "fechaActualizacion": "2026-12-20T22:56:26.908Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Renovables: 39,0 % de la generación (342,3 GWh).",
+      "Mayor aportación: Ciclo combinado (36,4 %); después, Eólica y Nuclear.",
+      "Eólica 23,1 %, solar fotovoltaica 8,1 %, nuclear 16,6 %."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado la estructura de generación eléctrica del jueves 17 de diciembre. La producción total de las tecnologías de generación incluidas fue de 878,3 GWh, de los que 342,3 GWh (39,0 %) procedieron de fuentes renovables y 536,0 GWh (61,0 %) de fuentes no renovables.",
+      "La tecnología que más produjo fue Ciclo combinado (36,4 %), seguida de Eólica (23,1 %) y Nuclear (16,6 %). ",
+      "Tecnología por tecnología, estas son las cifras del día:",
+      "Ciclo combinado aportó 320,0 GWh, el 36,4 % del total; es la de las centrales de gas natural, que entran cuando falta otra generación.",
+      "Eólica aportó 202,7 GWh, el 23,1 % del total; es la que producen los aerogeneradores con el viento.",
+      "Nuclear aportó 146,0 GWh, el 16,6 % del total; es la de las centrales nucleares, que funcionan de forma continua.",
+      "Solar fotovoltaica aportó 71,3 GWh, el 8,1 % del total; es la de los paneles solares, que solo produce con luz del día.",
+      "Hidráulica aportó 51,7 GWh, el 5,9 % del total; es la de las centrales que aprovechan el agua de ríos y embalses.",
+      "Cogeneración aportó 48,0 GWh, el 5,5 % del total; es la de instalaciones industriales que producen a la vez electricidad y calor.",
+      "Biocombustibles aportó 12,2 GWh, el 1,4 % del total; es la que se obtiene quemando biomasa y biogás de origen vegetal o de residuos orgánicos.",
+      "Turbina de vapor aportó 10,5 GWh, el 1,2 % del total.",
+      "Carbón aportó 6,0 GWh, el 0,7 % del total; es la de las centrales de carbón.",
+      "Residuos no renovables aportó 4,2 GWh, el 0,5 % del total.",
+      "Residuos renovables aportó 3,0 GWh, el 0,3 % del total.",
+      "Solar térmica aportó 1,4 GWh, el 0,2 % del total; es la de las centrales que concentran el calor del sol.",
+      "Turbina de gas aportó 1,3 GWh, el 0,1 % del total.",
+      "Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (16,6 % ese día), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.",
+      "Las renovables sumaron el 39,0 % de la generación, con la eólica en el 23,1 % y la solar fotovoltaica en el 8,1 %. La generación de un día no es el consumo: parte de la electricidad se importa o se exporta por las interconexiones, se usa para bombear agua en las centrales reversibles o se pierde en las redes, de modo que estas cifras describen cómo se produjo la electricidad, no cuánta se consumió.",
+      "Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Ese día la mayor tecnología renovable fue Eólica (23,1 %) y la mayor no renovable, Ciclo combinado (36,4 %).",
+      "La tabla de abajo ordena las tecnologías de mayor a menor aportación e indica, para cada una, si es renovable, cuántos gigavatios hora produjo y qué porcentaje del total supone. Un gigavatio hora equivale a mil megavatios hora, que es la unidad en la que Red Eléctrica publica los datos diarios; para hacerse una idea, un hogar medio español consume unos 3.000 kWh al año, es decir, 0,003 GWh.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Solo cuenta las tecnologías de generación del sistema nacional y no se publica si la fuente no da datos completos."
+    ],
+    "tabla": {
+      "caption": "Generación eléctrica por tecnología el jueves 17 de diciembre, en GWh y porcentaje del total. Fuente: Red Eléctrica.",
+      "headers": [
+        "Tecnología",
+        "Origen",
+        "GWh",
+        "% del total"
+      ],
+      "rows": [
+        [
+          "Ciclo combinado",
+          "No renovable",
+          "320,0",
+          "36,4 %"
+        ],
+        [
+          "Eólica",
+          "Renovable",
+          "202,7",
+          "23,1 %"
+        ],
+        [
+          "Nuclear",
+          "No renovable",
+          "146,0",
+          "16,6 %"
+        ],
+        [
+          "Solar fotovoltaica",
+          "Renovable",
+          "71,3",
+          "8,1 %"
+        ],
+        [
+          "Hidráulica",
+          "Renovable",
+          "51,7",
+          "5,9 %"
+        ],
+        [
+          "Cogeneración",
+          "No renovable",
+          "48,0",
+          "5,5 %"
+        ],
+        [
+          "Biocombustibles",
+          "Renovable",
+          "12,2",
+          "1,4 %"
+        ],
+        [
+          "Turbina de vapor",
+          "No renovable",
+          "10,5",
+          "1,2 %"
+        ],
+        [
+          "Carbón",
+          "No renovable",
+          "6,0",
+          "0,7 %"
+        ],
+        [
+          "Residuos no renovables",
+          "No renovable",
+          "4,2",
+          "0,5 %"
+        ],
+        [
+          "Residuos renovables",
+          "Renovable",
+          "3,0",
+          "0,3 %"
+        ],
+        [
+          "Solar térmica",
+          "Renovable",
+          "1,4",
+          "0,2 %"
+        ],
+        [
+          "Turbina de gas",
+          "No renovable",
+          "1,3",
+          "0,1 %"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, estructura de la generación",
+        "url": "https://www.ree.es/es/datos/generacion/estructura-generacion"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-17",
+      "total": 878332,
+      "renovable": 0.3897
+    }
+  },
+  {
+    "slug": "generacion-2026-12-18",
+    "titulo": "Generación eléctrica del viernes 18 de diciembre: las renovables aportaron el 58,1 %",
+    "resumen": "Según Red Eléctrica, la generación eléctrica del viernes 18 de diciembre fue de 846,4 GWh, con un 58,1 % de renovables. La primera tecnología fue Eólica (44,9 %), por delante de Nuclear (17,3 %) y Ciclo combinado (17,1 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Generación eléctrica",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-20T22:56:26.908Z",
+    "fechaActualizacion": "2026-12-20T22:56:26.908Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Renovables: 58,1 % de la generación (491,9 GWh).",
+      "Mayor aportación: Eólica (44,9 %); después, Nuclear y Ciclo combinado.",
+      "El peso de las renovables sube 19,1 puntos respecto al día anterior (39,0 %)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado la estructura de generación eléctrica del viernes 18 de diciembre. La producción total de las tecnologías de generación incluidas fue de 846,4 GWh, de los que 491,9 GWh (58,1 %) procedieron de fuentes renovables y 354,5 GWh (41,9 %) de fuentes no renovables.",
+      "La tecnología que más produjo fue Eólica (44,9 %), seguida de Nuclear (17,3 %) y Ciclo combinado (17,1 %). El peso de las renovables sube 19,1 puntos respecto al día anterior (39,0 %).",
+      "Tecnología por tecnología, estas son las cifras del día:",
+      "Eólica aportó 380,4 GWh, el 44,9 % del total; es la que producen los aerogeneradores con el viento.",
+      "Nuclear aportó 146,0 GWh, el 17,3 % del total; es la de las centrales nucleares, que funcionan de forma continua.",
+      "Ciclo combinado aportó 144,8 GWh, el 17,1 % del total; es la de las centrales de gas natural, que entran cuando falta otra generación.",
+      "Hidráulica aportó 50,0 GWh, el 5,9 % del total; es la de las centrales que aprovechan el agua de ríos y embalses.",
+      "Cogeneración aportó 46,6 GWh, el 5,5 % del total; es la de instalaciones industriales que producen a la vez electricidad y calor.",
+      "Solar fotovoltaica aportó 45,4 GWh, el 5,4 % del total; es la de los paneles solares, que solo produce con luz del día.",
+      "Biocombustibles aportó 13,2 GWh, el 1,6 % del total; es la que se obtiene quemando biomasa y biogás de origen vegetal o de residuos orgánicos.",
+      "Turbina de vapor aportó 12,0 GWh, el 1,4 % del total.",
+      "Residuos no renovables aportó 3,5 GWh, el 0,4 % del total.",
+      "Residuos renovables aportó 2,2 GWh, el 0,3 % del total.",
+      "Turbina de gas aportó 1,6 GWh, el 0,2 % del total.",
+      "Solar térmica aportó 0,7 GWh, el 0,1 % del total; es la de las centrales que concentran el calor del sol.",
+      "Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (17,3 % ese día), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.",
+      "Las renovables sumaron el 58,1 % de la generación, con la eólica en el 44,9 % y la solar fotovoltaica en el 5,4 %. La generación de un día no es el consumo: parte de la electricidad se importa o se exporta por las interconexiones, se usa para bombear agua en las centrales reversibles o se pierde en las redes, de modo que estas cifras describen cómo se produjo la electricidad, no cuánta se consumió.",
+      "Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Ese día la mayor tecnología renovable fue Eólica (44,9 %) y la mayor no renovable, Nuclear (17,3 %).",
+      "La tabla de abajo ordena las tecnologías de mayor a menor aportación e indica, para cada una, si es renovable, cuántos gigavatios hora produjo y qué porcentaje del total supone. Un gigavatio hora equivale a mil megavatios hora, que es la unidad en la que Red Eléctrica publica los datos diarios; para hacerse una idea, un hogar medio español consume unos 3.000 kWh al año, es decir, 0,003 GWh.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Solo cuenta las tecnologías de generación del sistema nacional y no se publica si la fuente no da datos completos."
+    ],
+    "tabla": {
+      "caption": "Generación eléctrica por tecnología el viernes 18 de diciembre, en GWh y porcentaje del total. Fuente: Red Eléctrica.",
+      "headers": [
+        "Tecnología",
+        "Origen",
+        "GWh",
+        "% del total"
+      ],
+      "rows": [
+        [
+          "Eólica",
+          "Renovable",
+          "380,4",
+          "44,9 %"
+        ],
+        [
+          "Nuclear",
+          "No renovable",
+          "146,0",
+          "17,3 %"
+        ],
+        [
+          "Ciclo combinado",
+          "No renovable",
+          "144,8",
+          "17,1 %"
+        ],
+        [
+          "Hidráulica",
+          "Renovable",
+          "50,0",
+          "5,9 %"
+        ],
+        [
+          "Cogeneración",
+          "No renovable",
+          "46,6",
+          "5,5 %"
+        ],
+        [
+          "Solar fotovoltaica",
+          "Renovable",
+          "45,4",
+          "5,4 %"
+        ],
+        [
+          "Biocombustibles",
+          "Renovable",
+          "13,2",
+          "1,6 %"
+        ],
+        [
+          "Turbina de vapor",
+          "No renovable",
+          "12,0",
+          "1,4 %"
+        ],
+        [
+          "Residuos no renovables",
+          "No renovable",
+          "3,5",
+          "0,4 %"
+        ],
+        [
+          "Residuos renovables",
+          "Renovable",
+          "2,2",
+          "0,3 %"
+        ],
+        [
+          "Turbina de gas",
+          "No renovable",
+          "1,6",
+          "0,2 %"
+        ],
+        [
+          "Solar térmica",
+          "Renovable",
+          "0,7",
+          "0,1 %"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, estructura de la generación",
+        "url": "https://www.ree.es/es/datos/generacion/estructura-generacion"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-18",
+      "total": 846417,
+      "renovable": 0.5811
+    }
+  },
+  {
     "slug": "precio-luz-2026-12-18",
     "titulo": "Precio de la luz del viernes 18 de diciembre: la hora más barata es de 04 a 05 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el viernes 18 de diciembre es de 0,2287 €/kWh, según Red Eléctrica. La hora más barata, de 04-05 h, cuesta 0,1384 €/kWh y la más cara, de 20-21 h, 0,3129 €/kWh.",
