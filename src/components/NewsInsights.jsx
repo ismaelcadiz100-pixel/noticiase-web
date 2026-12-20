@@ -63,10 +63,16 @@ export function NewsInsights({ article, members }) {
           </p>
           <p><strong>Estado de la cobertura:</strong> {outcome.state}.</p>
           {outcome.timeline.length > 1 && (
+            <p>Compara cómo la cuenta cada medio (enlaces a sus webs):</p>
+          )}
+          {outcome.timeline.length > 1 && (
             <ul className="list-disc pl-5">
               {outcome.timeline.map((t) => (
                 <li key={`${t.fuente}-${t.offsetMin}`}>
-                  <span className="font-mono">{t.fuente}</span>: {t.offsetMin === 0 ? "primer titular" : `+${fmtH(t.offsetMin / 60)}`}
+                  <span className="font-mono">{t.fuente}</span> ({t.offsetMin === 0 ? "primer titular" : `+${fmtH(t.offsetMin / 60)}`})
+                  {t.titulo && /^https?:\/\//.test(t.enlace || "") && (
+                    <>: <a href={t.enlace} target="_blank" rel="noopener noreferrer" className="underline">{t.titulo}</a></>
+                  )}
                 </li>
               ))}
             </ul>
@@ -78,6 +84,9 @@ export function NewsInsights({ article, members }) {
         <p className="font-bold" style={{ color: "var(--text-primary)" }}>Lo más probable (red neuronal)</p>
         {model === undefined && <p>Calculando…</p>}
         {model === null && <p>El modelo se está actualizando; vuelve a mirar en unos minutos.</p>}
+        {heads && !scenario && (
+          <p>Aún no hay historial suficiente para estimarlo con fiabilidad; se recalcula solo en cada actualización.</p>
+        )}
         {heads && scenario && (
           <>
             <p>
@@ -95,7 +104,7 @@ export function NewsInsights({ article, members }) {
             </ul>
             <p style={{ color: "var(--text-muted)" }}>
               {reliable
-                ? `Modelo reentrenado ${new Date(model.trainedAt).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" })} con ${model.stories} historias de los últimos 7 días; acierto medido en datos que no vio al entrenar: ${model.metrics.h6?.auc != null ? `AUC ${String(model.metrics.h6.auc).replace(".", ",")}` : "n/d"}.`
+                ? `Modelo reentrenado ${new Date(model.trainedAt).toLocaleString("es-ES", { dateStyle: "short", timeStyle: "short" })} con ${model.stories.toLocaleString("es-ES")} historias de los últimos ${model.windowDays || 7} días; acierto medido en datos que no vio al entrenar: ${model.metrics.h6?.auc != null ? `AUC ${model.metrics.h6.auc.toFixed(2).replace(".", ",")}${model.metrics.h24?.auc != null ? ` a 6 h y ${model.metrics.h24.auc.toFixed(2).replace(".", ",")} a 24 h` : ""} (0,5 sería azar)` : "n/d"}.`
                 : "Con los datos actuales el modelo aún no mejora a la tasa histórica de la sección, así que se muestra esa tasa como referencia."}
             </p>
           </>
@@ -105,6 +114,7 @@ export function NewsInsights({ article, members }) {
       <div className="text-xs space-y-1" style={{ color: "var(--text-secondary)" }}>
         <p className="font-bold" style={{ color: "var(--text-primary)" }}>Objetivo y a quién va dirigida (orientativo)</p>
         <p><strong>Tipo:</strong> {target.kind}. <strong>Objetivo habitual:</strong> {target.goal}.</p>
+        <p><strong>Para qué te sirve:</strong> {target.purpose}</p>
         <p><strong>Público probable:</strong> {target.audience}.</p>
       </div>
 
