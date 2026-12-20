@@ -362,6 +362,7 @@ function main() {
     ["/aviso-legal", "Aviso Legal (LSSI-CE y Art. 129 bis LPI) | NOTICIASE 24 H", "Información legal obligatoria conforme a la Ley 34/2002 (LSSI-CE) y respeto a editores conforme al Art. 129 bis LPI."],
     ["/privacidad", "Política de Privacidad y Protección de Datos (RGPD) | NOTICIASE 24 H", "Tratamiento responsable sin perfiles comerciales propios, analítica sin cookies y ejercicio de derechos RGPD."],
     ["/cookies", "Política de Cookies y Almacenamiento Local (Guía AEPD) | NOTICIASE 24 H", "Detalle técnico de preferencias locales exentas y consentimiento previo AEPD con caducidad máxima de 24 meses."],
+    ["/boletin", "Boletín por correo: privacidad, consentimiento y baja | NOTICIASE 24 H", "Condiciones del boletín de NOTICIASE por correo: datos que se piden, consentimiento con doble confirmación, baja en un clic y derechos RGPD."],
     ["/estadisticas", "Estadísticas, Core Web Vitals y Salud RSS | NOTICIASE 24 H", "Panel público de transparencia técnica, latencia de fuentes RSS y métricas de rendimiento en tiempo real."],
   ];
   for (const [lp, lt, ld] of legalPages) {
