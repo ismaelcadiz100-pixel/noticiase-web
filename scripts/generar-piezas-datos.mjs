@@ -540,7 +540,15 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
     return true;
   };
 
-  for (const ymd of [today, addDays(today, 1)]) {
+  // Piezas de antes de la regla de 550 palabras: se rehacen (luz y BOE de los últimos días).
+  // Si no se pueden rehacer, la de luz se conserva (el resumen semanal usa sus datos) y la de BOE se retira.
+  const cortas = out.filter((a) => a.automatica && /^(precio-luz|boe)-\d{4}-\d{2}-\d{2}$/.test(a.slug) && palabrasPieza(a) < MIN_PALABRAS);
+  for (const c of cortas) out.splice(out.indexOf(c), 1);
+  const diasDe = (pref) => cortas.filter((c) => c.slug.startsWith(pref)).map((c) => c.slug.slice(-10));
+  const diasLuz = [...new Set([...diasDe("precio-luz-"), today, addDays(today, 1)])].sort();
+  const diasBoe = [...new Set([...diasDe("boe-"), today])].sort();
+
+  for (const ymd of diasLuz) {
     const slug = `precio-luz-${ymd}`;
     if (has(slug)) continue;
     try {
@@ -554,25 +562,26 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
   }
 
   // El BOE no se publica los domingos. Un resumen y una pieza por cada sección con textos suficientes.
-  const weekday = new Date(`${today}T12:00:00Z`).getUTCDay();
-  if (weekday !== 0) {
-    const faltan = !has(`boe-${today}`) || Object.values(SECCIONES_BOE).some((m) => !has(`boe-${m.slug}-${today}`));
-    if (faltan) {
-      try {
-        const boe = await fetchers.boe(today);
-        if (!boe) log(`[BOE ${today}] sumario vacío`);
-        else {
-          if (!has(`boe-${today}`)) agregar(buildBoePiece(today, boe, { nowIso }));
-          for (const clave of Object.keys(SECCIONES_BOE)) {
-            if (has(`boe-${SECCIONES_BOE[clave].slug}-${today}`)) continue;
-            agregar(buildBoeSeccionPiece(today, boe, clave, { nowIso }));
-          }
+  for (const dia of diasBoe) {
+    const weekday = new Date(`${dia}T12:00:00Z`).getUTCDay();
+    if (weekday === 0) continue;
+    const faltan = !has(`boe-${dia}`) || Object.values(SECCIONES_BOE).some((m) => !has(`boe-${m.slug}-${dia}`));
+    if (!faltan) continue;
+    try {
+      const boe = await fetchers.boe(dia);
+      if (!boe) log(`[BOE ${dia}] sumario vacío`);
+      else {
+        if (!has(`boe-${dia}`)) agregar(buildBoePiece(dia, boe, { nowIso }));
+        for (const clave of Object.keys(SECCIONES_BOE)) {
+          if (has(`boe-${SECCIONES_BOE[clave].slug}-${dia}`)) continue;
+          agregar(buildBoeSeccionPiece(dia, boe, clave, { nowIso }));
         }
-      } catch (e) {
-        log(`[BOE ${today}] ${e.message}`);
       }
+    } catch (e) {
+      log(`[BOE ${dia}] ${e.message}`);
     }
   }
+  for (const c of cortas) if (c.slug.startsWith("precio-luz-") && !has(c.slug)) out.push(c);
 
   // Generación eléctrica del día anterior (el día completo ya está publicado).
   if (fetchers.generacion) {
