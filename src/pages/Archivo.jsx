@@ -4,8 +4,6 @@ import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
-import { HilltopSlot } from "../components/HilltopAds.jsx";
-import { repeatingSlotAfter } from "../lib/adPlacement.js";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -312,8 +310,6 @@ export default function Archivo() {
                 {visible.map((item, idx) => (
                   <Fragment key={item.id}>
                     <NewsCard item={item} compact />
-                    {idx === 5 && <HilltopSlot name="banner300x100Mobile" />}
-                    {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} />}
                   </Fragment>
                 ))}
               </div>

@@ -30,7 +30,7 @@ function applySecurityHeaders(baseHeaders, cacheControl, extraRobots = "") {
   h.set("X-Permitted-Cross-Domain-Policies", "none");
   h.set("Strict-Transport-Security", "max-age=31536000");
   h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
-  h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'sha256-mRx8nTDiZUszZ/fbcM51I5WIAiKC74qXQy94L0qeR2Q=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://upset-judgment.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';");
+  h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'sha256-mRx8nTDiZUszZ/fbcM51I5WIAiKC74qXQy94L0qeR2Q=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';");
   if (extraRobots) h.set("X-Robots-Tag", extraRobots);
   return h;
 }
@@ -195,8 +195,6 @@ export async function onRequest(context) {
 
   if (
     pathname === "/" ||
-    pathname === "/ad-frame" ||
-    pathname.startsWith("/ad-frame/") ||
     pathname.startsWith("/assets/") ||
     pathname.startsWith("/icons/") ||
     pathname.startsWith("/og/") ||
@@ -214,6 +212,7 @@ export async function onRequest(context) {
   }
 
   if (pathname === "/ccncert") return Response.redirect(`${ORIGIN}/ccn-cert`, 301);
+  if (pathname === "/rss.xml" || pathname === "/rss") return Response.redirect(`${ORIGIN}/feed.xml`, 301);
   if (pathname === "/finanzas") return Response.redirect(`${ORIGIN}/economia`, 301);
   if (pathname === "/guia-indexacion") return Response.redirect(`${ORIGIN}/`, 301);
 

@@ -18,8 +18,6 @@
     "/og/*",
     "/data/*",
     "/.well-known/*",
-    "/sw.js",
-    "/ad-frame",
-    "/ad-frame/*"
+    "/sw.js"
   ]
 }

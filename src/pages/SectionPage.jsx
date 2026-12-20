@@ -5,9 +5,6 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { HilltopSlot } from "../components/HilltopAds.jsx";
-import { repeatingSlotAfter } from "../lib/adPlacement.js";
-import { SponsoredLink } from "../components/SponsoredLink.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -517,11 +514,6 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
-                {idx === 3 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 6 && <HilltopSlot name="banner300x250" />}
-                {idx === 13 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 19 && <HilltopSlot name="banner300x250" />}
-                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} />}
               </Fragment>
             ))}
           </div>
@@ -530,11 +522,6 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine accentOverride={config.accent} />
-                {idx === 3 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 6 && <HilltopSlot name="banner300x250" />}
-                {idx === 13 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 19 && <HilltopSlot name="banner300x250" />}
-                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} />}
               </Fragment>
             ))}
           </div>
@@ -547,11 +534,6 @@ export default function SectionPage({ slug }) {
                   lead={idx === 0 && !hasActiveFilter}
                   accentOverride={config.accent}
                 />
-                {idx === 3 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 6 && <HilltopSlot name="banner300x250" />}
-                {idx === 13 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 19 && <HilltopSlot name="banner300x250" />}
-                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} />}
               </Fragment>
             ))}
           </div>
@@ -595,7 +577,6 @@ export default function SectionPage({ slug }) {
           </div>
         )}
 
-        <SponsoredLink />
         <CoffeeDonateInline />
       </main>
 

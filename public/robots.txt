@@ -48,7 +48,6 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Disallow: /ad-frame/
 Disallow: /guardados
 
 Sitemap: https://noticiase.xyz/sitemap-index.xml

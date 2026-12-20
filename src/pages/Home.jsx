@@ -9,10 +9,6 @@ import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { SponsoredLink } from "../components/SponsoredLink.jsx";
-import { HilltopSlot } from "../components/HilltopAds.jsx";
-import { VastVideo } from "../components/VastVideo.jsx";
-import { repeatingSlotAfter } from "../lib/adPlacement.js";
 import { SectionIcon } from "../components/Icons.jsx";
 import DailyHub from "../components/DailyHub.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
@@ -1070,7 +1066,6 @@ export default function Home() {
                   );
                 })}
               </div>
-              <SponsoredLink variant="sidebar" format="directLink" />
             </aside>
           </section>
         )}
@@ -1132,12 +1127,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
-                {idx === 2 && <VastVideo className="px-4" />}
-                {idx === 4 && <HilltopSlot name="banner300x100Mobile" className="px-4" />}
-                {idx === 9 && <HilltopSlot name="banner300x250" className="px-4" />}
-                {idx === 13 && <HilltopSlot name="banner300x100Mobile" className="px-4" />}
-                {idx === 17 && <HilltopSlot name="banner300x250" className="px-4" />}
-                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} className="px-4" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1151,13 +1140,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
-                {idx === 2 && <VastVideo />}
-                {idx === 4 && <HilltopSlot name="banner300x100Mobile" />}
-                {idx === 7 && <HilltopSlot name="banner300x250" />}
                 {idx === 11 && <CoffeeDonateInline />}
-                {idx === 14 && <HilltopSlot name="banner300x250" />}
-                {idx === 18 && <HilltopSlot name="banner300x100Mobile" />}
-                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} />}
               </Fragment>
             ))}
           </div>
@@ -1166,12 +1149,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
-                {idx === 2 && <VastVideo className="col-span-full" />}
-                {idx === 4 && <HilltopSlot name="banner300x100Mobile" className="col-span-full" />}
-                {idx === 8 && <HilltopSlot name="banner300x250" className="col-span-full" />}
-                {idx === 11 && <HilltopSlot name="banner300x100Mobile" className="col-span-full" />}
-                {idx === 19 && <HilltopSlot name="banner300x250" className="col-span-full" />}
-                {repeatingSlotAfter(idx) && <HilltopSlot name={repeatingSlotAfter(idx)} className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />
@@ -1229,7 +1206,6 @@ export default function Home() {
         )}
 
         {shouldRenderTrailingDonate(prefs.density, feedItems.length) && <CoffeeDonateInline />}
-        <SponsoredLink />
 
         {!query && (
           <section className="mt-10" aria-label="Redacción Propia de NOTICIASE">

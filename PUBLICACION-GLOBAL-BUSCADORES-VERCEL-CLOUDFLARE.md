@@ -51,10 +51,10 @@ Los navegadores no son buscadores ni tienen un registro universal de sitios para
 
 ## Publicidad y donaciones
 
-- Publicidad: la red activa es HilltopAds (video slider, banners 300×250 y 300×100 móvil, y enlaces patrocinados rotulados). Los códigos viven en `public/ads.config.json`; el build usa `VITE_ADS_ENABLED=true` y no se contacta con la red antes del consentimiento publicitario explícito. Adsterra se retiró del código el 18/12.
+- Publicidad: HilltopAds se retiró del código el 20/12 (también su meta de verificación). La nueva red es Ezoic: de momento solo está la meta `ezoic-site-verification` en `<head>` de `index.html`. Sus scripts, cuando se añadan, deben cargarse solo tras el consentimiento de publicidad.
 - Popunder, in-page push, social bar e interstitial están retirados por las políticas de Chrome y Google News. No reactivarlos sin decisión expresa del titular.
-- Verificar con el titular que la cuenta de HilltopAds tiene aprobado `https://noticiase.xyz` y que los formatos servidos son compatibles con la línea editorial.
-- `public/ads.txt` no debe inventarse. Solo incorporar la línea literal de vendedor que proporcione HilltopAds en su panel publisher; después comprobar HTTP 200 y `text/plain`.
+- Verificar con el titular que la cuenta de Ezoic tiene aprobado `https://noticiase.xyz`.
+- `public/ads.txt` no debe inventarse. Solo incorporar la línea literal de vendedor que proporcione Ezoic (o la redirección de ads.txt que indique su panel); después comprobar HTTP 200 y `text/plain`.
 - PayPal conserva el botón alojado actual `8TS2PD4ND9BSC`. La web presenta 1 EUR como referencia de apoyo voluntario («un café»), pero el importe real, la moneda y la periodicidad se configuran dentro de PayPal. El botón alojado se debe revisar en PayPal → botones guardados; no añadir parámetros de importe a la URL para intentar forzarlo. El importe final debe ser visible antes de confirmar y no debe existir una suscripción/cargo recurrente no solicitado.
 - La publicidad y el apoyo voluntario nunca deben bloquear la lectura ni confundirse con contenido editorial. La gestión de la cuenta, los contratos, requisitos de edad/representación y los pagos deben quedar a cargo de la persona adulta o titular autorizada, sin eludir verificaciones del proveedor.
 

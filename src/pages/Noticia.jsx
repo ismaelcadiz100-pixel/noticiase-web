@@ -9,9 +9,6 @@ import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { NewsInsights } from "../components/NewsInsights.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { SponsoredLink } from "../components/SponsoredLink.jsx";
-import { HilltopSlot } from "../components/HilltopAds.jsx";
-import { VastVideo } from "../components/VastVideo.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
@@ -433,9 +430,6 @@ export default function Noticia() {
                 </a>
               </div>
 
-              {/* Publicidad después del enlace al medio: el lector ve primero lo que ha venido a buscar. */}
-              <HilltopSlot name="banner300x100Mobile" />
-              <HilltopSlot name="banner300x250" />
 
               {/* Compartir + silenciar medio */}
               <div
@@ -539,11 +533,7 @@ export default function Noticia() {
               </nav>
             )}
 
-            <SponsoredLink format="directLink" />
 
-            <VastVideo />
-            <HilltopSlot name="banner300x100Mobile" />
-            <HilltopSlot name="banner300x250" />
 
             <CoffeeDonateInline />
 

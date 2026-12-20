@@ -58,10 +58,10 @@ test("no se carga RRM sin producto de suscripción y la política legal coincide
   assert.doesNotMatch(legal, /Google Reader Revenue Manager|mediante <strong>Stripe<\/strong>/);
 });
 
-test("CSP de páginas: anuncios de HilltopAds con dominios rotatorios, sin scripts en línea ni fuentes innecesarias", () => {
+test("CSP de páginas: anuncios de terceros con dominios rotatorios, sin scripts en línea ni fuentes innecesarias", () => {
   const headers = read("public/_headers");
-  const mainCsp = headers.split("/ad-frame/*")[0];
-  // HilltopAds carga scripts (p. ej. belatedexternal.com), vídeos VAST, marcos y medidores de
+  const mainCsp = headers.split("/assets/*")[0];
+  // Las redes de anuncios (Ezoic) cargan scripts, vídeos, marcos y medidores de
   // anunciantes desde dominios que rotan: script-src, connect-src, frame-src y media-src admiten https:.
   for (const directive of ["script-src", "connect-src", "frame-src", "media-src"]) {
     assert.match(mainCsp, new RegExp(`${directive} [^;]*https:[; ]`), directive);
@@ -87,11 +87,9 @@ test("RUM solo se inicializa tras aceptar analítica y se detiene al retirar el 
 
 test("analítica y publicidad requieren selección explícita; rechazo y aceptación son visibles en el diálogo", () => {
   const consent = read("src/context/ConsentContext.jsx");
-  const ads = read("src/components/HilltopAds.jsx");
   const dialog = read("src/components/CookieConsent.jsx");
   assert.match(consent, /if \(consent\?\.analytics === true\) \{\s*loadGoogleAnalytics\(\);\s*return initRumTelemetry\(\);/);
   assert.match(consent, /revokeGoogleAnalytics\(\)/);
-  assert.match(ads, /consent\?\.ads !== true/);
   assert.match(dialog, /onClick=\{rejectAll\}/);
   assert.match(dialog, /onClick=\{acceptAll\}/);
   // Primera visita: aviso no bloqueante; al reabrir desde el pie sigue siendo un diálogo modal.
