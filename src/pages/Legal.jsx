@@ -5,6 +5,7 @@ import { Footer } from "../components/Footer.jsx";
 import { SITE_CONFIG } from "../config/site.js";
 import { useConsent } from "../context/ConsentContext.jsx";
 import { applySectionSEO } from "../lib/seo.js";
+import { adsenseEnabled } from "../lib/adsense.js";
 
 // NIF y domicilio del titular (LSSI art. 10). En Vercel llegan al compilar (VITE_TITULAR_*).
 // En Cloudflare Pages se leen al visitar desde /api/titular, que devuelve las variables
@@ -177,7 +178,7 @@ export default function Legal({ mode = "aviso-legal" }) {
             NOTICIASE no requiere registro ni crea perfiles comerciales propios. Las preferencias de lectura, las noticias guardadas, el progreso de «Tu día» (claves leídas y racha de días seguidos), tus votos de «Análisis manual» en cada noticia y la fecha de tu última visita se almacenan localmente en tu propio dispositivo (<code>localStorage</code> e <code>IndexedDB</code>); no se envían a ningún servidor y puedes borrarlos desde Personalizar o desde tu navegador. Puedes apoyar el proyecto con una aportación voluntaria mediante <strong>PayPal</strong>: el botón «Donar para un café» (importe fijo de 1 €) se muestra con el código oficial de PayPal, que se descarga de paypalobjects.com cuando el botón se acerca a tu pantalla, y abre PayPal para que revises las condiciones antes de confirmar. PayPal gestiona el pago según su propia política de privacidad y comunica al titular del proyecto los datos de la operación, como tu nombre y correo; NOTICIASE no recibe los datos de tu tarjeta. La aportación no da acceso a contenidos de pago. NOTICIASE no incorpora actualmente una suscripción de pago.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
-            <strong>Quién recibe datos y por qué:</strong> Cloudflare aloja la web y registra datos técnicos de conexión (como la dirección IP) por seguridad, con base en el interés legítimo. Solo si aceptas la categoría correspondiente: Google (Google Analytics 4) recibe métricas de uso y, si en el futuro hay una red de publicidad, esta recibiría tu IP, los datos de tu navegador y la página visitada para mostrar anuncios; la base es tu consentimiento previo (art. 6.1.a RGPD y art. 22.2 LSSI-CE), que puedes retirar en cualquier momento con la misma facilidad con la que lo diste, sin que ello afecte a lo tratado antes. Sin tu consentimiento no se carga ningún script publicitario ni se hace ninguna petición a la red de anuncios. PayPal trata los datos de quien hace una aportación. Si escribes por correo, tus datos se usan solo para responderte. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (por ejemplo, cláusulas contractuales tipo); los detalles están en sus políticas de privacidad. NOTICIASE no vende datos ni crea perfiles propios.
+            <strong>Quién recibe datos y por qué:</strong> Cloudflare aloja la web y registra datos técnicos de conexión (como la dirección IP) por seguridad, con base en el interés legítimo. Solo si aceptas la categoría correspondiente: Google (Google Analytics 4) recibe métricas de uso y{adsenseEnabled() ? " Google (AdSense), la red de publicidad, recibe tu IP, los datos de tu navegador y la página visitada para mostrar anuncios" : ", si en el futuro hay una red de publicidad, esta recibiría tu IP, los datos de tu navegador y la página visitada para mostrar anuncios"}; la base es tu consentimiento previo (art. 6.1.a RGPD y art. 22.2 LSSI-CE), que puedes retirar en cualquier momento con la misma facilidad con la que lo diste, sin que ello afecte a lo tratado antes. Sin tu consentimiento no se carga ningún script publicitario ni se hace ninguna petición a la red de anuncios. PayPal trata los datos de quien hace una aportación. Si escribes por correo, tus datos se usan solo para responderte. Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (por ejemplo, cláusulas contractuales tipo); los detalles están en sus políticas de privacidad. NOTICIASE no vende datos ni crea perfiles propios.
           </p>
           <p style={{ color: "var(--text-secondary)" }}>
             Los anuncios los selecciona la red de publicidad, no NOTICIASE. Los menores no deben aceptar la categoría de publicidad; quien ejerza la patria potestad puede rechazarla en «Configurar cookies». No se pide edad ni se crean perfiles propios. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, portabilidad y limitación escribiendo a{" "}
@@ -196,9 +197,21 @@ export default function Legal({ mode = "aviso-legal" }) {
             <li>
               <strong>Analítica y rendimiento (Google Analytics 4 + RUM de primera parte):</strong> permanecen desactivados hasta que aceptas la categoría de analítica. Si la aceptas, se pueden enviar métricas LCP, INP, CLS y TTFB, una ruta de página, una clasificación de rendimiento y una atribución técnica limitada; el muestreo RUM del código es del 20 %. Google Analytics es un servicio de Google que puede implicar transferencias de datos fuera del Espacio Económico Europeo. Al retirar el consentimiento, el código deja de observar y enviar nuevas métricas.
             </li>
-            <li>
-              <strong>Publicidad:</strong> Ahora mismo NOTICIASE no muestra publicidad. Si en el futuro trabaja con una red de anuncios, se indicará aquí su nombre y su política de privacidad, la publicidad irá rotulada «Publicidad» y separada del contenido, y sus scripts solo se cargarán si aceptas la categoría de publicidad.
-            </li>
+            {adsenseEnabled() ? (
+              <li>
+                <strong>Publicidad (Google AdSense):</strong> NOTICIASE muestra anuncios de Google AdSense, rotulados «Publicidad» y separados del contenido. Google, como proveedor externo, utiliza cookies para mostrar anuncios basados en las visitas anteriores de cada usuario a esta y a otras webs; Google y sus socios pueden mostrarte anuncios según esas visitas. En el Espacio Económico Europeo, el Reino Unido y Suiza, el consentimiento para la publicidad lo pide el aviso de privacidad de Google (plataforma certificada IAB TCF), que aparece al entrar; sin consentimiento solo se muestran anuncios no personalizados o limitados. Puedes desactivar la publicidad personalizada en la{" "}
+                <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="underline">configuración de anuncios de Google</a>{" "}
+                y saber cómo usa Google los datos en{" "}
+                <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline">«Cómo utiliza Google los datos cuando usas sitios o aplicaciones de nuestros partners»</a>.{" "}
+                <button type="button" onClick={() => window.googlefc?.showRevocationMessage?.()} className="underline cursor-pointer">
+                  Cambiar mi elección de publicidad
+                </button>
+              </li>
+            ) : (
+              <li>
+                <strong>Publicidad:</strong> Ahora mismo NOTICIASE no muestra publicidad. Si en el futuro trabaja con una red de anuncios, se indicará aquí su nombre y su política de privacidad, la publicidad irá rotulada «Publicidad» y separada del contenido, y sus scripts solo se cargarán si aceptas la categoría de publicidad.
+              </li>
+            )}
             <li>
               <strong>Qué se guarda en tu dispositivo:</strong> tus preferencias de lectura, las noticias leídas y guardadas, los temas que lees a menudo (para completar «Para ti») y la fecha de tu última visita (para marcar las noticias nuevas). No salen de tu dispositivo. Puedes verlo y borrarlo en «Personalizar», o vaciando los datos del sitio en tu navegador.
             </li>

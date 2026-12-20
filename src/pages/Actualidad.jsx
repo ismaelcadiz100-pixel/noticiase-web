@@ -6,6 +6,7 @@ import {
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
+import AdSlot from "../components/AdSlot.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndex, useAutomaticPiece } from "../lib/automaticPieces.js";
 import { SITE_CONFIG } from "../config/site.js";
@@ -331,6 +332,8 @@ export default function Actualidad() {
             )}
 
             <FollowOwnNews />
+
+            <AdSlot name="noticia" />
 
             <CoffeeDonateInline />
 
