@@ -42,9 +42,13 @@ export default defineConfig({
     target: "es2020",
     rollupOptions: {
       output: {
-        manualChunks: {
-          vendor: ["react", "react-dom", "react-router"],
-          icons: ["lucide-react"],
+        // React y react-dom (también react-dom/client y scheduler) van en «vendor», que casi nunca cambia:
+        // así el navegador lo guarda en caché entre publicaciones y solo vuelve a bajar el código de la web.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("lucide-react")) return "icons";
+          if (/node_modules\/(react|react-dom|react-router|scheduler|cookie|set-cookie-parser)\//.test(id)) return "vendor";
+          return undefined;
         },
       },
     },

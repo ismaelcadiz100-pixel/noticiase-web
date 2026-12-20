@@ -583,19 +583,22 @@ export async function generate(list, { now = new Date(), fetchers = { pvpc: fetc
   }
   for (const c of cortas) if (c.slug.startsWith("precio-luz-") && !has(c.slug)) out.push(c);
 
-  // Generación eléctrica del día anterior (el día completo ya está publicado).
+  // Generación eléctrica: Red Eléctrica tarda uno o dos días en consolidar el día completo
+  // (para «ayer» suele responder 502 «no hay datos»), así que se prueban los tres últimos días,
+  // del más antiguo al más reciente, y se publica cada uno en cuanto está disponible.
   if (fetchers.generacion) {
-    const ayer = addDays(today, -1);
-    if (!has(`generacion-${ayer}`)) {
+    for (const atras of [3, 2, 1]) {
+      const dia = addDays(today, -atras);
+      if (has(`generacion-${dia}`)) continue;
       try {
-        const data = await fetchers.generacion(ayer);
-        if (!data) log(`[generación ${ayer}] sin datos completos`);
+        const data = await fetchers.generacion(dia);
+        if (!data) log(`[generación ${dia}] sin datos completos`);
         else {
-          const previous = out.find((a) => a.slug === `generacion-${addDays(ayer, -1)}`) || null;
-          agregar(buildGeneracionPiece(ayer, data, { previous, nowIso }));
+          const previous = out.find((a) => a.slug === `generacion-${addDays(dia, -1)}`) || null;
+          agregar(buildGeneracionPiece(dia, data, { previous, nowIso }));
         }
       } catch (e) {
-        log(`[generación ${ayer}] ${e.message}`);
+        log(`[generación ${dia}] ${e.message}`);
       }
     }
   }

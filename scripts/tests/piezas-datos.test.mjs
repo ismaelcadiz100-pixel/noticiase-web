@@ -231,11 +231,26 @@ test("generate: publica el resumen y las secciones del BOE y la generación, y d
   const logs = [];
   const r = await generate([], { now, fetchers, log: (m) => logs.push(m) });
   const slugs = r.list.map((a) => a.slug).sort();
-  assert.deepEqual(slugs, ["boe-2026-12-21", "boe-i-2026-12-21", "boe-ii-2026-12-21", "boe-iii-2026-12-21", "boe-iv-2026-12-21", "boe-v-2026-12-21", "generacion-2026-12-20"]);
+  assert.deepEqual(slugs, ["boe-2026-12-21", "boe-i-2026-12-21", "boe-ii-2026-12-21", "boe-iii-2026-12-21", "boe-iv-2026-12-21", "boe-v-2026-12-21", "generacion-2026-12-18", "generacion-2026-12-19", "generacion-2026-12-20"]);
   assert.ok(r.list.every((a) => palabrasPieza(a) >= MIN_PALABRAS && a.automatica === true));
   const r2 = await generate(r.list, { now, fetchers, log: () => {} });
   assert.equal(r2.nuevas, 0);
   const corto = await generate([], { now, fetchers: { pvpc: async () => null, boe: async () => parseBoe(boeFixture) }, log: (m) => logs.push(m) });
   assert.equal(corto.list.length, 0);
   assert.ok(logs.some((m) => /no llega a 550/.test(m)));
+});
+
+test("generación eléctrica: si Red Eléctrica aún no tiene «ayer» (502), se publica el último día disponible", async () => {
+  const now = new Date("2026-12-21T07:48:00Z");
+  const generacion = async (ymd) => {
+    if (ymd === "2026-12-20") throw new Error("HTTP 502");
+    return parseGeneracion(genFixture(ymd), ymd);
+  };
+  const logs = [];
+  const r = await generate([], { now, fetchers: { pvpc: async () => null, boe: async () => null, generacion }, log: (m) => logs.push(m) });
+  const slugs = r.list.map((a) => a.slug).sort();
+  assert.deepEqual(slugs, ["generacion-2026-12-18", "generacion-2026-12-19"]);
+  assert.ok(logs.some((m) => /generación 2026-12-20\] HTTP 502/.test(m)));
+  const r2 = await generate(r.list, { now, fetchers: { pvpc: async () => null, boe: async () => null, generacion: async (ymd) => parseGeneracion(genFixture(ymd), ymd) }, log: () => {} });
+  assert.deepEqual(r2.list.map((a) => a.slug).filter((s) => s.startsWith("generacion-")).sort(), ["generacion-2026-12-18", "generacion-2026-12-19", "generacion-2026-12-20"]);
 });

@@ -189,8 +189,8 @@ export function buildBoeSeccionPiece(ymd, boe, clave, { nowIso = new Date().toIS
 }
 
 // ---------------- Generación eléctrica (REData) ----------------
-const RENOVABLES = ["Eólica", "Hidráulica", "Solar fotovoltaica", "Solar térmica", "Hidroeólica", "Otras renovables", "Residuos renovables"];
-const NO_RENOVABLES = ["Nuclear", "Ciclo combinado", "Carbón", "Cogeneración", "Motores diésel", "Turbina de gas", "Turbina de vapor", "Residuos no renovables", "Generación auxiliar"];
+const RENOVABLES = ["Eólica", "Hidráulica", "Solar fotovoltaica", "Solar térmica", "Hidroeólica", "Otras renovables", "Residuos renovables", "Biocombustibles", "Biogás", "Biomasa"];
+const NO_RENOVABLES = ["Nuclear", "Ciclo combinado", "Carbón", "Cogeneración", "Motores diésel", "Turbina de gas", "Turbina de vapor", "Residuos no renovables", "Generación auxiliar", "Fuel + Gas"];
 const DESCRIPCION = {
   "Eólica": "la que producen los aerogeneradores con el viento",
   "Hidráulica": "la de las centrales que aprovechan el agua de ríos y embalses",
@@ -200,6 +200,7 @@ const DESCRIPCION = {
   "Ciclo combinado": "la de las centrales de gas natural, que entran cuando falta otra generación",
   "Carbón": "la de las centrales de carbón",
   "Cogeneración": "la de instalaciones industriales que producen a la vez electricidad y calor",
+  "Biocombustibles": "la que se obtiene quemando biomasa y biogás de origen vegetal o de residuos orgánicos",
 };
 
 export function parseGeneracion(json, ymd) {
@@ -251,9 +252,9 @@ export function buildGeneracionPiece(ymd, data, { previous = null, nowIso = new 
     `La tecnología que más produjo fue ${top3[0].titulo} (${pc(top3[0].mwh / total)}), seguida de ${top3[1].titulo} (${pc(top3[1].mwh / total)}) y ${top3[2].titulo} (${pc(top3[2].mwh / total)}). ${comparacion}`,
     "Tecnología por tecnología, estas son las cifras del día:",
     ...lineas,
-    `Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (${pc(share("Nuclear"))} hoy), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.`,
+    `Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (${pc(share("Nuclear"))} ese día), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.`,
     `Las renovables sumaron el ${pc(reno / total)} de la generación, con la eólica en el ${pc(share("Eólica"))} y la solar fotovoltaica en el ${pc(share("Solar fotovoltaica"))}. La generación de un día no es el consumo: parte de la electricidad se importa o se exporta por las interconexiones, se usa para bombear agua en las centrales reversibles o se pierde en las redes, de modo que estas cifras describen cómo se produjo la electricidad, no cuánta se consumió.`,
-    `Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Hoy la mayor tecnología renovable fue ${orden.find((t) => t.reno)?.titulo || "ninguna"} (${pc((orden.find((t) => t.reno)?.mwh || 0) / total)}) y la mayor no renovable, ${orden.find((t) => !t.reno)?.titulo || "ninguna"} (${pc((orden.find((t) => !t.reno)?.mwh || 0) / total)}).`,
+    `Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Ese día la mayor tecnología renovable fue ${orden.find((t) => t.reno)?.titulo || "ninguna"} (${pc((orden.find((t) => t.reno)?.mwh || 0) / total)}) y la mayor no renovable, ${orden.find((t) => !t.reno)?.titulo || "ninguna"} (${pc((orden.find((t) => !t.reno)?.mwh || 0) / total)}).`,
     "La tabla de abajo ordena las tecnologías de mayor a menor aportación e indica, para cada una, si es renovable, cuántos gigavatios hora produjo y qué porcentaje del total supone. Un gigavatio hora equivale a mil megavatios hora, que es la unidad en la que Red Eléctrica publica los datos diarios; para hacerse una idea, un hogar medio español consume unos 3.000 kWh al año, es decir, 0,003 GWh.",
     "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Solo cuenta las tecnologías de generación del sistema nacional y no se publica si la fuente no da datos completos.",
   ];
