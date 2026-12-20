@@ -241,6 +241,9 @@ export default function Legal({ mode = "aviso-legal" }) {
             <img src="/ismael.jpg" alt={`Foto de ${SITE_CONFIG.owner}, titular de NOTICIASE`} width="120" height="164" loading="lazy" decoding="async" className="rounded-lg border object-cover w-24 h-auto" style={{ borderColor: "var(--border-subtle)" }} />
             <figcaption className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>{SITE_CONFIG.owner}, titular y director</figcaption>
           </figure>
+          <blockquote id="bio" className="border-l-4 pl-4 italic" style={{ borderColor: "var(--brand-accent)", color: "var(--text-primary)" }}>
+            «Soy desarrollador con IA, soy un apasionado de la televisión y los informativos y me encanta la veracidad de los datos en las noticias, me llamo Ismael Recio Romero y estoy encantado de hacer lo que hago.»
+          </blockquote>
           <p>
             <strong>{SITE_CONFIG.owner}</strong> es el titular y director de NOTICIASE 24 H, decide qué se publica y responde de su contenido. Es desarrollador y trabaja con inteligencia artificial: por eso NOTICIASE usa la automatización de forma abierta y la señala siempre que interviene. Le interesan la ciberseguridad y las tendencias tecnológicas, le gusta poder ver la televisión y las noticias positivas, y por encima de todo que la información sea veraz: por eso cada dato enlaza a su fuente. NOTICIASE tiene tres tipos de contenido, y cada uno se identifica en la propia web:
           </p>
