@@ -105,3 +105,70 @@ test("generate: borra las piezas de más de 2 días", async () => {
   assert.equal(res.list.length, 0);
   assert.equal(res.cambios, true);
 });
+
+import { buildEuriborPiece, parseEcbCsv, cuotaHipoteca, buildLuzSemanaPiece, lunesDe, periodo20td } from "../generar-piezas-datos.mjs";
+
+const ecbCsv = (vals, start = [2025, 11]) => {
+  let [y, m] = start;
+  const rows = vals.map((v) => {
+    const r = `FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA,${y}-${String(m).padStart(2, "0")},${v}`;
+    m++; if (m > 12) { m = 1; y++; }
+    return r;
+  });
+  return ["KEY,TIME_PERIOD,OBS_VALUE", ...rows].join("\n");
+};
+
+test("2.0TD: periodos de lunes a viernes y fin de semana todo valle", () => {
+  assert.equal(periodo20td("2026-12-21", 7), "Valle");
+  assert.equal(periodo20td("2026-12-21", 9), "Llano");
+  assert.equal(periodo20td("2026-12-21", 11), "Punta");
+  assert.equal(periodo20td("2026-12-21", 19), "Punta");
+  assert.equal(periodo20td("2026-12-21", 23), "Llano");
+  assert.equal(periodo20td("2026-12-20", 11), "Valle");
+});
+
+test("PVPC: la pieza diaria explica periodos y cuánto cuesta cada uso", () => {
+  const hours = parsePvpc(reeFixture("2026-12-21"), "2026-12-21");
+  const p = buildPvpcPiece("2026-12-21", hours, { nowIso: "2026-12-20T20:48:00Z" });
+  const texto = p.parrafos.join(" ");
+  assert.match(texto, /en valle \(8 h\)/);
+  assert.match(texto, /un lavado de lavadora .* cuesta 0,10 €/);
+  assert.equal(p.tabla.headers.length, 4);
+  assert.equal(p.tabla.rows[11][3], "Punta");
+});
+
+test("Euríbor: lee el CSV del BCE y calcula la cuota de la hipoteca de ejemplo", () => {
+  const serie = parseEcbCsv(ecbCsv([2.506, 2.525, 2.407, 2.398, 2.143, 2.081, 2.08, 2.079, 2.114, 2.172, 2.169, 2.187, 2.221]));
+  assert.equal(serie.length, 13);
+  assert.equal(serie.at(-1).period, "2026-11");
+  assert.ok(Math.abs(cuotaHipoteca(150000, 25, 3) - 711.32) < 0.01);
+  const p = buildEuriborPiece({ serie, m6: { value: 2.1 }, m3: null }, { nowIso: "2026-12-20T17:00:00Z" });
+  assert.equal(p.slug, "euribor-2026-11");
+  assert.match(p.titulo, /sube en noviembre de 2026 y queda en el 2,221 %/);
+  assert.match(p.parrafos.join(" "), /la cuota mensual pasaría de .* €/);
+  assert.equal(p.tabla.rows.length, 13);
+  assert.equal(p.automatica, true);
+});
+
+test("Luz semanal: solo con los 7 días y compara con la semana anterior", () => {
+  assert.equal(lunesDe("2026-12-27"), "2026-12-21");
+  const dias = Array.from({ length: 7 }, (_, i) => ({ fecha: `2026-12-${21 + i}`, media: 0.1 + i / 100, min: 0.05, max: 0.2 + i / 100 }));
+  const ant = dias.map((d) => ({ ...d, media: d.media - 0.01 }));
+  const p = buildLuzSemanaPiece("2026-12-21", dias, { anterior: ant, nowIso: "2026-12-28T06:00:00Z" });
+  assert.equal(p.slug, "precio-luz-semana-2026-12-21");
+  assert.match(p.titulo, /el día más barato fue el lunes 21 de diciembre/);
+  assert.match(p.parrafos[0], /sube un/);
+  assert.equal(p.tabla.rows.length, 7);
+});
+
+test("generate: crea la pieza del euríbor y la semanal sin duplicarlas", async () => {
+  const lista = Array.from({ length: 7 }, (_, i) => ({ slug: `precio-luz-2026-12-${21 + i}`, fechaPublicacion: "2026-12-27T10:00:00Z", datos: { fecha: `2026-12-${21 + i}`, media: 0.12, min: 0.05, max: 0.2 } }));
+  const euribor = async () => ({ serie: parseEcbCsv(ecbCsv([2.2, 2.25])) });
+  const fetchers = { pvpc: async () => null, boe: async () => null, euribor };
+  const now = new Date("2026-12-28T09:00:00Z");
+  const r1 = await generate(lista, { now, fetchers, log: () => {} });
+  assert.ok(r1.list.some((a) => a.slug === "precio-luz-semana-2026-12-21"));
+  assert.ok(r1.list.some((a) => a.slug === "euribor-2025-12"));
+  const r2 = await generate(r1.list, { now, fetchers, log: () => {} });
+  assert.equal(r2.nuevas, 0);
+});
