@@ -1,5 +1,745 @@
 [
   {
+    "slug": "boe-2026-12-21",
+    "titulo": "BOE del lunes 21 de diciembre: 299 publicaciones, 4 de ellas disposiciones generales",
+    "resumen": "El Boletín Oficial del Estado n.º 315 del lunes 21 de diciembre publica 299 textos. En disposiciones generales hay 4; la primera es: «Acuerdo de Participación para la Encuesta Paris (Patient Reported Indicators Surveys), Encuesta de Resultados y Experiencias de Pacientes con Condiciones…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-21T15:23:15.177Z",
+    "fechaActualizacion": "2026-12-21T15:23:15.177Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN: Acuerdo de Participación para la Encuesta Paris (Patient Reported Indicators Surveys), Encuesta de Resultados y Experiencias de Pacientes con Condiciones Crónicas, hecho en Madrid y París el 7, 28…",
+      "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN: Acuerdo suscrito entre el Ministerio del Interior del Reino de España y la Organización Internacional para las Migraciones (OIM) relativo a la realización de proyectos en las áreas temáticas de…",
+      "MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN: Resolución de 14 de diciembre de 2026, de la Dirección General de Sanidad de la Producción Agroalimentaria y Bienestar Animal, por la que se modifican parcialmente los anexos I, II y III de la Orden…"
+    ],
+    "parrafos": [
+      "El BOE n.º 315 del lunes 21 de diciembre reúne 299 publicaciones. Por secciones: I. Disposiciones generales (4); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (32); II. Autoridades y personal. - B. Oposiciones y concursos (44); III. Otras disposiciones (46); IV. Administración de Justicia (50); V. Anuncios. - A. Contratación del Sector Público (80); V. Anuncios. - B. Otros anuncios oficiales (43).",
+      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
+      "Los organismos con más publicaciones hoy son: Ministerio de defensa (39), Ministerio para la transición ecológica y el reto demográfico (38), Universidades (38), Administración local (29), Tribunales de instancia. sección civil (23).",
+      "Entre las publicaciones destacadas del día figuran: Ministerio de Asuntos Exteriores, Unión Europea y Cooperación: «Acuerdo de Participación para la Encuesta Paris (Patient Reported Indicators Surveys), Encuesta de Resultados y Experiencias de Pacientes con Condiciones Crónicas, hecho en Madrid y París el 7, 28 de septiembre y 5 de octubre de…»; Ministerio de Asuntos Exteriores, Unión Europea y Cooperación: «Acuerdo suscrito entre el Ministerio del Interior del Reino de España y la Organización Internacional para las Migraciones (OIM) relativo a la realización de proyectos en las áreas temáticas de Retorno Voluntario Asistido y…»; Ministerio de Agricultura, Pesca y Alimentación: «Resolución de 14 de diciembre de 2026, de la Dirección General de Sanidad de la Producción Agroalimentaria y Bienestar Animal, por la que se modifican parcialmente los anexos I, II y III de la Orden APA/2442/2006, de 27 de…»; Comisión Nacional del Mercado de Valores: «Circular 3/2026, de 14 de diciembre, de la Comisión Nacional del Mercado de Valores, por la que se modifica la Circular 4/2022, de 22 de diciembre, sobre normas contables, cuentas anuales y estados financieros intermedios de las…».",
+      "Por tipo de texto, según el título oficial de cada publicación, el boletín del día incluye 5 órdenes, 116 resoluciones, 25 convenios, 116 anuncios. Un texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, así que las cifras no tienen por qué sumar el total.",
+      "El BOE ordena lo que publica en secciones: la I, de disposiciones generales; la II, de autoridades y personal; la III, de otras disposiciones; la IV, de la Administración de Justicia; la V, de anuncios. Cada una tiene su propia pieza automática del día, con los títulos oficiales organismo por organismo, cuando hay textos suficientes.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del lunes 21 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN",
+          "Acuerdo de Participación para la Encuesta Paris (Patient Reported Indicators Surveys), Encuesta de Resultados y Experiencias de Pacientes con Condiciones Crónicas, hecho en Madrid y París el 7, 28 de septiembre y 5 de octubre de 2026"
+        ],
+        [
+          "MINISTERIO DE ASUNTOS EXTERIORES, UNIÓN EUROPEA Y COOPERACIÓN",
+          "Acuerdo suscrito entre el Ministerio del Interior del Reino de España y la Organización Internacional para las Migraciones (OIM) relativo a la realización de proyectos en las áreas temáticas de Retorno Voluntario Asistido y Reintegración y Gestión fronteriza integrada, hecho en Madrid el 3 y 4 de…"
+        ],
+        [
+          "MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN",
+          "Resolución de 14 de diciembre de 2026, de la Dirección General de Sanidad de la Producción Agroalimentaria y Bienestar Animal, por la que se modifican parcialmente los anexos I, II y III de la Orden APA/2442/2006, de 27 de julio, por la que se establecen medidas específicas de protección en…"
+        ],
+        [
+          "COMISIÓN NACIONAL DEL MERCADO DE VALORES",
+          "Circular 3/2026, de 14 de diciembre, de la Comisión Nacional del Mercado de Valores, por la que se modifica la Circular 4/2022, de 22 de diciembre, sobre normas contables, cuentas anuales y estados financieros intermedios de las infraestructuras del mercado español de valores"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 315 (lunes 21 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/21/"
+      },
+      {
+        "nombre": "Acuerdo de Participación para la Encuesta Paris (Patient Reported Indicators Surveys),…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26656"
+      },
+      {
+        "nombre": "Acuerdo suscrito entre el Ministerio del Interior del Reino de España y la Organización…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26657"
+      },
+      {
+        "nombre": "Resolución de 14 de diciembre de 2026, de la Dirección General de Sanidad de la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26658"
+      },
+      {
+        "nombre": "Circular 3/2026, de 14 de diciembre, de la Comisión Nacional del Mercado de Valores, por…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26659"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-21",
+      "numero": "315",
+      "total": 299
+    }
+  },
+  {
+    "slug": "boe-ii-2026-12-21",
+    "titulo": "BOE del lunes 21 de diciembre: 76 publicaciones en «Autoridades y personal»",
+    "resumen": "El BOE n.º 315 del lunes 21 de diciembre publica 76 textos en la sección II («Autoridades y personal») de 13 organismos; el primero es «Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se nombra Jueza sustituta para el año judicial…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-21T15:23:15.177Z",
+    "fechaActualizacion": "2026-12-21T15:23:15.177Z",
+    "tiempoLectura": "7 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "76 textos publicados en la sección II (Autoridades y personal).",
+      "Organismos con más textos: Administración Local (27), Universidades (23), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (7).",
+      "Tipos más frecuentes: 67 resoluciones, 3 órdenes."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 315 del lunes 21 de diciembre publica 76 textos en la sección II, «Autoridades y personal», repartidos entre 13 organismos. Los que más firman son Administración Local (27), Universidades (23), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (7).",
+      "La sección II se divide en dos apartados: el A recoge nombramientos, situaciones e incidencias del personal de las administraciones, y el B, las oposiciones y concursos, con sus convocatorias, listas de admitidos y tribunales. Es la sección que miran quienes preparan unas oposiciones, porque los plazos de solicitud empiezan a contar desde la publicación en el BOE.",
+      "Por tipo de texto, según el título oficial de cada publicación: 3 órdenes, 67 resoluciones. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Administración Local publica 27 textos: «Resolución de 27 de noviembre de 2026, de la Diputación Provincial de Badajoz, referente a la convocatoria para proveer puestos de trabajo por el sistema de concurso»; «Resolución de 15 de diciembre de 2026, del Ayuntamiento de Palma (Illes Balears), referente a la convocatoria para proveer puestos de trabajo por el sistema de concurso»; «Resolución de 15 de diciembre de 2026, del Ayuntamiento de Don Benito (Badajoz), referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso»; «Resolución de 30 de noviembre de 2026, del Ayuntamiento de Melilla, referente a la convocatoria para proveer varias plazas»; y 23 más.",
+      "Universidades publica 23 textos: «Resolución de 4 de diciembre de 2026, conjunta de la Universidad de La Laguna y el Servicio Canario de la Salud, por la que se nombra Profesora Titular de Universidad, con plaza vinculada, a doña María Candelaria Martín González»; «Resolución de 4 de diciembre de 2026, de la Universidad Carlos III de Madrid, por la que se nombra Catedrático de Universidad a don Juan Meléndez Sánchez»; «Resolución de 9 de diciembre de 2026, conjunta de la Universidad Autónoma de Madrid y la Fundación Jiménez Díaz, por la que se nombra personal funcionario de cuerpos docentes universitarios con plaza vinculada»; «Resolución de 9 de diciembre de 2026, de la Universidad Autónoma de Madrid, por la que se nombran Profesoras y Profesores Titulares de Universidad»; y 19 más.",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 7 textos: «Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 5 de noviembre de 2026»; «Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 6 de noviembre de 2026»; «Resolución de 9 de diciembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, por la que se declara la jubilación de don Alberto Yusta Benach, registrador del Registro de Bienes Muebles Central II»; «Resolución de 9 de diciembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, por la que se declara la jubilación de don Enrique García Sánchez, registrador de la propiedad de Madrid n.º 33»; y 3 más.",
+      "Consejo General del Poder Judicial publica 6 textos: «Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se nombra Jueza sustituta para el año judicial 2026/2027, en el ámbito del Tribunal Superior de Justicia del País Vasco»; «Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se nombra Jueza sustituta para el año judicial 2026/2027, en el ámbito del Tribunal Superior de Justicia de La Rioja»; «Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se nombran Magistrados suplentes, Jueces sustitutos y Juezas sustitutas para el año judicial 2026/2027, en el ámbito del Tribunal Superior de Justicia de Cataluña»; «Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se designan los Magistrados y las Magistradas del Tribunal Supremo que han de integrar en el año 2027 la Sala de Conflictos de Jurisdicción prevista en los…»; y 2 más.",
+      "Ministerio de Sanidad publica 3 textos: «Resolución de 12 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Farmacéuticos Titulares»; «Resolución de 12 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Médicos Titulares»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Gestión de Organismos Autónomos, especialidad Sanidad y Consumo».",
+      "Ministerio de Educación, Formación Profesional y Deportes publica 2 textos: «Orden EFD/1373/2026, de 10 de diciembre, por la que se dispone el cese y el nombramiento de miembros del Consejo Escolar del Estado por el grupo de representantes de las organizaciones empresariales»; «Orden EFD/1374/2026, de 3 de diciembre, por la que, a propuesta de la Consejería de Educación, Cultura y Universidades de la Comunidad Valenciana, se nombra personal funcionario de carrera de los Cuerpos de Profesores de Enseñanza Secundaria, Profesores…».",
+      "Ministerio de Trabajo y Economía Social publica 2 textos: «Resolución de 11 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala de Titulados Superiores del Instituto Nacional de Seguridad e Higiene…»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación».",
+      "Comunidad Autónoma del Principado de Asturias publica 1 texto: «Resolución de 15 de diciembre de 2026, de la Consejería de Hacienda, Justicia y Asuntos Europeos, por la que se convoca la provisión, por el sistema de libre de designación, de puesto de trabajo en el Instituto de Medicina Legal y Ciencias Forenses del…».",
+      "Ministerio de Cultura publica 1 texto: «Orden CLT/1375/2026, de 10 de diciembre, por la que se dispone el cese y nombramiento de vocales del Consejo Estatal de las Artes Escénicas y de la Música».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección II del BOE del lunes 21 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Administración Local",
+          "27"
+        ],
+        [
+          "Universidades",
+          "23"
+        ],
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "7"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "6"
+        ],
+        [
+          "Ministerio de Sanidad",
+          "3"
+        ],
+        [
+          "Ministerio de Educación, Formación Profesional y Deportes",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Comunidad Autónoma del Principado de Asturias",
+          "1"
+        ],
+        [
+          "Ministerio de Cultura",
+          "1"
+        ],
+        [
+          "Ministerio de Defensa",
+          "1"
+        ],
+        [
+          "Ministerio de Economía, Comercio y Empresa",
+          "1"
+        ],
+        [
+          "Ministerio del Interior",
+          "1"
+        ],
+        [
+          "Ministerio para la Transformación Digital y de la Función Pública",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 315 (lunes 21 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/21/"
+      },
+      {
+        "nombre": "Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial,…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26660"
+      },
+      {
+        "nombre": "Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial,…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26661"
+      },
+      {
+        "nombre": "Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial,…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26662"
+      },
+      {
+        "nombre": "Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial,…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26663"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-21",
+      "seccion": "II",
+      "total": 76
+    }
+  },
+  {
+    "slug": "boe-iii-2026-12-21",
+    "titulo": "BOE del lunes 21 de diciembre: 46 publicaciones en «Otras disposiciones»",
+    "resumen": "El BOE n.º 315 del lunes 21 de diciembre publica 46 textos en la sección III («Otras disposiciones») de 12 organismos; el primero es «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio entre el Ministerio para la Transición Ecológica y el…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-21T15:23:15.177Z",
+    "fechaActualizacion": "2026-12-21T15:23:15.177Z",
+    "tiempoLectura": "7 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "46 textos publicados en la sección III (Otras disposiciones).",
+      "Organismos con más textos: Universidades (13), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (11), Ministerio de Hacienda (6).",
+      "Tipos más frecuentes: 44 resoluciones, 25 convenios, 2 órdenes."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 315 del lunes 21 de diciembre publica 46 textos en la sección III, «Otras disposiciones», repartidos entre 12 organismos. Los que más firman son Universidades (13), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (11), Ministerio de Hacienda (6).",
+      "La sección III agrupa lo que no es una norma general ni una cuestión de personal: convenios entre administraciones, resoluciones de ayudas y subvenciones, premios, convenios colectivos, homologaciones, registros y correcciones de errores. Son textos de menor alcance general, pero a menudo muy concretos para quien los necesita, como las empresas incluidas en un convenio o los beneficiarios de una ayuda.",
+      "Por tipo de texto, según el título oficial de cada publicación: 2 órdenes, 44 resoluciones, 25 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Universidades publica 13 textos: «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Máster Universitario en Analítica de Negocios/Master in Business Analytics»; «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Máster Universitario en Ciberseguridad»; «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Máster Universitario en Cooperación Internacional para el Desarrollo»; «Resolución de 30 de noviembre de 2026, de la Universidad Europea de Madrid, por la que se publica el plan de estudios de Máster Universitario en Economía Global y Geopolítica/Master in Global Economy and Geopolitics»; y 9 más.",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 11 textos: «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio entre el Ministerio para la Transición Ecológica y el Reto Demográfico, el Ministerio de Industria y Turismo y la Cámara Oficial de Comercio, Industria, Servicios y…»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica la Adenda de prórroga del Convenio entre la Tesorería General de la Seguridad Social y el Organismo Autónomo Organismo Estatal Inspección de Trabajo y Seguridad Social, por el…»; «Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio entre la Agencia Estatal Agencia Española de Cooperación Internacional para el Desarrollo y el Ministerio del Interior, para la realización de las programaciones de…»; «Resolución de 15 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio con el Instituto Nacional de Estadística, O.A., para la utilización de los registros administrativos de apoyo a la actividad judicial en la elaboración de…»; y 7 más.",
+      "Ministerio de Hacienda publica 6 textos: «Resolución de 9 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se publica el Convenio con don Félix Zerdán Ferreyra, para la realización de visitas guiadas a inmuebles»; «Resolución de 9 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se publica el Convenio con don José Luis Almoguera Cabrera, para la realización de visitas guiadas a inmuebles»; «Resolución de 9 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se publica el Convenio con doña Beatriz Arredondo Díaz, para la realización de visitas guiadas a inmuebles»; «Resolución de 9 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se publica el Convenio con doña Sara Cantero Ruiz, para la realización de visitas guiadas a inmuebles»; y 2 más.",
+      "Ministerio para la Transición Ecológica y el Reto Demográfico publica 5 textos: «Resolución de 11 de diciembre de 2026, de la Confederación Hidrográfica del Júcar, O.A., por la que se publica el Convenio con los ayuntamientos de Tavernes de la Valldigna y Xeraco, para la realización de las actuaciones de restauración para la mejora de la…»; «Resolución de 4 de diciembre de 2026, de la Dirección General de Calidad y Evaluación Ambiental, por la que se formula informe de impacto ambiental del proyecto «Módulo de almacenamiento BAT Tagus, y su infraestructura de evacuación, para su hibridación con…»; «Resolución de 4 de diciembre de 2026, de la Dirección General de Calidad y Evaluación Ambiental, por la que se formula informe de impacto ambiental del proyecto «Almacenamiento energético \"ALM Vadux Solar\", de 55 MW de potencia instalada de almacenamiento…»; «Resolución de 9 de diciembre de 2026, de la Dirección General de Calidad y Evaluación Ambiental, por la que se formula declaración de impacto ambiental del proyecto «Parque eólico Xescabarex, de 75 MW de potencia instalada, y su infraestructura de…»; y otro más.",
+      "Ministerio de Ciencia, Innovación y Universidades publica 2 textos: «Resolución de 25 de noviembre de 2026, de la Presidencia de la Agencia Estatal Consejo Superior de Investigaciones Científicas, M.P., por la que se publica la Adenda de modificación del Convenio con la Universidad de Salamanca, para el establecimiento de las…»; «Resolución de 27 de noviembre de 2026, de la Presidencia de la Agencia Estatal Consejo Superior de Investigaciones Científicas, M.P., por la que se publica el Convenio entre el Instituto de Investigaciones Biomédicas de Barcelona y la Fundació de Recerca…».",
+      "Ministerio de Cultura publica 2 textos: «Orden CLT/1376/2026, de 10 de diciembre, por la que se ejercita el derecho de tanteo sobre el lote n.º 42, subastado por la sala El Remate, en Madrid»; «Orden CLT/1377/2026, de 10 de diciembre, por la que se ejercita el derecho de tanteo sobre siete lotes de libros, subastados por la sala El Remate, en Madrid».",
+      "Ministerio del Interior publica 2 textos: «Resolución de 14 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría General de Instituciones Penitenciarias y la Asociación Aspaym Balears, para el cumplimiento de la pena de trabajo en beneficio de…»; «Resolución de 10 de diciembre de 2026, de la Dirección General de Tráfico, por la que se acuerda la prescripción de derechos pendientes de cobro derivados de procedimientos sancionadores tramitados por las Autoridades dependientes del Organismo Autónomo…».",
+      "Ministerio de Agricultura, Pesca y Alimentación publica 1 texto: «Resolución de 9 de diciembre de 2026, de la Subsecretaría, por la que se publica el Convenio con la Generalitat de Cataluña, para la realización de la Red Española de Datos de Sostenibilidad Agraria, en el ámbito territorial de la Comunidad Autónoma de…».",
+      "Ministerio de Economía, Comercio y Empresa publica 1 texto: «Resolución de 10 de diciembre de 2026, de la Dirección General del Tesoro y Política Financiera, por la que se publican los resultados de las subastas de Letras del Tesoro a tres y nueve meses correspondientes a las emisiones de fecha 11 de diciembre de 2026».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección III del BOE del lunes 21 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Universidades",
+          "13"
+        ],
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "11"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "6"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "5"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "2"
+        ],
+        [
+          "Ministerio de Cultura",
+          "2"
+        ],
+        [
+          "Ministerio del Interior",
+          "2"
+        ],
+        [
+          "Ministerio de Agricultura, Pesca y Alimentación",
+          "1"
+        ],
+        [
+          "Ministerio de Economía, Comercio y Empresa",
+          "1"
+        ],
+        [
+          "Ministerio de Sanidad",
+          "1"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "1"
+        ],
+        [
+          "Ministerio para la Transformación Digital y de la Función Pública",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 315 (lunes 21 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/21/"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26736"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26737"
+      },
+      {
+        "nombre": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26738"
+      },
+      {
+        "nombre": "Resolución de 15 de diciembre de 2026, de la Subsecretaría, por la que se publica el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26739"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-21",
+      "seccion": "III",
+      "total": 46
+    }
+  },
+  {
+    "slug": "boe-v-2026-12-21",
+    "titulo": "BOE del lunes 21 de diciembre: 123 publicaciones en «Anuncios»",
+    "resumen": "El BOE n.º 315 del lunes 21 de diciembre publica 123 textos en la sección V («Anuncios») de 17 organismos; el primero es «Anuncio de formalización de contratos de: Dirección de Gestión Económica de la Jefatura de Apoyo Logístico de la Armada. Objeto: Ampliación del…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-21T15:23:15.177Z",
+    "fechaActualizacion": "2026-12-21T15:23:15.177Z",
+    "tiempoLectura": "8 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "123 textos publicados en la sección V (Anuncios).",
+      "Organismos con más textos: Ministerio de Defensa (38), Ministerio para la Transición Ecológica y el Reto Demográfico (33), Ministerio de Transportes y Movilidad Sostenible (21).",
+      "Tipos más frecuentes: 116 anuncios, 4 resoluciones."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 315 del lunes 21 de diciembre publica 123 textos en la sección V, «Anuncios», repartidos entre 17 organismos. Los que más firman son Ministerio de Defensa (38), Ministerio para la Transición Ecológica y el Reto Demográfico (33), Ministerio de Transportes y Movilidad Sostenible (21).",
+      "La sección V recoge los anuncios, en tres apartados: el A, de licitaciones y adjudicaciones de contratos públicos; el B, de otros anuncios oficiales, como subastas, información pública o expropiaciones, y el C, de anuncios particulares, como convocatorias de juntas o avisos mercantiles. Muchas empresas la consultan para saber qué contratos públicos se licitan.",
+      "Por tipo de texto, según el título oficial de cada publicación: 4 resoluciones, 116 anuncios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio de Defensa publica 38 textos: «Anuncio de formalización de contratos de: Dirección de Gestión Económica de la Jefatura de Apoyo Logístico de la Armada. Objeto: Ampliación del adaptador para la interoperabilidad entre NODO CISE y sistemas COMVAM, CSP y CECOP (SMACS). Expediente:…»; «Anuncio de formalización de contratos de: Subdirección General de Contratación de Tecnologías de la Información y de las Comunicaciones (TIC). Objeto: Acuerdo Marco de Equipamiento y Servicios para la protección global de la Infraestructura Integral de…»; «Anuncio de formalización de contratos de: Dirección de Adquisiciones del Mando de Apoyo Logístico del Ejército del Aire y del Espacio. Objeto: 20266220 Desarrollo nuevas capacidades banco autodirectores. Expediente: 2026/EA02/00000990E»; «Anuncio de formalización de contratos de: Subdirección General de Contratación de Tecnologías de la Información y de las Comunicaciones (TIC). Objeto: Acuerdo Marco de Equipamiento y Servicios para la protección global de la Infraestructura Integral de…»; y 34 más.",
+      "Ministerio para la Transición Ecológica y el Reto Demográfico publica 33 textos: «Anuncio de formalización de contratos de: Presidencia de la Confederación Hidrográfica del Guadalquivir. Objeto: Obra de emergencia de reparación, rehabilitación y mejora de las infraestructuras hidráulicas de titularidad estatal encomendadas a Confederacion…»; «Anuncio de formalización de contratos de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Suministro de hasta 240 toneladas de policloruro dialildimetilamonio (polidadmac) (AC/ALICANTE). Expediente: S-11/25-02»; «Anuncio de formalización de contratos de: Comité Ejecutivo de la Mancomunidad de los Canales del Taibilla. Objeto: Servicio de control y vigilancia de las obras correspondientes al \"Proyecto 04/26 de nuevo depósito de regulación para el municipio de Aspe…»; «Anuncio de formalización de contratos de: Presidencia de la Confederación Hidrográfica del Guadalquivir. Objeto: Obra de emergencia para reparación y rehabilitación de infraestructuras de la red oficial de estaciones de aforo y otros puntos de control del…»; y 29 más.",
+      "Ministerio de Transportes y Movilidad Sostenible publica 21 textos: «Anuncio de formalización de contratos de: Dirección General de Carreteras. Objeto: 30.1090/25; PYO-526/25 Control y vigilancia de la obra 32-CS-5980: Rehabilitación del firme de la autovía A-23, P.K. 31+500 al 37+750. Tramo: enlace P.K. 31 (Segorbe-Altura)…»; «Anuncio de licitación de: Dirección General de Carreteras. Objeto: 30.1122/26; AT-VP-26009 Auscultación de las características superficiales de los pavimentos en diversos tramos de la Red De Carreteras Del Estado: Obtención del índice de regularidad…»; «Anuncio de licitación de: Dirección General de Carreteras. Objeto: OC-J-26002; 54.1044/26 Restauración y rehabilitación de los elementos y trazado patrimonialmente relevantes de la carretera histórica española de titularidad estatal N-4, en el tramo de…»; «Anuncio de licitación de: Dirección General de Carreteras. Objeto: OC-O-26004; 51.1069/26 Estabilización del talud en la autovía A-8 en el pk 454+500 (Querúas). Provincia de Asturias.38-O-50175. Expediente: C51263326004»; y 17 más.",
+      "Ministerio de Inclusión, Seguridad Social y Migraciones publica 7 textos: «Anuncio de formalización de contratos de: INSS-Dirección provincial de Bizkaia. Objeto: Servicio de auditoria y certificación energética, INSS Bizkaia. Expediente: 48/VC-264/26»; «Anuncio de formalización de contratos de: Gerencia de Informática de la Seguridad Social. Objeto: Servicio de mantenimiento y canon de uso del equipamiento CANON instalado por la Gerencia de Informática de la Seguridad Social en dependencias de las Entidades…»; «Anuncio de formalización de contratos de: Junta de Contratación del Ministerio de Inclusión, Seguridad Social y Migraciones. Objeto: Servicio de mantenimiento de las instalaciones de la Unidad de Tramitación de Expedientes de Extranjería ubicada en la C/…»; «Anuncio de formalización de contratos de: Dirección del Centro Nacional de Formación Marítima de Isla Cristina (D.O. D.P. de Huelva). Objeto: Suministro y Mantenimiento de depósito de gas propano así como el suministro de gas propano para las practicas de…»; y 3 más.",
+      "Ministerio de Ciencia, Innovación y Universidades publica 4 textos: «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de portero-recepcionista para Institutos y Centros de la Agencia Estatal Consejo Superior de Investigaciones…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de acciones formativas on line destinado a la Agencia Estatal Consejo Superior de Investigaciones…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Suministro e instalación de un autoanalizador de flujo segmentado para análisis de nutrientes (amonio, nitrito,…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicios de limpieza en Centros de Sevilla, Murcia y Galicia, de la Agencia Estatal Consejo Superior de…».",
+      "Ministerio de Hacienda publica 4 textos: «Anuncio de formalización de contratos de: Delegación Especial de la Agencia Estatal de Administración Tributaria en Cataluña. Objeto: Suministro de consumibles informáticos para equipos de impresión destinados a los centros de trabajo dependientes de la…»; «Anuncio de formalización de contratos de: Dirección del Servicio de Gestión Económica de la Agencia Estatal de la Administración Tributaria. Objeto: Consolidación y restauración de fachada y otras actuaciones en la Aduana de Barcelona. Expediente: 25700041700»; «Anuncio de formalización de contratos de: Delegación Especial de la Agencia Tributaria en Castilla y León. Objeto: Instalación y mantenimiento de bacteriostáticos en Delegación AEAT de León y Administraciones AEAT de Astorga y Ponferrada. Expediente:…»; «Anuncio de formalización de contratos de: Delegación Especial de la Agencia Tributaria en Castilla y León. Objeto: Desratización y desinsectación en edificios de la Del. Esp. de la AEAT en Castilla y León. Expediente: 26A80093100».",
+      "Comunidad Autónoma de Andalucía publica 3 textos: «Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos y de Industria, Energía e Innovación en Granada, por el que se convoca el levantamiento de actas previas a la ocupación de los bienes y derechos afectados por el proyecto de…»; «Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos y de Industria, Energía e Innovación en Granada, por el que se convoca el levantamiento de actas previas a la ocupación de los bienes y derechos afectados por el proyecto de…»; «Anuncio de la Delegación Territorial de Agricultura, Pesca, Agua y Desarrollo Rural en Almería, por la que se somete a información pública el estudio técnico para la delimitación cartográfica del dominio público hidráulico de la rambla de Alquián y de su…».",
+      "Administración Local publica 2 textos: «GESTION TRIBUTARIA PROVINCIAL ALBACETE»; «GESTION TRIBUTARIA PROVINCIAL ALBACETE».",
+      "Ministerio de Trabajo y Economía Social publica 2 textos: «Anuncio de formalización de contratos de: Dirección Provincial del Servicio Público de Empleo Estatal en Navarra. Objeto: Contrato de servicios de arquitectura e ingeniería para la redacción del proyecto de ejecución, la dirección facultativa de la obra, así…»; «Anuncio de licitación de: Junta de Contratación del Ministerio de Trabajo y Economía Social. Objeto: Servicio de tratamiento y proceso técnico retrospectivo de aprox 900 metros lineales de documentación ingresada extraordinariamente en el Archivo Central del…».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección V del BOE del lunes 21 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio de Defensa",
+          "38"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "33"
+        ],
+        [
+          "Ministerio de Transportes y Movilidad Sostenible",
+          "21"
+        ],
+        [
+          "Ministerio de Inclusión, Seguridad Social y Migraciones",
+          "7"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "4"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "4"
+        ],
+        [
+          "Comunidad Autónoma de Andalucía",
+          "3"
+        ],
+        [
+          "Administración Local",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Universidades",
+          "2"
+        ],
+        [
+          "Comunidad Autónoma de Cataluña",
+          "1"
+        ],
+        [
+          "Comunidad Autónoma del País Vasco",
+          "1"
+        ],
+        [
+          "Comunidad Autónoma del Principado de Asturias",
+          "1"
+        ],
+        [
+          "Ministerio de Agricultura, Pesca y Alimentación",
+          "1"
+        ],
+        [
+          "Ministerio de Cultura",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 315 (lunes 21 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/21/"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Dirección de Gestión Económica de la Jefatura…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41748"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Subdirección General de Contratación de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41749"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Dirección de Adquisiciones del Mando de Apoyo…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41750"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Subdirección General de Contratación de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-41751"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-21",
+      "seccion": "V",
+      "total": 123
+    }
+  },
+  {
+    "slug": "generacion-2026-12-19",
+    "titulo": "Generación eléctrica del sábado 19 de diciembre: las renovables aportaron el 69,4 %",
+    "resumen": "Según Red Eléctrica, la generación eléctrica del sábado 19 de diciembre fue de 831,4 GWh, con un 69,4 % de renovables. La primera tecnología fue Eólica (55,5 %), por delante de Nuclear (17,6 %) y Ciclo combinado (8,7 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Generación eléctrica",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-21T15:23:15.177Z",
+    "fechaActualizacion": "2026-12-21T15:23:15.177Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Renovables: 69,4 % de la generación (577,2 GWh).",
+      "Mayor aportación: Eólica (55,5 %); después, Nuclear y Ciclo combinado.",
+      "El peso de las renovables sube 11,3 puntos respecto al día anterior (58,1 %)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado la estructura de generación eléctrica del sábado 19 de diciembre. La producción total de las tecnologías de generación incluidas fue de 831,4 GWh, de los que 577,2 GWh (69,4 %) procedieron de fuentes renovables y 254,2 GWh (30,6 %) de fuentes no renovables.",
+      "La tecnología que más produjo fue Eólica (55,5 %), seguida de Nuclear (17,6 %) y Ciclo combinado (8,7 %). El peso de las renovables sube 11,3 puntos respecto al día anterior (58,1 %).",
+      "Tecnología por tecnología, estas son las cifras del día:",
+      "Eólica aportó 461,1 GWh, el 55,5 % del total; es la que producen los aerogeneradores con el viento.",
+      "Nuclear aportó 146,0 GWh, el 17,6 % del total; es la de las centrales nucleares, que funcionan de forma continua.",
+      "Ciclo combinado aportó 72,2 GWh, el 8,7 % del total; es la de las centrales de gas natural, que entran cuando falta otra generación.",
+      "Solar fotovoltaica aportó 67,0 GWh, el 8,1 % del total; es la de los paneles solares, que solo produce con luz del día.",
+      "Hidráulica aportó 36,8 GWh, el 4,4 % del total; es la de las centrales que aprovechan el agua de ríos y embalses.",
+      "Cogeneración aportó 21,2 GWh, el 2,6 % del total; es la de instalaciones industriales que producen a la vez electricidad y calor.",
+      "Turbina de vapor aportó 10,6 GWh, el 1,3 % del total.",
+      "Biocombustibles aportó 9,8 GWh, el 1,2 % del total; es la que se obtiene quemando biomasa y biogás de origen vegetal o de residuos orgánicos.",
+      "Residuos no renovables aportó 3,0 GWh, el 0,4 % del total.",
+      "Residuos renovables aportó 1,9 GWh, el 0,2 % del total.",
+      "Turbina de gas aportó 1,1 GWh, el 0,1 % del total.",
+      "Solar térmica aportó 0,7 GWh, el 0,1 % del total; es la de las centrales que concentran el calor del sol.",
+      "Carbón aportó 0,1 GWh, el 0,0 % del total; es la de las centrales de carbón.",
+      "Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (17,6 % ese día), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.",
+      "Las renovables sumaron el 69,4 % de la generación, con la eólica en el 55,5 % y la solar fotovoltaica en el 8,1 %. La generación de un día no es el consumo: parte de la electricidad se importa o se exporta por las interconexiones, se usa para bombear agua en las centrales reversibles o se pierde en las redes, de modo que estas cifras describen cómo se produjo la electricidad, no cuánta se consumió.",
+      "Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Ese día la mayor tecnología renovable fue Eólica (55,5 %) y la mayor no renovable, Nuclear (17,6 %).",
+      "La tabla de abajo ordena las tecnologías de mayor a menor aportación e indica, para cada una, si es renovable, cuántos gigavatios hora produjo y qué porcentaje del total supone. Un gigavatio hora equivale a mil megavatios hora, que es la unidad en la que Red Eléctrica publica los datos diarios; para hacerse una idea, un hogar medio español consume unos 3.000 kWh al año, es decir, 0,003 GWh.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Solo cuenta las tecnologías de generación del sistema nacional y no se publica si la fuente no da datos completos."
+    ],
+    "tabla": {
+      "caption": "Generación eléctrica por tecnología el sábado 19 de diciembre, en GWh y porcentaje del total. Fuente: Red Eléctrica.",
+      "headers": [
+        "Tecnología",
+        "Origen",
+        "GWh",
+        "% del total"
+      ],
+      "rows": [
+        [
+          "Eólica",
+          "Renovable",
+          "461,1",
+          "55,5 %"
+        ],
+        [
+          "Nuclear",
+          "No renovable",
+          "146,0",
+          "17,6 %"
+        ],
+        [
+          "Ciclo combinado",
+          "No renovable",
+          "72,2",
+          "8,7 %"
+        ],
+        [
+          "Solar fotovoltaica",
+          "Renovable",
+          "67,0",
+          "8,1 %"
+        ],
+        [
+          "Hidráulica",
+          "Renovable",
+          "36,8",
+          "4,4 %"
+        ],
+        [
+          "Cogeneración",
+          "No renovable",
+          "21,2",
+          "2,6 %"
+        ],
+        [
+          "Turbina de vapor",
+          "No renovable",
+          "10,6",
+          "1,3 %"
+        ],
+        [
+          "Biocombustibles",
+          "Renovable",
+          "9,8",
+          "1,2 %"
+        ],
+        [
+          "Residuos no renovables",
+          "No renovable",
+          "3,0",
+          "0,4 %"
+        ],
+        [
+          "Residuos renovables",
+          "Renovable",
+          "1,9",
+          "0,2 %"
+        ],
+        [
+          "Turbina de gas",
+          "No renovable",
+          "1,1",
+          "0,1 %"
+        ],
+        [
+          "Solar térmica",
+          "Renovable",
+          "0,7",
+          "0,1 %"
+        ],
+        [
+          "Carbón",
+          "No renovable",
+          "0,1",
+          "0,0 %"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, estructura de la generación",
+        "url": "https://www.ree.es/es/datos/generacion/estructura-generacion"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-19",
+      "total": 831421,
+      "renovable": 0.6943
+    }
+  },
+  {
+    "slug": "generacion-2026-12-20",
+    "titulo": "Generación eléctrica del domingo 20 de diciembre: las renovables aportaron el 68,7 %",
+    "resumen": "Según Red Eléctrica, la generación eléctrica del domingo 20 de diciembre fue de 811,2 GWh, con un 68,7 % de renovables. La primera tecnología fue Eólica (52,0 %), por delante de Nuclear (18,0 %) y Solar fotovoltaica (10,5 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Generación eléctrica",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-21T15:23:15.177Z",
+    "fechaActualizacion": "2026-12-21T15:23:15.177Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Renovables: 68,7 % de la generación (557,7 GWh).",
+      "Mayor aportación: Eólica (52,0 %); después, Nuclear y Solar fotovoltaica.",
+      "El peso de las renovables baja 0,7 puntos respecto al día anterior (69,4 %)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado la estructura de generación eléctrica del domingo 20 de diciembre. La producción total de las tecnologías de generación incluidas fue de 811,2 GWh, de los que 557,7 GWh (68,7 %) procedieron de fuentes renovables y 253,5 GWh (31,3 %) de fuentes no renovables.",
+      "La tecnología que más produjo fue Eólica (52,0 %), seguida de Nuclear (18,0 %) y Solar fotovoltaica (10,5 %). El peso de las renovables baja 0,7 puntos respecto al día anterior (69,4 %).",
+      "Tecnología por tecnología, estas son las cifras del día:",
+      "Eólica aportó 421,5 GWh, el 52,0 % del total; es la que producen los aerogeneradores con el viento.",
+      "Nuclear aportó 146,1 GWh, el 18,0 % del total; es la de las centrales nucleares, que funcionan de forma continua.",
+      "Solar fotovoltaica aportó 85,4 GWh, el 10,5 % del total; es la de los paneles solares, que solo produce con luz del día.",
+      "Ciclo combinado aportó 73,7 GWh, el 9,1 % del total; es la de las centrales de gas natural, que entran cuando falta otra generación.",
+      "Hidráulica aportó 37,3 GWh, el 4,6 % del total; es la de las centrales que aprovechan el agua de ríos y embalses.",
+      "Cogeneración aportó 20,7 GWh, el 2,6 % del total; es la de instalaciones industriales que producen a la vez electricidad y calor.",
+      "Turbina de vapor aportó 9,1 GWh, el 1,1 % del total.",
+      "Biocombustibles aportó 8,7 GWh, el 1,1 % del total; es la que se obtiene quemando biomasa y biogás de origen vegetal o de residuos orgánicos.",
+      "Residuos no renovables aportó 3,2 GWh, el 0,4 % del total.",
+      "Solar térmica aportó 2,7 GWh, el 0,3 % del total; es la de las centrales que concentran el calor del sol.",
+      "Residuos renovables aportó 2,1 GWh, el 0,3 % del total.",
+      "Turbina de gas aportó 0,7 GWh, el 0,1 % del total.",
+      "Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (18,0 % ese día), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.",
+      "Las renovables sumaron el 68,7 % de la generación, con la eólica en el 52,0 % y la solar fotovoltaica en el 10,5 %. La generación de un día no es el consumo: parte de la electricidad se importa o se exporta por las interconexiones, se usa para bombear agua en las centrales reversibles o se pierde en las redes, de modo que estas cifras describen cómo se produjo la electricidad, no cuánta se consumió.",
+      "Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Ese día la mayor tecnología renovable fue Eólica (52,0 %) y la mayor no renovable, Nuclear (18,0 %).",
+      "La tabla de abajo ordena las tecnologías de mayor a menor aportación e indica, para cada una, si es renovable, cuántos gigavatios hora produjo y qué porcentaje del total supone. Un gigavatio hora equivale a mil megavatios hora, que es la unidad en la que Red Eléctrica publica los datos diarios; para hacerse una idea, un hogar medio español consume unos 3.000 kWh al año, es decir, 0,003 GWh.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Solo cuenta las tecnologías de generación del sistema nacional y no se publica si la fuente no da datos completos."
+    ],
+    "tabla": {
+      "caption": "Generación eléctrica por tecnología el domingo 20 de diciembre, en GWh y porcentaje del total. Fuente: Red Eléctrica.",
+      "headers": [
+        "Tecnología",
+        "Origen",
+        "GWh",
+        "% del total"
+      ],
+      "rows": [
+        [
+          "Eólica",
+          "Renovable",
+          "421,5",
+          "52,0 %"
+        ],
+        [
+          "Nuclear",
+          "No renovable",
+          "146,1",
+          "18,0 %"
+        ],
+        [
+          "Solar fotovoltaica",
+          "Renovable",
+          "85,4",
+          "10,5 %"
+        ],
+        [
+          "Ciclo combinado",
+          "No renovable",
+          "73,7",
+          "9,1 %"
+        ],
+        [
+          "Hidráulica",
+          "Renovable",
+          "37,3",
+          "4,6 %"
+        ],
+        [
+          "Cogeneración",
+          "No renovable",
+          "20,7",
+          "2,6 %"
+        ],
+        [
+          "Turbina de vapor",
+          "No renovable",
+          "9,1",
+          "1,1 %"
+        ],
+        [
+          "Biocombustibles",
+          "Renovable",
+          "8,7",
+          "1,1 %"
+        ],
+        [
+          "Residuos no renovables",
+          "No renovable",
+          "3,2",
+          "0,4 %"
+        ],
+        [
+          "Solar térmica",
+          "Renovable",
+          "2,7",
+          "0,3 %"
+        ],
+        [
+          "Residuos renovables",
+          "Renovable",
+          "2,1",
+          "0,3 %"
+        ],
+        [
+          "Turbina de gas",
+          "No renovable",
+          "0,7",
+          "0,1 %"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, estructura de la generación",
+        "url": "https://www.ree.es/es/datos/generacion/estructura-generacion"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-20",
+      "total": 811154,
+      "renovable": 0.6875
+    }
+  },
+  {
     "slug": "precio-luz-2026-12-21",
     "titulo": "Precio de la luz del lunes 21 de diciembre: la hora más barata es de 03 a 04 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el lunes 21 de diciembre es de 0,2173 €/kWh, según Red Eléctrica. La hora más barata, de 03-04 h, cuesta 0,1408 €/kWh y la más cara, de 20-21 h, 0,2979 €/kWh.",
