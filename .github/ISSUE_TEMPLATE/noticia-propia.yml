@@ -77,6 +77,16 @@ body:
     attributes:
       label: Pie de foto y autoría
       description: "Obligatorio si pones foto. Ej.: «Vecinos en la plaza de San Juan de Dios. Foto: Ismael»."
+  - type: input
+    id: licencia
+    attributes:
+      label: Licencia de la foto
+      description: "Obligatoria si pones foto. Escribe exactamente una: Propia, CC0, CC BY 4.0, CC BY-SA 4.0, Dominio público o Permiso expreso del autor. Nunca fotos copiadas de otros medios."
+  - type: input
+    id: origen
+    attributes:
+      label: Página de origen de la foto
+      description: "Obligatoria si la foto no es tuya (por ejemplo, la ficha de Wikimedia Commons con su autor y licencia)."
   - type: textarea
     id: fuentes
     attributes:
