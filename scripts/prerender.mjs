@@ -453,8 +453,8 @@ main();
 // Piezas automáticas para el navegador: un índice ligero (portada y listado) y un JSON por pieza.
 // Así no engordan el paquete de la web aunque se acumulen 60 días de piezas.
 function lightPiece(a) {
-  const { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen } = a;
-  return { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen };
+  const { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen, imagenOg } = a;
+  return { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen, imagenOg };
 }
 function writeAutomaticPieces() {
   const dir = path.join(DIST, "data", "piezas");

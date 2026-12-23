@@ -13,7 +13,9 @@ export function absoluteUrl(baseUrl, pathOrUrl) {
 
 // La foto propia (si la hay) manda sobre la tarjeta generada automáticamente.
 export function articleImage(art) {
-  return art?.foto?.url || art?.imagen || FALLBACK_IMAGE;
+  // Las redes no leen SVG: si la imagen es un gráfico SVG, la tarjeta social es el PNG (imagenOg).
+  const img = art?.imagen && /\.svg$/i.test(art.imagen) ? art.imagenOg : art?.imagen;
+  return art?.foto?.url || img || FALLBACK_IMAGE;
 }
 
 export function wordCount(art) {

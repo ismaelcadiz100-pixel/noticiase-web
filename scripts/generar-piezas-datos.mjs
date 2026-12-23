@@ -15,6 +15,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { graficoPieza } from "./lib/grafico-pieza.mjs";
 import { MIN_PALABRAS, palabrasPieza, tiempoLecturaMin, buildBoeSeccionPiece, SECCIONES_BOE, contarTipos, nombreOrganismo, parseGeneracion, buildGeneracionPiece, GENERACION_URL } from "./lib/piezas-largas.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -643,6 +644,24 @@ if (isMain()) {
   const file = path.resolve(process.argv[2] || DEFAULT_FILE);
   const current = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : [];
   const { list, nuevas, cambios } = await generate(current);
-  if (cambios) fs.writeFileSync(file, `${JSON.stringify(list, null, 2)}\n`);
+  // Gráfico propio por pieza (SVG con sus datos oficiales); la tarjeta social sigue siendo un PNG.
+  const dirImg = path.resolve(path.dirname(file), "../../public/img/piezas");
+  const vivos = new Set();
+  let imgCambios = false;
+  for (const p of list) {
+    const g = /^[a-z0-9-]+$/.test(p.slug) ? graficoPieza(p) : null;
+    if (!g) continue;
+    fs.mkdirSync(dirImg, { recursive: true });
+    fs.writeFileSync(path.join(dirImg, `${p.slug}.svg`), g.svg);
+    vivos.add(`${p.slug}.svg`);
+    if (p.imagen !== `/img/piezas/${p.slug}.svg`) {
+      p.imagenOg = p.imagenOg || p.imagen;
+      p.imagen = `/img/piezas/${p.slug}.svg`;
+      p.imagenAlt = g.alt;
+      imgCambios = true;
+    }
+  }
+  if (fs.existsSync(dirImg)) for (const f of fs.readdirSync(dirImg)) if (f.endsWith(".svg") && !vivos.has(f)) fs.unlinkSync(path.join(dirImg, f));
+  if (cambios || imgCambios) fs.writeFileSync(file, `${JSON.stringify(list, null, 2)}\n`);
   console.log(String(nuevas));
 }
