@@ -16,8 +16,13 @@ const LABELS = {
   claves: "Claves (opcional)",
   foto: "Foto (opcional)",
   pie: "Pie de foto y autoría",
+  licencia: "Licencia de la foto",
+  origen: "Página de origen de la foto",
   fuentes: "Fuentes",
 };
+
+// Solo licencias que permiten reutilizar la foto con atribución, o foto propia / con permiso expreso.
+export const LICENCIA_OK = /^(propia|cc0(\s+1\.0)?|cc by(-sa)?\s+[1-4]\.0|dominio p[uú]blico|permiso expreso del autor)$/i;
 
 export function parseIssueForm(body) {
   const out = {};
@@ -65,7 +70,13 @@ export function buildArticle(fields, { now = new Date(), existingSlugs = new Set
   const fotoUrl = clean(fields.foto).split(/\s+/)[0] || "";
   const pie = clean(fields.pie).replace(/\s+/g, " ");
 
+  const licencia = clean(fields.licencia).replace(/\s+/g, " ");
+  const origen = clean(fields.origen).split(/\s+/)[0] || "";
+  const propia = /^propia$/i.test(licencia);
+
   const errors = [];
+  if (fotoUrl && !LICENCIA_OK.test(licencia)) errors.push("Si pones foto, indica su licencia: «Propia», «CC0», «CC BY 4.0», «CC BY-SA 4.0», «Dominio público» o «Permiso expreso del autor».");
+  if (fotoUrl && !propia && !/^https:\/\/[^\s"<>]+$/i.test(origen)) errors.push("Si la foto no es tuya, pon la página de origen (https://…) donde se ve su autor y su licencia.");
   if (fotoUrl && !/^https:\/\/[^\s"<>]+$/i.test(fotoUrl)) errors.push("La foto debe ser una dirección que empiece por https://");
   if (fotoUrl && !pie) errors.push("Si pones foto, escribe el pie de foto con su autoría (por ejemplo: «Foto: Ismael»).");
   if (titulo.length < 20 || titulo.length > 140) errors.push("El titular debe tener entre 20 y 140 caracteres.");
@@ -101,7 +112,7 @@ export function buildArticle(fields, { now = new Date(), existingSlugs = new Set
       fechaActualizacion: iso,
       tiempoLectura: `${Math.max(1, Math.round(words / 200))} min`,
       imagen: `/og/${slug}.png`,
-      ...(fotoUrl ? { foto: { url: fotoUrl, pie } } : {}),
+      ...(fotoUrl ? { foto: { url: fotoUrl, pie, licencia, ...(origen && !propia ? { origen } : {}) } } : {}),
       esNoticia: true,
       claves,
       parrafos,

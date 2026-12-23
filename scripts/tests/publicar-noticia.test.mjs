@@ -60,14 +60,23 @@ test("el slug quita acentos y no repite uno existente", () => {
 });
 
 test("acepta una foto propia con pie y la exige con autoría", () => {
-  const withFoto = body.replace("### Fuentes", "### Foto (opcional)\n\nhttps://example.org/foto.jpg\n\n### Pie de foto y autoría\n\nPleno municipal. Foto: Ismael\n\n### Fuentes");
+  const withFoto = body.replace("### Fuentes", "### Foto (opcional)\n\nhttps://example.org/foto.jpg\n\n### Pie de foto y autoría\n\nPleno municipal. Foto: Ismael\n\n### Licencia de la foto\n\nPropia\n\n### Fuentes");
   const { article, errors } = buildArticle(parseIssueForm(withFoto));
   assert.equal(errors, undefined);
-  assert.deepEqual(article.foto, { url: "https://example.org/foto.jpg", pie: "Pleno municipal. Foto: Ismael" });
+  assert.deepEqual(article.foto, { url: "https://example.org/foto.jpg", pie: "Pleno municipal. Foto: Ismael", licencia: "Propia" });
 
   const sinPie = body.replace("### Fuentes", "### Foto (opcional)\n\nhttps://example.org/foto.jpg\n\n### Fuentes");
   assert.ok(buildArticle(parseIssueForm(sinPie)).errors.some((e) => e.includes("pie de foto")));
 
   const http = withFoto.replace("https://example.org/foto.jpg", "http://example.org/foto.jpg");
   assert.ok(buildArticle(parseIssueForm(http)).errors.some((e) => e.includes("https://")));
+});
+
+test("una foto ajena exige licencia libre y página de origen", () => {
+  const base = body.replace("### Fuentes", "### Foto (opcional)\n\nhttps://upload.wikimedia.org/a.jpg\n\n### Pie de foto y autoría\n\nPuerto. Foto: Ana Pérez\n\n### Licencia de la foto\n\nCC BY-SA 4.0\n\n### Fuentes");
+  assert.ok(buildArticle(parseIssueForm(base)).errors.some((e) => e.includes("página de origen")));
+  const ok = buildArticle(parseIssueForm(base.replace("### Fuentes", "### Página de origen de la foto\n\nhttps://commons.wikimedia.org/wiki/File:A.jpg\n\n### Fuentes")));
+  assert.equal(ok.article.foto.origen, "https://commons.wikimedia.org/wiki/File:A.jpg");
+  const copiada = base.replace("CC BY-SA 4.0", "Todos los derechos reservados");
+  assert.ok(buildArticle(parseIssueForm(copiada)).errors.some((e) => e.includes("licencia")));
 });

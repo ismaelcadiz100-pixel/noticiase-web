@@ -166,6 +166,12 @@ export default function Actualidad() {
                   {article.foto.pie && (
                     <figcaption className="font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>{article.foto.pie}</figcaption>
                   )}
+                  {article.foto.licencia && (
+                    <p className="font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      Licencia: {article.foto.licencia}
+                      {article.foto.origen && (<> · <a href={article.foto.origen} target="_blank" rel="noopener noreferrer" className="underline">Origen de la foto</a></>)}
+                    </p>
+                  )}
                 </figure>
               )}
 

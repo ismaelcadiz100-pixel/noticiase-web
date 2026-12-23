@@ -210,7 +210,7 @@ function main() {
     const sec = SECTIONS.find((s) => s.slug === art.categoria);
     const related = getRelatedArticles(art, ACTUALIDAD_ARTICLES, 3);
     const fotoHtml = art.foto?.url
-      ? `<figure><img src="${esc(art.foto.url)}" alt="${esc(art.foto.pie || art.titulo)}" width="1200" height="675" style="max-width:100%;height:auto" />${art.foto.pie ? `<figcaption>${esc(art.foto.pie)}</figcaption>` : ""}</figure>`
+      ? `<figure><img src="${esc(art.foto.url)}" alt="${esc(art.foto.pie || art.titulo)}" width="1200" height="675" style="max-width:100%;height:auto" />${art.foto.pie ? `<figcaption>${esc(art.foto.pie)}</figcaption>` : ""}${art.foto.licencia ? `<p>Licencia: ${esc(art.foto.licencia)}${art.foto.origen ? ` · <a href="${esc(art.foto.origen)}" rel="noopener noreferrer">Origen de la foto</a>` : ""}</p>` : ""}</figure>`
       : "";
     const artBody = `${renderNavHtml()}<main id="contenido-principal"><article>
       <nav aria-label="Migas de pan"><a href="/">NOTICIASE 24 H</a> / <a href="/actualidad">Redacción Propia</a>${sec ? ` / <a href="/${esc(sec.slug)}">${esc(sec.label)}</a>` : ""}</nav>
