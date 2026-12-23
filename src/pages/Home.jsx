@@ -11,7 +11,6 @@ import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import DailyHub from "../components/DailyHub.jsx";
-import AdSlot from "../components/AdSlot.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
 import { fetchHomeData, fetchAllNews, fetchManifest, fetchMeta } from "../lib/newsApi.js";
@@ -1128,7 +1127,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
-                {idx === 5 && <AdSlot name="portada" className="px-4" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1142,7 +1140,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
-                {idx === 5 && <AdSlot name="portada" />}
                 {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
@@ -1152,7 +1149,6 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
-                {idx === 5 && <AdSlot name="portada" className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />

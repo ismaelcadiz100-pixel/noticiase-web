@@ -6,7 +6,6 @@ import {
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import AdSlot from "../components/AdSlot.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPieces.js";
 import { loadSwgBasic } from "../lib/swg.js";
@@ -248,7 +247,6 @@ export default function Actualidad() {
                 {article.parrafos.map((p, idx) => (
                   <Fragment key={idx}>
                     <p style={{ color: "var(--text-primary)" }}>{p}</p>
-                    {idx === 1 && article.parrafos.length >= 4 && <AdSlot name="inArticle" format="inArticle" />}
                   </Fragment>
                 ))}
               </div>
@@ -364,11 +362,7 @@ export default function Actualidad() {
 
             <FollowOwnNews />
 
-            <AdSlot name="noticia" />
-
             <CoffeeDonateInline />
-
-            <AdSlot name="multiplex" format="multiplex" />
 
             <Link to="/actualidad" className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-brand hover:underline">
               <ChevronLeft className="w-4 h-4" /> Volver a Redacción Propia

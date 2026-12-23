@@ -51,16 +51,15 @@ export const SITE_CONFIG = {
   paypalDonationsEnabled: true,
   paypalSuggestedAmount: 1,
   paypalCurrency: "EUR",
-  // Google AdSense. ID público de editor (ca-pub-…) que da el panel de AdSense.
-  // Vacío = la web no carga nada de Google Ads, no hay ads.txt y el aviso de cookies sigue como hoy.
   // Google Reader Revenue Manager (Suscribirse con Google, acceso abierto). ID público de producto
   // que da Publisher Center. Vacío = no se carga swg-basic.js ni se añade isPartOf a los datos estructurados.
   swgProductId: "CAow2Y_PDA:openaccess",
   // CTA insertada «Suscripción a la newsletter» de Reader Revenue Manager (la suscripción la recoge Google).
   swgNewsletterCtaId: "9a162f88-c453-4b29-b583-7a49b283dc9c",
-  adsenseClient: "ca-pub-4456218927175878",
-  // IDs de los bloques de anuncio manuales (data-ad-slot). Vacíos = no se pinta ningún hueco.
-  adsenseSlots: { portada: "3270133225", noticia: "3270133225", multiplex: "5804283871", inArticle: "3230091425" },
+
+  // Infolinks (publicidad). ID público de publicador; el script solo se carga si el lector acepta la publicidad.
+  infolinksPid: 3450974,
+  infolinksWsid: 0,
 
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };

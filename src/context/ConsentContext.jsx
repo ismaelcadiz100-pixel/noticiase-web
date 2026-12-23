@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { SITE_CONFIG } from "../config/site.js";
+import { loadInfolinks } from "../lib/infolinks.js";
 import { initRumTelemetry, stopRumTelemetry } from "../lib/rum.js";
 
 const STORAGE_KEY = "noticiase-consent-v4";
@@ -66,6 +67,11 @@ export function ConsentProvider({ children }) {
     revokeGoogleAnalytics();
     stopRumTelemetry();
     return undefined;
+  }, [consent]);
+
+  // Publicidad (Infolinks): solo se carga con consentimiento expreso. Al retirarlo, no se carga en visitas futuras.
+  useEffect(() => {
+    if (consent?.ads === true) loadInfolinks();
   }, [consent]);
 
   const persist = useCallback((next) => {

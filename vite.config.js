@@ -3,22 +3,6 @@ import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { adsenseHeadTags, adsTxtContent } from "./src/lib/adsense.js";
-
-// AdSense: inserta su código en <head> y genera ads.txt solo si hay ID de editor en site.js.
-function adsensePlugin() {
-  return {
-    name: "noticiase-adsense",
-    transformIndexHtml(html) {
-      const tags = adsenseHeadTags();
-      return tags ? html.replace(/(<meta charset="[^"]*"\s*\/?>)/i, `$1\n    ${tags}`) : html;
-    },
-    closeBundle() {
-      const txt = adsTxtContent();
-      if (txt) fs.writeFileSync(path.resolve("dist/ads.txt"), txt);
-    },
-  };
-}
 
 function swBuildHashPlugin() {
   return {
@@ -35,7 +19,7 @@ function swBuildHashPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), swBuildHashPlugin(), adsensePlugin()],
+  plugins: [react(), tailwindcss(), swBuildHashPlugin()],
   build: {
     outDir: "dist",
     sourcemap: false,

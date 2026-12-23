@@ -14,8 +14,8 @@ test("HilltopAds y Ezoic están retirados", () => {
   assert.equal(fs.existsSync(path.join(ROOT, "public/ads.config.json")), false);
 });
 
-test("la única red de publicidad es Google AdSense (sin restos de otras redes en código, CSP ni textos)", () => {
-  const OTRAS = /hilltop|upset-judgment|massive-hall|pitifulgap|ezoic|ezojs|gatekeeperconsent|adsterra|highperformanceformat|effectivegatecpm|profitablecpm|monetag|propellerads|media\.net|setupad|clickio|popads|adcash/i;
+test("la única red de publicidad es Infolinks y no queda nada de AdSense (sin restos de otras redes en código, CSP ni textos)", () => {
+  const OTRAS = /adsense|adsbygoogle|googlesyndication|ca-pub-|hilltop|upset-judgment|massive-hall|pitifulgap|ezoic|ezojs|gatekeeperconsent|adsterra|highperformanceformat|effectivegatecpm|profitablecpm|monetag|propellerads|media\.net|setupad|clickio|popads|adcash/i;
   const files = [];
   const walk = (dir) => {
     for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -27,7 +27,8 @@ test("la única red de publicidad es Google AdSense (sin restos de otras redes e
   for (const dir of ["src", "public", "functions"]) walk(dir);
   for (const file of [...files, "index.html", "vite.config.js", "vercel.json"]) assert.doesNotMatch(read(file), OTRAS, file);
   const site = read("src/config/site.js");
-  assert.match(site, /adsenseClient: "ca-pub-\d{16}"/);
+  assert.match(site, /infolinksPid: \d+/);
+  assert.doesNotMatch(site, /adsense/i);
 });
 
 test("la etiqueta rel=sitemap anuncia el índice canónico y robots.txt anuncia el mismo índice", () => {

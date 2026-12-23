@@ -10,7 +10,6 @@ import { NewsCard } from "../components/NewsCard.jsx";
 import { NewsInsights } from "../components/NewsInsights.jsx";
 import { describeTarget } from "../lib/insights.js";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import AdSlot from "../components/AdSlot.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchArticleById, fetchMeta } from "../lib/newsApi.js";
@@ -607,8 +606,6 @@ export default function Noticia() {
 
 
 
-            <AdSlot name="noticia" />
-
             <CoffeeDonateInline />
 
             {related.length > 0 && (
@@ -625,7 +622,6 @@ export default function Noticia() {
               </section>
             )}
 
-            <AdSlot name="multiplex" format="multiplex" />
           </article>
         )}
       </main>

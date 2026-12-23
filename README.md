@@ -53,7 +53,7 @@ React 19 + Vite 6 + Tailwind 4.
 - `scripts/lib/decode-feed.mjs`: codificación y enlaces relativos.
 - `src/data/actualidad.js`: artículos de redacción propia.
 - `src/config/site.js`: datos del sitio y botón de PayPal.
-- Publicidad: solo Google AdSense (anuncios automáticos, ID público en src/config/site.js; ads.txt se genera al compilar). El consentimiento de publicidad lo pide el aviso de Google (Privacidad y mensajes, CMP TCF). HilltopAds, Adsterra y Ezoic retirados; no se añaden otras redes.
+- Publicidad: solo Infolinks (ID público en src/config/site.js); su script se carga únicamente si el lector acepta la categoría de publicidad. AdSense (cuenta cerrada por Google el 23/12), HilltopAds, Adsterra y Ezoic retirados; no se añaden otras redes.
 
 Pruebas:
 

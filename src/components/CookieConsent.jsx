@@ -2,10 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import { useConsent } from "../context/ConsentContext.jsx";
-import { adsenseEnabled } from "../lib/adsense.js";
-
-// Con AdSense activo, el consentimiento de publicidad lo pide el aviso de Google (CMP certificada TCF).
-const GOOGLE_ADS_CMP = adsenseEnabled();
 
 export function CookieConsent() {
   const { consent, acceptAll, rejectAll, saveCustom, showModal, setShowModal } = useConsent();
@@ -112,13 +108,9 @@ export function CookieConsent() {
         </div>
 
         <p id="cookie-consent-description" className="text-xs sm:text-sm leading-relaxed mb-3 sm:mb-4" style={{ color: "var(--text-secondary)" }}>
-          Las cookies técnicas permiten las funciones esenciales y no requieren esta elección. Solo activaremos
-          {GOOGLE_ADS_CMP ? (
-            <><strong> analítica</strong> si la aceptas; la publicidad de Google te la pregunta su propio aviso. Puedes</>
-          ) : (
-            <><strong> analítica</strong> y <strong>publicidad</strong> si las aceptas. Puedes rechazar ambas o elegirlas
-          por separado; </>
-          )}cambiar tu decisión después es posible desde la configuración de cookies.{" "}
+          Las cookies técnicas permiten las funciones esenciales y no requieren esta elección. Solo activaremos{" "}
+          <strong>analítica</strong> y <strong>publicidad</strong> si las aceptas. Puedes rechazar ambas o elegirlas
+          por separado; cambiar tu decisión después es posible desde la configuración de cookies.{" "}
           <Link to="/cookies" className="underline text-brand">
             Ver política de cookies
           </Link>
@@ -147,12 +139,7 @@ export function CookieConsent() {
                 className="accent-[var(--brand-accent)] w-4 h-4"
               />
             </label>
-            {GOOGLE_ADS_CMP ? (
-              <p>
-                <strong>Publicidad</strong> — Los anuncios de Google AdSense, rotulados como publicidad, piden tu consentimiento en el aviso de privacidad de Google, que aparece aparte.
-              </p>
-            ) : (
-              <label className="flex items-center justify-between gap-3 cursor-pointer">
+            <label className="flex items-center justify-between gap-3 cursor-pointer">
                 <span>
                   <strong>Publicidad</strong> — La web puede mostrar anuncios de terceros, rotulados como publicidad. Solo se cargan si aceptas esta categoría.
                 </span>
@@ -163,7 +150,6 @@ export function CookieConsent() {
                   className="accent-[var(--brand-accent)] w-4 h-4"
                 />
               </label>
-            )}
           </div>
         )}
 
