@@ -215,7 +215,7 @@ function main() {
     const artBody = `${renderNavHtml()}<main id="contenido-principal"><article>
       <nav aria-label="Migas de pan"><a href="/">NOTICIASE 24 H</a> / <a href="/actualidad">Redacción Propia</a>${sec ? ` / <a href="/${esc(sec.slug)}">${esc(sec.label)}</a>` : ""}</nav>
       <p>${esc(art.etiqueta)} · ${art.automatica ? `<a href="/politica-editorial#piezas-automaticas"><strong>${esc(art.cargoAutor)}</strong></a>` : `Por <a href="/quienes-somos#autor"><strong>${esc(art.autor)}</strong></a> (${esc(art.cargoAutor)})`}</p>
-      <p>Publicada: <time datetime="${esc(art.fechaPublicacion)}">${esc(art.fechaPublicacion)}</time>${wasUpdated(art) ? ` · Actualizada: <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}</p>
+      <p>Publicada: <time datetime="${esc(art.fechaPublicacion)}">${esc(art.fechaPublicacion)}</time>${wasUpdated(art) ? ` · Actualizada: <time datetime="${esc(art.fechaActualizacion)}">${esc(art.fechaActualizacion)}</time>` : ""}${art.fechaRevision ? ` · Fuentes comprobadas: <time datetime="${esc(art.fechaRevision)}">${esc(art.fechaRevision)}</time>` : ""}</p>
       <h1>${esc(art.titulo)}</h1>
       <p><strong>${esc(art.resumen)}</strong></p>
       ${fotoHtml}
@@ -453,8 +453,8 @@ main();
 // Piezas automáticas para el navegador: un índice ligero (portada y listado) y un JSON por pieza.
 // Así no engordan el paquete de la web aunque se acumulen 60 días de piezas.
 function lightPiece(a) {
-  const { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen, imagenOg } = a;
-  return { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, tiempoLectura, imagen, imagenOg };
+  const { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, fechaRevision, tiempoLectura, imagen, imagenOg } = a;
+  return { slug, titulo, resumen, categoria, etiqueta, autor, cargoAutor, automatica, esNoticia, fechaPublicacion, fechaActualizacion, fechaRevision, tiempoLectura, imagen, imagenOg };
 }
 function writeAutomaticPieces() {
   const dir = path.join(DIST, "data", "piezas");

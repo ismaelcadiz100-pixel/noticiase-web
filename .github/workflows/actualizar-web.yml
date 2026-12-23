@@ -99,9 +99,32 @@ jobs:
             -f branch=main \
             -F content=@/tmp/piezas.b64 \
             -f sha="$sha" --jq '.commit.verification.verified'
+      # Redacción: una vez al día se comprueba que las fuentes oficiales de las guías fijas responden
+      # y se anota la fecha («Fuentes comprobadas»). No toca el texto. Un fallo no frena la actualización.
+      - name: Revisar las fuentes de las guías de Redacción
+        id: guias
+        continue-on-error: true
+        run: |
+          node scripts/revisar-guias.mjs src/data/guias-revision.json
+          if git diff --quiet -- src/data/guias-revision.json; then echo "cambios=0" >> "$GITHUB_OUTPUT"; else echo "cambios=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Guardar la revisión de guías en main con un commit verificado
+        id: guardar_guias
+        if: steps.guias.outputs.cambios == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! sha=$(gh api "repos/$REPO/contents/src/data/guias-revision.json?ref=main" --jq .sha 2>/dev/null); then sha=""; fi
+          base64 -w0 src/data/guias-revision.json > /tmp/guias.b64
+          gh api --method PUT "repos/$REPO/contents/src/data/guias-revision.json" \
+            -f message="Revisión automática de las fuentes de las guías de Redacción" \
+            -f branch=main \
+            -F content=@/tmp/guias.b64 \
+            ${sha:+-f sha="$sha"} --jq '.commit.verification.verified'
       # Ese commit ya hace que Vercel compile; si no hubo piezas nuevas, se anota la hora.
       - name: Anotar la hora en main con un commit verificado
-        if: steps.guardar.outcome != 'success'
+        if: steps.guardar.outcome != 'success' && steps.guardar_guias.outcome != 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

@@ -139,6 +139,9 @@ export default function Actualidad() {
                   {wasUpdated(article) && (
                     <span className="inline-flex items-center gap-1"><RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Actualizada <time dateTime={article.fechaActualizacion}>{formatDateLong(article.fechaActualizacion)}</time></span>
                   )}
+                  {article.fechaRevision && (
+                    <span className="inline-flex items-center gap-1"><RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Fuentes comprobadas <time dateTime={article.fechaRevision}>{formatDateLong(article.fechaRevision)}</time></span>
+                  )}
                   <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {article.tiempoLectura}</span>
                 </div>
               </div>
@@ -419,7 +422,8 @@ export default function Actualidad() {
                       <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">Nuevo</span>
                     )}
                     <span style={{ color: "var(--text-muted)" }}>
-                      {art.autor} · <time dateTime={art.fechaPublicacion}>{formatDateLong(art.fechaPublicacion)}</time> · {art.tiempoLectura}
+                      {art.autor} · <time dateTime={art.fechaPublicacion}>{formatDateLong(art.fechaPublicacion)}</time>
+                      {art.fechaRevision && <> · Fuentes comprobadas <time dateTime={art.fechaRevision}>{formatDateLong(art.fechaRevision)}</time></>} · {art.tiempoLectura}
                     </span>
                   </div>
                   <Link to={`/actualidad/${art.slug}`}>
