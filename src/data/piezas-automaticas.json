@@ -1,5 +1,141 @@
 [
   {
+    "slug": "generacion-2026-12-22",
+    "titulo": "Generación eléctrica del martes 22 de diciembre: las renovables aportaron el 66,8 %",
+    "resumen": "Según Red Eléctrica, la generación eléctrica del martes 22 de diciembre fue de 896,3 GWh, con un 66,8 % de renovables. La primera tecnología fue Eólica (47,1 %), por delante de Nuclear (16,3 %) y Ciclo combinado (11,1 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Generación eléctrica",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-23T02:21:39.653Z",
+    "fechaActualizacion": "2026-12-23T02:21:39.653Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "Renovables: 66,8 % de la generación (598,9 GWh).",
+      "Mayor aportación: Eólica (47,1 %); después, Nuclear y Ciclo combinado.",
+      "El peso de las renovables sube 2,8 puntos respecto al día anterior (64,0 %)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado la estructura de generación eléctrica del martes 22 de diciembre. La producción total de las tecnologías de generación incluidas fue de 896,3 GWh, de los que 598,9 GWh (66,8 %) procedieron de fuentes renovables y 297,4 GWh (33,2 %) de fuentes no renovables.",
+      "La tecnología que más produjo fue Eólica (47,1 %), seguida de Nuclear (16,3 %) y Ciclo combinado (11,1 %). El peso de las renovables sube 2,8 puntos respecto al día anterior (64,0 %).",
+      "Tecnología por tecnología, estas son las cifras del día:",
+      "Eólica aportó 421,7 GWh, el 47,1 % del total; es la que producen los aerogeneradores con el viento.",
+      "Nuclear aportó 146,1 GWh, el 16,3 % del total; es la de las centrales nucleares, que funcionan de forma continua.",
+      "Ciclo combinado aportó 99,2 GWh, el 11,1 % del total; es la de las centrales de gas natural, que entran cuando falta otra generación.",
+      "Solar fotovoltaica aportó 84,1 GWh, el 9,4 % del total; es la de los paneles solares, que solo produce con luz del día.",
+      "Hidráulica aportó 76,2 GWh, el 8,5 % del total; es la de las centrales que aprovechan el agua de ríos y embalses.",
+      "Cogeneración aportó 37,8 GWh, el 4,2 % del total; es la de instalaciones industriales que producen a la vez electricidad y calor.",
+      "Biocombustibles aportó 13,7 GWh, el 1,5 % del total; es la que se obtiene quemando biomasa y biogás de origen vegetal o de residuos orgánicos.",
+      "Turbina de vapor aportó 10,9 GWh, el 1,2 % del total.",
+      "Residuos no renovables aportó 2,9 GWh, el 0,3 % del total.",
+      "Residuos renovables aportó 2,2 GWh, el 0,2 % del total.",
+      "Solar térmica aportó 0,9 GWh, el 0,1 % del total; es la de las centrales que concentran el calor del sol.",
+      "Turbina de gas aportó 0,6 GWh, el 0,1 % del total.",
+      "Para situar las cifras: la eólica y la solar fotovoltaica dependen del tiempo, así que su aportación cambia mucho de un día a otro; en un día de viento, la eólica puede ser la primera tecnología, y en uno sin viento y con nubes, el ciclo combinado, que quema gas natural, suele cubrir la diferencia. La nuclear, en cambio, aporta casi lo mismo cada día porque sus reactores funcionan de forma continua (16,3 % ese día), y la hidráulica depende de las lluvias y de cuánta agua guarden los embalses.",
+      "Las renovables sumaron el 66,8 % de la generación, con la eólica en el 47,1 % y la solar fotovoltaica en el 9,4 %. La generación de un día no es el consumo: parte de la electricidad se importa o se exporta por las interconexiones, se usa para bombear agua en las centrales reversibles o se pierde en las redes, de modo que estas cifras describen cómo se produjo la electricidad, no cuánta se consumió.",
+      "Conviene distinguir entre renovables y no renovables. Entre las renovables se cuentan la eólica, la hidráulica, la solar fotovoltaica y la solar térmica, que aprovechan recursos que se reponen de forma natural. Entre las no renovables, la nuclear, el ciclo combinado, el carbón y la cogeneración, que dependen de combustibles que se agotan o, en el caso de la nuclear, de uranio. Ese día la mayor tecnología renovable fue Eólica (47,1 %) y la mayor no renovable, Nuclear (16,3 %).",
+      "La tabla de abajo ordena las tecnologías de mayor a menor aportación e indica, para cada una, si es renovable, cuántos gigavatios hora produjo y qué porcentaje del total supone. Un gigavatio hora equivale a mil megavatios hora, que es la unidad en la que Red Eléctrica publica los datos diarios; para hacerse una idea, un hogar medio español consume unos 3.000 kWh al año, es decir, 0,003 GWh.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Solo cuenta las tecnologías de generación del sistema nacional y no se publica si la fuente no da datos completos."
+    ],
+    "tabla": {
+      "caption": "Generación eléctrica por tecnología el martes 22 de diciembre, en GWh y porcentaje del total. Fuente: Red Eléctrica.",
+      "headers": [
+        "Tecnología",
+        "Origen",
+        "GWh",
+        "% del total"
+      ],
+      "rows": [
+        [
+          "Eólica",
+          "Renovable",
+          "421,7",
+          "47,1 %"
+        ],
+        [
+          "Nuclear",
+          "No renovable",
+          "146,1",
+          "16,3 %"
+        ],
+        [
+          "Ciclo combinado",
+          "No renovable",
+          "99,2",
+          "11,1 %"
+        ],
+        [
+          "Solar fotovoltaica",
+          "Renovable",
+          "84,1",
+          "9,4 %"
+        ],
+        [
+          "Hidráulica",
+          "Renovable",
+          "76,2",
+          "8,5 %"
+        ],
+        [
+          "Cogeneración",
+          "No renovable",
+          "37,8",
+          "4,2 %"
+        ],
+        [
+          "Biocombustibles",
+          "Renovable",
+          "13,7",
+          "1,5 %"
+        ],
+        [
+          "Turbina de vapor",
+          "No renovable",
+          "10,9",
+          "1,2 %"
+        ],
+        [
+          "Residuos no renovables",
+          "No renovable",
+          "2,9",
+          "0,3 %"
+        ],
+        [
+          "Residuos renovables",
+          "Renovable",
+          "2,2",
+          "0,2 %"
+        ],
+        [
+          "Solar térmica",
+          "Renovable",
+          "0,9",
+          "0,1 %"
+        ],
+        [
+          "Turbina de gas",
+          "No renovable",
+          "0,6",
+          "0,1 %"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, estructura de la generación",
+        "url": "https://www.ree.es/es/datos/generacion/estructura-generacion"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-22",
+      "total": 896265,
+      "renovable": 0.6682
+    }
+  },
+  {
     "slug": "precio-luz-2026-12-23",
     "titulo": "Precio de la luz del miércoles 23 de diciembre: la hora más barata es de 03 a 04 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el miércoles 23 de diciembre es de 0,2146 €/kWh, según Red Eléctrica. La hora más barata, de 03-04 h, cuesta 0,1348 €/kWh y la más cara, de 20-21 h, 0,3182 €/kWh.",
