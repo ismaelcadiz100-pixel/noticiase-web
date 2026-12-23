@@ -1,5 +1,211 @@
 [
   {
+    "slug": "precio-luz-2026-12-24",
+    "titulo": "Precio de la luz del jueves 24 de diciembre: la hora más barata es de 14 a 15 h",
+    "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el jueves 24 de diciembre es de 0,2205 €/kWh, según Red Eléctrica. La hora más barata, de 14-15 h, cuesta 0,1410 €/kWh y la más cara, de 18-19 h, 0,3799 €/kWh.",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-23T20:21:53.641Z",
+    "fechaActualizacion": "2026-12-23T20:21:53.641Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/img/piezas/precio-luz-2026-12-24.svg",
+    "claves": [
+      "Horas más baratas: 07-08 h (0,1598 €/kWh), 14-15 h (0,1410 €/kWh), 15-16 h (0,1518 €/kWh).",
+      "Horas más caras: 18-19 h (0,3799 €/kWh), 19-20 h (0,3703 €/kWh), 20-21 h (0,3519 €/kWh).",
+      "La media sube un 2,7 % respecto al día anterior (0,2146 €/kWh)."
+    ],
+    "parrafos": [
+      "Red Eléctrica ha publicado los precios horarios del PVPC (tarifa 2.0TD) para el jueves 24 de diciembre. El precio medio del día es de 0,2205 €/kWh, con un mínimo de 0,1410 €/kWh entre las 14-15 h y un máximo de 0,3799 €/kWh entre las 18-19 h. La media sube un 2,7 % respecto al día anterior (0,2146 €/kWh).",
+      "Por periodos de la tarifa 2.0TD, la media es de 0,1693 €/kWh en valle (8 h), 0,2063 €/kWh en llano (8 h), 0,2859 €/kWh en punta (8 h). El valle va de 0 a 8 h; la punta, de 10 a 14 h y de 18 a 22 h; el resto del día es llano.",
+      "Por franjas del día, la madrugada (de 0 a 6 h) promedia 0,1716 €/kWh; la mañana (de 6 a 12 h) promedia 0,1970 €/kWh; el mediodía (de 12 a 16 h) promedia 0,1768 €/kWh; la tarde (de 16 a 20 h) promedia 0,3012 €/kWh; la noche (de 20 a 24 h) promedia 0,2919 €/kWh. La franja más barata es la madrugada, con 0,1716 €/kWh, y la más cara es la tarde, con 0,3012 €/kWh: una diferencia de 0,1296 €/kWh entre una y otra.",
+      "Las cinco horas más baratas del día son 01-02 h (0,1627 €/kWh), 06-07 h (0,1648 €/kWh), 07-08 h (0,1598 €/kWh), 14-15 h (0,1410 €/kWh), 15-16 h (0,1518 €/kWh); las cinco más caras, 17-18 h (0,2619 €/kWh), 18-19 h (0,3799 €/kWh), 19-20 h (0,3703 €/kWh), 20-21 h (0,3519 €/kWh), 21-22 h (0,3340 €/kWh).",
+      "Traducido a euros, solo por el término de energía: un lavado de lavadora (unos 1 kWh) cuesta 0,14 € en la hora más barata y 0,38 € en la más cara; un lavavajillas (unos 1,2 kWh) cuesta 0,17 € en la hora más barata y 0,46 € en la más cara; una recarga de coche eléctrico (unos 10 kWh) cuesta 1,41 € en la hora más barata y 3,80 € en la más cara. Son consumos orientativos: el gasto real depende del aparato y del programa.",
+      "Un ejemplo con números: si un hogar concentra 3 kWh de consumo que se puede aplazar, como una lavadora, un lavavajillas y una plancha, en las tres horas más baratas en vez de en las tres más caras, el coste de la energía pasa de 1,10 € a 0,45 €, es decir, 0,65 € menos en un solo día. Repetido a lo largo de un mes, el hábito de mover consumos suma una cantidad apreciable, aunque nunca sustituye a contratar la tarifa que mejor encaje con cada hogar.",
+      "El PVPC (precio voluntario para el pequeño consumidor) es la tarifa regulada a la que pueden acogerse los hogares y pequeños negocios con hasta 10 kW de potencia contratada. Su precio cambia cada hora porque sigue el del mercado mayorista de electricidad y, desde 2024, incorpora de forma gradual una parte de precios de mercados a plazo, lo que suaviza las subidas y bajadas bruscas. Quienes tienen un contrato de mercado libre pagan el precio pactado con su comercializadora, que puede ser fijo o variable, y no se rigen por esta serie.",
+      "En la tabla de abajo figuran las 24 horas del día con su precio en euros por kilovatio hora, un nivel relativo (barata, media o cara, según el tercio del día en el que cae) y el periodo de la tarifa 2.0TD, que es el que determina los peajes que se aplican a cada hora.",
+      "La diferencia entre la hora más cara y la más barata es de 0,2389 €/kWh. Concentrar en las horas baratas los consumos que se pueden aplazar, como la lavadora, el lavavajillas o la carga de un coche eléctrico, reduce el coste de la factura en la tarifa regulada.",
+      "Los precios son los del término de energía del PVPC publicados por Red Eléctrica: no incluyen el término de potencia ni los impuestos. Si tienes una tarifa del mercado libre con precio fijo, estos precios no se aplican a tu factura.",
+      "Esta pieza se genera automáticamente con los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0), sin redacción humana. Si la fuente no publica datos completos, no se publica nada."
+    ],
+    "tabla": {
+      "caption": "Precio horario del PVPC (2.0TD) el jueves 24 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Hora",
+        "Precio (€/kWh)",
+        "Nivel",
+        "Periodo 2.0TD"
+      ],
+      "rows": [
+        [
+          "00-01 h",
+          "0,1808",
+          "Media",
+          "Valle"
+        ],
+        [
+          "01-02 h",
+          "0,1627",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "02-03 h",
+          "0,1705",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "03-04 h",
+          "0,1712",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "04-05 h",
+          "0,1716",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "05-06 h",
+          "0,1727",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "06-07 h",
+          "0,1648",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "07-08 h",
+          "0,1598",
+          "Barata",
+          "Valle"
+        ],
+        [
+          "08-09 h",
+          "0,2158",
+          "Cara",
+          "Llano"
+        ],
+        [
+          "09-10 h",
+          "0,2055",
+          "Media",
+          "Llano"
+        ],
+        [
+          "10-11 h",
+          "0,2282",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "11-12 h",
+          "0,2082",
+          "Media",
+          "Punta"
+        ],
+        [
+          "12-13 h",
+          "0,2069",
+          "Media",
+          "Punta"
+        ],
+        [
+          "13-14 h",
+          "0,2076",
+          "Media",
+          "Punta"
+        ],
+        [
+          "14-15 h",
+          "0,1410",
+          "Barata",
+          "Llano"
+        ],
+        [
+          "15-16 h",
+          "0,1518",
+          "Barata",
+          "Llano"
+        ],
+        [
+          "16-17 h",
+          "0,1925",
+          "Media",
+          "Llano"
+        ],
+        [
+          "17-18 h",
+          "0,2619",
+          "Cara",
+          "Llano"
+        ],
+        [
+          "18-19 h",
+          "0,3799",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "19-20 h",
+          "0,3703",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "20-21 h",
+          "0,3519",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "21-22 h",
+          "0,3340",
+          "Cara",
+          "Punta"
+        ],
+        [
+          "22-23 h",
+          "0,2469",
+          "Cara",
+          "Llano"
+        ],
+        [
+          "23-24 h",
+          "0,2349",
+          "Cara",
+          "Llano"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      },
+      {
+        "nombre": "CNMC — Circular 3/2020, periodos horarios de los peajes (2.0TD)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-1066"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-24",
+      "media": 0.2205,
+      "min": 0.141,
+      "max": 0.3799
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: Precio de la luz del jueves 24 de diciembre: la hora más barata es de 14 a 15 h"
+  },
+  {
     "slug": "boe-2026-12-23",
     "titulo": "BOE del miércoles 23 de diciembre: 289 publicaciones, 10 de ellas disposiciones generales",
     "resumen": "El Boletín Oficial del Estado n.º 317 del miércoles 23 de diciembre publica 289 textos. En disposiciones generales hay 10; la primera es: «Recurso de inconstitucionalidad n.º 7784-2026, en relación con determinados preceptos de la Ley 5/2026, de 31 de julio, de medidas fiscales, de gestión…».",
