@@ -8,7 +8,7 @@ import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import AdSlot from "../components/AdSlot.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
-import { useAutomaticIndex, useAutomaticPiece } from "../lib/automaticPieces.js";
+import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPieces.js";
 import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
@@ -25,7 +25,7 @@ export default function Actualidad() {
   const staticArticle = slug ? getActualidadBySlug(slug) : null;
   const { piece: automaticPiece, loading: pieceLoading } = useAutomaticPiece(slug, Boolean(slug && !staticArticle));
   const article = staticArticle || automaticPiece;
-  const automaticIndex = useAutomaticIndex();
+  const { list: automaticIndex, loaded: automaticLoaded } = useAutomaticIndexState();
   const allArticles = mergeArticles(automaticIndex);
   const section = article ? SECTIONS.find((s) => s.slug === article.categoria) : null;
   const related = article ? getRelatedArticles(article, allArticles, 3) : [];
@@ -379,6 +379,7 @@ export default function Actualidad() {
               </p>
             </div>
 
+            {!automaticLoaded && <div aria-hidden="true" className="mb-4" style={{ minHeight: 620 }} />}
             {automaticIndex.length > 0 && (
               <section className="rounded-xl border p-5 sm:p-6 mb-4" style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }} aria-labelledby="datos-del-dia">
                 <h2 id="datos-del-dia" className="font-mono text-xs font-bold uppercase tracking-widest text-brand mb-1">Datos del día · piezas automáticas</h2>

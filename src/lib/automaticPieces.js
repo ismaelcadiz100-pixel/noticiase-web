@@ -34,16 +34,22 @@ export function loadAutomaticPiece(slug) {
   return pieceCache.get(slug);
 }
 
-export function useAutomaticIndex() {
-  const [list, setList] = useState([]);
+// Devuelve { list, loaded }: «loaded» permite reservar sitio mientras llega el índice
+// y evitar que el contenido de debajo salte (CLS).
+export function useAutomaticIndexState() {
+  const [state, setState] = useState({ list: [], loaded: false });
   useEffect(() => {
     let alive = true;
-    loadAutomaticIndex().then((l) => alive && setList(l));
+    loadAutomaticIndex().then((l) => alive && setState({ list: l, loaded: true }));
     return () => {
       alive = false;
     };
   }, []);
-  return list;
+  return state;
+}
+
+export function useAutomaticIndex() {
+  return useAutomaticIndexState().list;
 }
 
 // Devuelve { piece, loading } para un slug que no está entre las piezas fijas.
