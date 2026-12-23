@@ -27,7 +27,7 @@ const ARTICULOS_FIJOS = [
     autor: "Ismael Recio Romero",
     cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
     fechaPublicacion: "2026-12-09T08:30:00Z",
-    fechaActualizacion: "2026-12-09T11:30:00Z",
+    fechaActualizacion: "2026-12-23T20:30:00Z",
     tiempoLectura: "5 min",
     imagen: "/og/guia-ciberseguridad-espana-2026.png",
     claves: [
@@ -39,7 +39,7 @@ const ARTICULOS_FIJOS = [
       "Durante 2026, el fraude digital dirigido a ciudadanos y autónomos en España ha perfeccionado sus técnicas de suplantación: los mensajes masivos con errores ortográficos han sido reemplazados por campañas de smishing e inserción en hilos reales de SMS que imitan el identificador de entidades bancarias, la Agencia Tributaria, la DGT y empresas de mensajería.",
       "De acuerdo con los boletines preventivos del Instituto Nacional de Ciberseguridad (INCIBE) y del Centro Criptológico Nacional (CCN-CERT), el patrón más dañino combina urgencia psicológica —un cargo retenido o un bloqueo de cuenta— con dominios recién registrados que clonan al milímetro la pasarela de acceso.",
       "La defensa más eficaz en Android e iOS consiste en activar llaves criptográficas de acceso (Passkeys): a diferencia de un código SMS de seis dígitos que un atacante puede obtener mediante engaño telefónico o duplicado de tarjeta SIM, una Passkey verifica matemáticamente el dominio real antes de desbloquear la credencial.",
-      "Complementariamente, revisar mensualmente las aplicaciones con permisos de accesibilidad o lectura de notificaciones y acudir escribiendo manualmente la dirección oficial del banco neutraliza más del 95 % de los intentos de intrusión doméstica."
+      "Complementariamente, revisar mensualmente las aplicaciones con permisos de accesibilidad o lectura de notificaciones y acudir escribiendo manualmente la dirección oficial del banco reduce de forma muy notable los intentos de intrusión doméstica."
     ],
     tabla: {
       caption: "Comparativa de niveles de protección para cuentas personales en España (2026)",
@@ -65,7 +65,7 @@ const ARTICULOS_FIJOS = [
     autor: "Ismael Recio Romero",
     cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
     fechaPublicacion: "2026-12-09T08:15:00Z",
-    fechaActualizacion: "2026-12-09T11:30:00Z",
+    fechaActualizacion: "2026-12-23T20:30:00Z",
     tiempoLectura: "5 min",
     imagen: "/og/como-ahorrar-factura-luz-pvpc-2026.png",
     claves: [
@@ -103,7 +103,7 @@ const ARTICULOS_FIJOS = [
     autor: "Ismael Recio Romero",
     cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
     fechaPublicacion: "2026-12-09T07:50:00Z",
-    fechaActualizacion: "2026-12-09T11:15:00Z",
+    fechaActualizacion: "2026-12-23T20:30:00Z",
     tiempoLectura: "4 min",
     imagen: "/og/euribor-hipotecas-espana-guia-revision.png",
     claves: [
@@ -140,7 +140,7 @@ const ARTICULOS_FIJOS = [
     autor: "Ismael Recio Romero",
     cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
     fechaPublicacion: "2026-12-08T18:20:00Z",
-    fechaActualizacion: "2026-12-09T10:30:00Z",
+    fechaActualizacion: "2026-12-23T20:30:00Z",
     tiempoLectura: "4 min",
     imagen: "/og/mapa-carburantes-baratos-espana-miteco.png",
     claves: [
@@ -150,7 +150,7 @@ const ARTICULOS_FIJOS = [
     ],
     parrafos: [
       "El gasto en combustible representa una de las partidas más sensibles para trabajadores desplazados, transportistas y familias en España. Sin embargo, dentro de un mismo municipio conviven diferencias superiores a 9 euros por cada depósito de 55 litros entre estaciones situadas a menos de diez minutos.",
-      "El Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) mantiene una infraestructura pública ejemplar a través de su Geoportal de Hidrocarburos, donde más de 11.500 estaciones terrestres reportan sus precios vigentes de Gasolina 95 E5, Gasóleo A y GLP.",
+      "El Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) mantiene una infraestructura pública ejemplar a través de su Geoportal de Hidrocarburos, donde las estaciones terrestres de todo el país reportan sus precios vigentes de Gasolina 95 E5, Gasóleo A y GLP.",
       "Al analizar las medias provinciales que publicamos a diario en /carburantes, se observan tres factores estructurales: la fiscalidad diferenciada en Canarias, el sobrecoste logístico insular en Illes Balears y la competencia de estaciones automatizadas en corredores industriales de Valencia, Murcia, Madrid y Andalucía.",
       "Seleccionar tu provincia en la franja superior de NOTICIASE 24 H te permite seguir a diario la evolución media oficial de tu zona sin compartir tu ubicación GPS con terceros."
     ],
@@ -168,7 +168,7 @@ const ARTICULOS_FIJOS = [
     autor: "Ismael Recio Romero",
     cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
     fechaPublicacion: "2026-12-08T11:00:00Z",
-    fechaActualizacion: "2026-12-09T09:00:00Z",
+    fechaActualizacion: "2026-12-23T20:30:00Z",
     tiempoLectura: "4 min",
     imagen: "/og/como-verificar-noticias-tiempo-real.png",
     claves: [
@@ -179,7 +179,7 @@ const ARTICULOS_FIJOS = [
     parrafos: [
       "En ciclos informativos de máxima velocidad, la frontera entre informarse con rigor y amplificar un rumor se decide en segundos. Los algoritmos de redes sociales premian la indignación instantánea, terreno fértil para capturas descontextualizadas.",
       "Por ese motivo hemos incorporado en NOTICIASE 24 H un motor determinista de agrupación multi-fuente: cuando dos o más cabeceras cubren el mismo acontecimiento, agrupamos sus enfoques para que puedas comparar titulares, horas y matices de un solo vistazo.",
-      "Para cualquier lector, cinco comprobaciones bastan para descartar más del 90 % de los bulos: identificar el medio real detrás de una imagen, revisar la marca temporal, confirmar si existe consenso entre redacciones distintas, consultar la fuente pública primaria y desconfiar de mensajes que exigen reenvío urgente.",
+      "Para cualquier lector, cinco comprobaciones bastan para descartar la mayoría de los bulos: identificar el medio real detrás de una imagen, revisar la marca temporal, confirmar si existe consenso entre redacciones distintas, consultar la fuente pública primaria y desconfiar de mensajes que exigen reenvío urgente.",
       "Este hábito, unido al nuevo Modo Lectura Calma disponible en la cabecera del portal, devuelve serenidad y precisión a la lectura diaria de prensa."
     ],
     fuentes: [
@@ -196,7 +196,7 @@ const ARTICULOS_FIJOS = [
     autor: "Ismael Recio Romero",
     cargoAutor: "Dirección Editorial · NOTICIASE 24 H",
     fechaPublicacion: "2026-12-08T09:00:00Z",
-    fechaActualizacion: "2026-12-09T08:45:00Z",
+    fechaActualizacion: "2026-12-23T20:30:00Z",
     tiempoLectura: "4 min",
     imagen: "/og/resumen-semanal-actualidad-espana.png",
     claves: [
