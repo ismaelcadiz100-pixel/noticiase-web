@@ -33,10 +33,10 @@ test("Infolinks con ID carga su script una sola vez y fija pid/wsid", () => {
   assert.equal(win.infolinks_wsid, 0);
 });
 
-test("el script de Infolinks no está en index.html: solo se carga tras el consentimiento de publicidad", () => {
+test("el script de Infolinks no está en index.html: se carga siempre desde el contexto, sin esperar al consentimiento (decisión del titular, 24/12)", () => {
   assert.doesNotMatch(read("index.html"), /infolinks/i);
   assert.ok(infolinksPid(SITE_CONFIG) > 0);
   const ctx = read("src/context/ConsentContext.jsx");
-  assert.match(ctx, /consent\?\.ads === true\) loadInfolinks\(\)/);
+  assert.match(ctx, /useEffect\(\(\) => \{\s*loadInfolinks\(\);\s*\}, \[\]\)/);
 });
 

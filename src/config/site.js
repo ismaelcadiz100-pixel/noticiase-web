@@ -57,7 +57,7 @@ export const SITE_CONFIG = {
   // CTA insertada «Suscripción a la newsletter» de Reader Revenue Manager (la suscripción la recoge Google).
   swgNewsletterCtaId: "9a162f88-c453-4b29-b583-7a49b283dc9c",
 
-  // Infolinks (publicidad). ID público de publicador; el script solo se carga si el lector acepta la publicidad.
+  // Infolinks (publicidad). ID público de publicador; el script se carga siempre (24/12, para la verificación de Infolinks); tras la aprobación, volver a cargarlo solo con consentimiento.
   infolinksPid: 3450974,
   infolinksWsid: 0,
 
