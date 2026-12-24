@@ -109,7 +109,8 @@ assert(robots.includes("OAI-SearchBot") && robots.includes("PerplexityBot"), "ro
 assert(robots.includes("Sitemap: https://noticiase.xyz/sitemap-index.xml"), "robots.txt no apunta al dominio canónico HTTPS");
 assert(fs.existsSync(path.join(PUBLIC, "llms.txt")), "Falta public/llms.txt");
 const headers = fs.readFileSync(path.join(PUBLIC, "_headers"), "utf8");
-assert(headers.includes("Strict-Transport-Security: max-age=31536000"), "Falta HSTS de un año");
+assert(headers.includes("Strict-Transport-Security: max-age=63072000; includeSubDomains"), "Falta HSTS de dos años con subdominios");
+assert(headers.includes("Cross-Origin-Opener-Policy"), "Falta COOP");
 assert(!headers.includes("unsafe-eval"), "CSP no debe permitir unsafe-eval");
 
 const idxHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
