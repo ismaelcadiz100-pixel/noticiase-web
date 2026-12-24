@@ -5,10 +5,11 @@ https://:version.:project.pages.dev/*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   X-Permitted-Cross-Domain-Policies: none
-  Referrer-Policy: no-referrer-when-downgrade
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XM3sHKiZib6pnTvxN6MJhVfQyS09Coql+SK95Oy8EsU=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=(), bluetooth=(), serial=(), hid=(), magnetometer=(), gyroscope=(), accelerometer=(), midi=(), display-capture=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-XM3sHKiZib6pnTvxN6MJhVfQyS09Coql+SK95Oy8EsU=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self'; upgrade-insecure-requests;
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

@@ -26,11 +26,12 @@ function applySecurityHeaders(baseHeaders, cacheControl, extraRobots = "") {
   h.set("Cache-Control", cacheControl);
   h.set("X-Frame-Options", "SAMEORIGIN");
   h.set("X-Content-Type-Options", "nosniff");
-  h.set("Referrer-Policy", "no-referrer-when-downgrade");
+  h.set("Referrer-Policy", "strict-origin-when-cross-origin");
   h.set("X-Permitted-Cross-Domain-Policies", "none");
-  h.set("Strict-Transport-Security", "max-age=31536000");
-  h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
-  h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'sha256-XM3sHKiZib6pnTvxN6MJhVfQyS09Coql+SK95Oy8EsU=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self';");
+  h.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  h.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
+  h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=(), bluetooth=(), serial=(), hid=(), magnetometer=(), gyroscope=(), accelerometer=(), midi=(), display-capture=()");
+  h.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'sha256-XM3sHKiZib6pnTvxN6MJhVfQyS09Coql+SK95Oy8EsU=' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://www.paypalobjects.com https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https: blob:; media-src 'self' https: blob:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com; frame-ancestors 'self'; upgrade-insecure-requests;");
   if (extraRobots) h.set("X-Robots-Tag", extraRobots);
   return h;
 }
