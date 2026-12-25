@@ -151,13 +151,15 @@ jobs:
 
   avisar-buscadores:
     # Avisa a Bing, Yandex, Seznam, Naver y demás buscadores de IndexNow de que la web ha cambiado.
-    # Espera a que Vercel compile y termine el despliegue gradual (10 % durante 5 minutos).
+    # Espera a que termine el despliegue en Cloudflare Pages (el flujo «publicar en Cloudflare Pages»).
+    # No hace curl a noticiase.xyz: Cloudflare (Bot Fight) devuelve 403 a las IP de GitHub y daba falsos fallos.
     # Google no usa IndexNow: lee el sitemap enviado una vez en Search Console.
     needs: marcar
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -168,9 +170,22 @@ jobs:
         with:
           node-version: "22"
           package-manager-cache: false
-      - name: Esperar al despliegue de Vercel
-        run: sleep 900
-      - name: Comprobar que la web responde
-        run: curl -fsS -o /dev/null -w "HTTP %{http_code}\n" https://noticiase.xyz/
+      - name: Esperar al despliegue en Cloudflare Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          desde=$(date -u -d "-20 minutes" +"%Y-%m-%dT%H:%M:%SZ")
+          for i in $(seq 1 40); do
+            estado=$(gh api "repos/$REPO/actions/workflows/desplegar-cloudflare.yml/runs?branch=main&per_page=10" \
+              --jq "[.workflow_runs[] | select(.created_at >= \"$desde\")] | sort_by(.created_at) | last | (.status + \" \" + (.conclusion // \"-\"))" 2>/dev/null || echo "")
+            echo "Intento $i: ${estado:-sin ejecución}"
+            case "$estado" in
+              "completed success") exit 0 ;;
+              "completed "*) echo "::error::El despliegue en Cloudflare Pages no terminó bien: $estado"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "::error::El despliegue en Cloudflare Pages no terminó en 20 minutos"; exit 1
       - name: Enviar las URL principales a IndexNow
         run: node scripts/ping-indexnow.mjs
