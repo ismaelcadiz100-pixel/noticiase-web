@@ -154,6 +154,14 @@ function main() {
   const capaBHtml = ACTUALIDAD_ARTICLES.map(
     (a) => `<article><h3><a href="/actualidad/${esc(a.slug)}">${esc(a.titulo)}</a></h3><p>${esc(a.resumen)}</p></article>`
   ).join("");
+  // Enlaces internos a las crónicas propias más recientes (secciones y paneles): reparte autoridad hacia /actualidad/*.
+  const recentOwn = [...ACTUALIDAD_ARTICLES]
+    .filter((a) => a?.slug && a?.titulo)
+    .sort((a, b) => new Date(b.fechaPublicacion || 0).getTime() - new Date(a.fechaPublicacion || 0).getTime())
+    .slice(0, 6);
+  const ownLinksHtml = recentOwn.length
+    ? `<section><h2>Últimas crónicas de la Redacción Propia</h2><ul>${recentOwn.map((a) => `<li><a href="/actualidad/${esc(a.slug)}">${esc(a.titulo)}</a></li>`).join("")}</ul></section>`
+    : "";
   const secLinks = SECTIONS.map((s) => `<a href="/${esc(s.slug)}">${esc(s.label)}</a>`).join(" · ");
 
   writeRoute(
@@ -352,7 +360,7 @@ function main() {
           : h.path === "/carburantes" ? !utilityFreshness.carburantes
           : h.path === "/euribor-hoy" ? !utilityFreshness.euribor
           : h.path === "/boe-hoy" ? !utilityFreshness.boe : false,
-        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>${esc(h.h1)}</h1>${h.body}</main>`,
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>${esc(h.h1)}</h1>${h.body}${ownLinksHtml}</main>`,
       })
     );
     count++;
@@ -394,7 +402,7 @@ function main() {
         ogImage: "/og/portada.png",
         noindex: !newsIsFresh || secItems.length < 3,
         extraHead: `<link rel="alternate" type="application/rss+xml" title="${esc(`NOTICIASE — ${sec.label}`)}" href="${BASE_URL}${sectionFeedPath(sec.slug)}" />`,
-        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>NOTICIASE 24 H · ${esc(sec.label)}</h1><p>${esc(sec.subtitle)}</p>${newsIsFresh ? `<ul>${listHtml}</ul>` : pendingOfficialData(`la sección ${sec.label}`, "https://news.google.com/")}</main>`,
+        bodyHtml: `${renderNavHtml()}<main id="contenido-principal"><h1>NOTICIASE 24 H · ${esc(sec.label)}</h1><p>${esc(sec.subtitle)}</p>${newsIsFresh ? `<ul>${listHtml}</ul>` : pendingOfficialData(`la sección ${sec.label}`, "https://news.google.com/")}${ownLinksHtml}</main>`,
       })
     );
     count++;
