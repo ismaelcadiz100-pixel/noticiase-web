@@ -402,11 +402,133 @@ for (const grupo of GRUPOS_40) {
   }
 }
 
+// 9) Tanda de Navidad y fin de año (25/12) y poda de feeds que no devolvían nada en 48 h.
+const GRUPO_NAVIDAD = { g: "Navidad y fin de año", cat: "cultura", q: ["Nochevieja campanadas", "uvas Nochevieja", "cabalgata de Reyes", "Roscón de Reyes", "mercadillos de Navidad", "belenes", "Papá Noel", "cena de Navidad precio", "regalos de Navidad", "Lotería del Niño premios", "Año Nuevo 2027", "fuegos artificiales fin de año"] };
+for (const consulta of GRUPO_NAVIDAD.q) {
+  const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · ${GRUPO_NAVIDAD.g} · ${consulta}`, categoria: GRUPO_NAVIDAD.cat, google: true, max: 30 });
+}
+const SIN_NOTICIAS = new Set([
+  "Google News · Albacete · ayuntamiento alcalde pleno",
+  "Google News · Badajoz · ayuntamiento alcalde pleno",
+  "Google News · Bilbao · ayuntamiento alcalde pleno",
+  "Google News · Bolivia · Nacional",
+  "Google News · Campo y ganadería · tractorada protestas",
+  "Google News · Castellón · ayuntamiento alcalde pleno",
+  "Google News · Ceuta · ayuntamiento alcalde pleno",
+  "Google News · Ciberdefensa y amenazas · APT grupo hacker estatal",
+  "Google News · Ciberdefensa y amenazas · Europol ciberdelincuentes",
+  "Google News · Ciberdefensa y amenazas · Guardia Civil ciberdelito",
+  "Google News · Ciberdefensa y amenazas · ciberguerra",
+  "Google News · Ciberseguridad empresa · ataque informático hospital",
+  "Google News · Coches y movilidad · Plan Moves ayudas coche eléctrico",
+  "Google News · Costa Rica · Nacional",
+  "Google News · Ecosistema y sostenibilidad · ecologismo protestas",
+  "Google News · Ecuador · Nacional",
+  "Google News · Educación y universidad · selectividad notas",
+  "Google News · El Salvador · Nacional",
+  "Google News · Gijón · ayuntamiento alcalde pleno",
+  "Google News · Guatemala · Nacional",
+  "Google News · Guipúzcoa · educación universidad",
+  "Google News · Honduras · Nacional",
+  "Google News · Inteligencia y geopolítica · CNI Gobierno secretos oficiales",
+  "Google News · Jerez de la Frontera · educación universidad",
+  "Google News · Marbella · ayuntamiento alcalde pleno",
+  "Google News · Marbella · educación universidad",
+  "Google News · Melilla · ayuntamiento alcalde pleno",
+  "Google News · Motor competición · Pedrosa Acosta Márquez",
+  "Google News · Murcia · ayuntamiento alcalde pleno",
+  "Google News · Nicaragua · Nacional",
+  "Google News · Ourense · ayuntamiento alcalde pleno",
+  "Google News · Panamá · Nacional",
+  "Google News · Paraguay · Nacional",
+  "Google News · Pontevedra · ayuntamiento alcalde pleno",
+  "Google News · Puerto Rico · Nacional",
+  "Google News · Religión y Vaticano · Ramadán islam",
+  "Google News · República Dominicana · Nacional",
+  "Google News · Santander · ayuntamiento alcalde pleno",
+  "Google News · Uruguay · Nacional",
+  "Google News · Vizcaya · ayuntamiento alcalde pleno",
+  "Google News · Vizcaya · cultura fiestas",
+  "Google News · Vizcaya · deportes fútbol",
+  "Google News · Vizcaya · economía empresas",
+  "Google News · Vizcaya · educación universidad",
+  "Google News · Vizcaya · sanidad hospital",
+  "Google News · naufragio patera",
+  "Google News · selectividad EBAU",
+  "Google News · Álava · ayuntamiento alcalde pleno",
+  "Google News · Álava · cultura fiestas",
+  "Google News · Álava · educación universidad",
+]);
+
+// 10) Grupos más (25/12), 4-5 búsquedas cada uno, y poda de feeds con 6 titulares o menos en 48 h.
+const GRUPOS_52 = [
+  { g: "Fin de año economía", cat: "economia", q: ["IBEX 35 cierre de año", "inflación diciembre IPC", "precio de la luz mañana", "gasolina precio hoy"] },
+  { g: "Hipotecas y vivienda", cat: "inmobiliaria", q: ["Euríbor hoy", "precio alquiler subida", "ley de vivienda", "compraventa vivienda récord"] },
+  { g: "Pensiones y Seguridad Social", cat: "politica", q: ["revalorización pensiones 2027", "salario mínimo 2027", "cotizaciones autónomos", "paro registrado"] },
+  { g: "Sanidad pública", cat: "salud", q: ["listas de espera sanidad", "urgencias saturadas", "gripe y covid incidencia", "vacunación gripe", "médicos huelga"] },
+  { g: "Salud mental y bienestar", cat: "salud", q: ["salud mental jóvenes", "ansiedad depresión estudio", "dormir mejor consejos", "dieta saludable estudio"] },
+  { g: "Biomedicina avances", cat: "biomedicina", q: ["terapia génica ensayo", "cáncer inmunoterapia", "Alzheimer fármaco", "CRISPR avance", "vacuna nueva ensayo"] },
+  { g: "Inteligencia artificial", cat: "tecnologia", q: ["inteligencia artificial regulación", "ChatGPT novedades", "Gemini Google IA", "robots humanoides", "chips Nvidia"] },
+  { g: "Móviles y gadgets", cat: "tecnologia", q: ["iPhone novedades", "Samsung Galaxy", "Xiaomi lanzamiento", "ofertas tecnología", "Netflix HBO precios"] },
+  { g: "Videojuegos", cat: "cultura", q: ["PlayStation 5 ofertas", "Nintendo Switch 2", "Steam rebajas", "esports torneo", "GTA 6"] },
+  { g: "Cine y series", cat: "cultura", q: ["estreno película Navidad", "Goya nominaciones", "series Netflix estreno", "taquilla España", "Oscar candidatas"] },
+  { g: "Música y conciertos", cat: "cultura", q: ["gira conciertos 2027", "festival Primavera Sound", "Eurovisión España", "álbum nuevo lanzamiento"] },
+  { g: "Libros y literatura", cat: "cultura", q: ["Premio Nadal", "novedades literarias", "Premio Cervantes", "libros más vendidos"] },
+  { g: "Teatro y arte", cat: "cultura", q: ["exposición Prado", "museo Reina Sofía", "teatro estreno Madrid", "Premio Princesa de Asturias cultura"] },
+  { g: "Fútbol España", cat: "deportes", q: ["LaLiga clasificación", "Real Madrid fichajes", "Barcelona fichajes", "Atlético de Madrid", "Sevilla Betis"] },
+  { g: "Fútbol internacional", cat: "deportes", q: ["Champions League", "Premier League", "Mundial 2026 selección", "Copa del Rey sorteo"] },
+  { g: "Baloncesto", cat: "deportes", q: ["Liga ACB", "NBA resultados", "Euroliga", "selección baloncesto"] },
+  { g: "Tenis y otros deportes", cat: "deportes", q: ["Alcaraz", "Open de Australia", "ciclismo Vuelta", "atletismo récord", "balonmano España"] },
+  { g: "Motor y F1", cat: "motor", q: ["Fórmula 1 2027 pretemporada", "MotoGP 2027", "Alonso Aston Martin", "Rally Dakar 2027"] },
+  { g: "Coches eléctricos", cat: "motor", q: ["coche eléctrico ayudas", "Tesla España", "BYD China coches", "ITV cambios DGT", "DGT multas nuevas"] },
+  { g: "Tráfico y carreteras", cat: "sucesos", q: ["operación salida tráfico", "accidente autopista", "DGT puentes", "atasco Madrid Barcelona"] },
+  { g: "Tribunales", cat: "politica", q: ["Tribunal Supremo sentencia", "Audiencia Nacional juicio", "fiscal general", "Constitucional recurso"] },
+  { g: "Política nacional", cat: "politica", q: ["Congreso pleno", "Gobierno consejo de ministros", "PP PSOE encuesta", "Presupuestos Generales"] },
+  { g: "Política autonómica", cat: "politica", q: ["Junta de Andalucía", "Generalitat Cataluña", "Comunidad de Madrid Ayuso", "Xunta Galicia", "Gobierno Vasco"] },
+  { g: "Unión Europea", cat: "internacional", q: ["Comisión Europea", "Parlamento Europeo", "Bruselas España fondos", "Eurogrupo"] },
+  { g: "Estados Unidos", cat: "internacional", q: ["Trump aranceles", "Casa Blanca anuncio", "Congreso EEUU", "Wall Street cierre"] },
+  { g: "Oriente Medio", cat: "internacional", q: ["Gaza alto el fuego", "Irán Israel", "Siria", "Líbano"] },
+  { g: "Ucrania y Rusia", cat: "internacional", q: ["Ucrania frente", "Putin negociación", "Zelenski", "sanciones europeas Rusia"] },
+  { g: "Asia y Pacífico", cat: "internacional", q: ["China economía", "Taiwán tensión", "Japón", "India economía", "Corea del Norte"] },
+  { g: "África", cat: "internacional", q: ["Sahel golpe", "Marruecos España", "Sudán crisis", "Argelia gas"] },
+  { g: "Latinoamérica política", cat: "internacional", q: ["Argentina Milei", "México Sheinbaum", "Brasil Lula", "Venezuela", "Colombia Petro"] },
+  { g: "Cambio climático", cat: "ecosistema", q: ["COP cumbre clima", "ola de frío", "sequía embalses", "borrasca temporal", "nevadas puertos"] },
+  { g: "Fauna y naturaleza", cat: "ecosistema", q: ["lince ibérico", "parque nacional", "aves migratorias", "especies protegidas", "Doñana"] },
+  { g: "Energía", cat: "renovables", q: ["fotovoltaica autoconsumo", "eólica marina", "hidrógeno verde", "nuclear Almaraz", "baterías almacenamiento"] },
+  { g: "Espacio", cat: "espacio", q: ["NASA Artemis", "SpaceX Starship", "ESA misión", "telescopio James Webb", "Marte rover"] },
+  { g: "Ciencia", cat: "ciencia", q: ["CSIC investigación", "física cuántica", "paleontología hallazgo", "astronomía eclipse", "Nobel ciencia"] },
+  { g: "Agricultura", cat: "agricultura", q: ["precio aceite de oliva", "cosecha naranja", "PAC ayudas", "sequía agricultores", "precio cereal"] },
+  { g: "Gastronomía", cat: "gastronomia", q: ["receta Navidad", "estrella Michelin", "turrón polvorones", "vino Ribera Rioja", "restaurantes Madrid"] },
+  { g: "Moda y belleza", cat: "moda", q: ["Zara Inditex colección", "pasarela moda", "tendencias 2027", "perfumes Navidad"] },
+  { g: "Viajes", cat: "viajes", q: ["vuelos baratos", "Ryanair huelga", "trenes Renfe", "turismo récord", "puente de diciembre destinos"] },
+  { g: "Empleo y trabajo", cat: "empleo", q: ["oferta de empleo público", "oposiciones convocatoria", "reforma jornada 37,5 horas", "teletrabajo ley", "ERE despidos"] },
+  { g: "Educación", cat: "educacion", q: ["PISA informe", "FP plazas", "becas MEC", "universidad matrícula", "huelga docentes"] },
+  { g: "Sucesos y policía", cat: "sucesos", q: ["Guardia Civil detenidos", "Policía Nacional operación", "narcotráfico alijo", "estafa detenido", "robo joyería"] },
+  { g: "Tiempo y meteorología", cat: "ecosistema", q: ["AEMET aviso", "previsión tiempo Nochevieja", "temperaturas bajo cero", "lluvias alerta", "nieve Pirineo"] },
+  { g: "Consumo", cat: "economia", q: ["OCU consumidores", "Black Friday devoluciones", "bonos transporte", "precio cesta compra"] },
+  { g: "Criptomonedas", cat: "criptomonedas", q: ["Bitcoin precio", "Ethereum", "regulación MiCA", "ETF bitcoin"] },
+  { g: "Sociedad", cat: "cultura", q: ["natalidad España", "inmigración regularización", "violencia de género", "dependencia ayudas"] },
+  { g: "Televisión y famosos", cat: "cultura", q: ["Telecinco programa audiencia", "Gran Hermano", "Masterchef", "premios Feroz"] },
+  { g: "Local y regional", cat: "politica", q: ["Sevilla ayuntamiento", "Valencia Generalitat", "Zaragoza Aragón", "Bilbao Euskadi", "Málaga Costa del Sol"] },
+  { g: "Ciberseguridad ciudadana", cat: "ccn-cert", q: ["phishing aviso", "estafas WhatsApp", "INCIBE alerta", "contraseñas brecha de datos"] },
+  { g: "Defensa internacional", cat: "cni", q: ["OTAN Rutte", "ejército presupuesto", "portaaviones", "misil hipersónico"] },
+  { g: "Horóscopo y esoterismo", cat: "horoscopo", q: ["horóscopo Nochevieja", "horóscopo 2027 predicciones", "Mercurio retrógrado", "luna llena astrología"] },
+  { g: "Lotería y juegos", cat: "economia", q: ["Lotería de Navidad premios", "El Gordo décimo", "Bonoloto resultados", "El Niño sorteo"] }
+];
+for (const grupo of GRUPOS_52) {
+  for (const consulta of grupo.q) {
+    const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+    FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · ${grupo.g} · ${consulta}`, categoria: grupo.cat, google: true, max: 30 });
+  }
+}
+for (const n of ["Google News · A Coruña · ayuntamiento alcalde pleno", "Google News · AR · paro EPA", "Google News · Albacete · cultura fiestas", "Google News · Algeciras · ayuntamiento alcalde pleno", "Google News · Algeciras · economía empresas", "Google News · Algeciras · educación universidad", "Google News · Algeciras · turismo", "Google News · Almería · educación universidad", "Google News · Astronomía y cielo · observatorio astronomía España", "Google News · Astronomía y cielo · planeta descubierto exoplaneta", "Google News · Asturias · ayuntamiento alcalde pleno", "Google News · Badajoz · sanidad hospital", "Google News · Baleares · ayuntamiento alcalde pleno", "Google News · Bienestar y mente · autoayuda", "Google News · Bienestar y mente · mindfulness", "Google News · Bilbao · economía empresas", "Google News · Bilbao · educación universidad", "Google News · Bilbao · sanidad hospital", "Google News · Bolivia · Salud", "Google News · Burgos · ayuntamiento alcalde pleno", "Google News · Burgos · cultura fiestas", "Google News · CNMV criptoactivos", "Google News · CO · paro EPA", "Google News · Campo y ganadería · ASAJA COAG UPA", "Google News · Campo y ganadería · Mercosur agricultores", "Google News · Campo y ganadería · ganaderos dermatosis nodular", "Google News · Campo y ganadería · regadíos trasvase", "Google News · Cantabria · ayuntamiento alcalde pleno", "Google News · Cantabria · cultura fiestas", "Google News · Ceuta · cultura fiestas", "Google News · Ciberdefensa y amenazas · bots desinformación", "Google News · Ciberdefensa y amenazas · ransomware España víctima", "Google News · Ciberseguridad empresa · ENS Esquema Nacional de Seguridad", "Google News · Ciberseguridad empresa · contraseñas filtradas", "Google News · Ciberseguridad empresa · deepfake estafa", "Google News · Ciberseguridad empresa · vulnerabilidad Windows parche", "Google News · Ciencia y descubrimientos · estudio Nature Science", "Google News · Ciencia y descubrimientos · océanos profundos", "Google News · Ciencia y descubrimientos · químicos premio", "Google News · Cocina y vinos · guía Repsol soles", "Google News · Colombia · Salud", "Google News · Costa Rica · Salud", "Google News · Cripto y finanzas digitales · Strategy bitcoin tesorería", "Google News · Cripto y finanzas digitales · memecoins", "Google News · Cáceres · ayuntamiento alcalde pleno", "Google News · Defensa y seguridad · OTAN cumbre gasto", "Google News · Defensa y seguridad · base de Rota Morón", "Google News · EE. UU. (español) · Salud", "Google News · ERTE despidos", "Google News · Economía y mercados · IPC adelantado", "Google News · Ecosistema y sostenibilidad · Greenpeace WWF", "Google News · Ecosistema y sostenibilidad · espacios protegidos Doñana", "Google News · Ecuador · Salud", "Google News · Educación y universidad · FP matrícula", "Google News · Educación y universidad · colegios concertados", "Google News · Educación y universidad · móviles en clase", "Google News · El Salvador · Salud", "Google News · Empresas y negocios · Inditex resultados", "Google News · Empresas y negocios · fusión OPA", "Google News · Energía y renovables · REE Redeia", "Google News · Gijón · cultura fiestas", "Google News · Gijón · economía empresas", "Google News · Gijón · educación universidad", "Google News · Gijón · sanidad hospital", "Google News · Girona · ayuntamiento alcalde pleno", "Google News · Girona · cultura fiestas", "Google News · Girona · economía empresas", "Google News · Girona · sanidad hospital", "Google News · Granada · ayuntamiento alcalde pleno", "Google News · Guadalajara · ayuntamiento alcalde pleno", "Google News · Guatemala · Salud", "Google News · Guipúzcoa · ayuntamiento alcalde pleno", "Google News · Guipúzcoa · cultura fiestas", "Google News · Guipúzcoa · deportes fútbol", "Google News · Guipúzcoa · sanidad hospital", "Google News · Guipúzcoa · turismo", "Google News · Honduras · Salud", "Google News · Horóscopo · Acuario", "Google News · Horóscopo · Aries", "Google News · Horóscopo · Capricornio", "Google News · Horóscopo · Cáncer", "Google News · Horóscopo · Escorpio", "Google News · Horóscopo · Géminis", "Google News · Horóscopo · Leo", "Google News · Horóscopo · Libra", "Google News · Horóscopo · Piscis", "Google News · Horóscopo · Sagitario", "Google News · Horóscopo · Tauro", "Google News · Horóscopo · Virgo", "Google News · Huelva · ayuntamiento alcalde pleno", "Google News · Huelva · deportes fútbol", "Google News · Huesca · economía empresas", "Google News · Inditex Mango", "Google News · Inteligencia y geopolítica · Real Instituto Elcano informe", "Google News · Inteligencia y geopolítica · espías detenidos", "Google News · Investigación biomédica · CNIO investigación cáncer", "Google News · Investigación biomédica · CRISPR edición genética", "Google News · Jardinería y naturaleza · bosques reforestación", "Google News · Jardinería y naturaleza · setas micología", "Google News · Jaén · ayuntamiento alcalde pleno", "Google News · Jerez de la Frontera · ayuntamiento alcalde pleno", "Google News · Jerez de la Frontera · deportes fútbol", "Google News · Jerez de la Frontera · economía empresas", "Google News · Jerez de la Frontera · sanidad hospital", "Google News · Jerez de la Frontera · sucesos", "Google News · La Rioja · ayuntamiento alcalde pleno", "Google News · Las Palmas · ayuntamiento alcalde pleno", "Google News · León · ayuntamiento alcalde pleno", "Google News · Libros y literatura · autores best seller", "Google News · Lleida · ayuntamiento alcalde pleno", "Google News · Lleida · cultura fiestas", "Google News · Lleida · deportes fútbol", "Google News · Lleida · sanidad hospital", "Google News · Lugo · ayuntamiento alcalde pleno", "Google News · Lugo · cultura fiestas", "Google News · Lugo · economía empresas", "Google News · Lugo · sanidad hospital", "Google News · MX · paro EPA", "Google News · Marbella · economía empresas", "Google News · Marbella · sanidad hospital", "Google News · Medioambiente y clima · cumbre del clima COP", "Google News · Medioambiente y clima · plásticos océanos", "Google News · Mercado laboral · trabajo temporal campaña Navidad", "Google News · Misiones espaciales · Blue Origin New Glenn", "Google News · Moda y tendencias · Louis Vuitton Gucci", "Google News · Moda y tendencias · Zara Mango Inditex", "Google News · México · Salud", "Google News · Nicaragua · Salud", "Google News · Nueva Zelanda · Mundo", "Google News · Ourense · cultura fiestas", "Google News · Ourense · economía empresas", "Google News · Ourense · sanidad hospital", "Google News · Palencia · ayuntamiento alcalde pleno", "Google News · Palencia · economía empresas", "Google News · Palencia · educación universidad", "Google News · Palencia · sanidad hospital", "Google News · Pamplona · ayuntamiento alcalde pleno", "Google News · Pamplona · educación universidad", "Google News · Pamplona · sanidad hospital", "Google News · Panamá · Salud", "Google News · Paraguay · Salud", "Google News · Pesca y alimentación · fresas Huelva", "Google News · Política internacional · Starmer", "Google News · Pontevedra · cultura fiestas", "Google News · Pontevedra · economía empresas", "Google News · Pontevedra · educación universidad", "Google News · Pontevedra · sanidad hospital", "Google News · Puerto Rico · Salud", "Google News · Repsol Cepsa", "Google News · República Dominicana · Salud", "Google News · Salamanca · ayuntamiento alcalde pleno", "Google News · San Sebastián · ayuntamiento alcalde pleno", "Google News · Santa Cruz de Tenerife · ayuntamiento alcalde pleno", "Google News · Santa Cruz de Tenerife · educación universidad", "Google News · Santander · sanidad hospital", "Google News · Segovia · ayuntamiento alcalde pleno", "Google News · Segovia · deportes fútbol", "Google News · Sevilla · ayuntamiento alcalde pleno", "Google News · Soria · ayuntamiento alcalde pleno", "Google News · Tarragona · ayuntamiento alcalde pleno", "Google News · Teruel · ayuntamiento alcalde pleno", "Google News · Teruel · cultura fiestas", "Google News · Tesla Toyota Volkswagen", "Google News · Transporte e infraestructuras · AVE nuevas líneas", "Google News · Uruguay · Salud", "Google News · Venezuela · Economía", "Google News · Vigo · ayuntamiento alcalde pleno", "Google News · Vigo · sanidad hospital", "Google News · Vivienda y suelo · SAREB Sepes vivienda", "Google News · Vivienda y suelo · hipotecas firmadas", "Google News · Vivienda y suelo · inversión inmobiliaria socimi", "Google News · Vizcaya · sucesos", "Google News · Vizcaya · turismo", "Google News · Zamora · ayuntamiento alcalde pleno", "Google News · Zaragoza · ayuntamiento alcalde pleno", "Google News · agricultores protestas PAC", "Google News · biomedicina avance", "Google News · eclipse cometa", "Google News · etiqueta ambiental ZBE", "Google News · fusiones adquisiciones OPA", "Google News · idealista fotocasa", "Google News · okupación desahucios", "Google News · paro EPA", "Google News · pasarela Cibeles", "Google News · stablecoin regulación MiCA", "Google News · sueño insomnio", "Google News · Álava · sanidad hospital", "Google News · Ávila · ayuntamiento alcalde pleno"]) SIN_NOTICIAS.add(n);
+
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).
 const vistos = new Set();
 const urlsVistas = new Set();
 export const FEEDS = FEEDS_GENERADOS.filter((f) => {
-  if (vistos.has(f.fuente) || urlsVistas.has(f.url)) return false;
+  if (SIN_NOTICIAS.has(f.fuente) || vistos.has(f.fuente) || urlsVistas.has(f.url)) return false;
   vistos.add(f.fuente);
   urlsVistas.add(f.url);
   return true;
