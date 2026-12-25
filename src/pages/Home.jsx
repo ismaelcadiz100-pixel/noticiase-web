@@ -107,8 +107,9 @@ export default function Home() {
   useEffect(() => {
     // Mientras se cargan los datos no se marca noindex: los buscadores verían una portada vacía.
     if (loading) return;
-    applyHomeSEO({ noindex: snapshotStale });
-  }, [snapshotStale, loading]);
+    // La portada nunca se desindexa por datos caducados: Google renderiza el JS y vería noindex.
+    applyHomeSEO({ noindex: false });
+  }, [loading]);
 
   useEffect(() => {
     setLangFilter(prefs.defaultLang || "all");

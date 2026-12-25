@@ -53,7 +53,7 @@ test("las secciones ofrecen 24 h, 48 h, 7, 14, 30, 60 y 90 días y bajan el arch
   assert.match(section, /useArchiveRange\(/);
   assert.match(hook, /filterFreshNewsItems\(lists\.flat\(\)\)/);
   assert.match(hook, /fetchSectionArchiveDay/);
-  assert.match(section, /noindex: !currentSectionFresh \|\| currentItems\.length === 0/);
+  assert.match(section, /noindex: !currentSectionFresh && currentItems\.length === 0/);
 });
 
 test("la portada y el archivo también permiten elegir de 24 h a 90 días", () => {

@@ -138,7 +138,8 @@ export default function SectionPage({ slug }) {
       path: `/${config.slug}`,
       section: config.label,
       count: currentItems.length,
-      noindex: !currentSectionFresh || currentItems.length === 0,
+      // Solo noindex si no hay nada que mostrar: un dato «caducado» no debe quitar del índice una página que el HTML prerenderizado ya trae con contenido.
+      noindex: !currentSectionFresh && currentItems.length === 0,
     });
   }, [config, currentItems.length, currentSectionFresh, loading]);
 
