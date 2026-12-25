@@ -1,4 +1,5 @@
 import { FEEDS_DIRECTOS } from "./feeds-directos.mjs";
+import { FEEDS_DIRECTOS_2 } from "./feeds-directos-2.mjs";
 /**
  * Registro de fuentes de la corredera: SOLO Google News RSS (decisión de Ismael, 25/12).
  * Nada de RSS directos de medios ni de Bing. Cada feed lleva `google: true`:
@@ -528,6 +529,9 @@ for (const n of ["Google News · A Coruña · ayuntamiento alcalde pleno", "Goog
 for (const n of ["Infodefensa", "Politico Europe", "Real Instituto Elcano", "Nature", "Nature Biomedicine", "El Confidencial Digital", "Estrella Digital", "Andalucía Información", "Bit Life Media", "Renovables Verdes", "Nexotur", "Funcas", "CSIC"]) SIN_NOTICIAS.add(n); // fallaron en la vista previa del bloque 1
 // 11) Bloque 1 de RSS directos (25/12): los 576 medios y organismos de antes, junto a Google News. Sin Bing.
 for (const f of FEEDS_DIRECTOS) FEEDS_GENERADOS.push(f);
+
+// 12) Bloque 2 de RSS directos (25/12).
+for (const f of FEEDS_DIRECTOS_2) FEEDS_GENERADOS.push(f);
 
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).
 const vistos = new Set();

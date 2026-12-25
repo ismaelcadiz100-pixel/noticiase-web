@@ -19,6 +19,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildStoryClusters } from "./lib/cluster-engine.mjs";
 import { FEEDS } from "./lib/feeds.mjs";
+import { nivelMedio, apareceEnPortada, registroFiabilidad } from "./lib/fiabilidad.mjs";
 import { loadPublishedFeedStats, planCycle, applyResults, emptyStats } from "./lib/feed-stats.mjs";
 import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-feed.mjs";
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
@@ -601,6 +602,8 @@ async function main() {
   if (okFeeds === 0) {
     throw new Error("Ninguna fuente RSS respondió correctamente; se conserva el último conjunto válido y se aborta la publicación de datos nuevos.");
   }
+  const porNivel = {};
+  const excluidas = {};
   const resultadosFeed = new Map();
   FEEDS.forEach((feed, i) => {
     const h = feedHealth.find((x) => x.fuente === feed.fuente);
@@ -612,6 +615,14 @@ async function main() {
     for (const item of parsed) {
       const ts = new Date(item.fecha_publicacion).getTime();
       if (!Number.isFinite(ts) || ts < minAllowedTs) continue;
+      const val = nivelMedio(item.fuente, { directo: FEEDS[bi].google !== true });
+      porNivel[val.nivel] = (porNivel[val.nivel] || 0) + 1;
+      if (val.nivel === "X") {
+        const k = item.fuente;
+        excluidas[k] = excluidas[k] || { motivo: val.motivo, titulares: 0 };
+        excluidas[k].titulares++;
+        continue;
+      }
       if (!existingMap.has(item.id)) {
         newCount++;
         if (rf) rf.nuevas++;
@@ -625,6 +636,9 @@ async function main() {
       }
     }
   }
+
+  // Lo ya archivado de un medio que ahora se excluye también se retira.
+  for (const [id, it] of existingMap) if (nivelMedio(it.fuente, { directo: false }).nivel === "X") existingMap.delete(id);
 
   const sortedRaw = [...existingMap.values()].sort(
     (a, b) => new Date(b.fecha_publicacion).getTime() - new Date(a.fecha_publicacion).getTime()
@@ -692,7 +706,9 @@ async function main() {
   } catch (err) {
     console.warn("[insights] no se pudo reentrenar:", err.message);
   }
-  fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(recent.slice(0, 180)));
+  const enPortada = (it) => apareceEnPortada(nivelMedio(it.fuente, { directo: false }).nivel, it.clusterCount);
+  fs.writeFileSync(path.join(DATA_DIR, "latest.json"), JSON.stringify(recent.filter(enPortada).slice(0, 180)));
+  fs.writeFileSync(path.join(DATA_DIR, "fuentes-fiabilidad.json"), JSON.stringify(registroFiabilidad({ nowIso: new Date().toISOString(), excluidas, porNivel }), null, 1));
 
   const nowIso = new Date().toISOString();
   const todayStr = nowIso.slice(0, 10);
@@ -863,7 +879,7 @@ async function main() {
   };
   fs.writeFileSync(path.join(DATA_DIR, "express-briefing.json"), JSON.stringify(expressBriefing, null, 2));
 
-  const esLeadPool = recent.filter((i) => (i.lang || "es") === "es");
+  const esLeadPool = recent.filter((i) => (i.lang || "es") === "es" && enPortada(i));
   const homeItems = (esLeadPool.length >= 40 ? esLeadPool : recent).slice(0, 42);
   fs.writeFileSync(
     path.join(DATA_DIR, "home.json"),
