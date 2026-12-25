@@ -68,7 +68,7 @@ assert(badTrends.length === 0, "Tendencias basura detectadas");
 
 const secDir = path.join(PUBLIC, "data/sections");
 const secFiles = fs.readdirSync(secDir).filter((f) => f.endsWith(".json"));
-assert(secFiles.length === 26, `Se esperaban 26 secciones y hay ${secFiles.length}`);
+assert(secFiles.length === 27, `Se esperaban 27 secciones y hay ${secFiles.length}`);
 
 const newsSitemap = fs.readFileSync(path.join(PUBLIC, "news-sitemap.xml"), "utf8");
 assert(newsSitemap.startsWith("<?xml") && newsSitemap.trim().endsWith("</urlset>"), "news-sitemap.xml mal formado");
