@@ -296,6 +296,46 @@ for (const [consulta, categoria] of EN_EXTRA) {
   FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=en-GB&gl=GB&ceid=GB:en`, fuente: `Google News · ${consulta} (EN-GB)`, categoria, google: true, max: 40, lang: "en" });
 }
 
+// 7) Veinte grupos temáticos nuevos (25/12) + horóscopo. Todo Google News, últimas 48 h.
+const GRUPOS = [
+  { g: "Mascotas y animales", cat: "ciencia", q: ["mascotas perros", "gatos adopción", "animales abandonados", "veterinarios", "fauna salvaje", "lince ibérico", "ballenas delfines", "aves migratorias", "zoológico", "caballos", "abejas", "mascotas cuidados invierno"] },
+  { g: "Jardinería y naturaleza", cat: "ciencia", q: ["jardinería plantas", "huerto urbano", "bosques reforestación", "parques naturales", "senderismo rutas", "setas micología", "flores", "paisajismo"] },
+  { g: "Hogar y bricolaje", cat: "inmobiliaria", q: ["decoración hogar", "reformas casa", "bricolaje", "electrodomésticos", "ahorro energético hogar", "limpieza consejos", "muebles", "domótica casa inteligente"] },
+  { g: "Familia y crianza", cat: "educacion", q: ["crianza hijos", "embarazo maternidad", "conciliación familiar", "adolescentes redes sociales", "natalidad", "adopción", "ayudas familias", "bullying acoso escolar"] },
+  { g: "Mayores y jubilación", cat: "salud", q: ["jubilados pensiones", "residencias de mayores", "dependencia ayudas", "envejecimiento", "soledad no deseada", "abuelos", "tercera edad actividades", "IMSERSO viajes"] },
+  { g: "Fitness y deporte popular", cat: "deportes", q: ["running carreras populares", "maratón", "gimnasio entrenamiento", "ciclismo aficionado", "padel", "senderismo montaña", "triatlón", "crossfit", "fútbol base"] },
+  { g: "Bienestar y mente", cat: "salud", q: ["yoga meditación", "mindfulness", "estrés ansiedad", "psicología", "hábitos saludables", "autoayuda", "descanso sueño", "terapia"] },
+  { g: "Belleza y cuidado personal", cat: "moda", q: ["cosmética cuidado piel", "peluquería tendencias", "perfumes", "maquillaje", "cirugía estética", "barba cuidado", "uñas manicura", "protección solar"] },
+  { g: "Música", cat: "cultura", q: ["música pop", "rock concierto", "reguetón", "hip hop rap", "música clásica", "flamenco cante", "festivales de música", "álbum nuevo lanzamiento", "Spotify ranking", "ópera zarzuela"] },
+  { g: "Cine y estrenos", cat: "cultura", q: ["estrenos cine", "taquilla", "críticas películas", "directores cine español", "Netflix películas", "Disney Pixar", "cine de terror", "documentales", "actores entrevistas"] },
+  { g: "Series y televisión", cat: "cultura", q: ["series estreno", "HBO Max", "Prime Video", "Movistar Plus", "audiencias TV", "programas de televisión", "reality shows", "telenovelas", "concursos televisión"] },
+  { g: "Libros y literatura", cat: "cultura", q: ["novedades literarias", "novela negra", "poesía", "autores best seller", "librerías", "Premio Planeta", "Premio Nadal", "cómics manga", "bibliotecas"] },
+  { g: "Arte y exposiciones", cat: "cultura", q: ["arte contemporáneo", "exposición pintura", "fotografía", "museos visitantes", "subasta de arte", "escultura", "arquitectura", "patrimonio histórico"] },
+  { g: "Historia y memoria", cat: "cultura", q: ["historia de España", "Segunda Guerra Mundial", "Guerra Civil memoria", "Imperio romano", "Edad Media", "Egipto antiguo", "efemérides hoy", "yacimiento arqueológico"] },
+  { g: "Religión y Vaticano", cat: "internacional", q: ["Papa León Vaticano", "Iglesia católica", "Semana Santa cofradías", "Ramadán islam", "judaísmo", "Navidad misa", "obispos España", "peregrinación Camino de Santiago"] },
+  { g: "Medioambiente y clima", cat: "ciencia", q: ["contaminación aire", "reciclaje residuos", "plásticos océanos", "sequía agua", "incendios forestales", "cumbre del clima COP", "movilidad sostenible", "economía circular"] },
+  { g: "Meteorología", cat: "ciencia", q: ["AEMET previsión tiempo", "temporal lluvias", "nieve frío", "ola de calor", "borrasca viento", "alerta naranja", "previsión Navidad tiempo", "tiempo fin de semana"] },
+  { g: "Sorteos y loterías", cat: "cultura", q: ["Lotería de Navidad", "El Gordo sorteo", "Euromillones", "Bonoloto Primitiva", "ONCE cupón", "Lotería del Niño", "premio gordo administración", "quiniela"] },
+  { g: "Consumo y ahorro", cat: "economia", q: ["consumo OCU", "rebajas ofertas", "Black Friday", "precios supermercados", "cesta de la compra", "facturas luz gas ahorro", "comparador seguros", "banca comisiones"] },
+  { g: "Emprendimiento y trabajo", cat: "empleo", q: ["emprendedores autónomos", "teletrabajo", "semana laboral 4 días", "freelance", "FP dual", "oposiciones", "marca personal", "salarios por sectores"] },
+];
+for (const grupo of GRUPOS) {
+  for (const consulta of grupo.q) {
+    const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+    FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · ${grupo.g} · ${consulta}`, categoria: grupo.cat, google: true, max: 30 });
+  }
+}
+// Horóscopo (unos pocos feeds, dentro de Cultura): diario, semanal y por signos.
+const SIGNOS = ["Aries", "Tauro", "Géminis", "Cáncer", "Leo", "Virgo", "Libra", "Escorpio", "Sagitario", "Capricornio", "Acuario", "Piscis"];
+for (const consulta of ["horóscopo de hoy", "horóscopo semanal", "horóscopo del amor", "horóscopo chino", "predicciones astrológicas año nuevo"]) {
+  const q = encodeURIComponent(`${consulta} when:3d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${consulta}`, categoria: "cultura", google: true, max: 20 });
+}
+for (const signo of SIGNOS) {
+  const q = encodeURIComponent(`horóscopo ${signo} when:3d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${signo}`, categoria: "cultura", google: true, max: 12 });
+}
+
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).
 const vistos = new Set();
 export const FEEDS = FEEDS_GENERADOS.filter((f) => {
