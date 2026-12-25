@@ -1,13 +1,13 @@
 import {
   Zap, Flame, Shield, Eye, Landmark, Globe, TrendingUp, Cpu, Trophy, Atom,
   Heart, Microscope, Rocket, Sun, Leaf, Music, Car, AlertTriangle, Plane,
-  Utensils, BookOpen, Bitcoin, Shirt, Briefcase, Home, Wheat, Newspaper,
+  Utensils, BookOpen, Bitcoin, Shirt, Briefcase, Home, Wheat, Newspaper, Sparkles,
 } from "lucide-react";
 
 const MAP = {
   Zap, Flame, Shield, Eye, Landmark, Globe, TrendingUp, Cpu, Trophy, Atom,
   Heart, Microscope, Rocket, Sun, Leaf, Music, Car, AlertTriangle, Plane,
-  Utensils, BookOpen, Bitcoin, Shirt, Briefcase, Home, Wheat,
+  Utensils, BookOpen, Bitcoin, Shirt, Briefcase, Home, Wheat, Sparkles,
 };
 
 export function SectionIcon({ name, className = "w-4 h-4", style }) {

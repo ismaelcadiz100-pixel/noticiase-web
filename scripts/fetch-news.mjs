@@ -56,7 +56,7 @@ const ALL_SECTION_SLUGS = [
   "politica", "internacional", "economia", "tecnologia", "deportes", "ciencia",
   "salud", "biomedicina", "espacio", "renovables", "ecosistema", "cultura",
   "motor", "sucesos", "viajes", "gastronomia", "educacion", "criptomonedas",
-  "moda", "empleo", "inmobiliaria", "agricultura",
+  "moda", "empleo", "inmobiliaria", "agricultura", "horoscopo",
 ];
 
 const TOPIC_RULES = {
@@ -80,6 +80,7 @@ const TOPIC_RULES = {
   gastronomia: ["estrella michelin", "receta", "restaurante", "gastronomía", "bodega"],
   viajes: ["aerolínea", "turismo", "escapada", "crucero", "hotel"],
   cultura: ["premios goya", "premios oscar", "estreno de cine", "videojuego", "festival de música", "museo del prado"],
+  horoscopo: ["horóscopo", "horoscopo", "zodiaco", "astrología", "signo de aries", "signo de tauro"],
   moda: ["pasarela", "semana de la moda", "alta costura", "inditex", "diseñador de moda"],
   sucesos: ["guardia civil", "policía nacional", "audiencia nacional", "tribunal supremo", "incendio forestal"],
 };
@@ -206,7 +207,7 @@ function extractTag(block, tagName) {
 }
 
 const GENERALIST_BASES = new Set(["politica", "internacional"]);
-const THEMATIC_CATS = new Set(["deportes", "motor", "tecnologia", "ciencia", "espacio", "cultura", "gastronomia", "moda", "criptomonedas", "ccn-cert", "biomedicina", "renovables"]);
+const THEMATIC_CATS = new Set(["deportes", "motor", "tecnologia", "ciencia", "espacio", "cultura", "gastronomia", "moda", "horoscopo", "criptomonedas", "ccn-cert", "biomedicina", "renovables"]);
 
 function classifyArticle(titulo, descripcion, baseCategoria) {
   const haystack = `${titulo} ${descripcion}`;
