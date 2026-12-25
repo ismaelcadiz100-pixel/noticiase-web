@@ -19,6 +19,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildStoryClusters } from "./lib/cluster-engine.mjs";
 import { FEEDS } from "./lib/feeds.mjs";
+import { loadPublishedAuto, emptyAuto, anotarMedios, anotarTemas, planificar, sondearDominio, registrarSondeo, feedsDeAuto, feedsDeTemas, aplicarResultados, resumenAuto } from "./lib/autofuentes.mjs";
 import { nivelMedio, apareceEnPortada, registroFiabilidad } from "./lib/fiabilidad.mjs";
 import { loadPublishedFeedStats, planCycle, applyResults, emptyStats } from "./lib/feed-stats.mjs";
 import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-feed.mjs";
@@ -309,6 +310,8 @@ function detectArticleLang(fuente, titulo, descripcion = "", feedLang = "") {
   return "es";
 }
 
+const OUTLET_DOMAINS = new Map(); // medio -> URL de su web, tal como la da Google News en <source url="…">
+
 function parseFeedXml(rawXml, feed) {
   const xml = String(rawXml || "").slice(0, 5_000_000).replace(/<!DOCTYPE[\s\S]*?>/gi, "").replace(/<!ENTITY[\s\S]*?>/gi, "");
   const items = [];
@@ -329,6 +332,8 @@ function parseFeedXml(rawXml, feed) {
     if (feed.google) {
       const medio = cleanText(extractTag(block, "source"), 80);
       if (medio) {
+        const srcUrl = block.match(/<source[^>]*\burl=["']([^"']+)["']/i)?.[1];
+        if (srcUrl && !OUTLET_DOMAINS.has(medio)) OUTLET_DOMAINS.set(medio, srcUrl);
         fuenteItem = medio;
         const suf = ` - ${medio}`;
         if (titulo.endsWith(suf)) titulo = titulo.slice(0, -suf.length).trim();
@@ -576,7 +581,22 @@ async function main() {
   const plan = planCycle(FEEDS, feedStats);
   console.log(`[descarte] ciclo ${plan.cycle}: ${plan.skipped.size} feeds descartados sin leer, ${plan.probes.size} pruebas de reactivación`);
 
-  const tasks = FEEDS.map((feed) => async () => {
+  // Entrada automática de fuentes: sondeo de medios candidatos, fuentes a prueba y búsquedas por temas del momento.
+  const auto = process.env.ARCHIVE_SOURCE_URL !== "off" ? await loadPublishedAuto({ baseUrl: ARCHIVE_SOURCE_URL }) : emptyAuto();
+  const leidosDominios = new Set(FEEDS.filter((f) => !f.google).map((f) => { try { return new URL(f.url).hostname.replace(/^www\./, ""); } catch { return ""; } }));
+  const autoPlan = planificar(auto, plan.cycle, { yaLeidos: leidosDominios });
+  const sondeados = [];
+  await runPool(autoPlan.porSondear.map((dom) => async () => {
+    if (nivelMedio(auto.dominios[dom]?.medio).nivel === "X") { registrarSondeo(auto, dom, "", plan.cycle); return; }
+    const url = await sondearDominio(dom).catch(() => "");
+    registrarSondeo(auto, dom, url, plan.cycle);
+    if (url) sondeados.push(dom);
+  }), 5);
+  const feedsAuto = [...feedsDeAuto(auto, [...autoPlan.aceptados, ...sondeados]), ...feedsDeTemas(auto)];
+  const feedsRun = [...FEEDS, ...feedsAuto];
+  console.log(`[auto] ciclo ${plan.cycle}: ${autoPlan.porSondear.length} dominios sondeados (${sondeados.length} con RSS), ${feedsAuto.length} fuentes automáticas en lectura`);
+
+  const tasks = feedsRun.map((feed) => async () => {
     const t0 = Date.now();
     if (plan.skipped.has(feed.fuente)) {
       feedHealth.push({ fuente: feed.fuente, categoria: feed.categoria, ok: true, items: 0, latencyMs: 0, descartado: true });
@@ -587,13 +607,13 @@ async function main() {
       const xml = await fetchWithRetry(feed.url, 4);
       const parsed = parseFeedXml(xml, feed);
       const latencyMs = Date.now() - t0;
-      okFeeds++;
-      feedHealth.push({ fuente: feed.fuente, categoria: feed.categoria, ok: true, items: parsed.length, latencyMs });
+      if (!feed.auto) okFeeds++;
+      feedHealth.push({ fuente: feed.clave || feed.fuente, categoria: feed.categoria, ok: true, items: parsed.length, latencyMs, auto: feed.auto === true });
       return parsed;
     } catch (err) {
       const latencyMs = Date.now() - t0;
-      failedFeeds++;
-      feedHealth.push({ fuente: feed.fuente, categoria: feed.categoria, ok: false, items: 0, latencyMs, error: String(err.message).slice(0, 60) });
+      if (!feed.auto) failedFeeds++;
+      feedHealth.push({ fuente: feed.clave || feed.fuente, categoria: feed.categoria, ok: false, items: 0, latencyMs, error: String(err.message).slice(0, 60), auto: feed.auto === true });
       return [];
     }
   });
@@ -605,17 +625,20 @@ async function main() {
   const porNivel = {};
   const excluidas = {};
   const resultadosFeed = new Map();
-  FEEDS.forEach((feed, i) => {
-    const h = feedHealth.find((x) => x.fuente === feed.fuente);
-    if (h && !h.descartado) resultadosFeed.set(feed.fuente, { ok: h.ok, nuevas: 0, google: feed.google === true });
+  const saludPorFuente = new Map(feedHealth.map((x) => [x.fuente, x]));
+  const mediosVistos = new Map();
+  feedsRun.forEach((feed) => {
+    const h = saludPorFuente.get(feed.clave || feed.fuente);
+    if (h && !h.descartado) resultadosFeed.set(feed.clave || feed.fuente, { ok: h.ok, nuevas: 0, google: feed.google === true });
   });
   for (let bi = 0; bi < batches.length; bi++) {
     const parsed = batches[bi];
-    const rf = resultadosFeed.get(FEEDS[bi].fuente);
+    const rf = resultadosFeed.get(feedsRun[bi].clave || feedsRun[bi].fuente);
     for (const item of parsed) {
       const ts = new Date(item.fecha_publicacion).getTime();
       if (!Number.isFinite(ts) || ts < minAllowedTs) continue;
-      const val = nivelMedio(item.fuente, { directo: FEEDS[bi].google !== true });
+      const val = nivelMedio(item.fuente, { directo: feedsRun[bi].google !== true && !feedsRun[bi].auto });
+      if (feedsRun[bi].google) mediosVistos.set(item.fuente, (mediosVistos.get(item.fuente) || 0) + 1);
       porNivel[val.nivel] = (porNivel[val.nivel] || 0) + 1;
       if (val.nivel === "X") {
         const k = item.fuente;
@@ -766,7 +789,7 @@ async function main() {
     .slice(0, 30)
     .map(([fuente, count]) => ({ fuente, count }));
 
-  const sortedHealth = feedHealth.sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items);
+  const sortedHealth = feedHealth.filter((x) => !x.auto).sort((a, b) => Number(b.ok) - Number(a.ok) || b.items - a.items);
   const failureRatio = FEEDS.length > 0 ? Number((1 - okFeeds / FEEDS.length).toFixed(4)) : 0;
   const freshnessCutoff = Date.now() - 48 * 60 * 60 * 1000;
   const freshArticles = recent.filter((item) => {
@@ -782,6 +805,11 @@ async function main() {
   };
 
   const nuevoStats = applyResults(feedStats, FEEDS, resultadosFeed, { cycle: plan.cycle, nowIso });
+  anotarMedios(auto, mediosVistos, OUTLET_DOMAINS);
+  anotarTemas(auto, (trendingTopics || []).slice(0, 12).map((t) => t.query || t.term), plan.cycle, { excluir: new Set(FEEDS.map((f) => f.fuente.toLowerCase())) });
+  aplicarResultados(auto, resultadosFeed, plan.cycle, nowIso);
+  fs.writeFileSync(path.join(DATA_DIR, "fuentes-auto.json"), JSON.stringify(auto));
+  console.log(`[auto] estado tras el ciclo: ${JSON.stringify(resumenAuto(auto))}`);
   fs.writeFileSync(path.join(DATA_DIR, "feeds-stats.json"), JSON.stringify(nuevoStats));
   const feedsDescartados = Object.values(nuevoStats.feeds).filter((x) => x.discarded).length;
   console.log(`[descarte] feeds descartados tras este ciclo: ${feedsDescartados}`);
