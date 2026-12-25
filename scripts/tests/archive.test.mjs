@@ -136,3 +136,12 @@ test("el archivo se reparte por sección para los filtros de días", async () =>
   assert.deepEqual(idx.days.map((d) => d.day), ["2026-12-19", "2026-12-10"]);
   assert.ok(fs.existsSync(path.join(dir, "secciones", "politica", "2026-12-10.json")));
 });
+
+test("un día con más titulares que el tope conserva los más nuevos (límite de 25 MiB por archivo en Pages)", () => {
+  const items = Array.from({ length: 10 }, (_, i) => art(`dia-lleno-${i}`, 60000 + i * 1000));
+  const { days, index } = buildArchive(items, { nowMs: NOW, maxPerDay: 4 });
+  const lista = [...days.values()][0];
+  assert.equal(lista.length, 4);
+  assert.deepEqual(lista.map((x) => x.id), ["dia-lleno-0", "dia-lleno-1", "dia-lleno-2", "dia-lleno-3"]);
+  assert.equal(index.total, 4);
+});

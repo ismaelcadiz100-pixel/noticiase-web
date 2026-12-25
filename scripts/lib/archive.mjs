@@ -20,6 +20,10 @@ import path from "node:path";
 
 export const ARCHIVE_WINDOW_DAYS = 90;
 export const ARCHIVE_MAX_ARTICLES = 150000;
+// Cloudflare Pages (plan gratis) rechaza cualquier archivo de más de 25 MiB y tumba toda la publicación.
+// Cada titular pesa ~620 bytes: 20.000 por día son ~12 MB, con margen aunque los titulares se alarguen.
+// Si un día trae más, se conservan los más nuevos (la lista ya va ordenada de más nuevo a más antiguo).
+export const ARCHIVE_MAX_PER_DAY = 20000;
 export const ARCHIVE_VERSION = 1;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ARCHIVE_FIELDS = ["id", "titulo", "enlace", "fuente", "lang", "categoria", "categorias", "tags", "urgencia", "fecha_publicacion", "video"];
@@ -67,7 +71,7 @@ function isValidArchiveItem(item, minTs, maxTs) {
  * Agrupa los titulares por día. Devuelve el índice, los días y los fragmentos id → día.
  * Los titulares deben llegar ya deduplicados; aquí solo se filtran ventana, campos y tope.
  */
-export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_WINDOW_DAYS, maxArticles = ARCHIVE_MAX_ARTICLES } = {}) {
+export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_WINDOW_DAYS, maxArticles = ARCHIVE_MAX_ARTICLES, maxPerDay = ARCHIVE_MAX_PER_DAY } = {}) {
   const minTs = nowMs - windowDays * 86400000;
   const maxTs = nowMs + 10 * 60 * 1000;
   const seen = new Set();
@@ -84,6 +88,7 @@ export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_W
     const day = madridDay(item.fecha_publicacion);
     if (!day) continue;
     if (!days.has(day)) days.set(day, []);
+    if (days.get(day).length >= maxPerDay) continue;
     days.get(day).push(compactArchiveItem(item));
     const shard = idShard(item.id);
     if (!idShards.has(shard)) idShards.set(shard, {});
