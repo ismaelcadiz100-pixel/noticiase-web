@@ -131,11 +131,19 @@ export async function fetchArchiveIndex(opts) {
   }
 }
 
+// Un día con más de 10.000 titulares va en trozos: AAAA-MM-DD.json, AAAA-MM-DD.p2.json… (`parts` en el índice).
+async function fetchDayParts(base, day, index, opts) {
+  const parts = Math.min(Math.max(Number(index?.days?.find((d) => d?.day === day)?.parts) || 1, 1), 50);
+  const files = Array.from({ length: parts }, (_, i) => `${base}/${i === 0 ? day : `${day}.p${i + 1}`}.json`);
+  const chunks = await Promise.all(files.map((f) => fetchJson(f, opts).catch(() => [])));
+  return chunks.flatMap((c) => (Array.isArray(c) ? c : []));
+}
+
 export async function fetchArchiveDay(day, opts) {
   if (!isArchiveDay(day)) return [];
   try {
-    const data = await fetchJson(`/data/archivo/${day}.json`, opts);
-    return Array.isArray(data) ? data : [];
+    const index = await fetchArchiveIndex(opts);
+    return await fetchDayParts("/data/archivo", day, index, opts);
   } catch {
     return [];
   }
@@ -157,8 +165,8 @@ export async function fetchSectionArchiveIndex(slug, opts) {
 export async function fetchSectionArchiveDay(slug, day, opts) {
   if (!SECTION_SLUG_RE.test(String(slug || "")) || !isArchiveDay(day)) return [];
   try {
-    const data = await fetchJson(`/data/archivo/secciones/${slug}/${day}.json`, opts);
-    return Array.isArray(data) ? data : [];
+    const index = await fetchSectionArchiveIndex(slug, opts);
+    return await fetchDayParts(`/data/archivo/secciones/${slug}`, day, index, opts);
   } catch {
     return [];
   }
