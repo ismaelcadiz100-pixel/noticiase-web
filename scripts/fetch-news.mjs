@@ -48,7 +48,7 @@ const MAX_RECENT_ARTICLES = 9000;
 // De dónde se recupera el historial ya publicado (por defecto, la web en producción).
 const ARCHIVE_SOURCE_URL = (process.env.ARCHIVE_SOURCE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 const MAX_PER_FEED = 22;
-const CONCURRENCY = 8; // todo sale de Google News: ritmo moderado para evitar 429
+const CONCURRENCY = 6; // todo sale de Google News: ritmo moderado para evitar 429
 const FETCH_TIMEOUT_MS = 8000;
 
 const ALL_SECTION_SLUGS = [
@@ -404,7 +404,8 @@ async function fetchWithRetry(url, retries = 1) {
       });
       if (!res.ok) {
         if ((res.status === 429 || res.status >= 500) && attempt < retries) {
-          await new Promise((r) => setTimeout(r, 700 * (attempt + 1)));
+          // Google limita con 429 si se leen muchos feeds seguidos: espera creciente.
+          await new Promise((r) => setTimeout(r, (res.status === 429 ? 2500 : 700) * (attempt + 1)));
           continue;
         }
         throw new Error(`HTTP ${res.status}`);
@@ -571,7 +572,7 @@ async function main() {
   const tasks = FEEDS.map((feed) => async () => {
     const t0 = Date.now();
     try {
-      const xml = await fetchWithRetry(feed.url, 2);
+      const xml = await fetchWithRetry(feed.url, 4);
       const parsed = parseFeedXml(xml, feed);
       const latencyMs = Date.now() - t0;
       okFeeds++;
