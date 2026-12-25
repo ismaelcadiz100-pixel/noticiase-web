@@ -24,12 +24,14 @@ export const ARCHIVE_MAX_ARTICLES = 150000;
 // Un día con muchos titulares se parte en trozos de 10.000 (~6 MB): AAAA-MM-DD.json, AAAA-MM-DD.p2.json, ...
 // El índice anota cuántos trozos tiene cada día (`parts`, solo si son más de uno).
 export const ARCHIVE_PART_SIZE = 10000;
-// Titulares que se guardan por día según su antigüedad (hoy = 0). Suma máxima: 2×20.000 + 12×4.000 + 76×800 = 148.800.
-export const ARCHIVE_TIERS = [
-  { maxAge: 1, cap: 20000 },
-  { maxAge: 13, cap: 4000 },
-  { maxAge: Infinity, cap: 800 },
-];
+// Presupuesto de los 90 días (Ismael, 25/12: «mantener 90 días»):
+// - Los días recientes (hoy y los 2 anteriores) se guardan enteros (tope de seguridad por día).
+// - Se deja un 10 % de margen bajo el tope total para que la entrada diaria pueda crecer.
+// - Lo que sobra se reparte entre los días antiguos; solo se recorta lo que obliga el tope,
+//   y cuanto más antiguo el día, menos se guarda.
+export const ARCHIVE_FULL_DAYS_AGE = 2;
+export const ARCHIVE_RECENT_DAY_MAX = 40000;
+export const ARCHIVE_BUDGET_RATIO = 0.9;
 export const ARCHIVE_VERSION = 1;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** Parte una lista en trozos de `size`. Siempre devuelve al menos un trozo. */
@@ -85,7 +87,7 @@ function isValidArchiveItem(item, minTs, maxTs) {
  * Agrupa los titulares por día. Devuelve el índice, los días y los fragmentos id → día.
  * Los titulares deben llegar ya deduplicados; aquí solo se filtran ventana, campos y tope.
  */
-export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_WINDOW_DAYS, maxArticles = ARCHIVE_MAX_ARTICLES, partSize = ARCHIVE_PART_SIZE, tiers = ARCHIVE_TIERS } = {}) {
+export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_WINDOW_DAYS, maxArticles = ARCHIVE_MAX_ARTICLES, partSize = ARCHIVE_PART_SIZE, fullAge = ARCHIVE_FULL_DAYS_AGE, budgetRatio = ARCHIVE_BUDGET_RATIO } = {}) {
   const minTs = nowMs - windowDays * 86400000;
   const maxTs = nowMs + 10 * 60 * 1000;
   const seen = new Set();
@@ -105,11 +107,12 @@ export function buildArchive(items, { nowMs = Date.now(), windowDays = ARCHIVE_W
   // 2) Presupuesto por antigüedad: los días recientes enteros y los antiguos recortados, para que
   //    quepan los 90 días en el tope total (Ismael, 25/12: «mantener 90 días»).
   const today = madridDay(nowMs);
+  const caps = planCaps([...byDay].map(([day, list]) => ({ day, count: list.length })), today, { budget: Math.floor(maxArticles * budgetRatio), fullAge });
   const days = new Map();
   const idShards = new Map();
   let total = 0;
   for (const [day, list] of byDay) {
-    const keep = total >= maxArticles ? [] : selectDay(list, dayCap(day, today, tiers));
+    const keep = selectDay(list, caps.get(day) ?? 0);
     if (!keep.length) continue;
     days.set(day, keep.map(compactArchiveItem));
     for (const item of keep) {
@@ -135,10 +138,30 @@ function ageInDays(day, today) {
   return Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86400000);
 }
 
-export function dayCap(day, today, tiers = ARCHIVE_TIERS) {
-  const age = ageInDays(day, today);
-  for (const t of tiers) if (age <= t.maxAge) return t.cap;
-  return tiers.at(-1).cap;
+/**
+ * Tope de titulares por día. Los recientes (edad ≤ fullAge) van enteros (hasta ARCHIVE_RECENT_DAY_MAX);
+ * el resto del presupuesto se reparte entre los antiguos con peso 1/(1+edad/30), sin pasar de lo que
+ * cada día tiene (si todo cabe, no se recorta nada).
+ */
+export function planCaps(dayCounts, today, { budget, fullAge = ARCHIVE_FULL_DAYS_AGE, recentMax = ARCHIVE_RECENT_DAY_MAX } = {}) {
+  const caps = new Map();
+  const older = [];
+  let used = 0;
+  for (const { day, count } of dayCounts) {
+    const age = ageInDays(day, today);
+    if (age <= fullAge) { const c = Math.min(count, recentMax); caps.set(day, c); used += c; }
+    else older.push({ day, count, w: 1 / (1 + age / 30) });
+  }
+  const remaining = Math.max(0, budget - used);
+  const sum = (lambda) => older.reduce((t, d) => t + Math.min(d.count, Math.floor(lambda * d.w)), 0);
+  if (older.reduce((t, d) => t + d.count, 0) <= remaining) {
+    for (const d of older) caps.set(d.day, d.count);
+    return caps;
+  }
+  let lo = 0, hi = Math.max(...older.map((d) => d.count / d.w), 1);
+  for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (sum(mid) <= remaining) lo = mid; else hi = mid; }
+  for (const d of older) caps.set(d.day, Math.min(d.count, Math.floor(lo * d.w)));
+  return caps;
 }
 
 const URGENCY_RANK = { alta: 0, media: 1 };

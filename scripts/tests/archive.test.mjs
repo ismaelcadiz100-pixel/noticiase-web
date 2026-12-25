@@ -161,20 +161,27 @@ test("un día enorme se parte en trozos, el índice anota `parts` y la carga los
   assert.ok(!fs.existsSync(path.join(dir, `${day}.p2.json`)));
 });
 
-test("90 días: los recientes enteros, los antiguos recortados sin perder ninguna sección ni las urgentes", async () => {
+test("90 días: los recientes enteros, los antiguos solo se recortan si no caben y sin perder secciones ni urgentes", async () => {
   const mod = await import("../lib/archive.mjs");
   const cats = ["politica", "deportes", "ciencia"];
   const mk = (id, dayOffset, i) => art(`${id}-${i}`, dayOffset * DAY + i * 1000, { categoria: cats[i % 3], categorias: [cats[i % 3]], urgencia: i === 29 ? "alta" : "normal" });
   const items = [];
   for (let i = 0; i < 30; i++) items.push(mk("noticia-hoy", 0, i), mk("noticia-viejo", 20, i));
-  const { days, index } = buildArchive(items, { nowMs: NOW, tiers: [{ maxAge: 1, cap: 100 }, { maxAge: Infinity, cap: 6 }] });
+  // Cabe todo: no se borra nada.
+  assert.equal(buildArchive(items, { nowMs: NOW }).index.total, 60);
+  // No cabe: presupuesto 36 (maxArticles 40 × 0,9) → hoy entero (30) y el antiguo se queda con 6.
+  const { days, index } = buildArchive(items, { nowMs: NOW, maxArticles: 40 });
   const lista = [...days.entries()];
   assert.equal(lista[0][1].length, 30);
-  const viejo = lista.find(([, l]) => l.length === 6)[1];
+  const viejo = lista[1][1];
+  assert.equal(viejo.length, 6);
   assert.deepEqual([...new Set(viejo.map((x) => x.categoria))].sort(), [...cats].sort());
   assert.ok(viejo.some((x) => x.id === "noticia-viejo-29"));
   assert.equal(index.total, 36);
-  assert.equal(mod.dayCap("2026-12-19", "2026-12-19"), 20000);
-  assert.equal(mod.dayCap("2026-12-10", "2026-12-19"), 4000);
-  assert.equal(mod.dayCap("2026-10-01", "2026-12-19"), 800);
+  // Reparto: los días más antiguos reciben menos y la suma respeta el presupuesto.
+  const counts = [{ day: "2026-12-19", count: 28000 }, { day: "2026-12-10", count: 5000 }, { day: "2026-11-10", count: 5000 }, { day: "2026-09-30", count: 5000 }];
+  const caps = mod.planCaps(counts, "2026-12-19", { budget: 33000 });
+  assert.equal(caps.get("2026-12-19"), 28000);
+  assert.ok(caps.get("2026-12-10") > caps.get("2026-11-10") && caps.get("2026-11-10") > caps.get("2026-09-30"));
+  assert.ok([...caps.values()].reduce((a, b) => a + b, 0) <= 33000);
 });
