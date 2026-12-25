@@ -328,12 +328,12 @@ for (const grupo of GRUPOS) {
 // Horóscopo (unos pocos feeds, sección propia): diario, semanal y por signos.
 const SIGNOS = ["Aries", "Tauro", "Géminis", "Cáncer", "Leo", "Virgo", "Libra", "Escorpio", "Sagitario", "Capricornio", "Acuario", "Piscis"];
 for (const consulta of ["horóscopo de hoy", "horóscopo semanal", "horóscopo del amor", "horóscopo chino", "predicciones astrológicas año nuevo"]) {
-  const q = encodeURIComponent(`${consulta} when:3d`).replace(/%20/g, "+");
-  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${consulta}`, categoria: "horoscopo", google: true, max: 20 });
+  const q = encodeURIComponent(`${consulta} when:1d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${consulta}`, categoria: "horoscopo", google: true, max: 10 });
 }
 for (const signo of SIGNOS) {
-  const q = encodeURIComponent(`horóscopo ${signo} when:3d`).replace(/%20/g, "+");
-  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${signo}`, categoria: "horoscopo", google: true, max: 12 });
+  const q = encodeURIComponent(`horóscopo ${signo} when:1d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${signo}`, categoria: "horoscopo", google: true, max: 6 });
 }
 
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).

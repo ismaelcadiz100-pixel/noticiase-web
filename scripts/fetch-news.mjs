@@ -616,7 +616,9 @@ async function main() {
     const tokens = titleTokens(item.titulo);
     let isDup = false;
     for (let i = 0; i < recentTokenWindow.length; i++) {
-      if (jaccardSimilarity(tokens, recentTokenWindow[i].tokens) >= 0.72) {
+      // Horóscopo: los titulares de cada medio son casi iguales entre sí; solo se descartan los casi idénticos.
+      const umbral = item.categoria === "horoscopo" ? 0.97 : 0.72;
+      if (jaccardSimilarity(tokens, recentTokenWindow[i].tokens) >= umbral) {
         if (!recentTokenWindow[i].item.imagen && item.imagen) {
           recentTokenWindow[i].item.imagen = item.imagen;
         }
