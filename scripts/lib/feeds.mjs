@@ -336,10 +336,78 @@ for (const signo of SIGNOS) {
   FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · Horóscopo · ${signo}`, categoria: "horoscopo", google: true, max: 6 });
 }
 
+// 8) Cuarenta grupos más (25/12), con más peso en las secciones con menos noticias.
+const GRUPOS_40 = [
+  // Ciberseguridad
+  { g: "Ciberseguridad empresa", cat: "ccn-cert", q: ["ciberseguridad empresas pymes", "ataque informático hospital", "fraude bancario online", "robo de identidad", "malware Android", "vulnerabilidad Windows parche", "seguridad Microsoft Google fallo", "ENS Esquema Nacional de Seguridad", "NIS2 directiva ciberseguridad", "contraseñas filtradas", "estafa SMS smishing", "deepfake estafa"] },
+  { g: "Ciberdefensa y amenazas", cat: "ccn-cert", q: ["APT grupo hacker estatal", "ciberguerra", "infraestructuras críticas ataque", "ransomware España víctima", "Europol ciberdelincuentes", "Guardia Civil ciberdelito", "bots desinformación", "cifrado privacidad"] },
+  // Inteligencia y defensa
+  { g: "Defensa y seguridad", cat: "cni", q: ["contratos defensa España", "Eurofighter F-35", "submarino S-80", "misiles defensa antiaérea", "ejército ucraniano", "OTAN cumbre gasto", "operaciones militares España exterior", "drones militares", "Indra defensa", "base de Rota Morón"] },
+  { g: "Inteligencia y geopolítica", cat: "cni", q: ["servicios de inteligencia", "espías detenidos", "CNI Gobierno secretos oficiales", "geopolítica análisis", "Real Instituto Elcano informe", "sanciones Rusia", "Indo-Pacífico", "Mediterráneo seguridad"] },
+  // Motor
+  { g: "Coches y movilidad", cat: "motor", q: ["coches nuevos lanzamiento", "SUV eléctrico", "Plan Moves ayudas coche eléctrico", "prueba de coche", "matriculaciones diciembre", "BYD Tesla China", "Toyota híbridos", "coches de segunda mano", "seguros de coche", "ITV normativa"] },
+  { g: "Motor competición", cat: "motor", q: ["Fórmula 1 resultados", "MotoGP carrera", "Rally Dakar", "Mundial de Rallys", "Fórmula E", "NASCAR IndyCar", "Alonso Aston Martin", "Sainz Williams", "Pedrosa Acosta Márquez", "Le Mans resistencia"] },
+  // Empleo
+  { g: "Mercado laboral", cat: "empleo", q: ["paro registrado", "afiliados Seguridad Social", "contratos indefinidos", "despidos ERE", "ofertas de empleo", "salario medio España", "bajas laborales", "trabajo temporal campaña Navidad", "jóvenes empleo", "mujeres brecha salarial"] },
+  { g: "Empleo público y formación", cat: "empleo", q: ["oposiciones convocatoria", "empleo público plazas", "curso formación empleo", "SEPE prestaciones", "ingreso mínimo vital", "subsidio desempleo", "prácticas becarios", "teletrabajo ley"] },
+  // Espacio
+  { g: "Misiones espaciales", cat: "espacio", q: ["Artemis Luna misión", "Starship lanzamiento", "Blue Origin New Glenn", "Estación Espacial Internacional", "Marte rover", "sonda espacial", "telescopio espacial", "satélite lanzado", "Ariane 6", "China Tiangong"] },
+  { g: "Astronomía y cielo", cat: "espacio", q: ["lluvia de estrellas", "eclipse", "cometa visible", "planeta descubierto exoplaneta", "agujeros negros descubrimiento", "luna llena", "aurora boreal", "observatorio astronomía España"] },
+  // Agricultura
+  { g: "Campo y ganadería", cat: "agricultura", q: ["agricultores precios origen", "cosecha de aceituna", "precio del aceite", "ganaderos dermatosis nodular", "peste porcina", "cereal cosecha precio", "regadíos trasvase", "cooperativas agroalimentarias", "ASAJA COAG UPA", "tractorada protestas", "Mercosur agricultores", "viñedo vendimia"] },
+  { g: "Pesca y alimentación", cat: "agricultura", q: ["pesca flota", "acuicultura", "industria alimentaria", "exportación de frutas", "fresas Huelva", "cítricos naranja", "jamón ibérico", "queso leche precio"] },
+  // Biomedicina
+  { g: "Investigación biomédica", cat: "biomedicina", q: ["ensayo clínico fase 3", "terapia CAR-T", "vacuna ARN mensajero", "CRISPR edición genética", "inteligencia artificial diagnóstico", "medicina personalizada", "Alzheimer fármaco", "resistencia antibióticos", "biotecnología empresa", "Instituto de Salud Carlos III", "CNIO investigación cáncer", "trasplante avance"] },
+  // Criptomonedas
+  { g: "Cripto y finanzas digitales", cat: "criptomonedas", q: ["bitcoin precio hoy", "ethereum ETF", "Solana XRP", "Binance regulación", "Coinbase", "Strategy bitcoin tesorería", "memecoins", "euro digital BCE", "tokenización activos", "hackeo criptomonedas", "minería bitcoin", "CBDC"] },
+  // Ecosistema
+  { g: "Ecosistema y sostenibilidad", cat: "ecosistema", q: ["sostenibilidad empresas ESG", "huella de carbono", "ley de clima", "parques nacionales", "espacios protegidos Doñana", "mar Menor", "biodiversidad pérdida", "agua potable restricciones", "contaminación plásticos", "ecologismo protestas", "Greenpeace WWF", "economía azul"] },
+  // Gastronomía
+  { g: "Cocina y vinos", cat: "gastronomia", q: ["recetas fáciles", "recetas de Navidad", "restaurantes nuevos", "estrella Michelin 2027", "guía Repsol soles", "vinos premios", "bodegas Jerez", "cava Navidad", "cocina andaluza", "dulces típicos", "cafés cafeterías", "cócteles coctelería"] },
+  // Inmobiliaria
+  { g: "Vivienda y suelo", cat: "inmobiliaria", q: ["precio vivienda segunda mano", "compraventas INE", "hipotecas firmadas", "alquiler subida precios", "vivienda protegida", "suelo público vivienda", "SAREB Sepes vivienda", "desahucios", "pisos turísticos", "inversión inmobiliaria socimi", "promotoras", "Euríbor hoy"] },
+  // Moda
+  { g: "Moda y tendencias", cat: "moda", q: ["moda tendencias invierno", "Zara Mango Inditex", "desfile", "diseñador español", "ropa deportiva", "zapatillas lanzamiento", "bolsos lujo", "Louis Vuitton Gucci", "moda de segunda mano", "estilo celebrities alfombra roja", "joyas", "gafas"] },
+  // Renovables
+  { g: "Energía y renovables", cat: "renovables", q: ["fotovoltaica récord", "parque eólico marino", "baterías almacenamiento", "hidrógeno verde proyecto", "autoconsumo comunidad energética", "precio luz mercado mayorista", "red eléctrica apagón", "REE Redeia", "Iberdrola renovables", "Naturgy Endesa", "geotermia", "coche eléctrico carga"] },
+  // Generalistas reforzadas
+  { g: "Política nacional", cat: "politica", q: ["Congreso votación ley", "Senado PP bloqueo", "Gobierno Consejo de Ministros aprueba", "PSOE congreso", "PP Génova", "Vox Abascal", "Sumar Podemos", "Junts Puigdemont", "ERC Junqueras", "presupuestos prórroga", "financiación Cataluña", "Fiscal general juicio"] },
+  { g: "Política internacional", cat: "internacional", q: ["Trump aranceles", "Putin Zelenski negociación", "Netanyahu", "Xi Jinping Trump", "Milei", "Sheinbaum", "Lula Brasil", "Maduro Venezuela", "Macron", "Starmer", "Merz", "Meloni"] },
+  { g: "Economía y mercados", cat: "economia", q: ["IBEX 35 cierre", "Wall Street cierre", "euro dólar cambio", "Brent petróleo", "Banco Central Europeo tipos", "IPC adelantado", "PIB España trimestre", "deuda pública", "bancos beneficios", "bonos rentabilidad", "oro máximo histórico", "Nasdaq tecnológicas"] },
+  { g: "Tecnología y gadgets", cat: "tecnologia", q: ["iPhone nuevo", "Samsung Galaxy", "Google Pixel", "ChatGPT novedades", "Gemini Google IA", "Claude Anthropic", "Meta IA", "Nvidia resultados", "portátiles análisis", "auriculares", "smartwatch", "televisores OLED"] },
+  { g: "Fútbol", cat: "deportes", q: ["Real Madrid hoy", "Barcelona hoy", "Atlético hoy", "LaLiga jornada resultados", "Champions League resultados", "Copa del Rey sorteo", "fichajes invierno", "Selección española convocatoria", "Premier League jornada", "Serie A Bundesliga", "Mundial 2026 clasificados", "árbitros VAR polémica"] },
+  { g: "Otros deportes", cat: "deportes", q: ["baloncesto Liga Endesa", "NBA resultados", "tenis ATP", "Alcaraz", "ciclismo", "atletismo récord", "natación", "balonmano", "voleibol", "rugby", "esquí nieve", "Juegos Olímpicos Invierno"] },
+  { g: "Ciencia y descubrimientos", cat: "ciencia", q: ["descubrimiento científico", "estudio Nature Science", "universidad investigadores españoles", "inteligencia artificial ciencia", "arqueología", "paleontología", "cambio climático estudio", "fusión nuclear", "física", "químicos premio", "evolución humana", "océanos profundos"] },
+  { g: "Salud pública", cat: "salud", q: ["gripe casos", "covid casos", "vacunación campaña", "cribado cáncer", "atención primaria", "médicos huelga", "listas de espera sanidad", "medicamentos desabastecimiento", "salud mental jóvenes", "alimentación ultraprocesados", "tabaco vapeadores", "obesidad infantil"] },
+  { g: "Cultura y espectáculos", cat: "cultura", q: ["estreno película", "concierto gira", "teatro estreno", "festival", "premios cine", "novela premio", "exposición museo", "serie estreno plataforma", "televisión programa", "famosos pareja", "Eurovisión", "videojuegos lanzamiento"] },
+  { g: "Sucesos y tribunales", cat: "sucesos", q: ["detenido", "investigan muerte", "accidente tráfico fallecidos", "incendio vivienda", "operación policial", "juicio sentencia", "violencia machista", "robos", "narcotráfico incautación", "estafa detenidos", "desaparecida búsqueda", "tiroteo"] },
+  { g: "Educación y universidad", cat: "educacion", q: ["universidades ranking", "profesores huelga", "oposiciones docentes", "selectividad notas", "FP matrícula", "becas MEC", "fracaso escolar", "móviles en clase", "ley educativa", "máster precio", "Erasmus", "colegios concertados"] },
+  { g: "Viajes y turismo", cat: "viajes", q: ["escapadas puente", "turistas llegadas récord", "aeropuerto retrasos", "huelga aerolíneas", "hoteles precio", "Renfe trenes", "viajar barato", "destinos 2027", "Canarias turismo", "Baleares turismo", "cruceros", "nieve estaciones esquí"] },
+  { g: "Horóscopo extra", cat: "horoscopo", q: ["horóscopo mañana", "horóscopo mensual enero 2027", "tarot hoy", "astrología Luna", "numerología", "compatibilidad signos", "predicciones 2027", "horóscopo Mhoni Vidente"] },
+  { g: "Mundo hispano", cat: "internacional", q: ["México noticias", "Argentina noticias", "Colombia noticias", "Chile noticias", "Perú noticias", "Venezuela noticias", "Cuba noticias", "Uruguay Paraguay noticias", "Centroamérica noticias", "Estados Unidos latinos"] },
+  { g: "Mundo en inglés", cat: "internacional", q: ["Ukraine Russia latest", "Gaza ceasefire", "Trump administration", "UK politics", "China economy", "Europe energy", "India news", "Africa news"], lang: "en", hl: "en-US", gl: "US", ceid: "US:en" },
+  { g: "Sociedad y tendencias", cat: "cultura", q: ["redes sociales tendencia viral", "influencers", "natalidad", "vivienda jóvenes", "soledad", "religión", "inmigración integración", "feminismo igualdad", "LGBTI", "voluntariado", "ONG solidaridad", "Navidad tradiciones"] },
+  { g: "Clima y naturaleza", cat: "ecosistema", q: ["AEMET aviso", "borrasca", "nevadas", "calor récord", "lluvias inundaciones", "DANA", "incendios", "reservas embalses", "glaciares", "huracanes", "terremoto hoy", "volcán La Palma"] },
+  { g: "Transporte e infraestructuras", cat: "economia", q: ["Renfe retrasos", "Adif obras", "AVE nuevas líneas", "puertos Algeciras", "carreteras autovía obra", "metro Madrid Barcelona", "aeropuerto ampliación", "peajes autopistas", "transporte público abono", "logística camiones"] },
+  { g: "Empresas y negocios", cat: "economia", q: ["Telefónica", "Santander BBVA", "Repsol", "Iberdrola", "Inditex resultados", "Mercadona", "El Corte Inglés", "Amazon España", "startups ronda inversión", "fusión OPA", "Indra", "Airbus"] },
+  { g: "Ocio y fin de semana", cat: "cultura", q: ["planes fin de semana", "qué hacer Navidad", "mercadillos navideños", "cartelera cine", "ferias y fiestas", "senderismo", "parques de atracciones", "conciertos esta semana"] },
+  { g: "Defensa civil y emergencias", cat: "sucesos", q: ["UME emergencias", "bomberos rescate", "Protección Civil alerta", "112 emergencias", "apagón", "evacuados", "rescate montaña", "naufragio", "incendio forestal", "temporal marítimo"] },
+];
+for (const grupo of GRUPOS_40) {
+  const ed = grupo.hl ? { hl: grupo.hl, gl: grupo.gl, ceid: grupo.ceid } : { hl: "es", gl: "ES", ceid: "ES:es" };
+  const lang = grupo.lang ? { lang: grupo.lang } : {};
+  for (const consulta of grupo.q) {
+    const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+    FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=${ed.hl}&gl=${ed.gl}&ceid=${ed.ceid}`, fuente: `Google News · ${grupo.g} · ${consulta}`, categoria: grupo.cat, google: true, max: 30, ...lang });
+  }
+}
+
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).
 const vistos = new Set();
+const urlsVistas = new Set();
 export const FEEDS = FEEDS_GENERADOS.filter((f) => {
-  if (vistos.has(f.fuente)) return false;
+  if (vistos.has(f.fuente) || urlsVistas.has(f.url)) return false;
   vistos.add(f.fuente);
+  urlsVistas.add(f.url);
   return true;
 });
