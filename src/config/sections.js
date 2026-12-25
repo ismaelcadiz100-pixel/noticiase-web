@@ -411,7 +411,7 @@ export const SECTIONS = [
   {
     slug: "horoscopo",
     label: "Horóscopo",
-    subtitle: "Predicciones diarias, semanales y por signos",
+    subtitle: "Entretenimiento sin base científica: predicciones diarias, semanales y por signos",
     accent: "#8b5cf6",
     icon: "Sparkles",
     seoTitle: "Horóscopo — Hoy, Semanal y por Signos | NOTICIASE 24 H",
