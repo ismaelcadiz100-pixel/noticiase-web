@@ -48,7 +48,7 @@ const MAX_RECENT_ARTICLES = 9000;
 // De dónde se recupera el historial ya publicado (por defecto, la web en producción).
 const ARCHIVE_SOURCE_URL = (process.env.ARCHIVE_SOURCE_URL || "https://noticiase.xyz").replace(/\/+$/, "");
 const MAX_PER_FEED = 22;
-const CONCURRENCY = 18;
+const CONCURRENCY = 8; // todo sale de Google News: ritmo moderado para evitar 429
 const FETCH_TIMEOUT_MS = 8000;
 
 const ALL_SECTION_SLUGS = [
@@ -167,7 +167,8 @@ function normalizeUrl(raw) {
   try {
     const u = new URL(raw.trim());
     if (u.protocol !== "https:" && u.protocol !== "http:") return "";
-    if (u.hostname.includes("news.google.com")) return "";
+    // Google News: solo se admiten los enlaces de artículo (redirigen al medio original).
+    if (u.hostname === "news.google.com" && !/^\/(rss\/)?(articles|read)\//.test(u.pathname)) return "";
     for (const key of [...u.searchParams.keys()]) {
       if (/^(utm_|fbclid|gclid|ref$|source$|mc_cid|mc_eid)/i.test(key)) {
         u.searchParams.delete(key);
@@ -319,7 +320,17 @@ function parseFeedXml(rawXml, feed) {
   let m;
   while ((m = blockRe.exec(xml)) !== null && items.length < perFeedLimit) {
     const block = m[1];
-    const titulo = cleanText(extractTag(block, "title"), 220);
+    let titulo = cleanText(extractTag(block, "title"), 220);
+    // Google News: el medio real va en <source> y como sufijo " - Medio" del titular.
+    let fuenteItem = feed.fuente;
+    if (feed.google) {
+      const medio = cleanText(extractTag(block, "source"), 80);
+      if (medio) {
+        fuenteItem = medio;
+        const suf = ` - ${medio}`;
+        if (titulo.endsWith(suf)) titulo = titulo.slice(0, -suf.length).trim();
+      }
+    }
     if (!titulo || titulo.length < 10) continue;
 
     let rawLink = "";
@@ -339,7 +350,7 @@ function parseFeedXml(rawXml, feed) {
     if (!enlace) continue;
     if (isPromoOrCoupon(enlace, titulo)) continue;
 
-    const rawDesc = extractTag(block, "description") || extractTag(block, "summary") || "";
+    const rawDesc = feed.google ? "" : (extractTag(block, "description") || extractTag(block, "summary") || "");
     const rawContent = extractTag(block, "content:encoded") || extractTag(block, "content") || "";
     const descripcion = cleanText(rawDesc || rawContent, 280);
 
@@ -353,7 +364,7 @@ function parseFeedXml(rawXml, feed) {
     if (!fecha_publicacion) continue;
     const cls = classifyArticle(titulo, descripcion, feed.categoria);
 
-    const lang = detectArticleLang(feed.fuente, titulo, descripcion, feed.lang);
+    const lang = detectArticleLang(fuenteItem, titulo, descripcion, feed.lang);
     // Art. 32.2 y 129 bis LPI: de los medios externos solo se publica titular, medio, hora y enlace.
     // El resumen y la imagen del feed se usan para clasificar, pero no se guardan ni se muestran.
     items.push({
@@ -363,7 +374,7 @@ function parseFeedXml(rawXml, feed) {
       enlace,
       imagen: "",
       video: extractYouTubeVideoId(block),
-      fuente: feed.fuente,
+      fuente: fuenteItem,
       lang,
       categoria: cls.categoria,
       categorias: cls.categorias,
@@ -559,7 +570,7 @@ async function main() {
   const tasks = FEEDS.map((feed) => async () => {
     const t0 = Date.now();
     try {
-      const xml = await fetchWithRetry(feed.url, 1);
+      const xml = await fetchWithRetry(feed.url, 2);
       const parsed = parseFeedXml(xml, feed);
       const latencyMs = Date.now() - t0;
       okFeeds++;
