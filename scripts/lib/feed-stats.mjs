@@ -14,16 +14,22 @@ export function emptyStats() {
   return { version: 1, updatedAt: null, cycle: 0, feeds: {} };
 }
 
-export async function loadPublishedFeedStats({ baseUrl, fetchImpl = globalThis.fetch, log = console } = {}) {
+export async function loadPublishedFeedStats({ baseUrl, fetchImpl = globalThis.fetch, log = console, attempts = 3 } = {}) {
   const root = String(baseUrl || "").replace(/\/+$/, "");
   if (!root || typeof fetchImpl !== "function") return emptyStats();
-  try {
-    const res = await fetchImpl(`${root}/data/feeds-stats.json`, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) return emptyStats();
-    const data = await res.json();
-    if (data && typeof data === "object" && data.feeds && typeof data.feeds === "object") return { ...emptyStats(), ...data };
-  } catch (err) {
-    log.warn?.(`[descarte] historial de feeds no disponible: ${err.message}`);
+  // Misma cabecera que el archivo: sin User-Agent propio la web publicada puede rechazar la petición y el historial se perdía en cada ciclo.
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const res = await fetchImpl(`${root}/data/feeds-stats.json`, { signal: AbortSignal.timeout(15000), headers: { accept: "application/json", "user-agent": "NOTICIASE-archivo/1.0" } });
+      if (res.status === 404) return emptyStats();
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data && typeof data === "object" && data.feeds && typeof data.feeds === "object") return { ...emptyStats(), ...data };
+      throw new Error("formato inesperado");
+    } catch (err) {
+      log.warn?.(`[descarte] historial de feeds no disponible (intento ${i + 1}/${attempts}): ${err.message}`);
+      await new Promise((r) => setTimeout(r, 500 * (i + 1)));
+    }
   }
   return emptyStats();
 }

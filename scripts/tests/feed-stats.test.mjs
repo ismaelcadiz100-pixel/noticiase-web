@@ -47,3 +47,17 @@ test("cada categoría conserva un mínimo de feeds activos", () => {
   const p = planCycle(feeds, st);
   assert.ok(feeds.length - p.skipped.size - p.probes.size >= MIN_ACTIVE_PER_CATEGORY);
 });
+
+import { loadPublishedFeedStats } from "../lib/feed-stats.mjs";
+test("el historial publicado se pide con User-Agent y se reintenta", async () => {
+  let calls = 0, ua = null;
+  const fake = async (_u, opts) => {
+    calls++; ua = opts.headers["user-agent"];
+    if (calls === 1) return { ok: false, status: 403 };
+    return { ok: true, status: 200, json: async () => ({ cycle: 7, feeds: { a: { streak: 3 } } }) };
+  };
+  const s = await loadPublishedFeedStats({ baseUrl: "https://x.test", fetchImpl: fake, log: {} });
+  assert.equal(s.cycle, 7);
+  assert.equal(calls, 2);
+  assert.ok(ua);
+});
