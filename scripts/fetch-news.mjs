@@ -582,17 +582,26 @@ async function main() {
   console.log(`[descarte] ciclo ${plan.cycle}: ${plan.skipped.size} feeds descartados sin leer, ${plan.probes.size} pruebas de reactivación`);
 
   // Entrada automática de fuentes: sondeo de medios candidatos, fuentes a prueba y búsquedas por temas del momento.
-  const auto = process.env.ARCHIVE_SOURCE_URL !== "off" ? await loadPublishedAuto({ baseUrl: ARCHIVE_SOURCE_URL }) : emptyAuto();
-  const leidosDominios = new Set(FEEDS.filter((f) => !f.google).map((f) => { try { return new URL(f.url).hostname.replace(/^www\./, ""); } catch { return ""; } }));
-  const autoPlan = planificar(auto, plan.cycle, { yaLeidos: leidosDominios });
-  const sondeados = [];
-  await runPool(autoPlan.porSondear.map((dom) => async () => {
-    if (nivelMedio(auto.dominios[dom]?.medio).nivel === "X") { registrarSondeo(auto, dom, "", plan.cycle); return; }
-    const url = await sondearDominio(dom).catch(() => "");
-    registrarSondeo(auto, dom, url, plan.cycle);
-    if (url) sondeados.push(dom);
-  }), 5);
-  const feedsAuto = [...feedsDeAuto(auto, [...autoPlan.aceptados, ...sondeados]), ...feedsDeTemas(auto)];
+  let auto = emptyAuto();
+  let feedsAuto = [];
+  try {
+    auto = process.env.ARCHIVE_SOURCE_URL !== "off" ? await loadPublishedAuto({ baseUrl: ARCHIVE_SOURCE_URL }) : emptyAuto();
+    const leidosDominios = new Set(FEEDS.filter((f) => !f.google).map((f) => { try { return new URL(f.url).hostname.replace(/^www\./, ""); } catch { return ""; } }));
+    const autoPlan = planificar(auto, plan.cycle, { yaLeidos: leidosDominios });
+    const sondeados = [];
+    await runPool(autoPlan.porSondear.map((dom) => async () => {
+      if (nivelMedio(auto.dominios[dom]?.medio).nivel === "X") { registrarSondeo(auto, dom, "", plan.cycle); return; }
+      const url = await sondearDominio(dom).catch(() => "");
+      registrarSondeo(auto, dom, url, plan.cycle);
+      if (url) sondeados.push(dom);
+    }), 5);
+    feedsAuto = [...feedsDeAuto(auto, [...autoPlan.aceptados, ...sondeados]), ...feedsDeTemas(auto)];
+    console.log(`[auto] ciclo ${plan.cycle}: ${autoPlan.porSondear.length} dominios sondeados (${sondeados.length} con RSS), ${feedsAuto.length} fuentes automáticas en lectura`);
+  } catch (err) {
+    // Las fuentes automáticas nunca deben impedir la actualización normal.
+    console.warn(`[auto] desactivadas en este ciclo: ${err.message}`);
+    feedsAuto = [];
+  }
   const feedsRun = [...FEEDS, ...feedsAuto];
   console.log(`[auto] ciclo ${plan.cycle}: ${autoPlan.porSondear.length} dominios sondeados (${sondeados.length} con RSS), ${feedsAuto.length} fuentes automáticas en lectura`);
 
@@ -805,11 +814,15 @@ async function main() {
   };
 
   const nuevoStats = applyResults(feedStats, FEEDS, resultadosFeed, { cycle: plan.cycle, nowIso });
-  anotarMedios(auto, mediosVistos, OUTLET_DOMAINS);
-  anotarTemas(auto, (trendingTopics || []).slice(0, 12).map((t) => t.query || t.term), plan.cycle, { excluir: new Set(FEEDS.map((f) => f.fuente.toLowerCase())) });
-  aplicarResultados(auto, resultadosFeed, plan.cycle, nowIso);
-  fs.writeFileSync(path.join(DATA_DIR, "fuentes-auto.json"), JSON.stringify(auto));
-  console.log(`[auto] estado tras el ciclo: ${JSON.stringify(resumenAuto(auto))}`);
+  try {
+    anotarMedios(auto, mediosVistos, OUTLET_DOMAINS);
+    anotarTemas(auto, (trendingTopics || []).slice(0, 12).map((t) => t.query || t.term), plan.cycle, { excluir: new Set(FEEDS.map((f) => f.fuente.toLowerCase())) });
+    aplicarResultados(auto, resultadosFeed, plan.cycle, nowIso);
+    fs.writeFileSync(path.join(DATA_DIR, "fuentes-auto.json"), JSON.stringify(auto));
+    console.log(`[auto] estado tras el ciclo: ${JSON.stringify(resumenAuto(auto))}`);
+  } catch (err) {
+    console.warn(`[auto] no se pudo guardar el estado: ${err.message}`);
+  }
   fs.writeFileSync(path.join(DATA_DIR, "feeds-stats.json"), JSON.stringify(nuevoStats));
   const feedsDescartados = Object.values(nuevoStats.feeds).filter((x) => x.discarded).length;
   console.log(`[descarte] feeds descartados tras este ciclo: ${feedsDescartados}`);
