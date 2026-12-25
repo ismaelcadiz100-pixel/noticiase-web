@@ -137,11 +137,44 @@ test("el archivo se reparte por sección para los filtros de días", async () =>
   assert.ok(fs.existsSync(path.join(dir, "secciones", "politica", "2026-12-10.json")));
 });
 
-test("un día con más titulares que el tope conserva los más nuevos (límite de 25 MiB por archivo en Pages)", () => {
-  const items = Array.from({ length: 10 }, (_, i) => art(`dia-lleno-${i}`, 60000 + i * 1000));
-  const { days, index } = buildArchive(items, { nowMs: NOW, maxPerDay: 4 });
-  const lista = [...days.values()][0];
-  assert.equal(lista.length, 4);
-  assert.deepEqual(lista.map((x) => x.id), ["dia-lleno-0", "dia-lleno-1", "dia-lleno-2", "dia-lleno-3"]);
-  assert.equal(index.total, 4);
+test("un día enorme se parte en trozos, el índice anota `parts` y la carga los une", async () => {
+  const items = Array.from({ length: 25 }, (_, i) => art(`gran-dia-${String(i).padStart(2, "0")}`, 60000 + i * 1000));
+  const archive = buildArchive(items, { nowMs: NOW, partSize: 10 });
+  assert.equal(archive.index.days[0].parts, 3);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arch-"));
+  writeArchive(archive, dir);
+  const day = archive.index.days[0].day;
+  for (const f of [`${day}.json`, `${day}.p2.json`, `${day}.p3.json`]) assert.ok(fs.existsSync(path.join(dir, f)), f);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, `${day}.p3.json`))).length, 5);
+  assert.ok(fs.existsSync(path.join(dir, "secciones", "politica", `${day}.p2.json`)));
+  const files = new Map();
+  const walk = (d, rel = "") => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel + e.name; e.isDirectory() ? walk(path.join(d, e.name), r + "/") : files.set(r, fs.readFileSync(path.join(d, e.name), "utf8")); } };
+  walk(dir);
+  const fetchImpl = async (url) => {
+    const key = new URL(url).pathname.replace("/data/archivo/", "");
+    return files.has(key) ? { ok: true, status: 200, json: async () => JSON.parse(files.get(key)) } : { ok: false, status: 404 };
+  };
+  const loaded = await loadPublishedArchive({ baseUrl: "https://x.test", fetchImpl, nowMs: NOW, strict: true });
+  assert.equal(loaded.items.length, 25);
+  // al encoger el día, los trozos sobrantes se borran
+  writeArchive(buildArchive(items.slice(0, 5), { nowMs: NOW, partSize: 10 }), dir);
+  assert.ok(!fs.existsSync(path.join(dir, `${day}.p2.json`)));
+});
+
+test("90 días: los recientes enteros, los antiguos recortados sin perder ninguna sección ni las urgentes", async () => {
+  const mod = await import("../lib/archive.mjs");
+  const cats = ["politica", "deportes", "ciencia"];
+  const mk = (id, dayOffset, i) => art(`${id}-${i}`, dayOffset * DAY + i * 1000, { categoria: cats[i % 3], categorias: [cats[i % 3]], urgencia: i === 29 ? "alta" : "normal" });
+  const items = [];
+  for (let i = 0; i < 30; i++) items.push(mk("noticia-hoy", 0, i), mk("noticia-viejo", 20, i));
+  const { days, index } = buildArchive(items, { nowMs: NOW, tiers: [{ maxAge: 1, cap: 100 }, { maxAge: Infinity, cap: 6 }] });
+  const lista = [...days.entries()];
+  assert.equal(lista[0][1].length, 30);
+  const viejo = lista.find(([, l]) => l.length === 6)[1];
+  assert.deepEqual([...new Set(viejo.map((x) => x.categoria))].sort(), [...cats].sort());
+  assert.ok(viejo.some((x) => x.id === "noticia-viejo-29"));
+  assert.equal(index.total, 36);
+  assert.equal(mod.dayCap("2026-12-19", "2026-12-19"), 20000);
+  assert.equal(mod.dayCap("2026-12-10", "2026-12-19"), 4000);
+  assert.equal(mod.dayCap("2026-10-01", "2026-12-19"), 800);
 });
