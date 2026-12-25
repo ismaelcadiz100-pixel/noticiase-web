@@ -16,6 +16,7 @@ export default function Estadisticas() {
   const [loading, setLoading] = useState(true);
   const [healthFilter, setHealthFilter] = useState("all"); // "all" | "ok" | "err"
   const [feedQuery, setFeedQuery] = useState("");
+  const [feedLimit, setFeedLimit] = useState(120); // con ~2.000 fuentes, pintarlas todas a la vez pesa en el móvil
   const [vitals, setVitals] = useState(() => getLiveVitals());
   const { consent, openPreferences } = useConsent();
   const rumAllowed = consent?.analytics === true;
@@ -307,7 +308,7 @@ export default function Estadisticas() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-y-auto pr-1" tabIndex={0} role="region" aria-label="Estado de cada fuente RSS">
-              {filteredFeeds.map((f, i) => (
+              {filteredFeeds.slice(0, feedLimit).map((f, i) => (
                 <div
                   key={`${f.fuente}-${i}`}
                   className="flex items-center justify-between gap-2 px-3 py-2 rounded-md border font-mono text-[11px]"
@@ -327,6 +328,16 @@ export default function Estadisticas() {
                 </div>
               ))}
             </div>
+            {filteredFeeds.length > feedLimit && (
+              <button
+                type="button"
+                onClick={() => setFeedLimit((n) => n + 240)}
+                className="mt-3 px-3 py-2 rounded-md border font-mono text-[11px] cursor-pointer"
+                style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}
+              >
+                Mostrar más fuentes ({filteredFeeds.length - feedLimit} restantes)
+              </button>
+            )}
           </div>
         )}
         <CoffeeDonateInline />

@@ -136,3 +136,58 @@ test("el archivo se reparte por sección para los filtros de días", async () =>
   assert.deepEqual(idx.days.map((d) => d.day), ["2026-12-19", "2026-12-10"]);
   assert.ok(fs.existsSync(path.join(dir, "secciones", "politica", "2026-12-10.json")));
 });
+
+test("un día enorme se parte en trozos, el índice anota `parts` y la carga los une", async () => {
+  const items = Array.from({ length: 25 }, (_, i) => art(`gran-dia-${String(i).padStart(2, "0")}`, 60000 + i * 1000));
+  const archive = buildArchive(items, { nowMs: NOW, partSize: 10 });
+  assert.equal(archive.index.days[0].parts, 3);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arch-"));
+  writeArchive(archive, dir);
+  const day = archive.index.days[0].day;
+  for (const f of [`${day}.json`, `${day}.p2.json`, `${day}.p3.json`]) assert.ok(fs.existsSync(path.join(dir, f)), f);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, `${day}.p3.json`))).length, 5);
+  assert.ok(fs.existsSync(path.join(dir, "secciones", "politica", `${day}.p2.json`)));
+  const files = new Map();
+  const walk = (d, rel = "") => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel + e.name; e.isDirectory() ? walk(path.join(d, e.name), r + "/") : files.set(r, fs.readFileSync(path.join(d, e.name), "utf8")); } };
+  walk(dir);
+  const fetchImpl = async (url) => {
+    const key = new URL(url).pathname.replace("/data/archivo/", "");
+    return files.has(key) ? { ok: true, status: 200, json: async () => JSON.parse(files.get(key)) } : { ok: false, status: 404 };
+  };
+  const loaded = await loadPublishedArchive({ baseUrl: "https://x.test", fetchImpl, nowMs: NOW, strict: true });
+  assert.equal(loaded.items.length, 25);
+  // al encoger el día, los trozos sobrantes se borran
+  writeArchive(buildArchive(items.slice(0, 5), { nowMs: NOW, partSize: 10 }), dir);
+  assert.ok(!fs.existsSync(path.join(dir, `${day}.p2.json`)));
+});
+
+test("90 días: los recientes enteros, los antiguos solo se recortan si no caben y sin perder secciones ni urgentes", async () => {
+  const mod = await import("../lib/archive.mjs");
+  const cats = ["politica", "deportes", "ciencia"];
+  const mk = (id, dayOffset, i) => art(`${id}-${i}`, dayOffset * DAY + i * 1000, { categoria: cats[i % 3], categorias: [cats[i % 3]], urgencia: i === 29 ? "alta" : "normal" });
+  const items = [];
+  for (let i = 0; i < 30; i++) items.push(mk("noticia-hoy", 0, i), mk("noticia-viejo", 20, i));
+  // Cabe todo: no se borra nada.
+  assert.equal(buildArchive(items, { nowMs: NOW }).index.total, 60);
+  // No cabe: presupuesto 36 (maxArticles 40 × 0,9) → hoy entero (30) y el antiguo se queda con 6.
+  const { days, index } = buildArchive(items, { nowMs: NOW, maxArticles: 40, minOld: 0 });
+  const lista = [...days.entries()];
+  assert.equal(lista[0][1].length, 30);
+  const viejo = lista[1][1];
+  assert.equal(viejo.length, 6);
+  assert.deepEqual([...new Set(viejo.map((x) => x.categoria))].sort(), [...cats].sort());
+  assert.ok(viejo.some((x) => x.id === "noticia-viejo-29"));
+  assert.equal(index.total, 36);
+  // Reparto: los días más antiguos reciben menos y la suma respeta el presupuesto.
+  const counts = [{ day: "2026-12-19", count: 28000 }, { day: "2026-12-10", count: 5000 }, { day: "2026-11-10", count: 5000 }, { day: "2026-09-30", count: 5000 }];
+  const caps = mod.planCaps(counts, "2026-12-19", { budget: 33000 });
+  assert.equal(caps.get("2026-12-19"), 28000);
+  assert.ok(caps.get("2026-12-10") > caps.get("2026-11-10") && caps.get("2026-11-10") > caps.get("2026-09-30"));
+  assert.ok([...caps.values()].reduce((a, b) => a + b, 0) <= 33000);
+  // Mínimo por día antiguo: aunque el presupuesto sea ajustado, ningún día baja de 200 (o de lo que tenga).
+  const muchos = Array.from({ length: 80 }, (_, i) => ({ day: new Date(Date.parse("2026-12-10T00:00:00Z") - i * 86400000).toISOString().slice(0, 10), count: i === 5 ? 50 : 5000 }));
+  const caps2 = mod.planCaps([{ day: "2026-12-19", count: 28000 }, ...muchos], "2026-12-19", { budget: 60000 });
+  assert.equal(caps2.get(muchos[5].day), 50);
+  assert.ok([...caps2.entries()].filter(([d]) => d !== "2026-12-19").every(([, c]) => c >= 50 && (c === 50 || c >= 200)));
+  assert.ok([...caps2.values()].reduce((a, b) => a + b, 0) <= 60000);
+});
