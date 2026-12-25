@@ -408,6 +408,21 @@ export const SECTIONS = [
       { id: "agu", label: "Agua y PAC", keys: ["riego", "sequía", "embalse", "subvención", "política agraria"] },
     ],
   },
+  {
+    slug: "horoscopo",
+    label: "Horóscopo",
+    subtitle: "Predicciones diarias, semanales y por signos",
+    accent: "#8b5cf6",
+    icon: "Sparkles",
+    seoTitle: "Horóscopo — Hoy, Semanal y por Signos | NOTICIASE 24 H",
+    seoDesc: "Titulares de horóscopo y astrología: predicciones del día, de la semana y de cada signo del zodiaco.",
+    subcats: [
+      { id: "all", label: "Todo", keys: [] },
+      { id: "hoy", label: "Hoy", keys: ["hoy", "diario", "día"] },
+      { id: "sem", label: "Semanal", keys: ["semanal", "semana", "mensual"] },
+      { id: "amo", label: "Amor", keys: ["amor", "pareja", "compatibilidad"] },
+    ],
+  },
 ];
 
 export const SECTION_MAP = Object.fromEntries(SECTIONS.map((s) => [s.slug, s]));

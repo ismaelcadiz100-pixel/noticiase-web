@@ -119,6 +119,7 @@ const AUDIENCE = {
   renovables: "Hogares y empresas interesados en energía y sostenibilidad",
   ecosistema: "Interesados en medio ambiente y clima",
   gastronomia: "Aficionados a la cocina y la restauración",
+  horoscopo: "Aficionados a la astrología y las predicciones",
   moda: "Público de moda, tendencias y consumo",
   viajes: "Viajeros y personas que planifican escapadas",
   educacion: "Familias, estudiantes y docentes",
