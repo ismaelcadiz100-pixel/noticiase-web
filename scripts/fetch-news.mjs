@@ -603,7 +603,6 @@ async function main() {
     feedsAuto = [];
   }
   const feedsRun = [...FEEDS, ...feedsAuto];
-  console.log(`[auto] ciclo ${plan.cycle}: ${autoPlan.porSondear.length} dominios sondeados (${sondeados.length} con RSS), ${feedsAuto.length} fuentes automáticas en lectura`);
 
   const tasks = feedsRun.map((feed) => async () => {
     const t0 = Date.now();
