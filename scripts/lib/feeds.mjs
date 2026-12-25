@@ -198,6 +198,104 @@ for (const consulta of [
   });
 }
 
+// 4) Más ediciones de Google News (países hispanos y anglófonos), con sus 8 temas.
+const EDICIONES_EXTRA = [
+  { n: "Bolivia", hl: "es-419", gl: "BO", ceid: "BO:es-419" },
+  { n: "Paraguay", hl: "es-419", gl: "PY", ceid: "PY:es-419" },
+  { n: "Costa Rica", hl: "es-419", gl: "CR", ceid: "CR:es-419" },
+  { n: "Panamá", hl: "es-419", gl: "PA", ceid: "PA:es-419" },
+  { n: "República Dominicana", hl: "es-419", gl: "DO", ceid: "DO:es-419" },
+  { n: "Guatemala", hl: "es-419", gl: "GT", ceid: "GT:es-419" },
+  { n: "Honduras", hl: "es-419", gl: "HN", ceid: "HN:es-419" },
+  { n: "El Salvador", hl: "es-419", gl: "SV", ceid: "SV:es-419" },
+  { n: "Nicaragua", hl: "es-419", gl: "NI", ceid: "NI:es-419" },
+  { n: "Cuba", hl: "es-419", gl: "CU", ceid: "CU:es-419" },
+  { n: "Puerto Rico", hl: "es-419", gl: "PR", ceid: "PR:es-419" },
+  { n: "Canadá", hl: "en-CA", gl: "CA", ceid: "CA:en", lang: "en" },
+  { n: "Australia", hl: "en-AU", gl: "AU", ceid: "AU:en", lang: "en" },
+  { n: "Irlanda", hl: "en-IE", gl: "IE", ceid: "IE:en", lang: "en" },
+  { n: "India", hl: "en-IN", gl: "IN", ceid: "IN:en", lang: "en" },
+  { n: "Sudáfrica", hl: "en-ZA", gl: "ZA", ceid: "ZA:en", lang: "en" },
+  { n: "Nueva Zelanda", hl: "en-NZ", gl: "NZ", ceid: "NZ:en", lang: "en" },
+];
+for (const e of EDICIONES_EXTRA) {
+  const q = `hl=${e.hl}&gl=${e.gl}&ceid=${e.ceid}`;
+  const lang = e.lang ? { lang: e.lang } : {};
+  FEEDS_GENERADOS.push({ url: `${GN}?${q}`, fuente: `Google News · ${e.n} · Portada`, categoria: "internacional", google: true, max: 60, ...lang });
+  for (const tema of TEMAS) {
+    FEEDS_GENERADOS.push({ url: `${GN}/headlines/section/topic/${tema.t}?${q}`, fuente: `Google News · ${e.n} · ${tema.n}`, categoria: tema.cat, google: true, max: 60, ...lang });
+  }
+}
+
+// 5) Provincias y grandes ciudades de España: noticias locales por tema.
+const PROVINCIAS = [
+  "Almería", "Cádiz", "Córdoba", "Granada", "Huelva", "Jaén", "Málaga", "Sevilla", "Huesca", "Teruel", "Zaragoza", "Asturias", "Baleares",
+  "Las Palmas", "Santa Cruz de Tenerife", "Cantabria", "Ávila", "Burgos", "León", "Palencia", "Salamanca", "Segovia", "Soria", "Valladolid", "Zamora",
+  "Albacete", "Ciudad Real", "Cuenca", "Guadalajara", "Toledo", "Barcelona", "Girona", "Lleida", "Tarragona", "Alicante", "Castellón", "Valencia",
+  "Badajoz", "Cáceres", "A Coruña", "Lugo", "Ourense", "Pontevedra", "Madrid", "Murcia", "Navarra", "Álava", "Guipúzcoa", "Vizcaya", "La Rioja",
+  "Ceuta", "Melilla", "Jerez de la Frontera", "Vigo", "Gijón", "Bilbao", "San Sebastián", "Pamplona", "Santander", "Marbella", "Algeciras",
+];
+const TEMAS_LOCALES = [
+  { s: "sucesos", cat: "sucesos" },
+  { s: "economía empresas", cat: "economia" },
+  { s: "deportes fútbol", cat: "deportes" },
+  { s: "cultura fiestas", cat: "cultura" },
+  { s: "sanidad hospital", cat: "salud" },
+  { s: "ayuntamiento alcalde pleno", cat: "politica" },
+  { s: "turismo", cat: "viajes" },
+  { s: "educación universidad", cat: "educacion" },
+];
+for (const prov of PROVINCIAS) {
+  for (const tl of TEMAS_LOCALES) {
+    const q = encodeURIComponent(`${prov} ${tl.s} when:2d`).replace(/%20/g, "+");
+    FEEDS_GENERADOS.push({
+      url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`,
+      fuente: `Google News · ${prov} · ${tl.s}`,
+      categoria: tl.cat,
+      google: true,
+      max: 30,
+    });
+  }
+}
+
+// 6) Más búsquedas temáticas (España y mundo) y en inglés.
+const BUSQUEDAS_EXTRA = {
+  politica: ["Vox", "Sumar Yolanda Díaz", "Podemos", "ERC Junts", "PNV Bildu", "Isabel Díaz Ayuso", "Pedro Sánchez Feijóo debate", "moción de censura", "indultos amnistía", "corrupción investigación judicial", "CGPJ jueces", "Defensor del Pueblo", "Tribunal de Cuentas", "financiación autonómica", "inmigración regularización", "Casa Real Felipe VI", "elecciones autonómicas", "elecciones municipales", "Parlamento de Andalucía", "Parlament de Catalunya"],
+  internacional: ["Unión Europea cumbre", "Brexit Reino Unido", "Argentina economía", "Venezuela Maduro", "Nicaragua Ortega", "Perú política", "Chile Boric Kast", "Bolivia gobierno", "Ecuador Noboa", "Panamá canal", "Haití crisis", "Siria", "Líbano Hezbolá", "Turquía Erdogan", "Pakistán India", "Taiwán", "Corea del Norte", "Sudán conflicto", "Etiopía", "Nigeria", "Egipto", "Arabia Saudí", "Emiratos Dubái", "Canadá Trudeau", "Australia gobierno", "Groenlandia", "Ártico", "Mar Rojo hutíes"],
+  economia: ["Reserva Federal tipos de interés", "Bolsa Wall Street Nasdaq", "oro precio", "deuda pública prima de riesgo", "déficit público", "PIB crecimiento", "Eurostat", "OPEP petróleo", "aranceles comercio", "fusiones adquisiciones OPA", "Banco Sabadell BBVA", "Mercadona", "El Corte Inglés", "Amazon Walmart", "Airbus Boeing", "Seat Volkswagen", "Repsol Cepsa", "Endesa Naturgy", "Inditex Mango", "salarios convenios", "jubilación edad", "ERTE despidos", "huelga sindicatos", "cooperativas pymes"],
+  tecnologia: ["Nvidia", "Google Gemini", "Anthropic Claude", "Microsoft Copilot", "Apple Vision", "iOS Android actualización", "Starlink satélite internet", "Windows 11", "ordenadores portátiles", "móviles lanzamiento", "realidad virtual", "drones", "impresión 3D", "computación cuántica", "TikTok", "X Twitter Musk", "Telegram", "Spotify", "YouTube", "Steam videojuegos", "Nintendo Switch", "Xbox", "PlayStation 5"],
+  deportes: ["Barça Real Madrid clásico", "Mbappé Vinicius", "Lamine Yamal", "Champions League sorteo", "Europa League", "Liga Femenina", "Selección femenina", "Rafa Nadal", "Carlos Alcaraz", "Fernando Alonso", "Marc Márquez", "Tour de Francia", "Vuelta a España", "Roland Garros Wimbledon", "Open de Australia", "NFL", "MLB béisbol", "boxeo", "UFC MMA", "atletismo", "natación", "golf", "Copa América", "Mundial de clubes", "Mundial de baloncesto", "Euroliga", "Real Madrid baloncesto", "Barça baloncesto"],
+  ciencia: ["cambio climático informe", "terremoto", "volcán erupción", "huracán tormenta", "dinosaurios", "genética ADN", "neurociencia cerebro", "física partículas CERN", "química materiales", "matemáticas", "energía nuclear fusión", "océanos", "biodiversidad especies", "gripe aviar", "Antártida"],
+  salud: ["vacunas", "cáncer tratamiento", "diabetes", "salud mental depresión", "alimentación saludable", "sueño insomnio", "ejercicio salud", "Alzheimer Parkinson", "enfermedades raras", "sarampión", "dengue", "farmacias", "médicos huelga", "urgencias colapso", "donación de órganos"],
+  cultura: ["cine español", "Pedro Almodóvar", "Premios Goya nominaciones", "Premios Grammy", "Premios Princesa de Asturias", "Nobel de Literatura", "Festival de San Sebastián", "Feria del Libro", "Museo del Prado", "Teatro Real ópera", "conciertos gira", "Rosalía", "Bad Bunny", "Taylor Swift", "reality televisión", "MasterChef", "La Casa de Papel", "Netflix series", "Disney Marvel", "Star Wars", "Reyes Magos cabalgata", "Navidad lotería", "Nochevieja campanadas"],
+  sucesos: ["tribunales sentencia", "juicio jurado", "terrorismo", "crimen asesinato", "estafa fraude", "incendio forestal", "accidente aéreo", "temporal inundaciones DANA", "ola de frío calor", "tráfico accidentes mortales", "Policía detiene", "operación antidroga", "fugitivo detenido", "rescate montaña", "naufragio patera"],
+};
+for (const [categoria, consultas] of Object.entries(BUSQUEDAS_EXTRA)) {
+  for (const consulta of consultas) {
+    const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+    FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · ${consulta}`, categoria, google: true, max: 40 });
+  }
+}
+// Las mismas búsquedas internacionales leídas desde México y Argentina.
+for (const ed of [{ n: "MX", hl: "es-419", gl: "MX", ceid: "MX:es-419" }, { n: "AR", hl: "es-419", gl: "AR", ceid: "AR:es-419" }, { n: "CO", hl: "es-419", gl: "CO", ceid: "CO:es-419" }]) {
+  for (const consulta of BUSQUEDAS.internacional.slice(0, 15).concat(BUSQUEDAS.economia.slice(0, 8), BUSQUEDAS.deportes.slice(0, 8))) {
+    const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+    FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=${ed.hl}&gl=${ed.gl}&ceid=${ed.ceid}`, fuente: `Google News · ${ed.n} · ${consulta}`, categoria: BUSQUEDAS.deportes.includes(consulta) ? "deportes" : BUSQUEDAS.economia.includes(consulta) ? "economia" : "internacional", google: true, max: 30 });
+  }
+}
+const EN_EXTRA = [
+  ["Ukraine war", "internacional"], ["Middle East", "internacional"], ["White House Trump", "internacional"], ["European Union", "internacional"],
+  ["stock market", "economia"], ["inflation interest rates", "economia"], ["oil prices", "economia"], ["bitcoin", "criptomonedas"],
+  ["OpenAI Anthropic Google AI", "tecnologia"], ["Apple Samsung smartphone", "tecnologia"], ["ransomware attack", "ccn-cert"], ["data breach", "ccn-cert"],
+  ["NASA SpaceX", "espacio"], ["climate change", "ciencia"], ["cancer research", "salud"], ["La Liga Real Madrid Barcelona", "deportes"],
+  ["Champions League", "deportes"], ["NBA", "deportes"], ["Formula 1", "deportes"], ["Spain news", "politica"], ["Hollywood movies", "cultura"], ["travel tourism", "viajes"],
+];
+for (const [consulta, categoria] of EN_EXTRA) {
+  const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=en-US&gl=US&ceid=US:en`, fuente: `Google News · ${consulta} (EN)`, categoria, google: true, max: 40, lang: "en" });
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=en-GB&gl=GB&ceid=GB:en`, fuente: `Google News · ${consulta} (EN-GB)`, categoria, google: true, max: 40, lang: "en" });
+}
+
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).
 const vistos = new Set();
 export const FEEDS = FEEDS_GENERADOS.filter((f) => {
