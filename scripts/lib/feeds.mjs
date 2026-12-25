@@ -402,11 +402,70 @@ for (const grupo of GRUPOS_40) {
   }
 }
 
+// 9) Tanda de Navidad y fin de año (25/12) y poda de feeds que no devolvían nada en 48 h.
+const GRUPO_NAVIDAD = { g: "Navidad y fin de año", cat: "cultura", q: ["Nochevieja campanadas", "uvas Nochevieja", "cabalgata de Reyes", "Roscón de Reyes", "mercadillos de Navidad", "belenes", "Papá Noel", "cena de Navidad precio", "regalos de Navidad", "Lotería del Niño premios", "Año Nuevo 2027", "fuegos artificiales fin de año"] };
+for (const consulta of GRUPO_NAVIDAD.q) {
+  const q = encodeURIComponent(`${consulta} when:2d`).replace(/%20/g, "+");
+  FEEDS_GENERADOS.push({ url: `${GN}/search?q=${q}&hl=es&gl=ES&ceid=ES:es`, fuente: `Google News · ${GRUPO_NAVIDAD.g} · ${consulta}`, categoria: GRUPO_NAVIDAD.cat, google: true, max: 30 });
+}
+const SIN_NOTICIAS = new Set([
+  "Google News · Albacete · ayuntamiento alcalde pleno",
+  "Google News · Badajoz · ayuntamiento alcalde pleno",
+  "Google News · Bilbao · ayuntamiento alcalde pleno",
+  "Google News · Bolivia · Nacional",
+  "Google News · Campo y ganadería · tractorada protestas",
+  "Google News · Castellón · ayuntamiento alcalde pleno",
+  "Google News · Ceuta · ayuntamiento alcalde pleno",
+  "Google News · Ciberdefensa y amenazas · APT grupo hacker estatal",
+  "Google News · Ciberdefensa y amenazas · Europol ciberdelincuentes",
+  "Google News · Ciberdefensa y amenazas · Guardia Civil ciberdelito",
+  "Google News · Ciberdefensa y amenazas · ciberguerra",
+  "Google News · Ciberseguridad empresa · ataque informático hospital",
+  "Google News · Coches y movilidad · Plan Moves ayudas coche eléctrico",
+  "Google News · Costa Rica · Nacional",
+  "Google News · Ecosistema y sostenibilidad · ecologismo protestas",
+  "Google News · Ecuador · Nacional",
+  "Google News · Educación y universidad · selectividad notas",
+  "Google News · El Salvador · Nacional",
+  "Google News · Gijón · ayuntamiento alcalde pleno",
+  "Google News · Guatemala · Nacional",
+  "Google News · Guipúzcoa · educación universidad",
+  "Google News · Honduras · Nacional",
+  "Google News · Inteligencia y geopolítica · CNI Gobierno secretos oficiales",
+  "Google News · Jerez de la Frontera · educación universidad",
+  "Google News · Marbella · ayuntamiento alcalde pleno",
+  "Google News · Marbella · educación universidad",
+  "Google News · Melilla · ayuntamiento alcalde pleno",
+  "Google News · Motor competición · Pedrosa Acosta Márquez",
+  "Google News · Murcia · ayuntamiento alcalde pleno",
+  "Google News · Nicaragua · Nacional",
+  "Google News · Ourense · ayuntamiento alcalde pleno",
+  "Google News · Panamá · Nacional",
+  "Google News · Paraguay · Nacional",
+  "Google News · Pontevedra · ayuntamiento alcalde pleno",
+  "Google News · Puerto Rico · Nacional",
+  "Google News · Religión y Vaticano · Ramadán islam",
+  "Google News · República Dominicana · Nacional",
+  "Google News · Santander · ayuntamiento alcalde pleno",
+  "Google News · Uruguay · Nacional",
+  "Google News · Vizcaya · ayuntamiento alcalde pleno",
+  "Google News · Vizcaya · cultura fiestas",
+  "Google News · Vizcaya · deportes fútbol",
+  "Google News · Vizcaya · economía empresas",
+  "Google News · Vizcaya · educación universidad",
+  "Google News · Vizcaya · sanidad hospital",
+  "Google News · naufragio patera",
+  "Google News · selectividad EBAU",
+  "Google News · Álava · ayuntamiento alcalde pleno",
+  "Google News · Álava · cultura fiestas",
+  "Google News · Álava · educación universidad",
+]);
+
 // Los nombres de fuente deben ser únicos (los comprueba validate-release).
 const vistos = new Set();
 const urlsVistas = new Set();
 export const FEEDS = FEEDS_GENERADOS.filter((f) => {
-  if (vistos.has(f.fuente) || urlsVistas.has(f.url)) return false;
+  if (SIN_NOTICIAS.has(f.fuente) || vistos.has(f.fuente) || urlsVistas.has(f.url)) return false;
   vistos.add(f.fuente);
   urlsVistas.add(f.url);
   return true;
