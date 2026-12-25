@@ -23,10 +23,14 @@ async function main() {
   const basePaths = [
     "/", "/resumen-expres", "/actualidad", "/servicios", "/luz-hoy",
     "/carburantes", "/euribor-hoy", "/boe-hoy", "/ultima-hora",
+    "/politica", "/internacional", "/economia", "/tecnologia", "/deportes", "/ciencia", "/salud",
   ];
-  const articlePaths = editorialChanged
-    ? ACTUALIDAD_ARTICLES.map((article) => `/actualidad/${article.slug}`)
-    : [];
+  // Siempre se avisan las crónicas de los últimos 3 días (aunque el commit no toque los datos editoriales);
+  // si cambió el contenido editorial, se avisan todas.
+  const recentCutoff = Date.now() - 3 * 24 * 3600 * 1000;
+  const articlePaths = ACTUALIDAD_ARTICLES
+    .filter((article) => article?.slug && (editorialChanged || new Date(article.fechaPublicacion || 0).getTime() >= recentCutoff))
+    .map((article) => `/actualidad/${article.slug}`);
   const urls = [...new Set([...basePaths, ...articlePaths].map((path) => `${SITE_URL}${path}`))];
 
   const response = await fetch("https://api.indexnow.org/indexnow", {
