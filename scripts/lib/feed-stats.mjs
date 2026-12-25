@@ -7,6 +7,7 @@
 //  - Cada categoría conserva siempre al menos MIN_ACTIVE_PER_CATEGORY feeds activos (los que más novedades dieron).
 export const DISCARD_AFTER = 36;
 export const PROBE_EVERY = 48;
+export const DISCARD_FAIL_AFTER = 12; // fuentes directas que fallan 12 ciclos seguidos (~1 día); los fallos de Google (429) nunca descartan
 export const MIN_ACTIVE_PER_CATEGORY = 8;
 
 export function emptyStats() {
@@ -69,9 +70,15 @@ export function applyResults(stats, feeds, results, { cycle, nowIso }) {
           if (!s.discarded && s.streak >= DISCARD_AFTER) { s.discarded = true; s.discardedCycle = cycle; s.discardedAt = nowIso; }
         }
       }
-      // Fallo: ni suma ni reinicia la racha.
+      else if (!r.google) {
+        // Fuente directa caída (403/404/timeout) muchos ciclos seguidos: se descarta y se prueba de vez en cuando.
+        s.failStreak = (s.failStreak || 0) + 1;
+        if (!s.discarded && s.failStreak >= DISCARD_FAIL_AFTER) { s.discarded = true; s.discardedCycle = cycle; s.discardedAt = nowIso; }
+      }
+      // Fallo de Google (429, 5xx): ni suma ni reinicia la racha.
+      if (r.ok) s.failStreak = 0;
     }
-    if (s.streak || s.totalNew || s.discarded) next.feeds[f.fuente] = s;
+    if (s.streak || s.failStreak || s.totalNew || s.discarded) next.feeds[f.fuente] = s;
   }
   // Se olvidan los feeds que ya no están en la configuración.
   for (const k of Object.keys(next.feeds)) if (!nombres.has(k)) delete next.feeds[k];

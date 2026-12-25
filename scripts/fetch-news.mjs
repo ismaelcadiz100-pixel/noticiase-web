@@ -604,7 +604,7 @@ async function main() {
   const resultadosFeed = new Map();
   FEEDS.forEach((feed, i) => {
     const h = feedHealth.find((x) => x.fuente === feed.fuente);
-    if (h && !h.descartado) resultadosFeed.set(feed.fuente, { ok: h.ok, nuevas: 0 });
+    if (h && !h.descartado) resultadosFeed.set(feed.fuente, { ok: h.ok, nuevas: 0, google: feed.google === true });
   });
   for (let bi = 0; bi < batches.length; bi++) {
     const parsed = batches[bi];
