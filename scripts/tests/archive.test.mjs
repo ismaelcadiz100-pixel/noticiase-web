@@ -170,7 +170,7 @@ test("90 días: los recientes enteros, los antiguos solo se recortan si no caben
   // Cabe todo: no se borra nada.
   assert.equal(buildArchive(items, { nowMs: NOW }).index.total, 60);
   // No cabe: presupuesto 36 (maxArticles 40 × 0,9) → hoy entero (30) y el antiguo se queda con 6.
-  const { days, index } = buildArchive(items, { nowMs: NOW, maxArticles: 40 });
+  const { days, index } = buildArchive(items, { nowMs: NOW, maxArticles: 40, minOld: 0 });
   const lista = [...days.entries()];
   assert.equal(lista[0][1].length, 30);
   const viejo = lista[1][1];
@@ -184,4 +184,10 @@ test("90 días: los recientes enteros, los antiguos solo se recortan si no caben
   assert.equal(caps.get("2026-12-19"), 28000);
   assert.ok(caps.get("2026-12-10") > caps.get("2026-11-10") && caps.get("2026-11-10") > caps.get("2026-09-30"));
   assert.ok([...caps.values()].reduce((a, b) => a + b, 0) <= 33000);
+  // Mínimo por día antiguo: aunque el presupuesto sea ajustado, ningún día baja de 200 (o de lo que tenga).
+  const muchos = Array.from({ length: 80 }, (_, i) => ({ day: new Date(Date.parse("2026-12-10T00:00:00Z") - i * 86400000).toISOString().slice(0, 10), count: i === 5 ? 50 : 5000 }));
+  const caps2 = mod.planCaps([{ day: "2026-12-19", count: 28000 }, ...muchos], "2026-12-19", { budget: 60000 });
+  assert.equal(caps2.get(muchos[5].day), 50);
+  assert.ok([...caps2.entries()].filter(([d]) => d !== "2026-12-19").every(([, c]) => c >= 50 && (c === 50 || c >= 200)));
+  assert.ok([...caps2.values()].reduce((a, b) => a + b, 0) <= 60000);
 });
