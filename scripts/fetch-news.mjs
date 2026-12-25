@@ -19,6 +19,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildStoryClusters } from "./lib/cluster-engine.mjs";
 import { FEEDS } from "./lib/feeds.mjs";
+import { loadPublishedFeedStats, planCycle, applyResults, emptyStats } from "./lib/feed-stats.mjs";
 import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-feed.mjs";
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
 import { extractYouTubeVideoId } from "./lib/youtube.mjs";
@@ -569,8 +570,18 @@ async function main() {
   let newCount = 0;
   const feedHealth = [];
 
+  // Descarte automático: se salta lo que lleva días sin aportar noticias (con pruebas periódicas para reactivarlo).
+  const feedStats = process.env.ARCHIVE_SOURCE_URL !== "off" ? await loadPublishedFeedStats({ baseUrl: ARCHIVE_SOURCE_URL }) : emptyStats();
+  const plan = planCycle(FEEDS, feedStats);
+  console.log(`[descarte] ciclo ${plan.cycle}: ${plan.skipped.size} feeds descartados sin leer, ${plan.probes.size} pruebas de reactivación`);
+
   const tasks = FEEDS.map((feed) => async () => {
     const t0 = Date.now();
+    if (plan.skipped.has(feed.fuente)) {
+      feedHealth.push({ fuente: feed.fuente, categoria: feed.categoria, ok: true, items: 0, latencyMs: 0, descartado: true });
+      okFeeds++;
+      return [];
+    }
     try {
       const xml = await fetchWithRetry(feed.url, 4);
       const parsed = parseFeedXml(xml, feed);
@@ -590,12 +601,20 @@ async function main() {
   if (okFeeds === 0) {
     throw new Error("Ninguna fuente RSS respondió correctamente; se conserva el último conjunto válido y se aborta la publicación de datos nuevos.");
   }
-  for (const parsed of batches) {
+  const resultadosFeed = new Map();
+  FEEDS.forEach((feed, i) => {
+    const h = feedHealth.find((x) => x.fuente === feed.fuente);
+    if (h && !h.descartado) resultadosFeed.set(feed.fuente, { ok: h.ok, nuevas: 0, google: feed.google === true });
+  });
+  for (let bi = 0; bi < batches.length; bi++) {
+    const parsed = batches[bi];
+    const rf = resultadosFeed.get(FEEDS[bi].fuente);
     for (const item of parsed) {
       const ts = new Date(item.fecha_publicacion).getTime();
       if (!Number.isFinite(ts) || ts < minAllowedTs) continue;
       if (!existingMap.has(item.id)) {
         newCount++;
+        if (rf) rf.nuevas++;
         existingMap.set(item.id, item);
       } else {
         const old = existingMap.get(item.id);
@@ -746,7 +765,13 @@ async function main() {
     lastCheckedAt: nowIso,
   };
 
+  const nuevoStats = applyResults(feedStats, FEEDS, resultadosFeed, { cycle: plan.cycle, nowIso });
+  fs.writeFileSync(path.join(DATA_DIR, "feeds-stats.json"), JSON.stringify(nuevoStats));
+  const feedsDescartados = Object.values(nuevoStats.feeds).filter((x) => x.discarded).length;
+  console.log(`[descarte] feeds descartados tras este ciclo: ${feedsDescartados}`);
+
   const feedsHealthPayload = {
+    feedsDescartados,
     version: "22.1.2",
     checkedAt: nowIso,
     feedsOk: okFeeds,
