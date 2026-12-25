@@ -2,10 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { nivelMedio, apareceEnPortada } from "../lib/fiabilidad.mjs";
 
-test("excluye sátira y medios sancionados", () => {
+test("excluye sátira y medios sancionados", async () => {
   assert.equal(nivelMedio("El Mundo Today").nivel, "X");
   assert.equal(nivelMedio("Sputnik Mundo").nivel, "X");
   assert.ok(nivelMedio("RT en Español").motivo.includes("UE"));
+  const { registroFiabilidad } = await import("../lib/fiabilidad.mjs");
+  const r = JSON.stringify(registroFiabilidad({ nowIso: "x", excluidas: { Sputnik: { motivo: "m", titulares: 2 } }, porNivel: { X: 2 } }));
+  assert.ok(!r.includes("Sputnik"));
 });
 test("agencias, organismos y medios de referencia son A", () => {
   for (const n of ["Europa Press", "EFE", "El País", "Ministerio de Sanidad", "AEMET", "Reuters", "La Vanguardia"]) assert.equal(nivelMedio(n).nivel, "A", n);

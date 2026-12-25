@@ -4,23 +4,23 @@
 //  B  Medios de las listas que mantiene NOTICIASE (RSS directos revisados).
 //  C  Medio desconocido llegado por Google News: se muestra en su sección, pero no entra en portada ni en «última hora»
 //     hasta que al menos otro medio publique la misma historia.
-//  X  Excluido: sátira presentada como noticia, medios sancionados por la UE por desinformación, suplantaciones de dominio o granjas de contenido.
+//  X  Excluido: publicaciones satíricas o medios con difusión suspendida en la UE (motivo objetivo y verificable).
 export const CRITERIOS = [
   "A: agencias, organismos oficiales y medios de referencia con responsables identificables.",
   "B: medios revisados por NOTICIASE y leídos directamente de su RSS.",
   "C: medio desconocido que llega por Google News; fuera de portada hasta que otro medio cuente lo mismo.",
-  "X: excluido por sátira presentada como noticia, sanción de la UE por desinformación, suplantación de dominio o granja de contenido.",
+  "X: excluido por ser publicación satírica o tener la difusión suspendida en la UE.",
   "Ninguna valoración garantiza que una noticia concreta sea cierta: los titulares enlazan siempre al medio original.",
 ];
 
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
 
+// Solo motivos objetivos y comprobables en una fuente oficial; no se hacen juicios sobre medios concretos.
 export const EXCLUIDOS = [
-  { patron: /^(el mundo today|the onion|el jueves|the babylon bee|hay noticia|el deforma|the daily mash|el mundo today)\b/, motivo: "Sátira o humor presentado con formato de noticia." },
-  { patron: /^(rt|rt en espanol|actualidad rt|russia today|sputnik|sputnik mundo|sputnik news)\b/, motivo: "Difusión suspendida en la UE por desinformación (Reglamento (UE) 2022/350 y sucesivos)." },
-  { patron: /^(pravda|tass|ria novosti|cgtn|global times)\b/, motivo: "Medio de propaganda estatal sin independencia editorial." },
-  { patron: /^(patria y libertad|el correo de espana|periodista digital falso|noticias falsas)\b/, motivo: "Suplantación de marca o granja de contenido detectada." },
-  { patron: /^(.*\b(clickbait|viral news|trending news|noticias virales)\b.*)$/, motivo: "Granja de contenido viral." },
+  // Publicaciones que se declaran a sí mismas satíricas o de humor.
+  { patron: /^(el mundo today|the onion|el jueves|the babylon bee|the daily mash)\b/, motivo: "Publicación satírica o de humor." },
+  // Difusión suspendida en la UE: Reglamento (UE) 2022/350 del Consejo y modificaciones (DOUE).
+  { patron: /^(rt|rt en espanol|actualidad rt|russia today|sputnik|sputnik mundo|sputnik news)\b/, motivo: "Difusión suspendida en la UE (Reglamento (UE) 2022/350)." },
 ];
 
 const A_PATRONES = [
@@ -40,12 +40,16 @@ export function nivelMedio(nombre, { directo = false } = {}) {
 // Portada y «última hora»: se admite si el medio es A o B, o si otro medio ya publica la misma historia.
 export const apareceEnPortada = (nivel, clusterCount) => nivel !== "C" || (clusterCount || 0) >= 2;
 
+// Registro público: solo criterios y recuentos agregados, sin nombres de medios ni motivos individuales.
 export function registroFiabilidad({ nowIso, excluidas, porNivel }) {
   return {
     version: 1,
     updatedAt: nowIso,
     criterios: CRITERIOS,
-    ultimaLectura: { porNivel, excluidas },
-    excluidosPorMotivo: EXCLUIDOS.map((e) => e.motivo).filter((m, i, a) => a.indexOf(m) === i),
+    ultimaLectura: {
+      titularesPorNivel: porNivel,
+      mediosExcluidos: Object.keys(excluidas).length,
+      titularesExcluidos: Object.values(excluidas).reduce((n, e) => n + e.titulares, 0),
+    },
   };
 }
