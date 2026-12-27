@@ -1,5 +1,100 @@
 [
   {
+    "slug": "precio-luz-semana-2026-12-21",
+    "titulo": "La luz en la semana del lunes 21 de diciembre al domingo 27 de diciembre: el día más barato fue el domingo 27 de diciembre",
+    "resumen": "El precio medio del PVPC (2.0TD) en la semana del lunes 21 de diciembre al domingo 27 de diciembre fue de 0,1872 €/kWh. El día más barato fue el domingo 27 de diciembre (0,1260 €/kWh) y el más caro, el jueves 24 de diciembre (0,2205 €/kWh).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Precio de la luz",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-27T23:23:58.737Z",
+    "fechaActualizacion": "2026-12-27T23:23:58.737Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/img/piezas/precio-luz-semana-2026-12-21.svg",
+    "claves": [
+      "Media de la semana: 0,1872 €/kWh.",
+      "Día más barato: domingo 27 de diciembre (0,1260 €/kWh); más caro: jueves 24 de diciembre (0,2205 €/kWh).",
+      "Hora más barata de la semana: 0,0578 €/kWh (domingo 27 de diciembre)."
+    ],
+    "parrafos": [
+      "Con los precios horarios que Red Eléctrica publicó para cada día, el PVPC de la tarifa 2.0TD tuvo una media de 0,1872 €/kWh en la semana del lunes 21 de diciembre al domingo 27 de diciembre.",
+      "La hora más barata de toda la semana costó 0,0578 €/kWh (domingo 27 de diciembre) y la más cara, 0,3799 €/kWh (jueves 24 de diciembre). Entre el día más barato y el más caro hubo 0,0945 €/kWh de diferencia en la media diaria.",
+      "Día a día: el lunes 21 de diciembre la media fue de 0,2173 €/kWh, con horas entre 0,1408 €/kWh y 0,2979 €/kWh; el martes 22 de diciembre la media fue de 0,2021 €/kWh, con horas entre 0,1125 €/kWh y 0,3469 €/kWh; el miércoles 23 de diciembre la media fue de 0,2146 €/kWh, con horas entre 0,1348 €/kWh y 0,3182 €/kWh; el jueves 24 de diciembre la media fue de 0,2205 €/kWh, con horas entre 0,1410 €/kWh y 0,3799 €/kWh; el viernes 25 de diciembre la media fue de 0,1677 €/kWh, con horas entre 0,0950 €/kWh y 0,2133 €/kWh; el sábado 26 de diciembre la media fue de 0,1619 €/kWh, con horas entre 0,1019 €/kWh y 0,2128 €/kWh; el domingo 27 de diciembre la media fue de 0,1260 €/kWh, con horas entre 0,0578 €/kWh y 0,1775 €/kWh.",
+      "Los días laborables (de lunes a viernes) la media fue de 0,2044 €/kWh y el fin de semana, de 0,1439 €/kWh: el fin de semana resultó 0,0605 €/kWh más barato. Conviene recordar que, en la tarifa 2.0TD, sábados y domingos todo el día es periodo valle, con los peajes más bajos, pero eso solo es una parte del precio: lo que más pesa en cada hora es el precio de la energía en el mercado.",
+      "Entre la hora más barata y la más cara de toda la semana hubo 0,3221 €/kWh de diferencia, lo que da una idea de lo que se juega un hogar al elegir bien cuándo pone la lavadora, el horno o la carga del coche eléctrico. En la tabla de abajo se ven, día a día, la media, la hora más barata y la más cara.",
+      "Los precios del PVPC cambian de un día a otro por varias razones a la vez: la demanda, que sube con el frío o el calor y baja en festivos y fines de semana; la producción renovable, ya que con mucho viento, sol o agua el mercado mayorista se abarata; y el precio del gas, que fija el precio en las horas en las que hace falta una central de ciclo combinado. Por eso un resumen semanal sirve para ver la tendencia y no solo el dato de un día aislado.",
+      "Qué puede hacer cada hogar con esta información: mirar el precio de las horas de la semana siguiente cuando Red Eléctrica lo publica, dejar para las horas baratas los consumos que no corren prisa, como la lavadora, el lavavajillas o la carga del coche eléctrico, y evitar las horas punta de lunes a viernes, de 10 a 14 h y de 18 a 22 h, para el uso del horno o la plancha. La media semanal de 0,1872 €/kWh es una referencia útil para comparar con las semanas siguientes.",
+      "Esta pieza se genera automáticamente con las piezas diarias de NOTICIASE, que usan los datos públicos de Red Eléctrica (REData, licencia CC BY 4.0). Si falta algún día de la semana, no se publica."
+    ],
+    "tabla": {
+      "caption": "Precio del PVPC (2.0TD) por día, semana del lunes 21 de diciembre al domingo 27 de diciembre, en €/kWh. Fuente: Red Eléctrica.",
+      "headers": [
+        "Día",
+        "Media",
+        "Hora más barata",
+        "Hora más cara"
+      ],
+      "rows": [
+        [
+          "lunes 21 de diciembre",
+          "0,2173",
+          "0,1408",
+          "0,2979"
+        ],
+        [
+          "martes 22 de diciembre",
+          "0,2021",
+          "0,1125",
+          "0,3469"
+        ],
+        [
+          "miércoles 23 de diciembre",
+          "0,2146",
+          "0,1348",
+          "0,3182"
+        ],
+        [
+          "jueves 24 de diciembre",
+          "0,2205",
+          "0,1410",
+          "0,3799"
+        ],
+        [
+          "viernes 25 de diciembre",
+          "0,1677",
+          "0,0950",
+          "0,2133"
+        ],
+        [
+          "sábado 26 de diciembre",
+          "0,1619",
+          "0,1019",
+          "0,2128"
+        ],
+        [
+          "domingo 27 de diciembre",
+          "0,1260",
+          "0,0578",
+          "0,1775"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Red Eléctrica — REData, precios del mercado en tiempo real (PVPC)",
+        "url": "https://www.ree.es/es/datos/mercados/precios-mercados-tiempo-real"
+      }
+    ],
+    "datos": {
+      "lunes": "2026-12-21",
+      "media": 0.1872
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: La luz en la semana del lunes 21 de diciembre al domingo 27 de diciembre: el día más barato fue el domingo 27 de diciembre"
+  },
+  {
     "slug": "precio-luz-2026-12-28",
     "titulo": "Precio de la luz del lunes 28 de diciembre: la hora más barata es de 05 a 06 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el lunes 28 de diciembre es de 0,1752 €/kWh, según Red Eléctrica. La hora más barata, de 05-06 h, cuesta 0,1055 €/kWh y la más cara, de 20-21 h, 0,2894 €/kWh.",
