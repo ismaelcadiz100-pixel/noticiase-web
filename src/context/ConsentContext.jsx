@@ -69,11 +69,10 @@ export function ConsentProvider({ children }) {
     return undefined;
   }, [consent]);
 
-  // Publicidad (Infolinks): se carga siempre (decisión del titular, 24/12) para que Infolinks verifique la web.
-  // Cuando la cuenta esté aprobada, conviene volver a cargarla solo con consent?.ads === true.
+  // Publicidad (Infolinks): solo se carga con consentimiento expreso. Al retirarlo, no se carga en visitas futuras.
   useEffect(() => {
-    loadInfolinks();
-  }, []);
+    if (consent?.ads === true) loadInfolinks();
+  }, [consent]);
 
   const persist = useCallback((next) => {
     const payload = { ...next, updatedAt: new Date().toISOString() };
