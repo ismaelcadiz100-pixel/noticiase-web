@@ -498,3 +498,4 @@ html[data-theme="dark"] ::selection, html[data-theme="amoled"] ::selection { bac
 html[data-theme="dark"][data-accent="blue"], html[data-theme="amoled"][data-accent="blue"] { --brand-accent: #38bdf8; }
 html[data-theme="dark"][data-accent="emerald"], html[data-theme="amoled"][data-accent="emerald"] { --brand-accent: #34d399; }
 html[data-theme="dark"][data-accent="amber"], html[data-theme="amoled"][data-accent="amber"] { --brand-accent: #fbbf24; }
+html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#7c3aed\] { color: #6d28d9; }
