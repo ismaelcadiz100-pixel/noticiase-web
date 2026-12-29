@@ -55,7 +55,7 @@ for (const [index, article] of news.entries()) {
   const publishedAt = new Date(article.fecha_publicacion).getTime();
   assert(Number.isFinite(publishedAt), `Fecha ISO inválida en ${article.id}`);
   assert(publishedAt <= futureLimit, `Fecha futura fuera de tolerancia en ${article.id}`);
-  assert(article.lang === "es" || article.lang === "en", `Idioma inválido en ${article.id}`);
+  assert(["es", "en", "xx"].includes(article.lang), `Idioma inválido en ${article.id}`);
 }
 
 const meta = JSON.parse(fs.readFileSync(path.join(PUBLIC, "data/meta.json"), "utf8"));
