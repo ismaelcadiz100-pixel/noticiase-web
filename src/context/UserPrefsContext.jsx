@@ -13,9 +13,9 @@ export const ACCENT_PRESETS = [
   { id: "teja", label: "Bosque", hex: "#0a6b52" },
   { id: "indigo", label: "Índigo", hex: "#4f46e5" },
   { id: "crimson", label: "Carmesí", hex: "#c8102e" },
-  { id: "blue", label: "Azul", hex: "#0284c7" },
-  { id: "emerald", label: "Esmeralda", hex: "#059669" },
-  { id: "amber", label: "Ámbar", hex: "#d97706" },
+  { id: "blue", label: "Azul", hex: "#0369a1" },
+  { id: "emerald", label: "Esmeralda", hex: "#047857" },
+  { id: "amber", label: "Ámbar", hex: "#b45309" },
   { id: "violet", label: "Violeta", hex: "#7c3aed" },
 ];
 
