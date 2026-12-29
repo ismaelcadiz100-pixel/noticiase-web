@@ -5,6 +5,7 @@ import Home from "./pages/Home.jsx";
 import { SECTIONS } from "./config/sections.js";
 import { CookieConsent } from "./components/CookieConsent.jsx";
 import { MobileBottomNav } from "./components/MobileBottomNav.jsx";
+import { BackToTop } from "./components/BackToTop.jsx";
 import { ReadingProgressBar } from "./components/ReadingProgressBar.jsx";
 import { ToastContainer } from "./components/ToastContainer.jsx";
 import { Header } from "./components/Header.jsx";
@@ -108,6 +109,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      <BackToTop />
       <MobileBottomNav />
       {personalizeOpen && (
         <Suspense fallback={null}>
