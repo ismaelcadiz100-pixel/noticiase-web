@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { safeUrl } from "../lib/textUtils.js";
 import { fetchInsightsModel } from "../lib/newsApi.js";
 import {
   HEADS, describeOutcome, describeTarget, expectedResult, featureVector, likelyScenario,
@@ -71,7 +72,7 @@ export function NewsInsights({ article, members }) {
                 <li key={`${t.fuente}-${t.offsetMin}`}>
                   <span className="font-mono">{t.fuente}</span> ({t.offsetMin === 0 ? "primer titular" : `+${fmtH(t.offsetMin / 60)}`})
                   {t.titulo && /^https?:\/\//.test(t.enlace || "") && (
-                    <>: <a href={t.enlace} target="_blank" rel="noopener noreferrer" className="underline">{t.titulo}</a></>
+                    <>: <a href={safeUrl(t.enlace)} target="_blank" rel="noopener noreferrer" className="underline">{t.titulo}</a></>
                   )}
                 </li>
               ))}

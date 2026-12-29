@@ -7,6 +7,7 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
+import { safeUrl } from "../lib/textUtils.js";
 import { fetchSpainUtilities } from "../lib/newsApi.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { getSpainUtilityFreshness } from "../lib/sourceFreshness.js";
@@ -417,7 +418,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                     {item.section} · {item.department}
                   </p>
                   <a
-                    href={item.url}
+                    href={safeUrl(item.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-editorial text-sm sm:text-base font-bold hover:underline inline-flex items-start gap-1.5"

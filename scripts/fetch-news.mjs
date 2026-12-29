@@ -32,6 +32,7 @@ import { filterFreshClusters } from "../src/lib/newsFreshness.js";
 import { SECTIONS } from "../src/config/sections.js";
 import { isForeignScript } from "../src/lib/scriptLang.js";
 import { buildSectionFeeds } from "./lib/section-feeds.mjs";
+import { esHostNoPublico, leerLimitado } from "./lib/safe-fetch.mjs";
 import { ARCHIVE_MAX_ARTICLES, ARCHIVE_WINDOW_DAYS, buildArchive, loadPublishedArchive, writeArchive } from "./lib/archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -419,7 +420,8 @@ async function fetchWithRetry(url, retries = 1) {
         }
         throw new Error(`HTTP ${res.status}`);
       }
-      return decodeFeedBytes(await res.arrayBuffer(), res.headers.get("content-type") || "");
+      if (esHostNoPublico(res.url || url)) throw new Error("Redirección a un destino no público");
+      return decodeFeedBytes(await leerLimitado(res), res.headers.get("content-type") || "");
     } catch (err) {
       lastErr = err;
       if (attempt < retries) {
