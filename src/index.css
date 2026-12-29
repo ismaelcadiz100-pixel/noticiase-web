@@ -13,21 +13,22 @@
   --radius-2xl: 1.25rem;
 }
 
-/* Base variables & Tema Claro «Faro»: blanco niebla, tinta azul marino y acento teja */
+/* Base variables & Tema Claro «Bosque y ámbar»: papel cálido, tinta verde bosque y acento verde profundo.
+   (El id interno del acento sigue siendo «teja» para no perder las preferencias guardadas.) */
 :root,
 html[data-theme="light"] {
-  --bg-page: #f2f4f7;
-  --bg-surface: #ffffff;
-  --bg-elevated: #e8ecf2;
-  --border-subtle: #d3dae4;
-  --text-primary: #0d1b2a;
-  --text-secondary: #2f3e55;
-  --text-muted: #4f5d73;
+  --bg-page: #f4f2ec;
+  --bg-surface: #fffdf9;
+  --bg-elevated: #ebe8de;
+  --border-subtle: #d8d3c4;
+  --text-primary: #14231d;
+  --text-secondary: #2e3f37;
+  --text-muted: #4c5b53;
   --ink: #0b1a30;
   --on-brand: #ffffff;
   --ink-line: #1f3150;
   --accent-on-ink: #f47a4c;
-  --brand-accent: #b4380b;
+  --brand-accent: #0a6b52;
   --brand-red: var(--brand-accent);
   --reader-scale: 1;
   --font-editorial: var(--font-serif);
@@ -74,7 +75,7 @@ html[data-theme="sepia"] {
 }
 
 /* Colores de Acento Personalizables */
-html[data-accent="teja"]    { --brand-accent: #b4380b; }
+html[data-accent="teja"]    { --brand-accent: #0a6b52; }
 html[data-accent="indigo"]  { --brand-accent: #4f46e5; }
 html[data-accent="crimson"] { --brand-accent: #c8102e; }
 html[data-accent="blue"]    { --brand-accent: #0284c7; }

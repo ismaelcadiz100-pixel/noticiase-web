@@ -10,7 +10,7 @@ const STORAGE_KEY = "noticiase-prefs-v5";
 const LEGACY_KEYS = ["noticiase-prefs-v4", "noticiase-prefs-v3"];
 
 export const ACCENT_PRESETS = [
-  { id: "teja", label: "Teja", hex: "#b4380b" },
+  { id: "teja", label: "Bosque", hex: "#0a6b52" },
   { id: "indigo", label: "Índigo", hex: "#4f46e5" },
   { id: "crimson", label: "Carmesí", hex: "#c8102e" },
   { id: "blue", label: "Azul", hex: "#0284c7" },
