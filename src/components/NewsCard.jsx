@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { AlertTriangle, Clock, ArrowRight, Bookmark, CheckCircle2, Eye, Play } from "lucide-react";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { extractYouTubeId, formatTimeShort, isBreakingNews, readableAccent, readingTime, timeAgo, badgeBg } from "../lib/textUtils.js";
+import { extractYouTubeId, formatTimeShort, isBreakingNews, readableAccent, readingTime, safeImageUrl, timeAgo, badgeBg } from "../lib/textUtils.js";
 
 export const NewsCard = memo(function NewsCard({
   item,
@@ -20,7 +20,7 @@ export const NewsCard = memo(function NewsCard({
   const saved = isBookmarked(item.id);
   const visited = isRead(item.id);
   const ytId = extractYouTubeId(item.enlace) || (/^[\w-]{11}$/.test(item.video || "") ? item.video : null);
-  const thumb = item.imagen || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+  const thumb = safeImageUrl(item.imagen) || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
   const [imgBroken, setImgBroken] = useState(false);
 
   useEffect(() => {
