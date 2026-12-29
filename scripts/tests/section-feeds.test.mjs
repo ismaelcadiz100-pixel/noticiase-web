@@ -27,3 +27,14 @@ test("hay un canal por sección y un OPML con todos", () => {
   assert.match(opml, /xmlUrl="https:\/\/noticiase\.xyz\/feed\.xml"/);
   assert.match(opml, /xmlUrl="https:\/\/noticiase\.xyz\/feeds\/deportes\.xml"/);
 });
+
+test("el JSON Feed lleva lo mismo que el RSS: titular, medio, hora y enlace, sin resumen ni foto ajenos", async () => {
+  const { buildJsonFeed } = await import("../lib/section-feeds.mjs");
+  const out = buildJsonFeed({ title: "T", homeUrl: "https://noticiase.xyz/", feedUrl: "https://noticiase.xyz/feed.json", description: "D", items, baseUrl: "https://noticiase.xyz", now, cutoffMs: now.getTime() - 48 * 3600e3 });
+  const j = JSON.parse(out);
+  assert.equal(j.version, "https://jsonfeed.org/version/1.1");
+  assert.equal(j.items.length, 1);
+  assert.equal(j.items[0].url, "https://noticiase.xyz/noticia/a1");
+  assert.equal(j.items[0].authors[0].name, "Marca");
+  assert.doesNotMatch(out, /RESUMEN AJENO|img\/x\.jpg|content_html|image/);
+});

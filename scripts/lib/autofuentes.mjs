@@ -6,8 +6,8 @@
 //  Topes para no pasar del límite de Google ni alargar la compilación: MAX_AUTO_ACTIVAS fuentes directas y MAX_TEMAS búsquedas a la vez, MAX_SONDEOS comprobaciones por ciclo.
 //  Todo lo que entra por aquí pasa por el control de fiabilidad como medio «C» (fuera de portada hasta que otro medio coincida), salvo los de referencia ya conocidos.
 export const LIMITES = {
-  MAX_SONDEOS: 20,
-  MAX_AUTO_ACTIVAS: 150,
+  MAX_SONDEOS: 40,
+  MAX_AUTO_ACTIVAS: 250,
   MAX_TEMAS: 30,
   PRUEBA_CICLOS: 24,
   MIN_NUEVAS: 8,

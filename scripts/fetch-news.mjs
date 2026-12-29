@@ -30,7 +30,7 @@ import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { filterFreshClusters } from "../src/lib/newsFreshness.js";
 import { SECTIONS } from "../src/config/sections.js";
-import { buildSectionFeeds } from "./lib/section-feeds.mjs";
+import { buildSectionFeeds, buildJsonFeed } from "./lib/section-feeds.mjs";
 import { ARCHIVE_MAX_ARTICLES, ARCHIVE_WINDOW_DAYS, buildArchive, loadPublishedArchive, writeArchive } from "./lib/archive.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -394,22 +394,27 @@ function parseFeedXml(rawXml, feed) {
   return items;
 }
 
-async function fetchWithRetry(url, retries = 1) {
+const ACCEPT_RSS = "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.1";
+
+async function fetchWithRetry(url, retries = 1, { timeoutMs = FETCH_TIMEOUT_MS } = {}) {
   let lastErr;
+  let accept = ACCEPT_RSS;
   for (let attempt = 0; attempt <= retries; attempt++) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
       const res = await fetch(url, {
         redirect: "follow",
         signal: ctrl.signal,
         headers: {
           "User-Agent": `NoticiaseBot/5.0 (+${BASE_URL}/aviso-legal)`,
-          Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.1",
+          Accept: accept,
           "Accept-Language": "es-ES,es;q=0.9,en;q=0.7",
         },
       });
       if (!res.ok) {
+        // 415/406: el servidor no acepta la cabecera Accept de RSS; se reintenta con una genérica.
+        if ((res.status === 415 || res.status === 406) && accept !== "*/*" && attempt < retries) { accept = "*/*"; continue; }
         if ((res.status === 429 || res.status >= 500) && attempt < retries) {
           // Google limita con 429 si se leen muchos feeds seguidos: espera creciente.
           await new Promise((r) => setTimeout(r, (res.status === 429 ? 2500 : 700) * (attempt + 1)));
@@ -627,6 +632,29 @@ async function main() {
   });
 
   const batches = await runPool(tasks, CONCURRENCY);
+
+  // Segunda vuelta: las fuentes directas que fallaron (tiempo agotado, red) se reintentan una vez, con más margen y sin prisa.
+  const segunda = [];
+  feedsRun.forEach((feed, i) => {
+    if (feed.google || feed.auto) return;
+    const h = feedHealth.find((x) => x.fuente === (feed.clave || feed.fuente));
+    if (h && !h.ok && !h.descartado) segunda.push({ feed, i, h });
+  });
+  if (segunda.length) {
+    let rescatadas = 0;
+    await runPool(segunda.map(({ feed, i, h }) => async () => {
+      const t0 = Date.now();
+      try {
+        const xml = await fetchWithRetry(feed.url, 1, { timeoutMs: 20000 });
+        const parsed = parseFeedXml(xml, feed);
+        batches[i] = parsed;
+        Object.assign(h, { ok: true, items: parsed.length, latencyMs: Date.now() - t0 });
+        delete h.error;
+        failedFeeds--; okFeeds++; rescatadas++;
+      } catch { /* sigue caída: queda como fallo */ }
+    }), 3);
+    console.log(`[feeds] segunda vuelta: ${rescatadas} de ${segunda.length} fuentes caídas recuperadas`);
+  }
   if (okFeeds === 0) {
     throw new Error("Ninguna fuente RSS respondió correctamente; se conserva el último conjunto válido y se aborta la publicación de datos nuevos.");
   }
@@ -637,7 +665,7 @@ async function main() {
   const mediosVistos = new Map();
   feedsRun.forEach((feed) => {
     const h = saludPorFuente.get(feed.clave || feed.fuente);
-    if (h && !h.descartado) resultadosFeed.set(feed.clave || feed.fuente, { ok: h.ok, nuevas: 0, google: feed.google === true });
+    if (h && !h.descartado) resultadosFeed.set(feed.clave || feed.fuente, { ok: h.ok, nuevas: 0, google: feed.google === true, latencyMs: h.latencyMs });
   });
   for (let bi = 0; bi < batches.length; bi++) {
     const parsed = batches[bi];
@@ -1025,6 +1053,19 @@ async function main() {
   }
   const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>NOTICIASE 24 H — La Corredera de Noticias</title>\n    <link>${BASE_URL}/</link>\n    <description>Selección de titulares externos con fecha de publicación y enlaces a sus fuentes originales. La disponibilidad depende de la última actualización verificada.</description>\n    <language>es-es</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n    <ttl>60</ttl>\n    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />\n${rssItems}  </channel>\n</rss>\n`;
   fs.writeFileSync(path.join(PUBLIC_DIR, "feed.xml"), rss);
+  // Mismo canal en JSON Feed 1.1 (lectores modernos y scripts).
+  fs.writeFileSync(path.join(PUBLIC_DIR, "feed.json"), buildJsonFeed({
+    title: "NOTICIASE 24 H — La Corredera de Noticias",
+    homeUrl: `${BASE_URL}/`,
+    feedUrl: `${BASE_URL}/feed.json`,
+    description: "Selección de titulares externos con fecha de publicación y enlaces a sus fuentes originales.",
+    items: rssEligibleArticles,
+    baseUrl: BASE_URL,
+    now: new Date(),
+    isExcluded: () => false,
+    cutoffMs: freshnessCutoff,
+    max: 120
+  }));
 
   // RSS por sección (/feeds/<sección>.xml) y OPML con todos. Solo titular, medio, hora y enlace;
   // nunca resúmenes ni fotos de otros medios. Vacíos si la actualidad no supera los controles.

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { emptyStats, planCycle, applyResults, DISCARD_AFTER, PROBE_EVERY, MIN_ACTIVE_PER_CATEGORY } from "../lib/feed-stats.mjs";
+import { emptyStats, planCycle, applyResults, DISCARD_AFTER, PROBE_EVERY, MIN_ACTIVE_PER_CATEGORY, SLOW_MS, SLOW_STREAK } from "../lib/feed-stats.mjs";
 
 const feeds = Array.from({ length: 20 }, (_, i) => ({ fuente: `f${i}`, categoria: "x" }));
 const run = (stats, res, n) => {
@@ -60,4 +60,22 @@ test("el historial publicado se pide con User-Agent y se reintenta", async () =>
   assert.equal(s.cycle, 7);
   assert.equal(calls, 2);
   assert.ok(ua);
+});
+
+test("una fuente directa lenta y sin novedad se descarta antes que una rápida; una de Google nunca por lentitud", () => {
+  let st = emptyStats();
+  for (let i = 0; i < SLOW_STREAK; i++) st = run(st, new Map([["f2", { ok: true, nuevas: 0, latencyMs: SLOW_MS + 2000 }], ["f3", { ok: true, nuevas: 0, latencyMs: 300 }], ["f4", { ok: true, nuevas: 0, latencyMs: SLOW_MS + 2000, google: true }]]));
+  assert.equal(st.feeds.f2.discarded, true);
+  assert.ok(!st.feeds.f3.discarded);
+  assert.ok(!st.feeds.f4.discarded);
+});
+
+test("presupuesto de Google: por encima del tope se dejan sin leer los que menos han aportado", () => {
+  const gf = Array.from({ length: 12 }, (_, i) => ({ fuente: `g${i}`, categoria: "y", google: true }));
+  const st = emptyStats();
+  gf.forEach((f, i) => { st.feeds[f.fuente] = { streak: 0, totalNew: i * 10, discarded: false }; });
+  const plan = planCycle(gf, st, { maxGoogle: 10 });
+  assert.equal(plan.skipped.size, 2);
+  assert.ok(plan.skipped.has("g0") && plan.skipped.has("g1"));
+  assert.equal(planCycle(gf, st, { maxGoogle: 12 }).skipped.size, 0);
 });
