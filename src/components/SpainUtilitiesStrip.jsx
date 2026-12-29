@@ -28,18 +28,18 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
   return (
     <section
       aria-label="Utilidades oficiales de España con control de actualización"
-      className="mb-5 rounded-xl border p-3.5 sm:p-4"
+      className="mb-4 sm:mb-5 rounded-xl border p-3 sm:p-4"
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-subtle)",
         borderTop: "3px solid #0284c7",
       }}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 mb-3 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2.5 pb-2 sm:pb-3 mb-2 sm:mb-3 border-b" style={{ borderColor: "var(--border-subtle)" }}>
         <div className="flex items-center gap-2 flex-wrap">
           <Globe className="w-4 h-4 text-[#0284c7] shrink-0" aria-hidden="true" />
           <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
-            Edición España · verificación de fuentes oficiales
+            Edición España<span className="hidden sm:inline"> · verificación de fuentes oficiales</span>
           </span>
           {activeProv ? (
             <>
@@ -76,19 +76,14 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
       </div>
 
       {hasUnverifiedSources && (
-        <p className="sm:hidden mb-3 text-[10px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          Solo mostramos cifras con comprobación oficial reciente; el resto, en el panel España.
-        </p>
-      )}
-      {hasUnverifiedSources && (
         <p className="hidden sm:block mb-3 rounded-md border px-3 py-2 text-[10px] leading-relaxed" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>
           <strong>Transparencia:</strong> los valores sin comprobación automática reciente se ocultan para no presentarlos como actuales. Consulta las fuentes oficiales enlazadas en el panel España.
           {util?.lastCheckedAt ? ` Última comprobación técnica: ${new Date(util.lastCheckedAt).toLocaleString("es-ES")}.` : " Aún no consta una comprobación técnica."}
         </p>
       )}
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 font-mono text-xs">
-        <Link to="/luz-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+      <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 font-mono text-xs overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-1 px-1 pb-1 sm:pb-0 sm:mx-0 sm:px-0">
+        <Link to="/luz-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
           <div>
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Luz PVPC · REE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#059669]">{freshness.pvpc ? `${Number(util?.pvpc?.avgEurKwh).toFixed(4)} €/kWh` : "Pendiente de verificación"}</strong>
@@ -99,7 +94,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
           <Zap className="w-5 h-5 text-[#059669] shrink-0" aria-hidden="true" />
         </Link>
 
-        <Link to="/carburantes" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/carburantes" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
           <div className="min-w-0">
             <span className="text-[10px] uppercase block truncate" style={{ color: "var(--text-muted)" }}>
               Carburantes{activeProv && freshness.carburantes ? ` · ${activeProv.name.split(" ")[0]}` : " · MITECO"}
@@ -112,7 +107,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
           <Car className="w-5 h-5 text-[#7c3aed] shrink-0" aria-hidden="true" />
         </Link>
 
-        <Link to="/euribor-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/euribor-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
           <div>
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Euríbor 12M & BCE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#0284c7]">{euribor !== null && euribor !== undefined ? `${Number(euribor).toFixed(3)} %` : "Pendiente de verificación"}</strong>
@@ -123,7 +118,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
           <Landmark className="w-5 h-5 text-[#0284c7] shrink-0" aria-hidden="true" />
         </Link>
 
-        <Link to="/boe-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/boe-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
           <div>
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Sumario oficial BOE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#d97706]">{boeIssue ? `BOE n.º ${boeIssue}` : "Pendiente de verificación"}</strong>
