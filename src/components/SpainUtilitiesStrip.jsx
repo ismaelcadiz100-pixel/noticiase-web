@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Zap, Car, Landmark, BookOpen, Globe, ArrowRight } from "lucide-react";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchSpainUtilities } from "../lib/newsApi.js";
+import { madridHour, tramoActual } from "../lib/luzCalc.js";
 import { getSpainUtilityFreshness } from "../lib/sourceFreshness.js";
 
 export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
@@ -23,6 +24,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
   const euribor = freshness.euribor ? util?.euriborFx?.euribor12m : null;
   const usd = freshness.fxBce ? util?.euriborFx?.fx?.USD : null;
   const boeIssue = freshness.boe ? util?.boe?.issueNumber : null;
+  const tramo = freshness.pvpc ? tramoActual(util?.pvpc?.hours, util?.pvpc?.avgEurKwh, madridHour()) : null;
   const hasUnverifiedSources = Object.values(freshness).some((isFresh) => !isFresh);
 
   return (
@@ -88,7 +90,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Luz PVPC · REE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#059669]">{freshness.pvpc ? `${Number(util?.pvpc?.avgEurKwh).toFixed(4)} €/kWh` : "Pendiente de verificación"}</strong>
             <span className="text-[10px] block" style={{ color: "var(--text-secondary)" }}>
-              {freshness.pvpc ? `Mínima: ${util?.pvpc?.minHour} h` : "Sin precio actual confirmado"}
+              {freshness.pvpc ? (tramo ? `Ahora ${tramo.nivel} · mínima ${util?.pvpc?.minHour} h` : `Mínima: ${util?.pvpc?.minHour} h`) : "Sin precio actual confirmado"}
             </span>
           </div>
           <Zap className="w-5 h-5 text-[#059669] shrink-0" aria-hidden="true" />

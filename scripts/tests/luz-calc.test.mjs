@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calcularCoste, madridHour } from "../../src/lib/luzCalc.js";
+import { calcularCoste, madridHour, tramoActual } from "../../src/lib/luzCalc.js";
 
 const hours = [
   { hour: "00-01", eurKwh: 0.2 },
@@ -30,4 +30,11 @@ test("sin datos o consumo inválido devuelve null; sin tramo actual no inventa",
 test("madridHour devuelve 0-23", () => {
   const h = madridHour(new Date("2026-12-29T12:30:00Z"));
   assert.equal(h, 13);
+});
+
+test("tramoActual etiqueta barato, normal y caro frente a la media", () => {
+  assert.equal(tramoActual(hours, 0.2, 4).nivel, "barata");
+  assert.equal(tramoActual(hours, 0.2, 0).nivel, "normal");
+  assert.equal(tramoActual(hours, 0.2, 20).nivel, "cara");
+  assert.equal(tramoActual(hours, 0.2, 9), null);
 });

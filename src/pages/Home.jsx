@@ -364,11 +364,15 @@ export default function Home() {
 
   const availableSources = useMemo(() => {
     const counts = new Map();
+    const spanish = new Set();
     for (const item of activeNews) {
-      if (item.fuente) counts.set(item.fuente, (counts.get(item.fuente) || 0) + 1);
+      if (!item.fuente) continue;
+      counts.set(item.fuente, (counts.get(item.fuente) || 0) + 1);
+      if ((item.lang || "es") === "es") spanish.add(item.fuente);
     }
+    // Medios en español primero; dentro de cada grupo, los que más publican.
     return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
+      .sort((a, b) => (spanish.has(b[0]) ? 1 : 0) - (spanish.has(a[0]) ? 1 : 0) || b[1] - a[1])
       .slice(0, 35)
       .map(([name]) => name);
   }, [activeNews]);
