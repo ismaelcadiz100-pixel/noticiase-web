@@ -78,10 +78,13 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
       </div>
 
       {hasUnverifiedSources && (
-        <p className="hidden sm:block mb-3 rounded-md border px-3 py-2 text-[10px] leading-relaxed" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>
-          <strong>Transparencia:</strong> los valores sin comprobación automática reciente se ocultan para no presentarlos como actuales. Consulta las fuentes oficiales enlazadas en el panel España.
-          {util?.lastCheckedAt ? ` Última comprobación técnica: ${new Date(util.lastCheckedAt).toLocaleString("es-ES")}.` : " Aún no consta una comprobación técnica."}
-        </p>
+        <details className="hidden sm:block mb-3 rounded-md border px-3 py-1.5 text-[10px] leading-relaxed" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>
+          <summary className="cursor-pointer font-bold">Transparencia: algunos datos aún no tienen comprobación oficial reciente</summary>
+          <p className="mt-1.5">
+            Los valores sin comprobación automática reciente se ocultan para no presentarlos como actuales. Consulta las fuentes oficiales enlazadas en el panel España.
+            {util?.lastCheckedAt ? ` Última comprobación técnica: ${new Date(util.lastCheckedAt).toLocaleString("es-ES")}.` : " Aún no consta una comprobación técnica."}
+          </p>
+        </details>
       )}
 
       <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 font-mono text-xs overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-1 px-1 pb-1 sm:pb-0 sm:mx-0 sm:px-0">
