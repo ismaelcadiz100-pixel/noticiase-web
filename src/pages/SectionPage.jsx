@@ -157,16 +157,21 @@ export default function SectionPage({ slug }) {
     return () => link.remove();
   }, [config]);
 
+  // Chips de medios: respetan el filtro de idioma y, con «ES+EN», ponen primero los medios en español.
   const availableSources = useMemo(() => {
     const counts = new Map();
+    const spanish = new Map();
     for (const item of currentItems) {
       if (!item.fuente || prefs.mutedSources.includes(item.fuente)) continue;
+      const lang = item.lang || "es";
+      if (langFilter !== "all" && lang !== langFilter) continue;
       counts.set(item.fuente, (counts.get(item.fuente) || 0) + 1);
+      if (lang === "es") spanish.set(item.fuente, true);
     }
     return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
+      .sort((a, b) => (spanish.has(b[0]) ? 1 : 0) - (spanish.has(a[0]) ? 1 : 0) || b[1] - a[1])
       .slice(0, 12);
-  }, [currentItems, prefs.mutedSources]);
+  }, [currentItems, prefs.mutedSources, langFilter]);
 
   const filtered = useMemo(() => {
     const readSet = prefs.hideRead && prefs.readIds.length ? new Set(prefs.readIds) : null;

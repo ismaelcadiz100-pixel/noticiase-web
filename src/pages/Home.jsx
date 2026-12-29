@@ -510,6 +510,57 @@ export default function Home() {
     ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4"
     : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
 
+  // «Redacción propia»: en la portada va justo tras «Tu día»; en el resto de pestañas, al final como siempre.
+  const ownSection = (
+        <section className="mt-6 mb-8" aria-label="Redacción Propia de NOTICIASE">
+          <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
+            <div className="flex items-center gap-2">
+              <div className="w-1 h-6 bg-brand" aria-hidden="true" />
+              <h2 className="font-display text-2xl tracking-wide">NOTICIASE 24 H · REDACCIÓN PROPIA</h2>
+            </div>
+            <Link to="/actualidad" className="font-mono text-xs font-bold text-brand hover:underline">
+              Ver todas →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[...automaticIndex.slice(0, 3), ...ACTUALIDAD_ARTICLES].map((art) => (
+              <Link
+                key={art.slug}
+                to={`/actualidad/${art.slug}`}
+                className="rounded-xl border p-4 flex flex-col justify-between group hover:shadow-md transition-shadow"
+                style={{
+                  backgroundColor: "var(--bg-surface)",
+                  borderColor: "var(--border-subtle)",
+                  borderTop: "3px solid var(--brand-accent)",
+                }}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] mb-2">
+                    <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
+                      {art.etiqueta}
+                    </span>
+                    <span style={{ color: "var(--text-muted)" }}>
+                      {isNewSinceLastVisit(art.fechaPublicacion) && <strong className="text-brand">NUEVO · </strong>}
+                      {art.tiempoLectura}
+                    </span>
+                  </div>
+                  <h3 className="card-title-scale font-bold leading-snug group-hover-text-brand transition-colors mb-2">
+                    {art.titulo}
+                  </h3>
+                  <p className="card-desc-scale line-clamp-3" style={{ color: "var(--text-secondary)" }}>
+                    {art.resumen}
+                  </p>
+                </div>
+                <span className="mt-3 pt-2 border-t font-mono text-[10px] font-bold text-brand flex items-center justify-between" style={{ borderColor: "var(--border-subtle)" }}>
+                  <span>Por {art.autor}</span>
+                  <span>Leer →</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+  );
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header
@@ -1073,6 +1124,7 @@ export default function Home() {
 
         {!query && !loading && tab === "portada" && clusters.length >= 3 && <DailyHub clusters={clusters} />}
         {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
+        {!query && tab === "portada" && ownSection}
 
         {loading ? (
           <div className={gridColsClass}>
@@ -1208,55 +1260,8 @@ export default function Home() {
 
         {shouldRenderTrailingDonate(prefs.density, feedItems.length) && <CoffeeDonateInline />}
 
-        {!query && (
-          <section className="mt-10" aria-label="Redacción Propia de NOTICIASE">
-            <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
-              <div className="flex items-center gap-2">
-                <div className="w-1 h-6 bg-brand" aria-hidden="true" />
-                <h2 className="font-display text-2xl tracking-wide">NOTICIASE 24 H · REDACCIÓN PROPIA</h2>
-              </div>
-              <Link to="/actualidad" className="font-mono text-xs font-bold text-brand hover:underline">
-                Ver todas →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[...automaticIndex.slice(0, 3), ...ACTUALIDAD_ARTICLES].map((art) => (
-                <Link
-                  key={art.slug}
-                  to={`/actualidad/${art.slug}`}
-                  className="rounded-xl border p-4 flex flex-col justify-between group hover:shadow-md transition-shadow"
-                  style={{
-                    backgroundColor: "var(--bg-surface)",
-                    borderColor: "var(--border-subtle)",
-                    borderTop: "3px solid var(--brand-accent)",
-                  }}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] mb-2">
-                      <span className="px-2 py-0.5 rounded-xs bg-brand text-white font-bold uppercase">
-                        {art.etiqueta}
-                      </span>
-                      <span style={{ color: "var(--text-muted)" }}>
-                        {isNewSinceLastVisit(art.fechaPublicacion) && <strong className="text-brand">NUEVO · </strong>}
-                        {art.tiempoLectura}
-                      </span>
-                    </div>
-                    <h3 className="card-title-scale font-bold leading-snug group-hover-text-brand transition-colors mb-2">
-                      {art.titulo}
-                    </h3>
-                    <p className="card-desc-scale line-clamp-3" style={{ color: "var(--text-secondary)" }}>
-                      {art.resumen}
-                    </p>
-                  </div>
-                  <span className="mt-3 pt-2 border-t font-mono text-[10px] font-bold text-brand flex items-center justify-between" style={{ borderColor: "var(--border-subtle)" }}>
-                    <span>Por {art.autor}</span>
-                    <span>Leer →</span>
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        {!query && tab !== "portada" && ownSection}
+
 
         {!query && spotlights.length > 0 && (
           <section className="mt-12" aria-label="Resumen por secciones">
