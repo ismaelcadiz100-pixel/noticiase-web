@@ -1,3 +1,4 @@
+import { effectiveLang } from "../lib/scriptLang.js";
 import { useState, useEffect, useCallback, useMemo, Fragment } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp, Rss } from "lucide-react";
@@ -163,7 +164,8 @@ export default function SectionPage({ slug }) {
     const spanish = new Map();
     for (const item of currentItems) {
       if (!item.fuente || prefs.mutedSources.includes(item.fuente)) continue;
-      const lang = item.lang || "es";
+      const lang = effectiveLang(item);
+      if (lang === "xx") continue;
       if (langFilter !== "all" && lang !== langFilter) continue;
       counts.set(item.fuente, (counts.get(item.fuente) || 0) + 1);
       if (lang === "es") spanish.set(item.fuente, true);
@@ -178,6 +180,7 @@ export default function SectionPage({ slug }) {
 
     let list = currentItems.filter((item) => {
       if (prefs.mutedSources.includes(item.fuente)) return false;
+      if (effectiveLang(item) === "xx") return false;
       if (readSet && readSet.has(item.id)) return false;
       if (langFilter !== "all" && (item.lang || "es") !== langFilter) return false;
       if (sourceFilter !== "all" && item.fuente !== sourceFilter) return false;
