@@ -83,7 +83,7 @@ function buildPageHtml(shellHtml, { title, desc, routePath, ogImage, ogType = "w
   }
 
   if (jsonLd) {
-    const ldScript = `\n    <script id="seo-prerender-ld" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\u003c")}</script>`;
+    const ldScript = `\n    <script id="seo-prerender-ld" type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`;
     out = out.replace("</head>", `${ldScript}\n  </head>`);
   }
 

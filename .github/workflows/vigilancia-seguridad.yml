@@ -1,6 +1,7 @@
 name: Noticiase — vigilancia de seguridad
 
 on:
+  # El cron de GitHub no siempre se dispara solo: actualizar-web.yml también la lanza (cada 2 h).
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
