@@ -44,6 +44,33 @@ export function Header({
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const searchInputRef = useRef(null);
+  const headerRef = useRef(null);
+  const [hideOnScroll, setHideOnScroll] = useState(false);
+
+  // En móvil la cabecera fija ocupa casi un tercio de la pantalla: se oculta al bajar
+  // leyendo y reaparece en cuanto se sube un poco (o si el foco está dentro de ella).
+  useEffect(() => {
+    if (!prefs.stickyHeader || typeof window === "undefined") return undefined;
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        const delta = y - lastY;
+        const mobile = window.innerWidth < 1024;
+        const focusInside = headerRef.current?.contains(document.activeElement);
+        if (!mobile || focusInside || y < 240) setHideOnScroll(false);
+        else if (delta > 8) setHideOnScroll(true);
+        else if (delta < -8) setHideOnScroll(false);
+        lastY = y;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [prefs.stickyHeader]);
   const [fallbackQuery, setFallbackQuery] = useState("");
   const [pwaPrompt, setPwaPrompt] = useState(() =>
     typeof window !== "undefined" ? window.__noticiasePwaPrompt || null : null
@@ -281,7 +308,9 @@ export function Header({
       </div>
 
       <header
-        className={`masthead transition-shadow ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""}`}
+        ref={headerRef}
+        onFocus={() => setHideOnScroll(false)}
+        className={`masthead transition-[box-shadow,transform] motion-reduce:transition-none duration-200 ${prefs.stickyHeader ? "sticky top-0 z-40 backdrop-blur-md" : ""} ${hideOnScroll ? "-translate-y-full lg:translate-y-0" : ""}`}
         style={{
           backgroundColor: prefs.stickyHeader
             ? "color-mix(in srgb, var(--bg-surface) 95%, transparent)"

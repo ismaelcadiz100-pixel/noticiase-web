@@ -14,6 +14,7 @@ import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 import { VoiceControls } from "../components/VoiceControls.jsx";
+import { TextSizeControl } from "../components/TextSizeControl.jsx";
 import { ShareBar } from "../components/ShareBar.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated } from "../lib/ownArticles.js";
@@ -191,6 +192,8 @@ export default function Actualidad() {
                     </>
                   )}
                 </div>
+                <div className="flex items-center gap-2 flex-wrap">
+                <TextSizeControl />
                 {isTtsSupported() && (
                   <div className="flex items-center gap-1.5">
                     <button
@@ -210,6 +213,7 @@ export default function Actualidad() {
                     )}
                   </div>
                 )}
+                </div>
               </div>
 
               {article.claves?.length > 0 && (
