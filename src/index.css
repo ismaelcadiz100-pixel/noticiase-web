@@ -24,10 +24,10 @@ html[data-theme="light"] {
   --text-primary: #14231d;
   --text-secondary: #2e3f37;
   --text-muted: #4c5b53;
-  --ink: #0b1a30;
+  --ink: #0e2a22;
   --on-brand: #ffffff;
-  --ink-line: #1f3150;
-  --accent-on-ink: #f47a4c;
+  --ink-line: #1c4236;
+  --accent-on-ink: #f5b83d;
   --brand-accent: #0a6b52;
   --brand-red: var(--brand-accent);
   --reader-scale: 1;
@@ -296,9 +296,9 @@ html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#25D366\] { co
    acento teja, titulares en sans de alto contraste y tarjetas limpias.
    ─────────────────────────────────────────────────────────────── */
 
-html[data-theme="dark"], html[data-theme="amoled"] { --accent-on-ink: #f47a4c; }
+html[data-theme="dark"], html[data-theme="amoled"] { --accent-on-ink: #f5b83d; }
 html[data-theme="dark"][data-accent="teja"],
-html[data-theme="amoled"][data-accent="teja"] { --brand-accent: #f47a4c; }
+html[data-theme="amoled"][data-accent="teja"] { --brand-accent: #f5b83d; }
 html[data-theme="dark"][data-accent="indigo"],
 html[data-theme="amoled"][data-accent="indigo"] { --brand-accent: #818cf8; }
 html[data-theme="dark"][data-accent="crimson"],
@@ -317,22 +317,22 @@ kbd, code, pre { font-family: var(--font-code); }
   --bg-surface: var(--ink);
   --bg-elevated: color-mix(in srgb, #ffffff 7%, var(--ink));
   --border-subtle: var(--ink-line);
-  --text-primary: #f5f7fb;
-  --text-secondary: #d5ddea;
-  --text-muted: #a9b6ca;
+  --text-primary: #f4f8f5;
+  --text-secondary: #d6e3dc;
+  --text-muted: #a8bdb2;
   --brand-accent: var(--accent-on-ink);
   background-color: var(--ink) !important;
   color: var(--text-primary);
 }
-.masthead { box-shadow: inset 0 -1px 0 var(--ink-line), 0 6px 18px -12px rgb(5 12 23 / 0.6); }
+.masthead { box-shadow: inset 0 -1px 0 var(--ink-line), 0 6px 18px -12px rgb(4 18 13 / 0.6); }
 .masthead::before {
   content: "";
   display: block;
   height: 3px;
-  background: linear-gradient(90deg, var(--accent-on-ink) 0 38%, #f2b33d 38% 62%, #38bdf8 62% 100%);
+  background: linear-gradient(90deg, var(--accent-on-ink) 0 38%, #3dd6a5 38% 62%, #e4572e 62% 100%);
 }
 .masthead input[type="search"] { background-color: color-mix(in srgb, #ffffff 10%, var(--ink)) !important; }
-.masthead input[type="search"]::placeholder { color: #a9b6ca; opacity: 1; }
+.masthead input[type="search"]::placeholder { color: #a8bdb2; opacity: 1; }
 .masthead nav a { color: var(--text-secondary) !important; }
 .masthead nav a[aria-current="page"] { color: #ffffff !important; border-bottom-color: var(--accent-on-ink) !important; font-weight: 700; }
 .masthead nav a:hover { color: #ffffff !important; }
@@ -343,7 +343,7 @@ kbd, code, pre { font-family: var(--font-code); }
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 0.6rem;
   background: var(--accent-on-ink);
-  color: #0b1a30;
+  color: #0e2a22;
   font-family: var(--font-display);
   font-weight: 900;
   line-height: 1;
@@ -387,15 +387,15 @@ a.group, article { transition: transform 180ms ease, box-shadow 180ms ease, bord
 /* Contraste AA sobre fondos oscuros: botones de acento con texto tinta y colores fijos aclarados. */
 html[data-theme="dark"] .bg-brand, html[data-theme="amoled"] .bg-brand,
 html[data-theme="dark"] .bg-brand.text-white, html[data-theme="amoled"] .bg-brand.text-white,
-.masthead .bg-brand, .masthead .bg-brand.text-white, .ink-zone .bg-brand.text-white { color: #0b1a30; }
+.masthead .bg-brand, .masthead .bg-brand.text-white, .ink-zone .bg-brand.text-white { color: #0e2a22; }
 html[data-theme="dark"] .text-\[\#0284c7\], html[data-theme="amoled"] .text-\[\#0284c7\] { color: #38bdf8; }
 html[data-theme="dark"] .text-\[\#059669\], html[data-theme="amoled"] .text-\[\#059669\] { color: #34d399; }
 html[data-theme="dark"] .text-\[\#7c3aed\], html[data-theme="amoled"] .text-\[\#7c3aed\] { color: #a78bfa; }
 html[data-theme="dark"] .text-\[\#d97706\], html[data-theme="amoled"] .text-\[\#d97706\] { color: #fbbf24; }
 html[data-theme="dark"] .text-\[\#0070ba\], html[data-theme="amoled"] .text-\[\#0070ba\] { color: #60a5fa; }
 html[data-theme="dark"] .text-\[\#c8102e\], html[data-theme="amoled"] .text-\[\#c8102e\] { color: #f87171; }
-html[data-theme="dark"], html[data-theme="amoled"] { --on-brand: #0b1a30; }
-.masthead, .ink-zone { --on-brand: #0b1a30; }
+html[data-theme="dark"], html[data-theme="amoled"] { --on-brand: #0e2a22; }
+.masthead, .ink-zone { --on-brand: #0e2a22; }
 
 /* Huecos de publicidad: fondo suave mientras llega el anuncio, para que no parezca un fallo. */
 .ad-slot-box { background: repeating-linear-gradient(135deg, var(--bg-elevated) 0 10px, color-mix(in srgb, var(--bg-elevated) 70%, var(--bg-surface)) 10px 20px); border-radius: 0.375rem; }
@@ -440,7 +440,7 @@ h1, h2, h3, .card-title-scale { text-wrap: balance; }
   align-items: center;
   justify-content: center;
   height: 64px;
-  background: #0b1a30;
+  background: #0e2a22;
   color: #ffffff;
   font-family: var(--font-display);
   font-size: 1.35rem;
@@ -456,7 +456,7 @@ h1, h2, h3, .card-title-scale { text-wrap: balance; }
   z-index: 1;
   width: 40%;
   height: 3px;
-  background: #f47a4c;
+  background: #f5b83d;
   animation: ssr-bar 1.1s ease-in-out infinite, ssr-hide 0s linear 4s forwards;
 }
 @keyframes ssr-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

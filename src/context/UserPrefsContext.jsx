@@ -180,10 +180,10 @@ export function UserPrefsProvider({ children }) {
         resolvedTheme === "amoled"
           ? "#000000"
           : resolvedTheme === "dark"
-            ? "#050c17"
+            ? "#07130e"
             : resolvedTheme === "sepia"
               ? "#2a2015"
-              : "#0b1a30";
+              : "#0e2a22";
       themeMeta.setAttribute("content", metaHex);
     }
     try {

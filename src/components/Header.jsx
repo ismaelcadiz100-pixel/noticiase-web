@@ -198,9 +198,9 @@ export function Header({
           className="overflow-hidden flex items-center h-11 border-b"
           style={{ backgroundColor: "var(--ink)", borderColor: "var(--ink-line)" }}
         >
-          <div className="shrink-0 h-full px-2 sm:px-2.5 text-[#0b1a30] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap" style={{ backgroundColor: "var(--accent-on-ink)" }}>
+          <div className="shrink-0 h-full px-2 sm:px-2.5 text-[#0e2a22] font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap" style={{ backgroundColor: "var(--accent-on-ink)" }}>
             <span
-              className={`w-1.5 h-1.5 rounded-full bg-[#0b1a30] ${prefs.tickerPaused ? "" : "animate-pulse"}`}
+              className={`w-1.5 h-1.5 rounded-full bg-[#0e2a22] ${prefs.tickerPaused ? "" : "animate-pulse"}`}
               aria-hidden="true"
             />
             <span className="hidden min-[420px]:inline">NOTICIASE 24 H ·</span>
