@@ -479,3 +479,17 @@ h1, h2, h3, .card-title-scale { text-wrap: balance; }
 a.bg-brand:active, button.bg-brand:active { transform: translateY(1px); }
 html[data-theme="dark"] :focus-visible, html[data-theme="amoled"] :focus-visible { outline-color: #f5b83d; }
 html[data-theme="dark"] ::selection, html[data-theme="amoled"] ::selection { background: color-mix(in srgb, #f5b83d 40%, transparent); }
+
+/* Colores 7/10: lectura de crónicas. Citas, avisos de método y tablas con la paleta Bosque y ámbar. */
+.reader-prose blockquote {
+  margin-inline: 0;
+  padding: 0.25rem 1rem;
+  border-left: 4px solid var(--brand-accent);
+  background: color-mix(in srgb, var(--brand-accent) 7%, transparent);
+  color: var(--text-secondary);
+}
+.reader-prose table tbody tr:nth-child(even), table.tabla-pieza tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--brand-accent) 5%, transparent);
+}
+.reader-prose hr { border: 0; border-top: 1px solid var(--border-subtle); }
+.tabla-pieza th, .tabla-pieza td, .tabla-pieza tr { border-color: var(--border-subtle); }
