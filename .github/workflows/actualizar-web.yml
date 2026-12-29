@@ -148,6 +148,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: gh workflow run desplegar-cloudflare.yml --repo "$REPO" --ref main
+      # Vigilancia de seguridad: el cron de GitHub no siempre arranca solo, así que se lanza aquí (no bloquea).
+      - name: Lanzar la vigilancia de seguridad
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run vigilancia-seguridad.yml --repo "$REPO" --ref main
 
   avisar-buscadores:
     # Avisa a Bing, Yandex, Seznam, Naver y demás buscadores de IndexNow de que la web ha cambiado.

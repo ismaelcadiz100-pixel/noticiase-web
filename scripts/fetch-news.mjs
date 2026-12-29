@@ -127,6 +127,16 @@ const STOPWORDS = new Set([
   "more","most","than","they","them","their","been","were","would","could","should","news","report","says","amid","first","just",
 ]);
 
+// Punto de código seguro: fuera de rango, sustitutos sueltos y controles se descartan (un RSS hostil no debe lanzar errores).
+function safeCodePoint(cp) {
+  if (!Number.isInteger(cp) || cp < 0 || cp > 0x10ffff) return "";
+  if ((cp >= 0xd800 && cp <= 0xdfff) || cp === 0 || (cp < 0x20 && cp !== 9 && cp !== 10 && cp !== 13)) return "";
+  return String.fromCodePoint(cp);
+}
+
+// Controles, sustitutos sueltos y marcas de dirección (U+202E y similares) que sirven para falsear titulares.
+const CARACTERES_PELIGROSOS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF\uFFF9-\uFFFB]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+
 function decodeEntities(str) {
   if (!str) return "";
   let entityCounter = 0;
@@ -134,11 +144,11 @@ function decodeEntities(str) {
   return String(str).slice(0, 120_000)
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => {
       if (++entityCounter > MAX_ENTITIES) return ""; const cp = parseInt(hex, 16);
-      return Number.isFinite(cp) ? String.fromCodePoint(cp) : "";
+      return safeCodePoint(cp);
     })
     .replace(/&#(\d+);/g, (_, dec) => {
       if (++entityCounter > MAX_ENTITIES) return ""; const cp = parseInt(dec, 10);
-      return Number.isFinite(cp) ? String.fromCodePoint(cp) : "";
+      return safeCodePoint(cp);
     })
     .replace(/&([a-zA-Z]+);/g, (m, name) => NAMED_ENTITIES[name] ?? m);
 }
@@ -165,6 +175,7 @@ function cleanText(raw, maxLen = 280) {
     .replace(/\s*(?:Leer más|Sigue leyendo|Continue reading)\s*»?\s*$/i, "")
     .replace(/\s+/g, " ")
     .trim();
+  stripped = stripped.replace(CARACTERES_PELIGROSOS, "").replace(/\s+/g, " ").trim();
   return truncateSmart(stripped, maxLen);
 }
 
@@ -173,6 +184,7 @@ function normalizeUrl(raw) {
   try {
     const u = new URL(raw.trim());
     if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+    if (u.username || u.password) return ""; // https://medio.es@sitio-malicioso.com
     // Google News: solo se admiten los enlaces de artículo (redirigen al medio original).
     if (u.hostname === "news.google.com" && !/^\/(rss\/)?(articles|read)\//.test(u.pathname)) return "";
     for (const key of [...u.searchParams.keys()]) {

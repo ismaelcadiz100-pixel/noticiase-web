@@ -2,7 +2,7 @@ export function safeUrl(url) {
   if (!url || typeof url !== "string") return "#";
   try {
     const u = new URL(url.trim());
-    if (u.protocol === "https:" || u.protocol === "http:") return u.toString();
+    if ((u.protocol === "https:" || u.protocol === "http:") && !u.username && !u.password) return u.toString();
   } catch {}
   return "#";
 }
@@ -14,7 +14,7 @@ export function safeImageUrl(url) {
   if (v.startsWith("/") && !v.startsWith("//")) return v;
   try {
     const u = new URL(v);
-    if (u.protocol === "https:" || u.protocol === "http:") return u.toString();
+    if ((u.protocol === "https:" || u.protocol === "http:") && !u.username && !u.password) return u.toString();
   } catch {}
   return "";
 }

@@ -121,7 +121,20 @@ export async function onRequest(context) {
       return new Response(null, { status: 413, headers: { "Cache-Control": "no-store", ...API_SECURITY_HEADERS } });
     }
     try {
-      const raw = await request.text();
+      // Lectura con tope: sin Content-Length fiable no se acepta un cuerpo mayor de 2 KB.
+      let raw = "";
+      if (request.body) {
+        const reader = request.body.getReader();
+        const dec = new TextDecoder();
+        let total = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          total += value.byteLength;
+          if (total > 2048) { try { await reader.cancel(); } catch {} raw = "x".repeat(2049); break; }
+          raw += dec.decode(value, { stream: true });
+        }
+      }
       if (raw.length <= 2048) {
         const body = JSON.parse(raw);
         const allowedNames = new Set(["LCP", "INP", "CLS", "TTFB"]);
