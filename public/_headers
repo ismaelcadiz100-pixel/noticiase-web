@@ -39,6 +39,12 @@ https://:version.:project.pages.dev/*
   Cache-Control: public, max-age=60, must-revalidate
   X-Robots-Tag: noindex
 
+/feed.json
+  Content-Type: application/feed+json; charset=utf-8
+  Cache-Control: public, max-age=300, must-revalidate
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: all
+
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=300, must-revalidate

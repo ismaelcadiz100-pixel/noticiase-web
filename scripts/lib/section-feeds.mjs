@@ -100,3 +100,32 @@ export function buildSectionFeeds({ sections, itemsBySlug, baseUrl, now, isExclu
   files["noticiase.opml"] = buildOpml({ sections, baseUrl, now });
   return files;
 }
+
+/** JSON Feed 1.1 (https://jsonfeed.org/version/1.1): mismo contenido y misma regla que el RSS (solo titular, medio, hora y enlace). */
+export function buildJsonFeed({ title, homeUrl, feedUrl, description, items, baseUrl, now, isExcluded = () => false, cutoffMs = 0, max = 120 }) {
+  const nowMs = now.getTime();
+  const selected = (Array.isArray(items) ? items : [])
+    .filter((item) => item && item.id && item.titulo && !isExcluded(item))
+    .filter((item) => {
+      const published = new Date(item.fecha_publicacion || "").getTime();
+      return Number.isFinite(published) && published >= cutoffMs && published <= nowMs + 10 * 60 * 1000;
+    })
+    .slice(0, max);
+  return JSON.stringify({
+    version: "https://jsonfeed.org/version/1.1",
+    title,
+    home_page_url: homeUrl,
+    feed_url: feedUrl,
+    description,
+    language: "es-ES",
+    items: selected.map((item) => ({
+      id: `${baseUrl}/noticia/${item.id}`,
+      url: `${baseUrl}/noticia/${item.id}`,
+      title: item.titulo,
+      date_published: new Date(item.fecha_publicacion).toISOString(),
+      tags: [item.categoria].filter(Boolean),
+      authors: item.fuente ? [{ name: item.fuente }] : undefined,
+      external_url: item.enlace || undefined
+    }))
+  }, null, 2) + "\n";
+}

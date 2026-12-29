@@ -9,6 +9,10 @@ export const DISCARD_AFTER = 36;
 export const PROBE_EVERY = 48;
 export const DISCARD_FAIL_AFTER = 12; // fuentes directas que fallan 12 ciclos seguidos (~1 día); los fallos de Google (429) nunca descartan
 export const MIN_ACTIVE_PER_CATEGORY = 8;
+// Fuentes directas lentas: si la media de respuesta pasa de SLOW_MS y llevan SLOW_STREAK lecturas sin novedad, se descartan antes (gastan tiempo de compilación sin aportar).
+export const MAX_GOOGLE_POR_CICLO = 1990; // lecturas de Google por ciclo (por encima, 429)
+export const SLOW_MS = 6000;
+export const SLOW_STREAK = 6;
 
 export function emptyStats() {
   return { version: 1, updatedAt: null, cycle: 0, feeds: {} };
@@ -35,7 +39,7 @@ export async function loadPublishedFeedStats({ baseUrl, fetchImpl = globalThis.f
 }
 
 // Decide qué feeds se leen en este ciclo. Devuelve { active: Set<fuente>, probes: Set<fuente> }.
-export function planCycle(feeds, stats) {
+export function planCycle(feeds, stats, { maxGoogle = MAX_GOOGLE_POR_CICLO } = {}) {
   const cycle = (stats.cycle || 0) + 1;
   const probes = new Set();
   const skipped = new Set();
@@ -53,6 +57,16 @@ export function planCycle(feeds, stats) {
     if ((cycle - since) % PROBE_EVERY === 0) probes.add(f.fuente);
     else skipped.add(f.fuente);
   }
+  // Presupuesto de Google: por encima de ~2.000 lecturas seguidas Google responde 429. Si hay más feeds de Google activos que el tope,
+  // se dejan sin leer en este ciclo los que menos noticias han aportado (los de menos historial primero no: un feed nuevo no tiene aún datos).
+  const activosGoogle = feeds.filter((f) => f.google && !skipped.has(f.fuente));
+  if (activosGoogle.length > maxGoogle) {
+    activosGoogle
+      .map((f) => ({ f, aporte: stats.feeds[f.fuente]?.totalNew ?? Infinity }))
+      .sort((a, b) => a.aporte - b.aporte)
+      .slice(0, activosGoogle.length - maxGoogle)
+      .forEach(({ f }) => skipped.add(f.fuente));
+  }
   return { cycle, skipped, probes };
 }
 
@@ -65,6 +79,7 @@ export function applyResults(stats, feeds, results, { cycle, nowIso }) {
     const r = results.get(f.fuente);
     const s = { ...prev };
     if (r) {
+      if (r.ok && Number.isFinite(r.latencyMs) && r.latencyMs > 0) s.lat = Math.round(s.lat ? s.lat * 0.7 + r.latencyMs * 0.3 : r.latencyMs);
       if (r.ok) {
         if (r.nuevas > 0) {
           s.streak = 0;
@@ -73,7 +88,8 @@ export function applyResults(stats, feeds, results, { cycle, nowIso }) {
           if (s.discarded) { s.discarded = false; delete s.discardedCycle; delete s.discardedAt; }
         } else {
           s.streak = (s.streak || 0) + 1;
-          if (!s.discarded && s.streak >= DISCARD_AFTER) { s.discarded = true; s.discardedCycle = cycle; s.discardedAt = nowIso; }
+          const lenta = !r.google && s.lat > SLOW_MS && s.streak >= SLOW_STREAK;
+          if (!s.discarded && (s.streak >= DISCARD_AFTER || lenta)) { s.discarded = true; s.discardedCycle = cycle; s.discardedAt = nowIso; }
         }
       }
       else if (!r.google) {
