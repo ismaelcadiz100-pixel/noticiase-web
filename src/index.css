@@ -35,30 +35,30 @@ html[data-theme="light"] {
   --layout-max-w: 1400px;
 }
 
-/* Tema Oscuro Editorial */
+/* Tema Oscuro «Bosque de noche»: verde casi negro, superficies verdosas y acento ámbar */
 html[data-theme="dark"] {
-  --bg-page: #08111f;
-  --bg-surface: #0f1b2d;
-  --bg-elevated: #17263c;
-  --border-subtle: #263851;
-  --ink: #050c17;
-  --ink-line: #1a2a42;
-  --text-primary: #f4f4f5;
-  --text-secondary: #d4d4d8;
-  --text-muted: #a1a1aa;
+  --bg-page: #0a1612;
+  --bg-surface: #11221c;
+  --bg-elevated: #193027;
+  --border-subtle: #2a4438;
+  --ink: #07130e;
+  --ink-line: #17302a;
+  --text-primary: #f1f5f2;
+  --text-secondary: #d3ddd7;
+  --text-muted: #9fb1a7;
 }
 
 /* Tema Negro Puro OLED / AMOLED */
 html[data-theme="amoled"] {
   --ink: #000000;
-  --ink-line: #1a2433;
+  --ink-line: #15281f;
   --bg-page: #000000;
-  --bg-surface: #090d16;
-  --bg-elevated: #111827;
-  --border-subtle: #222f42;
+  --bg-surface: #070f0b;
+  --bg-elevated: #0f1c16;
+  --border-subtle: #1f3329;
   --text-primary: #ffffff;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
+  --text-secondary: #d2dcd6;
+  --text-muted: #9bada3;
 }
 
 /* Tema Sepia Lectura */
