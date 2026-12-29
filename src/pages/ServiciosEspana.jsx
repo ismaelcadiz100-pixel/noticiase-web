@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router";
 import { Zap, Car, Landmark, BookOpen, AlertTriangle, ExternalLink, Globe, Info } from "lucide-react";
+import { LuzCalculadora } from "../components/LuzCalculadora.jsx";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
@@ -238,6 +239,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                 );
               })}
               </div>
+              <LuzCalculadora hours={hours} />
             </> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>Los precios PVPC guardados no han superado una comprobación automática reciente. Se ocultan hasta recibir datos actuales de Red Eléctrica REData.</p>}
           </section>
         )}
