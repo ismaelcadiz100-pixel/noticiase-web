@@ -11,7 +11,7 @@ import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPiece
 import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { applySectionSEO } from "../lib/seo.js";
-import { formatDateLong } from "../lib/textUtils.js";
+import { formatDateLong, safeImageUrl, safeUrl } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 import { VoiceControls } from "../components/VoiceControls.jsx";
 import { TextSizeControl } from "../components/TextSizeControl.jsx";
@@ -19,6 +19,9 @@ import { ShareBar } from "../components/ShareBar.jsx";
 import { SECTIONS } from "../config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated } from "../lib/ownArticles.js";
 import { isNewSinceLastVisit } from "../lib/visitTracker.js";
+
+// Colores de la columna «Nivel» de las tablas de la luz (clases con variante clara/oscura en index.css).
+const NIVEL_CLASE = { Barata: "font-bold text-[#059669]", Media: "font-bold text-[#d97706]", Cara: "font-bold text-[#c8102e]" };
 
 export default function Actualidad() {
   const { slug } = useParams();
@@ -157,7 +160,7 @@ export default function Actualidad() {
               {article.foto?.url && (
                 <figure className="space-y-1.5">
                   <img
-                    src={article.foto.url}
+                    src={safeImageUrl(article.foto.url)}
                     alt={article.foto.pie || article.titulo}
                     width="1200"
                     height="675"
@@ -263,7 +266,7 @@ export default function Actualidad() {
                       {article.tabla.caption}
                     </p>
                   )}
-                  <table className="w-full text-left font-mono text-xs border-collapse">
+                  <table className="tabla-pieza w-full text-left font-mono text-xs border-collapse">
                     <thead>
                       <tr className="border-b" style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}>
                         {article.tabla.headers.map((h, i) => (
@@ -275,7 +278,7 @@ export default function Actualidad() {
                       {article.tabla.rows.map((row, rIdx) => (
                         <tr key={rIdx}>
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="py-2 px-2.5">{cell}</td>
+                            <td key={cIdx} className={`py-2 px-2.5 ${NIVEL_CLASE[String(cell).trim()] || ""}`}>{cell}</td>
                           ))}
                         </tr>
                       ))}
@@ -293,7 +296,7 @@ export default function Actualidad() {
                     {article.fuentes.map((f) => (
                       <a
                         key={f.url}
-                        href={f.url}
+                        href={safeUrl(f.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border font-mono text-xs hover:underline"

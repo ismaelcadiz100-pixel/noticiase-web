@@ -5,6 +5,15 @@ const DEFAULT_ORIGIN = "https://noticiase.xyz";
 const LEGACY_PAGES_HOSTS = new Set(["noticiase.pages.dev", "noticiase-web.pages.dev"]);
 const CANONICAL_HOST = "noticiase.xyz";
 
+// Las respuestas de funciones no pasan por _headers: se añaden aquí.
+const API_SECURITY_HEADERS = {
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Referrer-Policy": "no-referrer",
+  "X-Frame-Options": "DENY",
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+};
+
 const ALLOWED_GSC_FILES = {
   "google4b06c79ed3e1f5b5": "google4b06c79ed3e1f5b5.html",
   "googledb91d08ae33eb8b5": "googledb91d08ae33eb8b5.html",
@@ -83,7 +92,7 @@ export async function onRequest(context) {
   // cifradas en el panel de Cloudflare (TITULAR_NIF, TITULAR_DOMICILIO), nunca en GitHub.
   if (url.pathname === "/api/titular") {
     if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response(null, { status: 405, headers: { Allow: "GET, HEAD", "Cache-Control": "no-store" } });
+      return new Response(null, { status: 405, headers: { Allow: "GET, HEAD", "Cache-Control": "no-store", ...API_SECURITY_HEADERS } });
     }
     const limpio = (v) => String(v || "").replace(/[\r\n\0]/g, " ").trim().slice(0, 200);
     const body = JSON.stringify({ nif: limpio(env?.TITULAR_NIF), domicilio: limpio(env?.TITULAR_DOMICILIO) });
@@ -94,21 +103,22 @@ export async function onRequest(context) {
         "Cache-Control": "public, max-age=3600",
         "X-Robots-Tag": "noindex, nofollow",
         "X-Content-Type-Options": "nosniff",
+        ...API_SECURITY_HEADERS,
       },
     });
   }
 
   if (url.pathname === "/api/rum") {
     if (request.method !== "POST") {
-      return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
+      return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store", ...API_SECURITY_HEADERS } });
     }
     const origin = request.headers.get("Origin");
     if (!origin || origin !== url.origin) {
-      return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+      return new Response(null, { status: 403, headers: { "Cache-Control": "no-store", ...API_SECURITY_HEADERS } });
     }
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > 2048) {
-      return new Response(null, { status: 413, headers: { "Cache-Control": "no-store" } });
+      return new Response(null, { status: 413, headers: { "Cache-Control": "no-store", ...API_SECURITY_HEADERS } });
     }
     try {
       const raw = await request.text();
@@ -143,7 +153,7 @@ export async function onRequest(context) {
         }
       }
     } catch {}
-    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store", ...API_SECURITY_HEADERS } });
   }
 
   if (request.method === "GET" || request.method === "HEAD") {

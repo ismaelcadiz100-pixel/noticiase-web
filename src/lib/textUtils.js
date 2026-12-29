@@ -7,6 +7,18 @@ export function safeUrl(url) {
   return "#";
 }
 
+// Imágenes: solo https/http absolutos o rutas propias; nunca javascript:, data: ni otros esquemas.
+export function safeImageUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  const v = url.trim();
+  if (v.startsWith("/") && !v.startsWith("//")) return v;
+  try {
+    const u = new URL(v);
+    if (u.protocol === "https:" || u.protocol === "http:") return u.toString();
+  } catch {}
+  return "";
+}
+
 export function extractHostname(url) {
   try {
     const u = new URL(url);

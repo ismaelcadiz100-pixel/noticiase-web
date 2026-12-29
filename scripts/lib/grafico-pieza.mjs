@@ -4,13 +4,13 @@
  */
 const W = 1200;
 const H = 630;
-const BG = "#0b1a30";
-const TEJA = "#f47a4c";
+const BG = "#0e2a22";
+const TEJA = "#f5b83d"; // acento ámbar de la marca (nombre histórico de la constante)
 const VERDE = "#4ade80";
 const AMBAR = "#fbbf24";
 const AZUL = "#7dd3fc";
 const TEXTO = "#f4f1ea";
-const APAGADO = "#9fb0c8";
+const APAGADO = "#a8bdb2";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

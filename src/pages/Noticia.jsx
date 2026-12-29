@@ -23,6 +23,7 @@ import {
   formatDateLong,
   readingTime,
   safeUrl,
+  safeImageUrl,
   readableAccent,
 } from "../lib/textUtils.js";
 
@@ -411,7 +412,7 @@ export default function Noticia() {
               ) : prefs.showImages && article.imagen && !imgBroken ? (
                 <div className="rounded-lg overflow-hidden mb-6 border" style={{ borderColor: "var(--border-subtle)" }}>
                   <img
-                    src={article.imagen}
+                    src={safeImageUrl(article.imagen)}
                     alt={article.titulo}
                     className="w-full max-h-[460px] object-cover"
                     onError={() => setImgBroken(true)}

@@ -7,7 +7,7 @@ import {
 import { SECTION_MAP } from "../config/sections.js";
 import { SITE_CONFIG } from "../config/site.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
-import { extractYouTubeId, readableAccent, readingTime, safeUrl, timeAgo, badgeBg } from "../lib/textUtils.js";
+import { extractYouTubeId, readableAccent, readingTime, safeImageUrl, safeUrl, timeAgo, badgeBg } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
 import { VoiceControls } from "./VoiceControls.jsx";
 
@@ -56,7 +56,7 @@ export function QuickViewModal() {
   const sec = SECTION_MAP[item.categoria];
   const accent = sec?.accent || "var(--brand-accent)";
   const ytId = extractYouTubeId(item.enlace) || (/^[\w-]{11}$/.test(item.video || "") ? item.video : null);
-  const thumb = item.imagen || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
+  const thumb = safeImageUrl(item.imagen) || (ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : "");
   const showVisual = Boolean(prefs.showImages && thumb && !imgBroken);
   const saved = isBookmarked(item.id);
   const isMuted = prefs.mutedSources.includes(item.fuente);

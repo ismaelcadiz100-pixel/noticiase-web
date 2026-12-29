@@ -34,7 +34,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
       style={{
         backgroundColor: "var(--bg-surface)",
         borderColor: "var(--border-subtle)",
-        borderTop: "3px solid #0284c7",
+        borderTop: "3px solid var(--brand-accent)",
       }}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2.5 pb-2 sm:pb-3 mb-2 sm:mb-3 border-b" style={{ borderColor: "var(--border-subtle)" }}>
@@ -88,7 +88,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
       )}
 
       <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 font-mono text-xs overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-1 px-1 pb-1 sm:pb-0 sm:mx-0 sm:px-0">
-        <Link to="/luz-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/luz-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: "3px solid #059669" }}>
           <div>
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Luz PVPC · REE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#059669]">{freshness.pvpc ? `${Number(util?.pvpc?.avgEurKwh).toFixed(4)} €/kWh` : "Pendiente de verificación"}</strong>
@@ -99,7 +99,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
           <Zap className="w-5 h-5 text-[#059669] shrink-0" aria-hidden="true" />
         </Link>
 
-        <Link to="/carburantes" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/carburantes" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: "3px solid #7c3aed" }}>
           <div className="min-w-0">
             <span className="text-[10px] uppercase block truncate" style={{ color: "var(--text-muted)" }}>
               Carburantes{activeProv && freshness.carburantes ? ` · ${activeProv.name.split(" ")[0]}` : " · MITECO"}
@@ -112,7 +112,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
           <Car className="w-5 h-5 text-[#7c3aed] shrink-0" aria-hidden="true" />
         </Link>
 
-        <Link to="/euribor-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/euribor-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: "3px solid #0284c7" }}>
           <div>
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Euríbor 12M & BCE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#0284c7]">{euribor !== null && euribor !== undefined ? `${Number(euribor).toFixed(3)} %` : "Pendiente de verificación"}</strong>
@@ -123,7 +123,7 @@ export const SpainUtilitiesStrip = memo(function SpainUtilitiesStrip() {
           <Landmark className="w-5 h-5 text-[#0284c7] shrink-0" aria-hidden="true" />
         </Link>
 
-        <Link to="/boe-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
+        <Link to="/boe-hoy" className="p-2.5 rounded-lg border flex items-center justify-between gap-2 hover:opacity-90 transition-opacity shrink-0 basis-[72%] snap-start sm:basis-auto sm:shrink" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: "3px solid #d97706" }}>
           <div>
             <span className="text-[10px] uppercase block" style={{ color: "var(--text-muted)" }}>Sumario oficial BOE</span>
             <strong className="text-[13px] sm:text-sm leading-tight block text-[#d97706]">{boeIssue ? `BOE n.º ${boeIssue}` : "Pendiente de verificación"}</strong>
