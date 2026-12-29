@@ -18,6 +18,7 @@ test("solo quedan los workflows en uso", () => {
     "publicar-noticia.yml",
     "quality-check.yml",
     "scheduled-audit.yml",
+    "vigilancia-seguridad.yml",
   ]);
 });
 
