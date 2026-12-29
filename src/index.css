@@ -464,3 +464,18 @@ h1, h2, h3, .card-title-scale { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   #root:has(> .ssr-shell)::after { animation: ssr-hide 0s linear 4s forwards; left: 30%; }
 }
+
+/* Colores 5/10: enlaces, botones y foco con la paleta «Bosque y ámbar» */
+.reader-prose a, .card-desc-scale a {
+  color: var(--brand-accent);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.reader-prose a:hover, .card-desc-scale a:hover { text-decoration-color: var(--brand-accent); }
+.bg-brand { transition: filter 150ms ease, transform 150ms ease; }
+@media (hover: hover) { a.bg-brand:hover, button.bg-brand:hover { filter: brightness(1.1); } }
+a.bg-brand:active, button.bg-brand:active { transform: translateY(1px); }
+html[data-theme="dark"] :focus-visible, html[data-theme="amoled"] :focus-visible { outline-color: #f5b83d; }
+html[data-theme="dark"] ::selection, html[data-theme="amoled"] ::selection { background: color-mix(in srgb, #f5b83d 40%, transparent); }
