@@ -78,9 +78,9 @@ html[data-theme="sepia"] {
 html[data-accent="teja"]    { --brand-accent: #0a6b52; }
 html[data-accent="indigo"]  { --brand-accent: #4f46e5; }
 html[data-accent="crimson"] { --brand-accent: #c8102e; }
-html[data-accent="blue"]    { --brand-accent: #0284c7; }
-html[data-accent="emerald"] { --brand-accent: #059669; }
-html[data-accent="amber"]   { --brand-accent: #d97706; }
+html[data-accent="blue"]    { --brand-accent: #0369a1; }
+html[data-accent="emerald"] { --brand-accent: #047857; }
+html[data-accent="amber"]   { --brand-accent: #b45309; }
 html[data-accent="violet"]  { --brand-accent: #7c3aed; }
 
 /* Escalas tipográficas (4 niveles) */
@@ -493,3 +493,8 @@ html[data-theme="dark"] ::selection, html[data-theme="amoled"] ::selection { bac
 }
 .reader-prose hr { border: 0; border-top: 1px solid var(--border-subtle); }
 .tabla-pieza th, .tabla-pieza td, .tabla-pieza tr { border-color: var(--border-subtle); }
+
+/* Colores 9/10: acentos elegidos por el lector, con variante clara sobre fondos oscuros (contraste AA). */
+html[data-theme="dark"][data-accent="blue"], html[data-theme="amoled"][data-accent="blue"] { --brand-accent: #38bdf8; }
+html[data-theme="dark"][data-accent="emerald"], html[data-theme="amoled"][data-accent="emerald"] { --brand-accent: #34d399; }
+html[data-theme="dark"][data-accent="amber"], html[data-theme="amoled"][data-accent="amber"] { --brand-accent: #fbbf24; }
