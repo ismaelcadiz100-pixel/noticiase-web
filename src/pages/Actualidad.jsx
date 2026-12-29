@@ -20,6 +20,9 @@ import { SECTIONS } from "../config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated } from "../lib/ownArticles.js";
 import { isNewSinceLastVisit } from "../lib/visitTracker.js";
 
+// Colores de la columna «Nivel» de las tablas de la luz (clases con variante clara/oscura en index.css).
+const NIVEL_CLASE = { Barata: "font-bold text-[#059669]", Media: "font-bold text-[#d97706]", Cara: "font-bold text-[#c8102e]" };
+
 export default function Actualidad() {
   const { slug } = useParams();
   const staticArticle = slug ? getActualidadBySlug(slug) : null;
@@ -263,7 +266,7 @@ export default function Actualidad() {
                       {article.tabla.caption}
                     </p>
                   )}
-                  <table className="w-full text-left font-mono text-xs border-collapse">
+                  <table className="tabla-pieza w-full text-left font-mono text-xs border-collapse">
                     <thead>
                       <tr className="border-b" style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}>
                         {article.tabla.headers.map((h, i) => (
@@ -275,7 +278,7 @@ export default function Actualidad() {
                       {article.tabla.rows.map((row, rIdx) => (
                         <tr key={rIdx}>
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className="py-2 px-2.5">{cell}</td>
+                            <td key={cIdx} className={`py-2 px-2.5 ${NIVEL_CLASE[String(cell).trim()] || ""}`}>{cell}</td>
                           ))}
                         </tr>
                       ))}
