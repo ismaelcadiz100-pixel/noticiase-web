@@ -10,6 +10,7 @@ import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
+import { effectiveLang } from "../lib/scriptLang.js";
 import DailyHub from "../components/DailyHub.jsx";
 import { SECTIONS, SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs, RECOMMENDED_FAVORITES } from "../context/UserPrefsContext.jsx";
@@ -316,9 +317,8 @@ export default function Home() {
   }, [personalizedSlugs]);
 
   const activeNews = useMemo(() => {
-    if (!prefs.mutedSources.length) return news;
     const muted = new Set(prefs.mutedSources);
-    return news.filter((item) => !muted.has(item.fuente));
+    return news.filter((item) => !muted.has(item.fuente) && effectiveLang(item) !== "xx");
   }, [news, prefs.mutedSources]);
 
   const activeWindow = TIME_WINDOWS.find((w) => w.id === timeWindow) || null;
