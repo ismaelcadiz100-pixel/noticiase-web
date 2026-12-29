@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link } from "react-router";
 import { Zap, Car, Landmark, BookOpen, AlertTriangle, ExternalLink, Globe, Info } from "lucide-react";
+import { LuzFranja } from "../components/LuzFranja.jsx";
 import { LuzCalculadora } from "../components/LuzCalculadora.jsx";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -215,6 +216,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
                   <strong className="text-lg text-[#c8102e]">{util?.pvpc?.maxHour} h · {util?.pvpc?.maxEurKwh} €/kWh</strong>
                 </div>
               </div>
+
+              <LuzFranja hours={hours} avgEurKwh={util?.pvpc?.avgEurKwh} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 font-mono text-xs">
               {hours.map((h) => {
