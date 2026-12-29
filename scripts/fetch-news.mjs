@@ -30,6 +30,7 @@ import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { filterFreshClusters } from "../src/lib/newsFreshness.js";
 import { SECTIONS } from "../src/config/sections.js";
+import { isForeignScript } from "../src/lib/scriptLang.js";
 import { buildSectionFeeds, buildJsonFeed } from "./lib/section-feeds.mjs";
 import { ARCHIVE_MAX_ARTICLES, ARCHIVE_WINDOW_DAYS, buildArchive, loadPublishedArchive, writeArchive } from "./lib/archive.mjs";
 
@@ -300,6 +301,7 @@ const EN_SOURCES_GLOBAL = new Set([
 ]);
 
 function detectArticleLang(fuente, titulo, descripcion = "", feedLang = "") {
+  if (isForeignScript(titulo)) return "xx"; // alfabeto que esta edición no ofrece: no entra en portada ni audio
   if (feedLang === "en" || feedLang === "es") return feedLang;
   if (EN_SOURCES_GLOBAL.has(fuente)) return "en";
   const text = `${titulo || ""} ${descripcion || ""}`;
