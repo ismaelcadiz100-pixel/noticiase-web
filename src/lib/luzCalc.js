@@ -36,3 +36,12 @@ export function madridHour(date = new Date()) {
   const h = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", hour12: false, timeZone: "Europe/Madrid" }).format(date);
   return Number(h) % 24;
 }
+
+// Etiqueta del tramo actual frente al día: barato (≤ 90 % de la media), caro (≥ 110 %) o normal.
+export function tramoActual(hours, avgEurKwh, currentHour) {
+  const now = (hours || []).find((h) => hourStart(h.hour) === currentHour);
+  if (!now || !Number.isFinite(now.eurKwh) || !(avgEurKwh > 0)) return null;
+  const ratio = now.eurKwh / avgEurKwh;
+  const nivel = ratio <= 0.9 ? "barata" : ratio >= 1.1 ? "cara" : "normal";
+  return { hour: now.hour, eurKwh: now.eurKwh, nivel };
+}
