@@ -7,7 +7,11 @@ Nada de esto cambia el DNS solo. Hazlo cuando recuperes el acceso a Cloudflare. 
 - Referrer-Policy estricta, Permissions-Policy ampliada, COOP, nosniff, CSP sin relajar (+ upgrade-insecure-requests).
 - security.txt en /.well-known/security.txt. `npm audit`: 0 vulnerabilidades. Workflows con permisos mínimos.
 
-## 1. Añadir el sitio (zona)
+## Estado a 29/12
+- Hecho por Ismael: la zona noticiase.xyz ya está **Active** en Cloudflare (plan Free), y Pages sirve noticiase.xyz y www.
+- Pendiente (pasos 2 y 3 de abajo): ajustes de SSL/WAF/DNSSEC y transferir el dominio desde Vercel (el registrador de Cloudflare aún no lista el dominio).
+
+## 1. Añadir el sitio (zona) — HECHO
 1. dash.cloudflare.com → Add a domain → noticiase.xyz → plan Free.
 2. Revisa que importe los registros DNS actuales (los de Vercel). Deben estar el TXT google-site-verification, el CNAME de www y los de Pages.
 3. Cambia los nameservers en Vercel (Domains → noticiase.xyz → Nameservers) por los dos que te dé Cloudflare. Esto SÍ cambia el DNS: hazlo cuando lo decidas.
