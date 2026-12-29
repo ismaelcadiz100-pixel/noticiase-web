@@ -1,5 +1,452 @@
 [
   {
+    "slug": "boe-2026-12-29",
+    "titulo": "BOE del martes 29 de diciembre: 219 publicaciones, 6 de ellas disposiciones generales",
+    "resumen": "El Boletín Oficial del Estado n.º 322 del martes 29 de diciembre publica 219 textos. En disposiciones generales hay 6; la primera es: «Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-29T06:49:17.853Z",
+    "fechaActualizacion": "2026-12-29T06:49:17.853Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "MINISTERIO DE HACIENDA: Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados,…",
+      "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO: Orden TED/1395/2026, de 23 de diciembre, por la que se establecen los precios de los cargos del sistema eléctrico y se establecen diversos costes regulados del sistema eléctrico para el ejercicio 2027",
+      "COMUNIDAD AUTÓNOMA DE CATALUÑA: Ley 15/2026, de 6 de noviembre, de actualización de la legislación con relación a los términos empleados para referirse a las personas con discapacidad"
+    ],
+    "parrafos": [
+      "El BOE n.º 322 del martes 29 de diciembre reúne 219 publicaciones. Por secciones: I. Disposiciones generales (6); II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (12); II. Autoridades y personal. - B. Oposiciones y concursos (19); III. Otras disposiciones (18); IV. Administración de Justicia (58); V. Anuncios. - A. Contratación del Sector Público (66); V. Anuncios. - B. Otros anuncios oficiales (40).",
+      "Las disposiciones generales son las normas que afectan a todos: leyes, reales decretos, órdenes y resoluciones de alcance general. En la tabla de abajo están todas, con el organismo que las firma.",
+      "Los organismos con más publicaciones hoy son: Ministerio para la transición ecológica y el reto demográfico (32), Tribunales de instancia. sección civil (28), Tribunales de instancia. sección civil y de instrucción (19), Universidades (14), Ministerio de defensa (13).",
+      "Entre las publicaciones destacadas del día figuran: Ministerio de Hacienda: «Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesiones y…»; Ministerio para la Transición Ecológica y el Reto Demográfico: «Orden TED/1395/2026, de 23 de diciembre, por la que se establecen los precios de los cargos del sistema eléctrico y se establecen diversos costes regulados del sistema eléctrico para el ejercicio 2027»; Comunidad Autónoma de Cataluña: «Ley 15/2026, de 6 de noviembre, de actualización de la legislación con relación a los términos empleados para referirse a las personas con discapacidad»; Comunidad Autónoma de Cataluña: «Ley 16/2026, de 20 de noviembre, de protección de la agricultura profesional directa»; Comunidad de Madrid: «Ley 8/2026, de 4 de noviembre, por la que se modifica la Ley 1/1999, de 12 de marzo, de Ordenación del Turismo de la Comunidad de Madrid»; Comunidad de Madrid: «Ley 9/2026, de 11 de noviembre, de la Abogacía General de la Comunidad de Madrid».",
+      "Por tipo de texto, según el título oficial de cada publicación, el boletín del día incluye 4 leyes, 3 órdenes, 45 resoluciones, 13 convenios, 99 anuncios. Un texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, así que las cifras no tienen por qué sumar el total.",
+      "El BOE ordena lo que publica en secciones: la I, de disposiciones generales; la II, de autoridades y personal; la III, de otras disposiciones; la IV, de la Administración de Justicia; la V, de anuncios. Cada una tiene su propia pieza automática del día, con los títulos oficiales organismo por organismo, cuando hay textos suficientes.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del martes 29 de diciembre. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "MINISTERIO DE HACIENDA",
+          "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesiones y Donaciones e Impuesto Especial sobre Determinados Medios de Transporte"
+        ],
+        [
+          "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
+          "Orden TED/1395/2026, de 23 de diciembre, por la que se establecen los precios de los cargos del sistema eléctrico y se establecen diversos costes regulados del sistema eléctrico para el ejercicio 2027"
+        ],
+        [
+          "COMUNIDAD AUTÓNOMA DE CATALUÑA",
+          "Ley 15/2026, de 6 de noviembre, de actualización de la legislación con relación a los términos empleados para referirse a las personas con discapacidad"
+        ],
+        [
+          "COMUNIDAD AUTÓNOMA DE CATALUÑA",
+          "Ley 16/2026, de 20 de noviembre, de protección de la agricultura profesional directa"
+        ],
+        [
+          "COMUNIDAD DE MADRID",
+          "Ley 8/2026, de 4 de noviembre, por la que se modifica la Ley 1/1999, de 12 de marzo, de Ordenación del Turismo de la Comunidad de Madrid"
+        ],
+        [
+          "COMUNIDAD DE MADRID",
+          "Ley 9/2026, de 11 de noviembre, de la Abogacía General de la Comunidad de Madrid"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 322 (martes 29 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/29/"
+      },
+      {
+        "nombre": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418"
+      },
+      {
+        "nombre": "Orden TED/1395/2026, de 23 de diciembre, por la que se establecen los precios de los…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27419"
+      },
+      {
+        "nombre": "Ley 15/2026, de 6 de noviembre, de actualización de la legislación con relación a los…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27420"
+      },
+      {
+        "nombre": "Ley 16/2026, de 20 de noviembre, de protección de la agricultura profesional directa",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27421"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-29",
+      "numero": "322",
+      "total": 219
+    }
+  },
+  {
+    "slug": "boe-ii-2026-12-29",
+    "titulo": "BOE del martes 29 de diciembre: 31 publicaciones en «Autoridades y personal»",
+    "resumen": "El BOE n.º 322 del martes 29 de diciembre publica 31 textos en la sección II («Autoridades y personal») de 9 organismos; el primero es «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve el concurso general, convocado por Resolución de 22 de octubre de…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-29T06:49:17.853Z",
+    "fechaActualizacion": "2026-12-29T06:49:17.853Z",
+    "tiempoLectura": "6 min",
+    "imagen": "/img/piezas/boe-ii-2026-12-29.svg",
+    "claves": [
+      "31 textos publicados en la sección II (Autoridades y personal).",
+      "Organismos con más textos: Universidades (8), Ministerio de Economía, Comercio y Empresa (7), Administración Local (5).",
+      "Tipos más frecuentes: 28 resoluciones, 3 convenios."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 322 del martes 29 de diciembre publica 31 textos en la sección II, «Autoridades y personal», repartidos entre 9 organismos. Los que más firman son Universidades (8), Ministerio de Economía, Comercio y Empresa (7), Administración Local (5).",
+      "La sección II se divide en dos apartados: el A recoge nombramientos, situaciones e incidencias del personal de las administraciones, y el B, las oposiciones y concursos, con sus convocatorias, listas de admitidos y tribunales. Es la sección que miran quienes preparan unas oposiciones, porque los plazos de solicitud empiezan a contar desde la publicación en el BOE.",
+      "Por tipo de texto, según el título oficial de cada publicación: 28 resoluciones, 3 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Universidades publica 8 textos: «Resolución de 16 de diciembre de 2026, de la Universidad Politécnica de Cartagena, por la que se nombra Profesor Titular de Universidad a don Eloy Hontoria Hernández»; «Resolución de 17 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Catedrático de Universidad a don Eloy Ángel Villegas Ruiz»; «Resolución de 17 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesora Titular de Universidad a doña Carmen María Gálvez Sánchez»; «Resolución de 17 de diciembre de 2026, de la Universidad de Murcia, por la que se nombran Profesoras y Profesores Titulares de Universidad»; y 4 más.",
+      "Ministerio de Economía, Comercio y Empresa publica 7 textos: «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Diplomados Comerciales del Estado»; «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Diplomados en Estadística del Estado»; «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Ingenieros Técnicos del SOIVRE»; «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Inspectores del SOIVRE»; y 3 más.",
+      "Administración Local publica 5 textos: «Resolución de 22 de diciembre de 2026, del Ayuntamiento de Vic (Barcelona), referente a la convocatoria para proveer varias plazas»; «Resolución de 23 de diciembre de 2026, del Ayuntamiento de Arrigorriaga (Bizkaia), referente a la convocatoria para proveer una plaza»; «Resolución de 23 de diciembre de 2026, del Ayuntamiento de Arrigorriaga (Bizkaia), referente a la convocatoria para proveer una plaza»; «Resolución de 23 de diciembre de 2026, del Ayuntamiento de Badalona (Barcelona), referente a la convocatoria para proveer varias plazas»; y otro más.",
+      "Ministerio de Cultura publica 3 textos: «Resolución de 21 de diciembre de 2026, de la Subsecretaría, por la que se convoca el proceso selectivo para ingreso, en el Cuerpo de Ayudantes de Archivos, Bibliotecas y Museos, por el sistema general de acceso libre, promoción interna y para el cambio de…»; «Resolución de 14 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y por promoción interna, en el Cuerpo Facultativo de Archiveros, Bibliotecarios y Arqueólogos, y para el…»; «Resolución de 14 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo, para ingreso, por el sistema general de acceso libre y por promoción interna, en el Cuerpo Facultativo de Conservadores de Museos, y para el cambio de…».",
+      "Ministerio Fiscal publica 3 textos: «Decreto de 30 de noviembre de 2026, de la Fiscal General del Estado, por el que se nombra Fiscal Delegada de Medio Ambiente y Urbanismo de la Fiscalía Provincial de Castellón a doña Raquel Juan Ahís»; «Decreto de 30 de noviembre de 2026, de la Fiscal General del Estado, por el que se nombra Fiscal Delegado de Medio Ambiente y Urbanismo de la Fiscalía Provincial de Málaga a don Miguel López Narbona»; «Decreto de 14 de diciembre de 2026, de la Fiscal General del Estado, por el que se nombra Delegada de Derechos Humanos y Memoria Democrática en la Fiscalía de la Comunidad Autónoma del País Vasco a doña María Pilar Giménez Esteban».",
+      "Comunitat Valenciana publica 2 textos: «Resolución de 17 de diciembre de 2026, de la Dirección General de Justicia y Autogobierno, de la Conselleria de Servicios Sociales y Justicia, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 17 de septiembre de 2026,…»; «Resolución de 18 de diciembre de 2026, de la Dirección General de Justicia y Autogobierno, de la Consellería de Servicios Sociales y Justicia, por la que se corrigen errores en la de 3 de diciembre de 2026, por la que se convoca concurso de traslado para la…».",
+      "Ministerio de Inclusión, Seguridad Social y Migraciones publica 1 texto: «Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 4 de noviembre de 2026».",
+      "Ministerio de Vivienda y Agenda Urbana publica 1 texto: «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve el concurso general, convocado por Resolución de 22 de octubre de 2026».",
+      "Ministerio del Interior publica 1 texto: «Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección II del BOE del martes 29 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Universidades",
+          "8"
+        ],
+        [
+          "Ministerio de Economía, Comercio y Empresa",
+          "7"
+        ],
+        [
+          "Administración Local",
+          "5"
+        ],
+        [
+          "Ministerio de Cultura",
+          "3"
+        ],
+        [
+          "Ministerio Fiscal",
+          "3"
+        ],
+        [
+          "Comunitat Valenciana",
+          "2"
+        ],
+        [
+          "Ministerio de Inclusión, Seguridad Social y Migraciones",
+          "1"
+        ],
+        [
+          "Ministerio de Vivienda y Agenda Urbana",
+          "1"
+        ],
+        [
+          "Ministerio del Interior",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 322 (martes 29 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/29/"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve el…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27424"
+      },
+      {
+        "nombre": "Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27425"
+      },
+      {
+        "nombre": "Decreto de 30 de noviembre de 2026, de la Fiscal General del Estado, por el que se…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27426"
+      },
+      {
+        "nombre": "Decreto de 30 de noviembre de 2026, de la Fiscal General del Estado, por el que se…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27427"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-29",
+      "seccion": "II",
+      "total": 31
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del martes 29 de diciembre: 31 publicaciones en «Autoridades y personal»"
+  },
+  {
+    "slug": "boe-iii-2026-12-29",
+    "titulo": "BOE del martes 29 de diciembre: 18 publicaciones en «Otras disposiciones»",
+    "resumen": "El BOE n.º 322 del martes 29 de diciembre publica 18 textos en la sección III («Otras disposiciones») de 9 organismos; el primero es «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de 21 de…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-29T06:49:17.853Z",
+    "fechaActualizacion": "2026-12-29T06:49:17.853Z",
+    "tiempoLectura": "6 min",
+    "imagen": "/img/piezas/boe-iii-2026-12-29.svg",
+    "claves": [
+      "18 textos publicados en la sección III (Otras disposiciones).",
+      "Organismos con más textos: Consejo General del Poder Judicial (3), Ministerio de Hacienda (3), Ministerio del Interior (3).",
+      "Tipos más frecuentes: 15 resoluciones, 10 convenios."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 322 del martes 29 de diciembre publica 18 textos en la sección III, «Otras disposiciones», repartidos entre 9 organismos. Los que más firman son Consejo General del Poder Judicial (3), Ministerio de Hacienda (3), Ministerio del Interior (3).",
+      "La sección III agrupa lo que no es una norma general ni una cuestión de personal: convenios entre administraciones, resoluciones de ayudas y subvenciones, premios, convenios colectivos, homologaciones, registros y correcciones de errores. Son textos de menor alcance general, pero a menudo muy concretos para quien los necesita, como las empresas incluidas en un convenio o los beneficiarios de una ayuda.",
+      "Por tipo de texto, según el título oficial de cada publicación: 15 resoluciones, 10 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Consejo General del Poder Judicial publica 3 textos: «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de 21 de diciembre de 2026, de la Sala de Gobierno del Tribunal Supremo, sobre composición de la Sección de Admisión de la…»; «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de 21 de diciembre de 2026, de la Sala de Gobierno del Tribunal Supremo, sobre composición y funcionamiento de la Sala del…»; «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de 21 de diciembre de 2026, de la Sala de Gobierno del Tribunal Supremo, sobre composición y funcionamiento de las Salas y…».",
+      "Ministerio de Hacienda publica 3 textos: «Resolución de 9 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se publica el Convenio con don Daniel Fernández-Cid Tormo, para la realización de visitas guiadas a inmuebles»; «Resolución de 11 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se publica el Convenio con doña Pilar Gordillo Isaza, para la realización de visitas guiadas a inmuebles»; «Resolución de 21 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que se modifica la de 22 de diciembre de 2021, por la que se aprueban las bases reguladoras en régimen de concurrencia competitiva para la concesión de subvenciones en…».",
+      "Ministerio del Interior publica 3 textos: «Resolución de 17 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría General de Instituciones Penitenciarias y la Federación Impulsa Igualtat Illes Balears, para el cumplimiento de las penas de…»; «Resolución de 21 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría de Estado de Seguridad y el Ayuntamiento de Melide, para la incorporación de los Cuerpos de Policía Locales al Sistema de…»; «Resolución de 21 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica la Adenda de prórroga al Convenio entre el Ayuntamiento de Albacete y la Entidad Estatal de Derecho Público Trabajo Penitenciario y Formación para el Empleo, para…».",
+      "Banco de España publica 2 textos: «Resolución de 24 de diciembre de 2026, del Banco de España, por la que se publican los cambios del euro correspondientes al día 24 de diciembre de 2026, publicados por el Banco Central Europeo, que tendrán la consideración de cambios oficiales, de acuerdo…»; «Resolución de 28 de diciembre de 2026, del Banco de España, por la que se publican los cambios del euro correspondientes al día 28 de diciembre de 2026, publicados por el Banco Central Europeo, que tendrán la consideración de cambios oficiales, de acuerdo…».",
+      "Comisión Nacional de los Mercados y la Competencia publica 2 textos: «Resolución de 23 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se establecen los valores de los peajes de acceso a las redes de transporte y distribución de electricidad de aplicación a partir del 1 de enero de 2027»; «Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se establece la base de retribución definitiva del operador del sistema eléctrico correspondiente al periodo regulatorio 2026-2028, así como la…».",
+      "Ministerio de Educación, Formación Profesional y Deportes publica 2 textos: «Resolución de 15 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se publica el Convenio con el Instituto Social y Formativo de la Seguridad y de las Emergencias, para la realización de acciones conjuntas que faciliten la…»; «Resolución de 21 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Instituto de Educación Secundaria Rusadir de Melilla».",
+      "Ministerio de Ciencia, Innovación y Universidades publica 1 texto: «Resolución de 16 de diciembre de 2026, de la Secretaría General de Investigación, por la que se publica la Adenda al Convenio con la Junta de Extremadura y la Fundación Fundecyt-Parque Científico y Tecnológico de Extremadura, para la colaboración en la…».",
+      "Ministerio de Igualdad publica 1 texto: «Resolución de 16 de diciembre de 2026, de la Delegación del Gobierno contra la Violencia de Género, por la que se publica el Convenio con la Comunidad Autónoma de Aragón, para la prestación del servicio telefónico de información, atención y asesoramiento…».",
+      "Ministerio para la Transformación Digital y de la Función Pública publica 1 texto: «Resolución de 20 de noviembre de 2026, de la Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales, por la que se publica el Convenio con la Universidad Complutense de Madrid, para la cooperación educativa».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección III del BOE del martes 29 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Consejo General del Poder Judicial",
+          "3"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "3"
+        ],
+        [
+          "Ministerio del Interior",
+          "3"
+        ],
+        [
+          "Banco de España",
+          "2"
+        ],
+        [
+          "Comisión Nacional de los Mercados y la Competencia",
+          "2"
+        ],
+        [
+          "Ministerio de Educación, Formación Profesional y Deportes",
+          "2"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "1"
+        ],
+        [
+          "Ministerio de Igualdad",
+          "1"
+        ],
+        [
+          "Ministerio para la Transformación Digital y de la Función Pública",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 322 (martes 29 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/29/"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27455"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27456"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27457"
+      },
+      {
+        "nombre": "Resolución de 9 de diciembre de 2026, del Consorcio de la Ciudad de Toledo, por la que…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27458"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-29",
+      "seccion": "III",
+      "total": 18
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del martes 29 de diciembre: 18 publicaciones en «Otras disposiciones»"
+  },
+  {
+    "slug": "boe-v-2026-12-29",
+    "titulo": "BOE del martes 29 de diciembre: 106 publicaciones en «Anuncios»",
+    "resumen": "El BOE n.º 322 del martes 29 de diciembre publica 106 textos en la sección V («Anuncios») de 17 organismos; el primero es «Anuncio de licitación de: Mesa del Senado. Objeto: Servicios del Centro de Producción de Imagen del Senado. Expediente: 33/2026».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2026-12-29T06:49:17.853Z",
+    "fechaActualizacion": "2026-12-29T06:49:17.853Z",
+    "tiempoLectura": "8 min",
+    "imagen": "/img/piezas/boe-v-2026-12-29.svg",
+    "claves": [
+      "106 textos publicados en la sección V (Anuncios).",
+      "Organismos con más textos: Ministerio para la Transición Ecológica y el Reto Demográfico (31), Ministerio de Defensa (13), Ministerio de Transportes y Movilidad Sostenible (12).",
+      "Tipos más frecuentes: 99 anuncios, 2 resoluciones, 1 órdenes."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 322 del martes 29 de diciembre publica 106 textos en la sección V, «Anuncios», repartidos entre 17 organismos. Los que más firman son Ministerio para la Transición Ecológica y el Reto Demográfico (31), Ministerio de Defensa (13), Ministerio de Transportes y Movilidad Sostenible (12).",
+      "La sección V recoge los anuncios, en tres apartados: el A, de licitaciones y adjudicaciones de contratos públicos; el B, de otros anuncios oficiales, como subastas, información pública o expropiaciones, y el C, de anuncios particulares, como convocatorias de juntas o avisos mercantiles. Muchas empresas la consultan para saber qué contratos públicos se licitan.",
+      "Por tipo de texto, según el título oficial de cada publicación: 1 órdenes, 2 resoluciones, 99 anuncios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio para la Transición Ecológica y el Reto Demográfico publica 31 textos: «Anuncio de licitación de: Dirección General del Agua. Objeto: Contratación de servicios de control y vigilancia y coordinación de seguridad y salud de las obras del proyecto de protección frente a inundaciones en el Barranco de la Saleta. Tramo 2, Aldaia a…»; «Anuncio de licitación de: Secretaría de Estado de Energía. Objeto: Servicio para la evaluación del suministro nacional de biomasa forestal disponible para usos energéticos mediante técnicas avanzadas de análisis espacial apoyadas en datos del Plan Nacional…»; «Anuncio de formalización de contratos de: Presidencia de la Confederación Hidrográfica del Júcar. Objeto: Asistencia técnica de apoyo a los trabajos de expropiación de los proyectos relativos a la adaptación del riesgo de inundaciones del barranco Barxeta.…»; «Anuncio de licitación de: Presidencia de la Confederación Hidrográfica del Ebro. Objeto: Servicio de limpieza y retirada de residuos en dependencias de Zaragoza, Soria y Teruel en la Confederación Hidrográfica del Ebro durante 24 meses mediante 5 lotes.…»; y 27 más.",
+      "Ministerio de Defensa publica 13 textos: «Anuncio de formalización de contratos de: Subdirección General de Contratación de Tecnologías de la Información y de las Comunicaciones (TIC). Objeto: Servicios de mantenimiento y supervisión de las infraestructuras e instalaciones físicas de los centros de…»; «Anuncio de licitación de: Dirección General del INTA. Objeto: Retirada residuos no peligrosos INTA Madrid y Guadalajara. Expediente: 582026102700»; «Anuncio de formalización de contratos de: Jefatura de Intendencia de Asuntos Económicos Este. Objeto: Adecuación de zona de reprografía para uso como despacho del edificio 602. USAC \"EL BRUCH\" Barcelona. Expediente: 2026/ETSAE0327/00004704E»; «Anuncio de formalización de contratos de: Jefatura de Intendencia de Asuntos Económicos Este. Objeto: Acondicionamiento puertas entrada edificio cuadras en el CDM Hípica en Logroño. Expediente: 2026/ETSAE0327/00005239E»; y 9 más.",
+      "Ministerio de Transportes y Movilidad Sostenible publica 12 textos: «Anuncio de formalización de contratos de: Dirección General de Carreteras. Objeto: 30.1168/25;ASV-SGPyO-002 Asistencia técnica para la realización de auditorías de seguridad viaria en el ámbito de la Subdirección General de Proyectos y Obras. Expediente:…»; «Anuncio de formalización de contratos de: Dirección General de Carreteras. Objeto: 30.1119/25; AC-508/25 Coordinación en materia de seguridad y salud en las actuaciones de conservación y explotación en la Red de Carreteras del Estado en Madrid, Castilla y…»; «Anuncio de formalización de contratos de: Dirección General de Carreteras. Objeto: 30.1109/25; AC-507/25 Coordinación en materia de seguridad y salud en las actuaciones de conservación y explotación de la Red de Carreteras del Estado en Asturias, Galicia, La…»; «Anuncio de formalización de contratos de: ADIF - Presidencia. Objeto: Suministro de maletines de emergencia de oxigenoterapia para los gabinetes sanitarios de Adif. Expediente: 2.26/04110.0210»; y 8 más.",
+      "Ministerio de Hacienda publica 7 textos: «Anuncio de formalización de contratos de: Dirección del Servicio de Gestión Económica de la Agencia Estatal de la Administración Tributaria. Objeto: Actualización de tres sistemas de monitorización de telefonía móvil e instalación en vehículos. Expediente:…»; «Anuncio de licitación de: Junta de Contratación de los Servicios Centrales en el Ministerio de Hacienda. Objeto: Servicios de soporte técnico y de consultoría de sistemas de la Oficina de Informática Presupuestaria con destino a la Intervención General de la…»; «Anuncio de licitación de: Dirección del Servicio de Gestión Económica de la Agencia Estatal de la Administración Tributaria. Objeto: Servicio de mantenimiento de dos plataformas industriales de digitalización de documentos instaladas en el CIE. Expediente:…»; «Anuncio de licitación de: Junta de Contratación de los Servicios Centrales en el Ministerio de Hacienda. Objeto: Servicios de desarrollo y mantenimiento evolutivo de aplicaciones para el entorno tecnológico de la Subsecretaría del Departamento. Expediente:…»; y 3 más.",
+      "Otros Entes publica 7 textos: «Anuncio de la Comunidad de Regantes de Fuencaliente, Colectividad de Amohala-Almacaz sobre convocatoria de Junta»; «Anuncio de la Comunidad de Regantes el Pinar alto sobre convocatoria de Junta extraordinaria»; «Anuncio de la Junta Central de Usuarios del Rio Jalon sobre convocatoria de Junta»; «Anuncio de la Comunidad de Regantes Acequia del Rio Vernisa de Real de Gandía sobre convocatoria a Asamblea General Ordinaria»; y 3 más.",
+      "Ministerio de Ciencia, Innovación y Universidades publica 6 textos: «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de vigilancia para centros e institutos de la Agencia Estatal Consejo Superior de Investigaciones…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de seguro para vehículos de diversos centros de la Agencia Estatal Consejo Superior de Investigaciones…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de mantenimiento de diverso equipamiento científico del Departamento de Biotecnología del C. N. Instituto…»; «Anuncio de formalización de contratos de: Secretaría General de la Agencia Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de seguro para vehículos de diversos centros de la Agencia Estatal Consejo Superior de Investigaciones…»; y 2 más.",
+      "Universidades publica 6 textos: «Anuncio de licitación de: Rectorado de la Universidad Nacional de Educación a Distancia. Objeto: Servicio de recogida, transporte y gestión final de los residuos de los edificios de la UNED en la Comunidad de Madrid, por lotes. Expediente: A 29/2026»; «Anuncio de la Facultad de Ciencia y Tecnología de la Universidad del País Vasco/Euskal Herriko Unibertsitatea sobre extravío de título universitario»; «Anuncio de la Escuela Técnica Superior de Ingeniería Aeronáutica y del Espacio de la Universidad Politécnica de Madrid sobre extravío de título universitario»; «Anuncio de Facultat de Formació del Professorat de la Universidad de Valencia sobre extravío de título universitario»; y 2 más.",
+      "Ministerio de Inclusión, Seguridad Social y Migraciones publica 5 textos: «Anuncio de formalización de contratos de: TGSS-Dirección provincial de Barcelona. Objeto: Servicio de desbroce de maleza, poda de arbustos, limpieza y aplicación de herbicidas de dos solares dependientes de la Dirección Provincial de la Tesorería General de…»; «Anuncio de formalización de contratos de: Dirección General de Gestión Migratoria. Objeto: Servicio de mantenimiento y conservación de las zonas verdes del CAPI de Sevilla. Expediente: 202603PA0011»; «Anuncio de formalización de contratos de: INSS-Dirección provincial de Pontevedra. Objeto: Servicio de traducción de documentación de la Dirección Provincial del INSS de Pontevedra/2027. Expediente: 36/VC-262/26/SE/PASA»; «Anuncio de formalización de contratos de: TGSS-Dirección provincial de Asturias. Objeto: Servicio de portes de los edificios de la sede central, centros y locales dependientes de la Dirección Provincial de la Tesorería General de la Seguridad Social de…»; y otro más.",
+      "Ministerio del Interior publica 5 textos: «Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos de la Guardia Civil. Objeto: Obras necesarias para la sustitución integral de los sistemas de impermeabilización de las cubiertas del edificio XVI (CECORVIGMAR), perteneciente al…»; «Anuncio de formalización de contratos de: Jefatura de Enseñanza. Dirección General Guardia Civil. Objeto: Servicio de enseñanza del idioma inglés a los alumnos de los Cursos de acceso a la Escala de Suboficiales y Escala de Cabos y Guardias, en la Academia…»; «Anuncio de licitación de: Gerencia de la Entidad Estatal de Derecho Público Trabajo Penitenciario y Formación para el Empleo, M.P. Objeto: Contratación del transporte de racionados desde centros penitenciarios a centros de inserción social y centros sociales…»; «Anuncio de licitación de: Gerencia de la Entidad Estatal de Derecho Público Trabajo Penitenciario y Formación para el Empleo, M.P. Objeto: Contratación del transporte de pan a Centros Penitenciarios, según características del servicio recogidas en el Pliego…»; y otro más.",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección V del BOE del martes 29 de diciembre, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "31"
+        ],
+        [
+          "Ministerio de Defensa",
+          "13"
+        ],
+        [
+          "Ministerio de Transportes y Movilidad Sostenible",
+          "12"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "7"
+        ],
+        [
+          "Otros Entes",
+          "7"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "6"
+        ],
+        [
+          "Universidades",
+          "6"
+        ],
+        [
+          "Ministerio de Inclusión, Seguridad Social y Migraciones",
+          "5"
+        ],
+        [
+          "Ministerio del Interior",
+          "5"
+        ],
+        [
+          "Ministerio de Agricultura, Pesca y Alimentación",
+          "3"
+        ],
+        [
+          "Banco de España",
+          "2"
+        ],
+        [
+          "Cortes Generales",
+          "2"
+        ],
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Ministerio de Sanidad",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 322 (martes 29 de diciembre)",
+        "url": "https://www.boe.es/boe/dias/2026/12/29/"
+      },
+      {
+        "nombre": "Anuncio de licitación de: Mesa del Senado. Objeto: Servicios del Centro de Producción de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42844"
+      },
+      {
+        "nombre": "Anuncio de licitación de: Mesa del Congreso de los Diputados. Objeto: Prestación…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42845"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Mutualidad General Judicial MUGEJU. Objeto:…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42846"
+      },
+      {
+        "nombre": "Anuncio de formalización de contratos de: Subdirección General de Contratación de…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42847"
+      }
+    ],
+    "datos": {
+      "fecha": "2026-12-29",
+      "seccion": "V",
+      "total": 106
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del martes 29 de diciembre: 106 publicaciones en «Anuncios»"
+  },
+  {
     "slug": "generacion-2026-12-28",
     "titulo": "Generación eléctrica del lunes 28 de diciembre: las renovables aportaron el 62,1 %",
     "resumen": "Según Red Eléctrica, la generación eléctrica del lunes 28 de diciembre fue de 750,9 GWh, con un 62,1 % de renovables. La primera tecnología fue Eólica (34,7 %), por delante de Nuclear (22,3 %) y Solar fotovoltaica (17,5 %).",
