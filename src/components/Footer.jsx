@@ -160,6 +160,16 @@ export function Footer() {
             <a href={SITE_CONFIG.googleFavoritesUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
               <Star className="w-3.5 h-3.5" aria-hidden="true" /> Favorito en Google
             </a>
+            {[
+              [SITE_CONFIG.liberapayUrl, "Apoyar en Liberapay"],
+              [SITE_CONFIG.kofiUrl, "Apoyar en Ko-fi"],
+            ]
+              .filter(([url]) => /^https:\/\/(liberapay\.com|ko-fi\.com)\//.test(url || ""))
+              .map(([url, label]) => (
+                <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  {label}
+                </a>
+              ))}
             <Link to="/suscribirse" className="hover:underline text-[#f97316]">
               Suscribirse por RSS
             </Link>

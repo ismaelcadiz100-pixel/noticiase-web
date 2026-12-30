@@ -61,6 +61,11 @@ export const SITE_CONFIG = {
   // El identificador de afiliado (tag, p. ej. "minombre-21") es público: aparece en los enlaces. Se pone cuando Amazon apruebe la cuenta.
   amazonTag: "k208a-21",
 
+  // Otras vías gratuitas de apoyo (enlaces públicos que pasa el titular). Vacío = no se muestra.
+  // Ej.: liberapayUrl "https://liberapay.com/usuario", kofiUrl "https://ko-fi.com/usuario".
+  liberapayUrl: "",
+  kofiUrl: "",
+
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
 
