@@ -7,6 +7,7 @@ import { useConsent } from "../context/ConsentContext.jsx";
 import { applySectionSEO } from "../lib/seo.js";
 import { amazonEnabled, AMAZON_DISCLOSURE } from "../lib/amazon.js";
 import { tradedoublerEnabled, TRADEDOUBLER_DISCLOSURE } from "../lib/tradedoubler.js";
+import { redOpositorCodigo, RED_OPOSITOR_DISCLOSURE } from "../lib/redOpositor.js";
 
 // NIF y domicilio del titular (LSSI art. 10). En Vercel llegan al compilar (VITE_TITULAR_*).
 // En Cloudflare Pages se leen al visitar desde /api/titular, que devuelve las variables
@@ -325,6 +326,11 @@ export default function Legal({ mode = "aviso-legal" }) {
             {amazonEnabled() ? (
               <li>
                 <strong>Enlaces de afiliado (Amazon):</strong> algunos enlaces a productos de Amazon.es son de afiliado y están rotulados como tales; si compras desde ellos, NOTICIASE puede recibir una comisión sin coste adicional para ti. {AMAZON_DISCLOSURE} Al pulsarlos sales de NOTICIASE y Amazon aplica su propia política de privacidad y de cookies. La comisión no condiciona la selección ni la redacción de las noticias.
+              </li>
+            ) : null}
+            {redOpositorCodigo() ? (
+              <li>
+                <strong>Enlaces de afiliado (Red Opositor):</strong> {RED_OPOSITOR_DISCLOSURE} Al pulsarlos sales de NOTICIASE y Red Opositor aplica su propia política de privacidad y de cookies.
               </li>
             ) : null}
             {tradedoublerEnabled() ? (

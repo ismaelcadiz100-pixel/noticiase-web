@@ -65,6 +65,9 @@ export const SITE_CONFIG = {
   // { tema: "luz" | "hipoteca" | "ciberseguridad", nombre: "Texto del enlace", url: "https://clk.tradedoubler.com/click?p=...&a=...&g=..." }
   tradedoublerProgramas: [],
 
+  // Red Opositor (afiliación directa). Vacío = apagado. Código público que activa Red Opositor al aprobar el alta (p. ej. "NOTICIASE10").
+  redOpositorCodigo: "",
+
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
 

@@ -12,6 +12,7 @@ import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
 import AmazonLink from "../components/AmazonLink.jsx";
 import TradedoublerOfertas from "../components/TradedoublerOfertas.jsx";
+import RedOpositorAviso from "../components/RedOpositorAviso.jsx";
 import { amazonEnabled, AMAZON_DISCLOSURE, AMAZON_PROMOS } from "../lib/amazon.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong, safeImageUrl, safeUrl } from "../lib/textUtils.js";
@@ -328,6 +329,8 @@ export default function Actualidad() {
                   </table>
                 </div>
               )}
+
+              {article.automatica && article.slug.startsWith("boe-ii-") && <RedOpositorAviso />}
 
               {article.fuentes?.length > 0 && (
                 <div className="pt-4 border-t space-y-2" style={{ borderColor: "var(--border-subtle)" }}>

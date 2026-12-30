@@ -6,6 +6,7 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
+import RedOpositorAviso from "../components/RedOpositorAviso.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
 import { SECTION_MAP } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
@@ -586,6 +587,7 @@ export default function SectionPage({ slug }) {
           </div>
         )}
 
+        {slug === "educacion" && <RedOpositorAviso />}
         <CoffeeDonateInline />
       </main>
 
