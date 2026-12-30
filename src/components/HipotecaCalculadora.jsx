@@ -3,6 +3,7 @@ import { LIMITES, simularHipoteca } from "../lib/hipotecaCalc.js";
 
 const eur = (n) => `${Number(n).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 const signo = (n) => `${n > 0 ? "+" : ""}${eur(n)}`;
+const pct = (n) => String(n).replace(".", ",");
 const num = (s) => Number(String(s).replace(",", "."));
 
 export function HipotecaCalculadora({ euribor, euriborPrev }) {
@@ -45,11 +46,11 @@ export function HipotecaCalculadora({ euribor, euriborPrev }) {
         <div aria-live="polite" className="space-y-3 font-mono text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div className="p-3 rounded-md border" style={{ borderColor: "var(--border-subtle)" }}>
-              <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Cuota estimada (euríbor {euribor} % + {num(diferencial)} % = {String(r.tipoActual).replace(".", ",")} %)</span>
+              <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Cuota estimada (euríbor {pct(euribor)} % + {pct(num(diferencial))} % = {pct(r.tipoActual)} %)</span>
               <strong className="text-base text-[#0284c7]">{eur(r.cuotaActual)}/mes</strong>
             </div>
             <div className="p-3 rounded-md border" style={{ borderColor: "var(--border-subtle)" }}>
-              <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Con el euríbor de hace un año ({euriborPrev} %)</span>
+              <span className="block text-[10px] uppercase" style={{ color: "var(--text-muted)" }}>Con el euríbor de hace un año ({pct(euriborPrev)} %)</span>
               <strong className="text-base">{eur(r.cuotaPrevia)}/mes</strong>
               <span className="block" style={{ color: "var(--text-secondary)" }}>Diferencia: {signo(r.difMes)}/mes ({signo(r.difAnio)}/año)</span>
             </div>
