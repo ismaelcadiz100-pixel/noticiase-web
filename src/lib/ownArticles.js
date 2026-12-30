@@ -54,7 +54,7 @@ export function buildArticleJsonLd(art, { baseUrl, sectionLabel } = {}) {
     wordCount: wordCount(art),
     image: [absoluteUrl(baseUrl, articleImage(art))],
     // Las piezas automáticas no tienen autor humano: las firma la propia publicación.
-    author: art.automatica
+    author: (art.automatica || art.sinPersona)
       ? { "@type": "Organization", name: "NOTICIASE 24 H", url: absoluteUrl(baseUrl, "/politica-editorial#piezas-automaticas") }
       : {
           "@type": "Person",
