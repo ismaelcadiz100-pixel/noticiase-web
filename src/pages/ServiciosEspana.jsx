@@ -1,8 +1,9 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Zap, Car, Landmark, BookOpen, AlertTriangle, ExternalLink, Globe, Info } from "lucide-react";
 import { LuzFranja } from "../components/LuzFranja.jsx";
 import { LuzCalculadora } from "../components/LuzCalculadora.jsx";
+import { HipotecaCalculadora } from "../components/HipotecaCalculadora.jsx";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
@@ -53,9 +54,6 @@ const HUB_SEO = {
 export default function ServiciosEspana({ initialTab = "all" }) {
   const { prefs, setProvinceSlug } = useUserPrefs();
   const [util, setUtil] = useState(null);
-  const [capital, setCapital] = useState(150000);
-  const [years, setYears] = useState(25);
-  const [spread, setSpread] = useState(0.85);
 
   const seo = HUB_SEO[initialTab] || HUB_SEO.all;
 
@@ -86,23 +84,13 @@ export default function ServiciosEspana({ initialTab = "all" }) {
   const euriborPrev = freshness.euribor ? util?.euriborFx?.euriborPrevYear : null;
   const fxRates = freshness.fxBce ? (util?.euriborFx?.fx || {}) : {};
 
-  const mortgageCalc = useMemo(() => {
-    if (!freshness.euribor || !Number.isFinite(Number(euribor12m)) || !Number.isFinite(Number(euriborPrev))) return null;
-    function calcMonthly(principal, yrs, annualRatePct) {
-      const n = Math.max(12, yrs * 12);
-      const r = Math.max(0.0001, annualRatePct / 100 / 12);
-      return (principal * r) / (1 - Math.pow(1 + r, -n));
-    }
-    const nowMonthly = calcMonthly(capital, years, euribor12m + spread);
-    const prevMonthly = calcMonthly(capital, years, euriborPrev + spread);
-    const diffMonth = nowMonthly - prevMonthly;
-    return {
-      nowMonthly: nowMonthly.toFixed(2),
-      prevMonthly: prevMonthly.toFixed(2),
-      diffMonth: diffMonth.toFixed(2),
-      diffYear: (diffMonth * 12).toFixed(2),
-    };
-  }, [capital, years, spread, euribor12m, euriborPrev, freshness.euribor]);
+  const euriborOk = freshness.euribor && Number.isFinite(Number(euribor12m)) && Number.isFinite(Number(euriborPrev));
+
+  // Los enlaces #calculadora-luz y #calculadora-hipoteca solo existen cuando llegan los datos: se desplaza entonces.
+  useEffect(() => {
+    if (!util || typeof window === "undefined" || !/^#calculadora-(luz|hipoteca)$/.test(window.location.hash)) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [util]);
 
   const hours = freshness.pvpc ? (util?.pvpc?.hours || []) : [];
   const maxPvpc = Math.max(0.25, ...hours.map((h) => h.eurKwh));
@@ -281,58 +269,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               ))}
             </div> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>Los últimos valores guardados del Banco de España y del BCE no están comprobados recientemente. Se ocultan y no se usan en la calculadora hasta confirmar ambas fuentes.</p>}
 
-            {freshness.euribor && mortgageCalc ? <div className="p-4 rounded-xl border space-y-4" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)" }}>
-              <p className="font-mono text-xs font-bold uppercase tracking-wider">
-                Calculadora instantánea de revisión anual de hipoteca (100 % local en tu navegador)
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-                <label className="space-y-1">
-                  <span>Capital pendiente (€)</span>
-                  <input
-                    type="number"
-                    min="20000"
-                    max="1500000"
-                    step="5000"
-                    value={capital}
-                    onChange={(e) => setCapital(Number(e.target.value) || 100000)}
-                    className="w-full px-3 py-2 rounded-md border"
-                    style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-                  />
-                </label>
-                <label className="space-y-1">
-                  <span>Años restantes</span>
-                  <input
-                    type="number"
-                    min="1"
-                    max="40"
-                    value={years}
-                    onChange={(e) => setYears(Number(e.target.value) || 20)}
-                    className="w-full px-3 py-2 rounded-md border"
-                    style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-                  />
-                </label>
-                <label className="space-y-1">
-                  <span>Diferencial banco (%)</span>
-                  <input
-                    type="number"
-                    min="0"
-                    max="5"
-                    step="0.05"
-                    value={spread}
-                    onChange={(e) => setSpread(Number(e.target.value) || 0.8)}
-                    className="w-full px-3 py-2 rounded-md border"
-                    style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
-                  />
-                </label>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t font-mono text-xs" style={{ borderColor: "var(--border-subtle)" }}>
-                <span>Cuota estimada actual: <strong className="text-base text-[#0284c7]">{mortgageCalc.nowMonthly} €/mes</strong></span>
-                <span>Hace 1 año ({euriborPrev}%): <strong>{mortgageCalc.prevMonthly} €/mes</strong></span>
-                <span className="font-bold text-[#059669]">
-                  Variación: {mortgageCalc.diffMonth} €/mes ({mortgageCalc.diffYear} €/año)
-                </span>
-              </div>
-            </div> : null}
+            {euriborOk ? <HipotecaCalculadora euribor={Number(euribor12m)} euriborPrev={Number(euriborPrev)} /> : null}
           </section>
         )}
 
