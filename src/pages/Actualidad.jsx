@@ -11,7 +11,7 @@ import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPiece
 import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
 import AmazonLink from "../components/AmazonLink.jsx";
-import { amazonEnabled, AMAZON_DISCLOSURE } from "../lib/amazon.js";
+import { amazonEnabled, AMAZON_DISCLOSURE, AMAZON_PROMOS } from "../lib/amazon.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong, safeImageUrl, safeUrl } from "../lib/textUtils.js";
 import { createChunkedSpeaker, isTtsSupported } from "../lib/tts.js";
@@ -237,12 +237,22 @@ export default function Actualidad() {
               </div>
               )}
 
-              {article.afiliado && amazonEnabled() && (
+              {(article.afiliado || article.promos) && amazonEnabled() && (
                 <div className="rounded-lg border-l-4 border p-4 space-y-1.5 text-sm" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeftColor: "var(--brand-accent)" }}>
                   <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand">Enlace de afiliado y cómo se hizo esta guía</p>
                   <p>
-                    Ver en Amazon.es: <AmazonLink asin={article.afiliado.asin}>{article.afiliado.nombre}</AmazonLink>. {AMAZON_DISCLOSURE}{" "}
-                    No hemos probado este producto ni recibimos nada del fabricante. La guía la ha redactado la redacción de NOTICIASE con ayuda de IA a partir de la ficha pública del producto; el enlace no condiciona su contenido.
+                    {article.afiliado && <>Ver en Amazon.es: <AmazonLink asin={article.afiliado.asin}>{article.afiliado.nombre}</AmazonLink>. </>}
+                    {article.promos && (
+                      <>
+                        Enlaces a Amazon:{" "}
+                        {article.promos.map((k, i) => (
+                          <Fragment key={k}>{i > 0 && " · "}<AmazonLink promo={k}>{AMAZON_PROMOS[k]?.nombre}</AmazonLink></Fragment>
+                        ))}
+                        .{" "}
+                      </>
+                    )}
+                    {AMAZON_DISCLOSURE}{" "}
+                    {article.afiliado ? "No hemos probado este producto ni recibimos nada del fabricante." : "No hemos probado estos servicios ni recibimos nada de ellos más allá de la comisión de afiliado."} La guía la ha redactado la redacción de NOTICIASE con ayuda de IA a partir de la ficha pública del producto; el enlace no condiciona su contenido.
                     Precio y disponibilidad: consúltalos en Amazon.{" "}
                     <Link to="/politica-editorial#piezas-automaticas" className="underline font-bold text-brand">Más sobre el método</Link>
                     {" · "}

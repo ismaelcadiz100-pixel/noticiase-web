@@ -1,9 +1,9 @@
-import { amazonProductUrl, AFFILIATE_REL } from "../lib/amazon.js";
+import { amazonProductUrl, amazonPromoUrl, AFFILIATE_REL } from "../lib/amazon.js";
 
 // Enlace de afiliado a Amazon. No pinta nada si el programa está apagado o el ASIN no es válido.
 // Siempre muestra el rótulo «Enlace de afiliado» junto al enlace.
-export default function AmazonLink({ asin, children }) {
-  const href = amazonProductUrl(asin);
+export default function AmazonLink({ asin, promo, children }) {
+  const href = promo ? amazonPromoUrl(promo) : amazonProductUrl(asin);
   if (!href) return null;
   return (
     <span>

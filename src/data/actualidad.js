@@ -248,6 +248,50 @@ const GUIAS_BASE = [
     fuentes: []
   },
   {
+    slug: "guia-suscripciones-amazon-prime-audible-kindle-musica",
+    titulo: "Suscripciones de Amazon: qué ofrecen Prime, Audible, Kindle Unlimited y Amazon Music, cómo probarlas y cómo evitar cobros que no quieres",
+    resumen: "Guía para decidir si te compensa una suscripción de Amazon, qué comprobar en una prueba gratuita, cómo cancelar a tiempo y qué alternativas gratuitas existen. Contiene enlaces de afiliado de Amazon.",
+    categoria: "tecnologia",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía con enlaces de afiliado · redactada con ayuda de IA, sin prueba de los servicios",
+    sinPersona: true,
+    promos: ["prime", "video", "audible", "kindle", "musica", "estudiantes"],
+    fechaPublicacion: "2026-12-30T02:50:00Z",
+    fechaActualizacion: "2026-12-30T02:50:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Antes de suscribirte, decide qué vas a usar de verdad: series, libros, audiolibros, música o envíos.",
+      "Si hay prueba gratuita, apunta la fecha de fin el mismo día y cancela con antelación si no quieres seguir.",
+      "Condiciones, precios y pruebas los fija Amazon y cambian: compruébalos en su página antes de aceptar."
+    ],
+    parrafos: [
+      "Amazon ofrece varios servicios de suscripción que se contratan por separado o agrupados: Prime, Prime Video, Audible, Kindle Unlimited, Amazon Music Unlimited y Prime Student. Cada uno cubre un uso distinto, y lo que más suele fallar no es el servicio, sino contratarlo sin pensar si lo aprovecharás. Esta guía te ayuda a decidir y a evitar sorpresas en la factura.",
+      "Amazon Prime agrupa ventajas de compra, como envíos más rápidos en productos que lo admiten, con otros servicios como Prime Video. Tiene sentido si compras con frecuencia en Amazon o ya ibas a pagar por alguno de los servicios incluidos. Si solo compras de vez en cuando, haz la cuenta de cuántos pedidos al año te ahorrarían gastos de envío antes de suscribirte.",
+      "Prime Video es el servicio de series y películas. Fíjate en que parte del catálogo puede requerir un pago aparte o contratar canales adicionales, y que lo disponible cambia con el tiempo. Antes de contratar, comprueba si lo que quieres ver está incluido en tu suscripción.",
+      "Audible es la plataforma de audiolibros. Es útil si lees poco por falta de tiempo pero escuchas en trayectos o tareas domésticas. Kindle Unlimited funciona como una biblioteca de libros electrónicos por suscripción: compensa si lees mucho y los títulos que te interesan están en el catálogo, no si buscas una novedad concreta. Amazon Music Unlimited es el servicio de música a la carta, comparable a otros del mercado.",
+      "Prime Student es una modalidad pensada para estudiantes que cumplan los requisitos que Amazon establece. Si lo eres, compara sus condiciones con las de la suscripción general antes de elegir.",
+      "Si Amazon ofrece una prueba gratuita, aprovéchala con cabeza. Normalmente exige un método de pago y, al terminar la prueba, la suscripción pasa a ser de pago salvo que la canceles antes. Anota en el calendario la fecha de fin, con un aviso un par de días antes, y comprueba en tu cuenta de Amazon cómo cancelar. Ten en cuenta que las pruebas suelen estar limitadas a clientes que no las hayan usado antes.",
+      "Conviene revisar también las suscripciones que ya tienes. Entra de vez en cuando en tu cuenta, en el apartado de suscripciones y pagos, y cancela las que no uses. Si cancelas, en general conservas el servicio hasta el final del periodo ya pagado, pero confirma las condiciones exactas en la propia página de Amazon.",
+      "Existen alternativas gratuitas que merece la pena conocer antes de pagar. En España, las bibliotecas públicas ofrecen préstamo digital de libros electrónicos y audiolibros mediante el servicio eBiblio, y RTVE Play permite ver gratis buena parte de la programación de la televisión pública. No sustituyen a todos los servicios de pago, pero cubren muchas necesidades.",
+      "Los enlaces de esta guía son de afiliado: si contratas un servicio desde ellos, NOTICIASE puede recibir una comisión sin coste extra para ti. No incluimos precios ni condiciones concretas porque los fija Amazon y cambian, y no hemos probado los servicios. Decide siempre con las condiciones que veas en la página de Amazon."
+    ],
+    tabla: {
+      caption: "Qué cubre cada suscripción de Amazon y qué comprobar (orientativo)",
+      headers: ["Servicio", "Para qué sirve", "Qué comprobar antes"],
+      rows: [
+        ["Amazon Prime", "Ventajas de compra y otros servicios incluidos", "Cuántos pedidos al año haces"],
+        ["Prime Video", "Series y películas", "Si lo que quieres ver está incluido"],
+        ["Audible", "Audiolibros", "Si escuchas con regularidad"],
+        ["Kindle Unlimited", "Libros electrónicos por suscripción", "Si el catálogo tiene tus lecturas"],
+        ["Amazon Music Unlimited", "Música a la carta", "Si ya pagas otro servicio de música"],
+        ["Prime Student", "Modalidad para estudiantes", "Si cumples los requisitos"]
+      ]
+    },
+    fuentes: []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
