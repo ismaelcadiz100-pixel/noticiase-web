@@ -33,20 +33,30 @@ function diasTls(host) {
   });
 }
 
+// Si Cloudflare responde con un desafío (cf-mitigated=challenge) al robot, la zona no se puede comprobar desde GitHub:
+// es un AVISO (no fallo) solo si el origen de Pages se comprueba aparte. Cualquier otro error sigue siendo fallo.
+export function evaluarPortada(status, h, host, hayOrigen) {
+  const fallos = [], avisos = [];
+  const desafio = (h.get("cf-mitigated") || "").toLowerCase() === "challenge" && /cloudflare/i.test(h.get("server") || "");
+  if (status !== 200 && desafio) {
+    const msg = `ZONA NO COMPROBADA desde GitHub: Cloudflare desafía al robot (HTTP ${status}) en ${host}; HSTS y CSP de la zona no se vigilan a diario`;
+    (hayOrigen ? avisos : fallos).push(msg);
+  } else {
+    if (status !== 200) fallos.push(`La portada responde ${status}`);
+    fallos.push(...evaluarCabeceras(h));
+  }
+  return { fallos, avisos };
+}
+
 async function main() {
   const fallos = [];
+  const avisos = [];
   const host = new URL(SITE).hostname;
   try {
     const r = await fetch(SITE + "/", { redirect: "manual" });
-    const bloqueo = r.headers.get("cf-mitigated");
-    if (r.status !== 200 && (bloqueo || r.status === 403 || r.status === 429) && /cloudflare/i.test(r.headers.get("server") || "")) {
-      // Cloudflare ha frenado al robot: no se sabe si la web falla. Se dice claro, no se da por bueno,
-      // y las cabeceras se comprueban en el origen de Pages (sin las reglas de la zona).
-      fallos.push(`BLOQUEO: Cloudflare no deja pasar al robot de vigilancia (HTTP ${r.status}, cf-mitigated=${bloqueo || "no"}); no se puede comprobar la web real en ${host}`);
-    } else {
-      if (r.status !== 200) fallos.push(`La portada responde ${r.status}`);
-      fallos.push(...evaluarCabeceras(r.headers));
-    }
+    const ev = evaluarPortada(r.status, r.headers, host, process.env.SITE_ORIGIN_URL !== "");
+    fallos.push(...ev.fallos);
+    avisos.push(...ev.avisos);
   } catch (e) { fallos.push("No se pudo leer la portada: " + e.message); }
   if (process.env.SITE_ORIGIN_URL !== "") {
     const origen = process.env.SITE_ORIGIN_URL || "https://noticiase-bmf.pages.dev";
@@ -77,7 +87,8 @@ async function main() {
     console.error("VIGILANCIA: " + fallos.length + " fallo(s)\n- " + fallos.join("\n- "));
     process.exit(1);
   }
-  console.log("VIGILANCIA OK: cabeceras, security.txt, robots y TLS correctos.");
+  for (const a of avisos) console.log(`::warning::${a}`);
+  console.log("VIGILANCIA OK: " + (avisos.length ? "origen de Pages, security.txt, robots y TLS correctos; AVISOS: " + avisos.join(" | ") : "cabeceras, security.txt, robots y TLS correctos."));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
