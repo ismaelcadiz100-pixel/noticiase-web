@@ -82,7 +82,8 @@ export function buildArticleJsonLd(art, { baseUrl, sectionLabel } = {}) {
 // Primero las de la misma sección, después las noticias propias más recientes y por último el resto.
 export function getRelatedArticles(art, all, limit = 3) {
   const time = (a) => new Date(a.fechaPublicacion || 0).getTime() || 0;
-  const score = (a) => (a.categoria === art.categoria ? 2 : 0) + (a.esNoticia === true ? 1 : 0);
+  const enlazadas = art.relacionadas || [];
+  const score = (a) => (enlazadas.includes(a.slug) ? 10 : 0) + (a.categoria === art.categoria ? 2 : 0) + (a.esNoticia === true ? 1 : 0);
   return all
     .filter((a) => a.slug !== art.slug)
     .sort((a, b) => score(b) - score(a) || time(b) - time(a))
