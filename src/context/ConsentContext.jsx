@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { SITE_CONFIG } from "../config/site.js";
-import { loadInfolinks } from "../lib/infolinks.js";
 import { initRumTelemetry, stopRumTelemetry } from "../lib/rum.js";
 
 const STORAGE_KEY = "noticiase-consent-v4";
@@ -68,12 +67,6 @@ export function ConsentProvider({ children }) {
     stopRumTelemetry();
     return undefined;
   }, [consent]);
-
-  // Publicidad (Infolinks): se carga siempre (decisión del titular, 24/12) para que Infolinks verifique la web.
-  // Cuando la cuenta esté aprobada, conviene volver a cargarla solo con consent?.ads === true.
-  useEffect(() => {
-    loadInfolinks();
-  }, []);
 
   const persist = useCallback((next) => {
     const payload = { ...next, updatedAt: new Date().toISOString() };
