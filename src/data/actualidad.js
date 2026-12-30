@@ -207,6 +207,47 @@ const GUIAS_BASE = [
     fuentes: []
   },
   {
+    slug: "guia-tarjeta-microsd-que-comprar-netac-128gb",
+    titulo: "Guía para elegir una tarjeta microSD: capacidad, clases de velocidad y cómo evitar falsificaciones, con la Netac de 128 GB como ejemplo",
+    resumen: "Qué significan U3, V30 y A1, cuánta capacidad necesitas para móvil, cámara, dron o consola y cómo comprobar que una tarjeta es auténtica. Guía con un enlace de afiliado de Amazon; no hemos probado la tarjeta.",
+    categoria: "tecnologia",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B0833WZ8NT", nombre: "Netac microSDXC de 128 GB (U3, V30, A1)" },
+    fechaPublicacion: "2026-12-30T02:20:00Z",
+    fechaActualizacion: "2026-12-30T02:20:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "La capacidad (GB) y la velocidad son cosas distintas: una tarjeta grande puede ser lenta para grabar vídeo.",
+      "Para vídeo en 4K suele pedirse como mínimo clase U3 o V30; la clase A1 o A2 importa si vas a instalar aplicaciones en la tarjeta.",
+      "Compra a vendedores fiables y comprueba la capacidad real al recibirla: las tarjetas falsificadas existen."
+    ],
+    parrafos: [
+      "Una tarjeta microSD es la memoria extraíble que usan móviles con ranura, tabletas, cámaras de acción, drones, videoconsolas portátiles y cámaras de vigilancia. Elegir bien importa más de lo que parece: una tarjeta lenta provoca vídeos entrecortados o errores de grabación, y una falsificada puede perder fotos sin avisar. Estos son los criterios que conviene comprobar antes de comprar.",
+      "El primer dato es la capacidad. Las tarjetas se venden en tamaños como 32, 64, 128 o 256 GB. Con 64 GB tienes espacio para unas cuantas horas de vídeo Full HD, pero si grabas en 4K o guardas muchas fotos, 128 GB ofrece más margen. Elige también según el dispositivo: cada aparato admite un máximo, y conviene mirarlo en su manual antes de comprar una tarjeta grande. Las tarjetas de más de 32 GB se llaman microSDXC y suelen venir formateadas en exFAT.",
+      "El segundo dato es la velocidad, y aquí hay varias etiquetas que se mezclan. La clase de velocidad (el número dentro de una C, por ejemplo Clase 10) indica una escritura mínima sostenida de 10 MB/s. La clase UHS (U1 o U3) asegura 10 o 30 MB/s de escritura mínima. La clase de vídeo (V30, por ejemplo) garantiza 30 MB/s para grabar vídeo de alta resolución. Para grabar en 4K con una cámara o un dron suele recomendarse al menos U3 o V30.",
+      "El tercer dato es la clase de aplicaciones, A1 o A2. Mide la capacidad de la tarjeta para ejecutar programas, es decir, la rapidez con que lee y escribe pequeños archivos. Solo es relevante si vas a instalar juegos o aplicaciones en la tarjeta, como en una videoconsola portátil o en un móvil Android que lo permita. Si solo vas a guardar fotos y vídeo, no es lo más importante.",
+      "Fíjate además en que la velocidad que anuncia el fabricante suele ser de lectura, mientras que para grabar importa la de escritura. Es normal que la lectura anunciada sea mucho mayor que la escritura. Los fabricantes indican que esas cifras proceden de pruebas internas y que el resultado real depende del dispositivo y de las condiciones de uso.",
+      "Un ejemplo es la Netac microSDXC de 128 GB que enlazamos con esta guía. Según la ficha pública en Amazon, es una tarjeta con interfaz UHS-I, clases U3, V30 y A1, y una lectura de hasta 100 MB/s y una escritura anunciada de 30 MB/s, pensada para móviles, tabletas, cámaras de acción, drones y la Nintendo Switch. Son datos del fabricante y del vendedor, no mediciones nuestras. Existen otras capacidades de la misma tarjeta en la ficha.",
+      "Para evitar falsificaciones, compra a un vendedor fiable y fíjate en si lo vende el propio fabricante, Amazon u otro vendedor. Al recibirla, comprueba que la capacidad que muestra tu dispositivo se parece a la anunciada y haz una prueba con un programa de verificación antes de guardar fotos importantes. Si el precio es mucho más bajo que el de tarjetas equivalentes, desconfía. Y haz copias de seguridad: ninguna tarjeta es un almacén permanente.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto, porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales y porque cambian a menudo. Consúltalos en la ficha de Amazon antes de comprar."
+    ],
+    tabla: {
+      caption: "Resumen de las etiquetas de velocidad de las tarjetas microSD",
+      headers: ["Etiqueta", "Qué indica", "Cuándo importa"],
+      rows: [
+        ["Clase 10", "Escritura mínima sostenida de 10 MB/s", "Fotos y vídeo Full HD básico"],
+        ["U1 / U3", "Escritura mínima de 10 / 30 MB/s (UHS)", "U3 para vídeo en 4K"],
+        ["V30", "Escritura mínima de 30 MB/s para vídeo", "Cámaras de acción y drones"],
+        ["A1 / A2", "Rendimiento al ejecutar aplicaciones", "Consolas portátiles y apps en la tarjeta"]
+      ]
+    },
+    fuentes: []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
