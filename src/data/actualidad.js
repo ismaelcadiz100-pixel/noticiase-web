@@ -332,6 +332,89 @@ const GUIAS_BASE = [
     fuentes: []
   },
   {
+    slug: "guia-llave-seguridad-fido2-yubico-security-key-nfc",
+    titulo: "Llave de seguridad FIDO2: qué es, cuándo compensa y cómo usarla para proteger tu correo y tu banca, con la Yubico Security Key NFC como ejemplo",
+    resumen: "Qué es una llave de seguridad física, en qué se diferencia de una llave de acceso (passkey) en el móvil, qué comprobar antes de comprar y por qué conviene tener una de respaldo. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "ccn-cert",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B0BVNPWPCN", nombre: "Yubico Security Key NFC (FIDO U2F/FIDO2)" },
+    fechaPublicacion: "2026-12-30T03:30:00Z",
+    fechaActualizacion: "2026-12-30T03:30:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Una llave de seguridad es un dispositivo físico que confirma que eres tú al iniciar sesión, y no se puede robar por phishing como una contraseña o un código por SMS.",
+      "No todos los servicios la admiten: comprueba que tu correo, tu banca y tus redes ofrecen llaves de seguridad o llaves de acceso.",
+      "Compra siempre dos y regístralas en cada cuenta: si pierdes la única llave, puedes quedarte fuera."
+    ],
+    parrafos: [
+      "Las contraseñas se filtran, se adivinan y se roban con páginas falsas. Los códigos por SMS mejoran la situación, pero un atacante puede engañarte para que se los des o duplicar tu tarjeta SIM. Por eso los organismos de ciberseguridad recomiendan métodos más resistentes, como las llaves de seguridad físicas y las llaves de acceso. Esta guía explica qué es una llave de seguridad y cuándo merece la pena comprar una.",
+      "Una llave de seguridad es un pequeño dispositivo que se conecta por USB o se acerca al móvil por NFC. Cuando inicias sesión en un servicio compatible, el servicio te pide que la toques o la acerques. La clave está en que la llave comprueba la dirección real de la web: si te llega un enlace a una página falsa que imita a tu banco, la llave no responde, porque el dominio no coincide. Es la razón por la que resiste mucho mejor el phishing.",
+      "El estándar que usan estas llaves se llama FIDO2, y su antecesor, U2F. Es un estándar abierto, con lo que una misma llave puede funcionar en servicios de distintos fabricantes. Las llaves de acceso (passkeys) son la evolución del mismo sistema: suelen guardarse en tu móvil u ordenador y se desbloquean con tu huella, tu cara o tu PIN. Una llave física es una alternativa independiente de tu móvil, útil si quieres una protección extra para tu cuenta de correo, que es la puerta de entrada a casi todo lo demás.",
+      "Antes de comprar, comprueba tres cosas. Primero, la compatibilidad de los servicios que más te importan: mira en los ajustes de seguridad de tu correo, tu banca y tus redes si admiten llaves de seguridad. Segundo, la conexión: USB-A, USB-C o NFC, según el móvil y el ordenador que uses. Tercero, el estándar que soporta, que debe figurar en la ficha como FIDO2 o FIDO U2F.",
+      "Un ejemplo es la Yubico Security Key NFC que enlazamos con esta guía. Según el título de su ficha pública en Amazon, es una llave de seguridad para la autenticación de dos factores con conexión por USB-A o NFC y certificación FIDO U2F y FIDO2. Son datos del vendedor, no una prueba nuestra. Si tu ordenador solo tiene puertos USB-C, mira si necesitas otra versión o un adaptador.",
+      "Compra siempre dos llaves y registra ambas en cada cuenta importante. Guarda una de respaldo en un lugar seguro. Muchos servicios ofrecen además códigos de recuperación de un solo uso: guárdalos también fuera del ordenador. Perder la única llave sin alternativa de recuperación puede dejarte fuera de la cuenta.",
+      "Una llave no te protege de todo. No sustituye a mantener el sistema actualizado ni a desconfiar de mensajes sospechosos, y no evita que instales una aplicación maliciosa. Si sospechas de un fraude en España, puedes llamar a la línea gratuita y confidencial 017 de INCIBE. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar."
+    ],
+    tabla: {
+      caption: "Comparativa orientativa de métodos de verificación en dos pasos",
+      headers: ["Método", "Resistencia al phishing", "Depende del móvil", "Observación"],
+      rows: [
+        ["Código por SMS", "Baja", "Sí", "Mejor que nada, pero vulnerable a engaños y a duplicado de SIM"],
+        ["Aplicación autenticadora", "Media", "Sí", "No depende de la red móvil"],
+        ["Llave de acceso (passkey)", "Alta", "Normalmente", "Se desbloquea con huella, cara o PIN"],
+        ["Llave de seguridad física", "Alta", "No", "Conviene tener una de respaldo"]
+      ]
+    },
+    fuentes: [
+      { nombre: "INCIBE — Línea de Ayuda 017", url: "https://www.incibe.es/" }
+    ]
+  },
+  {
+    slug: "guia-radio-emergencia-manivela-solar-apagon",
+    titulo: "Kit para un apagón: por qué una radio de emergencia con manivela y carga solar es la pieza clave y qué comprobar antes de comprarla",
+    resumen: "Qué material conviene tener en casa ante un corte de luz prolongado, por qué la radio es esencial cuando fallan el móvil y el wifi, y qué comprobar en una radio de manivela con carga solar. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "renovables",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B0FXG5B618", nombre: "Gemmac, linterna y radio de emergencia con manivela y carga solar" },
+    fechaPublicacion: "2026-12-30T03:35:00Z",
+    fechaActualizacion: "2026-12-30T03:35:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Cuando falla la luz también fallan el wifi y, a menudo, la cobertura móvil: una radio autónoma sigue informando.",
+      "Elige una radio que funcione con manivela, carga solar y USB, y con una linterna incorporada.",
+      "Una radio de emergencia no sustituye al kit completo: añade agua, medicamentos, pilas y copias de documentos."
+    ],
+    parrafos: [
+      "Un corte de electricidad prolongado deja sin servicio a casi todo lo que usamos para informarnos: el router, la televisión y, con el paso de las horas, también las redes móviles. El apagón del 28 de abril de 2025, que afectó a gran parte de la península ibérica, mostró lo rápido que se complica la comunicación cuando falla la red eléctrica, y muchas personas siguieron las noticias por radio. De ahí la utilidad de tener en casa una radio que no dependa de la corriente.",
+      "Las autoridades de protección civil recomiendan preparar un kit básico de emergencia con material para algunos días. Suelen incluirse agua, comida que no requiera cocinado, linterna, pilas, botiquín, medicamentos habituales, copia de los documentos importantes y una radio a pilas o de manivela. La radio es la pieza que te permite saber qué ocurre y qué indican los servicios de emergencia sin necesitar cobertura de datos.",
+      "Una radio de emergencia moderna combina varias formas de alimentación: una manivela que genera energía al girarla, un pequeño panel solar y un puerto USB para cargarla desde la red cuando hay corriente. Muchas incorporan además linterna LED y a veces una función de carga del móvil. Conviene comprobar qué combina el modelo que te interesa y no fiarte de una sola vía de carga.",
+      "Fíjate en las bandas que sintoniza. Para seguir la información local suelen bastar las emisoras de FM y de onda media (AM); algunas añaden onda corta. En una emergencia, las emisoras públicas y de ámbito nacional transmiten avisos oficiales, y puedes consultar de antemano qué frecuencias tienes en tu zona para dejarlas anotadas.",
+      "Comprueba también la autonomía de la batería, cuántos minutos de uso da una carga completa y cuánto cuesta cargarla a manivela. Las cifras de los fabricantes son orientativas y dependen de las condiciones. Revisa si la batería es sustituible, si la radio resiste el agua y el polvo y si es cómoda de usar con una mano. Las reseñas de clientes ayudan a detectar fallos habituales, aunque aquí no podemos reproducirlas.",
+      "Un ejemplo es la radio-linterna Gemmac que enlazamos con esta guía. Según el título de su ficha pública en Amazon, es una linterna solar y radio de emergencia con manivela, pequeña y portátil, que sintoniza FM, AM y onda corta. Son datos del vendedor, no una prueba nuestra: revisa en la ficha qué otras funciones incluye antes de decidir.",
+      "Si compras una, pruébala al recibirla y guárdala en un lugar accesible junto al resto del kit. Cárgala de vez en cuando para que la batería no se degrade y revisa cada pocos meses que todo funciona. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar."
+    ],
+    tabla: {
+      caption: "Lista orientativa para un kit básico ante un corte de luz",
+      headers: ["Elemento", "Para qué sirve", "Consejo"],
+      rows: [
+        ["Radio de manivela o a pilas", "Seguir la información oficial sin red", "Anota las frecuencias de tu zona"],
+        ["Linterna y pilas de repuesto", "Moverte con seguridad", "Evita velas por riesgo de incendio"],
+        ["Agua y comida sin cocinado", "Cubrir varios días", "Revisa las caducidades"],
+        ["Botiquín y medicación", "Atender necesidades básicas", "Guarda una copia de las recetas"],
+        ["Batería externa del móvil", "Mantener una comunicación mínima", "Cárgala de forma periódica"]
+      ]
+    },
+    fuentes: []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
