@@ -61,6 +61,10 @@ export const SITE_CONFIG = {
   // El identificador de afiliado (tag, p. ej. "minombre-21") es público: aparece en los enlaces. Se pone cuando Amazon apruebe la cuenta.
   amazonTag: "k208a-21",
 
+  // Tradedoubler (afiliación). Vacío = apagado. Cada programa aprobado en el panel de Tradedoubler:
+  // { tema: "luz" | "hipoteca" | "ciberseguridad", nombre: "Texto del enlace", url: "https://clk.tradedoubler.com/click?p=...&a=...&g=..." }
+  tradedoublerProgramas: [],
+
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
 
