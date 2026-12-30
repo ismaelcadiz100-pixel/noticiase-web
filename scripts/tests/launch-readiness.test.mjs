@@ -27,7 +27,7 @@ test("no queda ninguna red de publicidad (ni Infolinks ni AdSense) (sin restos d
   for (const dir of ["src", "public", "functions"]) walk(dir);
   for (const file of [...files, "index.html", "vite.config.js", "vercel.json"]) assert.doesNotMatch(read(file), OTRAS, file);
   const site = read("src/config/site.js");
-  assert.match(site, /amazonTag: ""/);
+  assert.match(site, /amazonTag: "[a-z0-9-]*-21"|amazonTag: ""/);
   assert.doesNotMatch(site, /adsense/i);
 });
 

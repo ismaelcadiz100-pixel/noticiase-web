@@ -59,7 +59,7 @@ export const SITE_CONFIG = {
 
   // Amazon Afiliados España (programa de afiliación). Vacío = apagado: no se muestra ningún enlace de afiliado.
   // El identificador de afiliado (tag, p. ej. "minombre-21") es público: aparece en los enlaces. Se pone cuando Amazon apruebe la cuenta.
-  amazonTag: "",
+  amazonTag: "k208a-21",
 
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };
