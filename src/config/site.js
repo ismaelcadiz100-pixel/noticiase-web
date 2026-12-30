@@ -57,9 +57,9 @@ export const SITE_CONFIG = {
   // CTA insertada «Suscripción a la newsletter» de Reader Revenue Manager (la suscripción la recoge Google).
   swgNewsletterCtaId: "9a162f88-c453-4b29-b583-7a49b283dc9c",
 
-  // Infolinks (publicidad). ID público de publicador; el script se carga siempre (24/12, para la verificación de Infolinks); tras la aprobación, volver a cargarlo solo con consentimiento.
-  infolinksPid: 3450974,
-  infolinksWsid: 0,
+  // Amazon Afiliados España (programa de afiliación). Vacío = apagado: no se muestra ningún enlace de afiliado.
+  // El identificador de afiliado (tag, p. ej. "minombre-21") es público: aparece en los enlaces. Se pone cuando Amazon apruebe la cuenta.
+  amazonTag: "",
 
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=8TS2PD4ND9BSC",
 };

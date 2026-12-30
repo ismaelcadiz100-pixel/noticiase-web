@@ -1,16 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { INFOLINKS_SCRIPT_SRC } from "../../src/lib/infolinks.js";
 
 const headers = fs.readFileSync("public/_headers", "utf8");
 const csp = /Content-Security-Policy:\s*(.+)/.exec(headers)[1];
 const dir = (name) => (new RegExp(`${name}\\s+([^;]+)`).exec(csp) || [])[1] || "";
 
-test("la CSP deja cargar Infolinks (script https:, conexiones, marcos e imágenes)", () => {
-  const host = new URL(INFOLINKS_SCRIPT_SRC).origin;
-  assert.ok(/\bhttps:/.test(dir("script-src")) || dir("script-src").includes(host), "script-src debe admitir " + host);
-  for (const d of ["connect-src", "frame-src", "img-src"]) assert.match(dir(d), /https:/, d);
+test("la CSP no admite scripts de terceros y mantiene lo esencial", () => {
+  assert.doesNotMatch(dir("script-src"), /infolinks/i);
+  assert.match(dir("img-src"), /https:/);
   assert.doesNotMatch(csp, /unsafe-eval/);
   assert.match(csp, /object-src 'none'/);
   assert.match(csp, /base-uri 'self'/);
