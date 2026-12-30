@@ -377,7 +377,7 @@ export default function Actualidad() {
                       className="rounded-xl border p-4 flex flex-col gap-2 group hover:shadow-md transition-shadow"
                       style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderTop: "3px solid var(--brand-accent)" }}
                     >
-                      <span className="font-mono text-[10px] font-bold uppercase text-brand">{r.etiqueta}</span>
+                      <span className="font-mono text-[10px] font-bold uppercase text-brand">{r.etiqueta}{(r.afiliado || r.promos) ? " · Con enlace de afiliado" : ""}</span>
                       <span className="font-bold leading-snug group-hover-text-brand transition-colors">{r.titulo}</span>
                       <span className="font-mono text-[10px] mt-auto" style={{ color: "var(--text-muted)" }}>
                         <time dateTime={r.fechaPublicacion}>{formatDateLong(r.fechaPublicacion)}</time> · {r.tiempoLectura}

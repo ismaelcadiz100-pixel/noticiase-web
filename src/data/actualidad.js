@@ -23,6 +23,7 @@ const PROPIAS_ORDENADAS = [...NOTICIAS_PROPIAS].filter((a) => dentroDeVentana(a)
 const GUIAS_BASE = [
   {
     slug: "guia-ciberseguridad-espana-2026",
+    relacionadas: ["guia-llave-seguridad-fido2-yubico-security-key-nfc"],
     titulo: "Guía práctica de ciberseguridad en España 2026: cómo proteger tu móvil, tu banca y tus cuentas frente al fraude DNS y el phishing",
     resumen: "Manual actualizado y verificado con recomendaciones oficiales de INCIBE y CCN-CERT para detectar estafas por SMS, llamadas suplantadas y redirecciones maliciosas en redes móviles españolas.",
     categoria: "ccn-cert",
@@ -61,6 +62,7 @@ const GUIAS_BASE = [
   },
   {
     slug: "como-ahorrar-factura-luz-pvpc-2026",
+    relacionadas: ["guia-medir-consumo-electrico-enchufe-inteligente-tapo-p110"],
     titulo: "Guía práctica de la tarifa PVPC en España: cómo leer las 24 horas de Red Eléctrica y ahorrar en tu factura de luz",
     resumen: "Análisis claro de los tramos horarios oficiales de Red Eléctrica (REData), ventanas solares y nocturnas y consejos verificados para desplazar consumos domésticos sin perder confort.",
     categoria: "renovables",
@@ -164,6 +166,7 @@ const GUIAS_BASE = [
   },
   {
     slug: "guia-mini-pc-oficina-casa-nipogi-ak1plus",
+    relacionadas: ["guia-tarjeta-microsd-que-comprar-netac-128gb"],
     titulo: "Guía para elegir un mini PC para casa u oficina: en qué fijarse y para quién no compensa, con el NiPoGi AK1PLUS como ejemplo",
     resumen: "Qué es un mini PC, para qué tareas sirve, qué datos de la ficha conviene contrastar antes de comprar y cuándo es mejor otra opción. Guía con un enlace de afiliado de Amazon; no hemos probado el equipo.",
     categoria: "tecnologia",
@@ -208,6 +211,7 @@ const GUIAS_BASE = [
   },
   {
     slug: "guia-tarjeta-microsd-que-comprar-netac-128gb",
+    relacionadas: ["guia-mini-pc-oficina-casa-nipogi-ak1plus"],
     titulo: "Guía para elegir una tarjeta microSD: capacidad, clases de velocidad y cómo evitar falsificaciones, con la Netac de 128 GB como ejemplo",
     resumen: "Qué significan U3, V30 y A1, cuánta capacidad necesitas para móvil, cámara, dron o consola y cómo comprobar que una tarjeta es auténtica. Guía con un enlace de afiliado de Amazon; no hemos probado la tarjeta.",
     categoria: "tecnologia",
@@ -293,6 +297,7 @@ const GUIAS_BASE = [
   },
   {
     slug: "guia-medir-consumo-electrico-enchufe-inteligente-tapo-p110",
+    relacionadas: ["como-ahorrar-factura-luz-pvpc-2026"],
     titulo: "Cómo saber cuánto gasta cada aparato en casa: guía para medir el consumo eléctrico con un enchufe inteligente, con el Tapo P110 como ejemplo",
     resumen: "Cómo calcular el coste de un aparato en kWh, qué mide un enchufe con medidor de consumo, qué límites tiene y cómo usarlo junto a las horas baratas de la tarifa PVPC. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
     categoria: "renovables",
@@ -333,6 +338,7 @@ const GUIAS_BASE = [
   },
   {
     slug: "guia-llave-seguridad-fido2-yubico-security-key-nfc",
+    relacionadas: ["guia-ciberseguridad-espana-2026"],
     titulo: "Llave de seguridad FIDO2: qué es, cuándo compensa y cómo usarla para proteger tu correo y tu banca, con la Yubico Security Key NFC como ejemplo",
     resumen: "Qué es una llave de seguridad física, en qué se diferencia de una llave de acceso (passkey) en el móvil, qué comprobar antes de comprar y por qué conviene tener una de respaldo. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
     categoria: "ccn-cert",
@@ -375,6 +381,7 @@ const GUIAS_BASE = [
   },
   {
     slug: "guia-radio-emergencia-manivela-solar-apagon",
+    relacionadas: ["como-ahorrar-factura-luz-pvpc-2026"],
     titulo: "Kit para un apagón: por qué una radio de emergencia con manivela y carga solar es la pieza clave y qué comprobar antes de comprarla",
     resumen: "Qué material conviene tener en casa ante un corte de luz prolongado, por qué la radio es esencial cuando fallan el móvil y el wifi, y qué comprobar en una radio de manivela con carga solar. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
     categoria: "renovables",
