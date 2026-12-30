@@ -38,9 +38,24 @@ async function main() {
   const host = new URL(SITE).hostname;
   try {
     const r = await fetch(SITE + "/", { redirect: "manual" });
-    if (r.status !== 200) fallos.push(`La portada responde ${r.status}`);
-    fallos.push(...evaluarCabeceras(r.headers));
+    const bloqueo = r.headers.get("cf-mitigated");
+    if (r.status !== 200 && (bloqueo || r.status === 403 || r.status === 429) && /cloudflare/i.test(r.headers.get("server") || "")) {
+      // Cloudflare ha frenado al robot: no se sabe si la web falla. Se dice claro, no se da por bueno,
+      // y las cabeceras se comprueban en el origen de Pages (sin las reglas de la zona).
+      fallos.push(`BLOQUEO: Cloudflare no deja pasar al robot de vigilancia (HTTP ${r.status}, cf-mitigated=${bloqueo || "no"}); no se puede comprobar la web real en ${host}`);
+    } else {
+      if (r.status !== 200) fallos.push(`La portada responde ${r.status}`);
+      fallos.push(...evaluarCabeceras(r.headers));
+    }
   } catch (e) { fallos.push("No se pudo leer la portada: " + e.message); }
+  if (process.env.SITE_ORIGIN_URL !== "") {
+    const origen = process.env.SITE_ORIGIN_URL || "https://noticiase-bmf.pages.dev";
+    try {
+      const r = await fetch(origen + "/", { redirect: "manual" });
+      if (r.status !== 200) fallos.push(`El origen (${origen}) responde ${r.status}`);
+      else fallos.push(...evaluarCabeceras(r.headers).map((f) => `Origen Pages: ${f}`));
+    } catch (e) { fallos.push("No se pudo leer el origen de Pages: " + e.message); }
+  }
   try {
     const t = await (await fetch(SITE + "/.well-known/security.txt")).text();
     const exp = /Expires:\s*(\S+)/i.exec(t);
