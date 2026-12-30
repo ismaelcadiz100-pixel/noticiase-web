@@ -163,6 +163,50 @@ const GUIAS_BASE = [
     ]
   },
   {
+    slug: "guia-mini-pc-oficina-casa-nipogi-ak1plus",
+    titulo: "Guía para elegir un mini PC para casa u oficina: en qué fijarse y para quién no compensa, con el NiPoGi AK1PLUS como ejemplo",
+    resumen: "Qué es un mini PC, para qué tareas sirve, qué datos de la ficha conviene contrastar antes de comprar y cuándo es mejor otra opción. Guía con un enlace de afiliado de Amazon; no hemos probado el equipo.",
+    categoria: "tecnologia",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B099KMCT4X", nombre: "NiPoGi AK1PLUS (Intel N5030, 12 GB de RAM, 256 GB de SSD)" },
+    fechaPublicacion: "2026-12-30T01:58:00Z",
+    fechaActualizacion: "2026-12-30T01:58:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Un mini PC es un ordenador de sobremesa muy pequeño: sirve para ofimática, navegar, vídeo y tareas ligeras, no para juegos ni edición pesada.",
+      "Antes de comprar, contrasta procesador, memoria RAM, tipo y tamaño de almacenamiento, salidas de vídeo, conexiones y garantía.",
+      "No hemos probado el NiPoGi AK1PLUS: lo usamos solo como ejemplo, con datos de su ficha pública, y esa ficha tiene incoherencias que debes revisar."
+    ],
+    parrafos: [
+      "Un mini PC es un ordenador de sobremesa reducido a su mínima expresión: cabe en la palma de la mano, se conecta a una pantalla por HDMI o DisplayPort y se maneja con teclado y ratón como cualquier torre. Su atractivo es práctico. Ocupa poco, consume poco y suele costar menos que un portátil de prestaciones parecidas. Su límite también es claro: la refrigeración y la potencia están pensadas para tareas ligeras, no para el uso intensivo.",
+      "Sirve bien para ofimática, navegación con varias pestañas, videollamadas, reproducción de vídeo, clases en línea o como equipo secundario para un negocio pequeño, un punto de información o un televisor que haga de pantalla. No es la mejor opción si vas a jugar, editar vídeo, trabajar con diseño 3D o ejecutar máquinas virtuales pesadas. Para eso necesitas procesadores y gráficos de gama muy superior, y entonces un mini PC potente cuesta casi lo mismo que un equipo convencional.",
+      "La primera cifra que conviene mirar es el procesador. En equipos de este tipo es habitual encontrar procesadores de bajo consumo de Intel de la gama Pentium o Celeron, pensados para gastar poca energía y generar poco calor. Sacan adelante tareas cotidianas, pero se quedan cortos con programas exigentes o con muchas aplicaciones abiertas a la vez. Compara siempre el modelo exacto del procesador, no solo la marca, y busca su ficha en la web del fabricante.",
+      "La segunda cifra es la memoria RAM y el almacenamiento. Para usar Windows 11 con soltura, 8 GB es un mínimo razonable y 16 GB da más margen. Un SSD de 256 GB basta para el sistema y los programas, pero se llena pronto si guardas fotos y vídeos. Comprueba si el equipo tiene una ranura libre para ampliar el disco y qué tipo de unidad admite, porque no todas las ranuras M.2 aceptan los mismos modelos.",
+      "Después revisa las conexiones. Cuenta cuántos puertos USB hay y de qué tipo, si tiene salidas de vídeo suficientes para el número de pantallas que quieres usar, qué resolución y frecuencia admite cada una, si incluye conexión de red por cable además de wifi y qué versión de wifi y de Bluetooth lleva. Un wifi antiguo puede limitar la velocidad de tu conexión aunque tu fibra sea rápida.",
+      "Por último, mira la garantía y quién vende el producto. Pregunta si es el propio fabricante, Amazon o un vendedor externo, qué plazo de garantía ofrece y cómo se gestiona una devolución. En la Unión Europea tienes derecho a la garantía legal de dos años en productos nuevos, pero conviene saber ante quién se reclama.",
+      "Un ejemplo de lo que decimos es el NiPoGi AK1PLUS en la versión con Intel N5030, 12 GB de RAM y 256 GB de SSD que aparece en Amazon con el enlace de esta guía. Según la ficha pública, es un mini PC con procesador Intel N5030 de cuatro núcleos, gráficos Intel UHD 605, Windows 11 Pro preinstalado, ranura M.2 para ampliar el almacenamiento, conexión de red por cable, wifi de doble banda y Bluetooth. Lo decimos con prudencia: son datos del fabricante y del vendedor, no mediciones nuestras.",
+      "Hay además detalles de esa ficha que no cuadran entre sí. Por ejemplo, el peso, las dimensiones y el consumo eléctrico que se indican no son los mismos en todos los apartados, y se mencionan distintos números de puertos. Esto no demuestra que el producto sea malo, pero es exactamente el tipo de incoherencia que debes aclarar antes de comprar: lee la ficha completa, las preguntas y respuestas y las condiciones de garantía, y escribe al vendedor si algo no queda claro.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto, porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales y porque cambian a menudo. Para ver el precio y la disponibilidad actuales, consulta la ficha en Amazon. Antes de decidir, compara con otras opciones del mismo rango, incluidos portátiles económicos y equipos reacondicionados, que a veces ofrecen más potencia por el mismo dinero."
+    ],
+    tabla: {
+      caption: "Qué comprobar antes de comprar un mini PC (lista orientativa)",
+      headers: ["Aspecto", "Qué mirar", "Por qué importa"],
+      rows: [
+        ["Procesador", "Modelo exacto y su ficha oficial", "Marca el rendimiento real en tareas diarias"],
+        ["Memoria RAM", "Cantidad, tipo y si se puede ampliar", "Con poca RAM, Windows 11 va justo"],
+        ["Almacenamiento", "Tipo (SSD), capacidad y ranura libre", "Define cuánto puedes guardar y ampliar"],
+        ["Salidas de vídeo", "Número, tipo y resolución máxima", "Determina cuántas pantallas y con qué calidad"],
+        ["Conexiones", "USB, red por cable, versión de wifi y Bluetooth", "Evita cuellos de botella y adaptadores"],
+        ["Garantía y vendedor", "Plazo, quién responde y devoluciones", "Facilita reclamar si hay un problema"]
+      ]
+    },
+    fuentes: []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
