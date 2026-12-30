@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import { amazonEnabled, amazonProductUrl, amazonTag, AFFILIATE_REL, AMAZON_DISCLOSURE } from "../../src/lib/amazon.js";
 import { SITE_CONFIG } from "../../src/config/site.js";
 
-test("Amazon Afiliados está apagado por defecto y no genera enlaces", () => {
-  assert.equal(amazonEnabled(SITE_CONFIG), false);
-  assert.equal(amazonProductUrl("B08N5WRWNW", SITE_CONFIG), "");
+test("Amazon Afiliados con el tag de la web genera enlaces solo con ASIN válido", () => {
+  assert.equal(amazonEnabled(SITE_CONFIG), true);
+  assert.equal(amazonEnabled({ amazonTag: "" }), false);
+  assert.equal(amazonProductUrl("B08N5WRWNW", { amazonTag: "" }), "");
+  assert.equal(amazonProductUrl("B08N5WRWNW", SITE_CONFIG), "https://www.amazon.es/dp/B08N5WRWNW?tag=k208a-21");
 });
 
 test("con tag válido genera el enlace de afiliado de Amazon.es solo para ASIN válidos", () => {
