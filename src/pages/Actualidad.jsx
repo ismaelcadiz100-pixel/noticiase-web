@@ -22,6 +22,12 @@ import { SECTIONS } from "../config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated } from "../lib/ownArticles.js";
 import { isNewSinceLastVisit } from "../lib/visitTracker.js";
 
+// Piezas automáticas que enlazan a la calculadora que usa sus mismos datos oficiales.
+const CALCULADORAS_PIEZA = [
+  { prefijo: "precio-luz-", to: "/luz-hoy#calculadora-luz", color: "#059669", titulo: "¿Cuándo pongo la lavadora, el horno o el coche?", texto: "Calcula cuánto cuesta cada aparato en la hora más barata y en la más cara de hoy." },
+  { prefijo: "euribor-", to: "/euribor-hoy#calculadora-hipoteca", color: "#0284c7", titulo: "Calcula tu cuota de hipoteca", texto: "Con el euríbor oficial: cuota actual, cuánto cambió en un año y qué pasaría si sube o baja." },
+];
+
 // Colores de la columna «Nivel» de las tablas de la luz (clases con variante clara/oscura en index.css).
 const NIVEL_CLASE = { Barata: "font-bold text-[#059669]", Media: "font-bold text-[#d97706]", Cara: "font-bold text-[#c8102e]" };
 
@@ -275,6 +281,13 @@ export default function Actualidad() {
                   </p>
                 </div>
               )}
+
+              {CALCULADORAS_PIEZA.filter((c) => article.automatica && article.slug.startsWith(c.prefijo)).map((c) => (
+                <Link key={c.to} to={c.to} className="flex items-center justify-between gap-3 rounded-lg border p-3 font-mono text-xs hover:opacity-90" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: `4px solid ${c.color}` }}>
+                  <span><strong className="block text-sm">{c.titulo}</strong>{c.texto}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </Link>
+              ))}
 
               <div className="space-y-4 font-serif reader-prose">
                 {article.parrafos.map((p, idx) => (
