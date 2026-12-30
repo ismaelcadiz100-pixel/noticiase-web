@@ -292,6 +292,46 @@ const GUIAS_BASE = [
     fuentes: []
   },
   {
+    slug: "guia-medir-consumo-electrico-enchufe-inteligente-tapo-p110",
+    titulo: "Cómo saber cuánto gasta cada aparato en casa: guía para medir el consumo eléctrico con un enchufe inteligente, con el Tapo P110 como ejemplo",
+    resumen: "Cómo calcular el coste de un aparato en kWh, qué mide un enchufe con medidor de consumo, qué límites tiene y cómo usarlo junto a las horas baratas de la tarifa PVPC. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "renovables",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B09BFT7NZJ", nombre: "TP-Link Tapo P110, enchufe inteligente wifi con medición de consumo" },
+    fechaPublicacion: "2026-12-30T03:10:00Z",
+    fechaActualizacion: "2026-12-30T03:10:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "El coste de un aparato se calcula con su potencia (W), las horas de uso y el precio del kWh.",
+      "Un enchufe con medidor muestra cuánto consume un aparato concreto, incluido el que parece apagado (consumo en espera).",
+      "No conectes aparatos de mucha potencia sin comprobar el límite del enchufe en su ficha y en su etiqueta."
+    ],
+    parrafos: [
+      "La factura de la luz se compone de potencia contratada y de energía consumida, y esta última se mide en kilovatios hora (kWh). Saber qué aparatos consumen más es el primer paso para reducirla, y la manera más directa es medirlos. Un enchufe inteligente con medidor de consumo se coloca entre la toma de pared y el aparato, y muestra en una aplicación cuánta energía gasta.",
+      "Antes de medir, conviene entender el cálculo. Un aparato de 100 vatios (W) encendido durante 10 horas consume 1.000 vatios hora, es decir, 1 kWh. La fórmula es potencia en vatios multiplicada por las horas de uso y dividida entre 1.000. Si multiplicas el resultado por el precio del kWh que figura en tu factura, obtienes el coste. Con un medidor no tienes que adivinar la potencia ni las horas: te da el dato real.",
+      "Los candidatos habituales para medir son los aparatos que pasan mucho tiempo enchufados: televisor y decodificador, ordenador y monitor, router, cargadores, consola, nevera pequeña, deshumidificador o el termo eléctrico en una toma accesible. También sirve para detectar el consumo en espera, la energía que gastan algunos aparatos aunque parezcan apagados. Si un aparato se usa poco, quizá compense desenchufarlo del todo.",
+      "El segundo uso es programar. Estos enchufes permiten encender y apagar el aparato a una hora concreta desde el móvil. En la tarifa regulada PVPC el precio cambia cada hora, y en la tarifa 2.0TD hay tres periodos, punta, llano y valle, con el valle por la noche y todo el día en fines de semana y festivos nacionales. Si puedes retrasar un consumo flexible, como cargar un aparato, a las horas más baratas, reduces el coste. Consulta la guía del PVPC de esta web para ver cómo leer los precios horarios.",
+      "Ahora, un ejemplo. El TP-Link Tapo P110 que enlazamos con esta guía se presenta, según su ficha pública en Amazon, como un enchufe inteligente wifi con medición de consumo y control por aplicación y por voz. Son datos del vendedor, no mediciones nuestras. Existen otros modelos similares de distintas marcas, y la medición de consumo de los enchufes de este tipo es orientativa, no un contador homologado como el de tu vivienda.",
+      "Hay límites que conviene respetar. Cada enchufe soporta una potencia máxima, que figura en su ficha y en su etiqueta, y no debes superarla. Los aparatos que producen calor, como estufas, radiadores, hornos o planchas, consumen mucho y requieren especial cuidado: comprueba la potencia del aparato y la del enchufe antes de conectarlos y no uses alargadores en cadena. Si tienes dudas, consulta a un electricista.",
+      "Comprueba también la compatibilidad. Los enchufes inteligentes necesitan conexión wifi, una aplicación en el móvil y, a veces, una cuenta de usuario. Si no quieres que el fabricante gestione una cuenta tuya, revisa antes su política de privacidad. Y recuerda que un enchufe que está siempre conectado también consume algo de energía.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto, porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales y porque cambian a menudo. Consulta la ficha de Amazon antes de comprar y compara con otros modelos."
+    ],
+    tabla: {
+      caption: "Ejemplo de cálculo del coste de un aparato (precio del kWh supuesto de 0,15 €; el tuyo figura en tu factura)",
+      headers: ["Aparato (ejemplo)", "Potencia", "Uso", "Energía", "Coste aprox."],
+      rows: [
+        ["Televisor", "100 W", "4 h al día durante 30 días", "12 kWh", "1,80 €"],
+        ["Ordenador de sobremesa", "150 W", "6 h al día durante 30 días", "27 kWh", "4,05 €"],
+        ["Router", "10 W", "24 h al día durante 30 días", "7,2 kWh", "1,08 €"]
+      ]
+    },
+    fuentes: []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
