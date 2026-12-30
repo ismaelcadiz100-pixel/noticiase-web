@@ -11,6 +11,7 @@ import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPiece
 import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
 import AmazonLink from "../components/AmazonLink.jsx";
+import TradedoublerOfertas from "../components/TradedoublerOfertas.jsx";
 import { amazonEnabled, AMAZON_DISCLOSURE, AMAZON_PROMOS } from "../lib/amazon.js";
 import { applySectionSEO } from "../lib/seo.js";
 import { formatDateLong, safeImageUrl, safeUrl } from "../lib/textUtils.js";
@@ -281,6 +282,8 @@ export default function Actualidad() {
                   </p>
                 </div>
               )}
+
+              {article.slug === "guia-ciberseguridad-espana-2026" && <TradedoublerOfertas tema="ciberseguridad" />}
 
               {CALCULADORAS_PIEZA.filter((c) => article.automatica && article.slug.startsWith(c.prefijo)).map((c) => (
                 <Link key={c.to} to={c.to} className="flex items-center justify-between gap-3 rounded-lg border p-3 font-mono text-xs hover:opacity-90" style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: `4px solid ${c.color}` }}>

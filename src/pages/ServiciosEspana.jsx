@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Zap, Car, Landmark, BookOpen, AlertTriangle, ExternalLink, Globe, Info } from "lucide-react";
 import { LuzFranja } from "../components/LuzFranja.jsx";
 import { LuzCalculadora } from "../components/LuzCalculadora.jsx";
+import TradedoublerOfertas from "../components/TradedoublerOfertas.jsx";
 import { HipotecaCalculadora } from "../components/HipotecaCalculadora.jsx";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
@@ -232,6 +233,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
               })}
               </div>
               <LuzCalculadora hours={hours} />
+              <TradedoublerOfertas tema="luz" />
             </> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>Los precios PVPC guardados no han superado una comprobación automática reciente. Se ocultan hasta recibir datos actuales de Red Eléctrica REData.</p>}
           </section>
         )}
@@ -270,6 +272,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
             </div> : <p role="status" className="rounded-lg border p-4 font-mono text-xs" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>Los últimos valores guardados del Banco de España y del BCE no están comprobados recientemente. Se ocultan y no se usan en la calculadora hasta confirmar ambas fuentes.</p>}
 
             {euriborOk ? <HipotecaCalculadora euribor={Number(euribor12m)} euriborPrev={Number(euriborPrev)} /> : null}
+            <TradedoublerOfertas tema="hipoteca" />
           </section>
         )}
 
