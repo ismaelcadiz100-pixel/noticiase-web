@@ -260,7 +260,7 @@ const GUIAS_BASE = [
     autor: "NOTICIASE 24 H",
     cargoAutor: "Guía con enlaces de afiliado · redactada con ayuda de IA, sin prueba de los servicios",
     sinPersona: true,
-    promos: ["prime", "video", "audible", "kindle", "musica", "estudiantes"],
+    promos: ["prime", "pruebaPrimero", "video", "audible", "kindle", "musica", "estudiantes", "boda", "nacimiento"],
     fechaPublicacion: "2026-12-30T02:50:00Z",
     fechaActualizacion: "2026-12-30T02:50:00Z",
     tiempoLectura: "4 min",
@@ -275,7 +275,8 @@ const GUIAS_BASE = [
       "Amazon Prime agrupa ventajas de compra, como envíos más rápidos en productos que lo admiten, con otros servicios como Prime Video. Tiene sentido si compras con frecuencia en Amazon o ya ibas a pagar por alguno de los servicios incluidos. Si solo compras de vez en cuando, haz la cuenta de cuántos pedidos al año te ahorrarían gastos de envío antes de suscribirte.",
       "Prime Video es el servicio de series y películas. Fíjate en que parte del catálogo puede requerir un pago aparte o contratar canales adicionales, y que lo disponible cambia con el tiempo. Antes de contratar, comprueba si lo que quieres ver está incluido en tu suscripción.",
       "Audible es la plataforma de audiolibros. Es útil si lees poco por falta de tiempo pero escuchas en trayectos o tareas domésticas. Kindle Unlimited funciona como una biblioteca de libros electrónicos por suscripción: compensa si lees mucho y los títulos que te interesan están en el catálogo, no si buscas una novedad concreta. Amazon Music Unlimited es el servicio de música a la carta, comparable a otros del mercado.",
-      "Prime Student es una modalidad pensada para estudiantes que cumplan los requisitos que Amazon establece. Si lo eres, compara sus condiciones con las de la suscripción general antes de elegir.",
+      "Prime Student es una modalidad pensada para estudiantes que cumplan los requisitos que Amazon establece. Si lo eres, compara sus condiciones con las de la suscripción general antes de elegir. Amazon ofrece además una variante llamada «Prime: prueba primero, paga después», pensada para quien quiere probar el servicio con un pedido antes de pagar la primera vez; revisa en su página cómo funciona y qué condiciones tiene.",
+      "Amazon también tiene listas de bodas y de nacimiento. No son suscripciones, sino herramientas para que familiares y amigos te regalen lo que de verdad necesitas. Pueden ser prácticas si vas a casarte o vas a tener un bebé: revisa en cada página qué ventajas ofrece, qué artículos admite y los plazos que fija Amazon.",
       "Si Amazon ofrece una prueba gratuita, aprovéchala con cabeza. Normalmente exige un método de pago y, al terminar la prueba, la suscripción pasa a ser de pago salvo que la canceles antes. Anota en el calendario la fecha de fin, con un aviso un par de días antes, y comprueba en tu cuenta de Amazon cómo cancelar. Ten en cuenta que las pruebas suelen estar limitadas a clientes que no las hayan usado antes.",
       "Conviene revisar también las suscripciones que ya tienes. Entra de vez en cuando en tu cuenta, en el apartado de suscripciones y pagos, y cancela las que no uses. Si cancelas, en general conservas el servicio hasta el final del periodo ya pagado, pero confirma las condiciones exactas en la propia página de Amazon.",
       "Existen alternativas gratuitas que merece la pena conocer antes de pagar. En España, las bibliotecas públicas ofrecen préstamo digital de libros electrónicos y audiolibros mediante el servicio eBiblio, y RTVE Play permite ver gratis buena parte de la programación de la televisión pública. No sustituyen a todos los servicios de pago, pero cubren muchas necesidades.",
@@ -290,7 +291,9 @@ const GUIAS_BASE = [
         ["Audible", "Audiolibros", "Si escuchas con regularidad"],
         ["Kindle Unlimited", "Libros electrónicos por suscripción", "Si el catálogo tiene tus lecturas"],
         ["Amazon Music Unlimited", "Música a la carta", "Si ya pagas otro servicio de música"],
-        ["Prime Student", "Modalidad para estudiantes", "Si cumples los requisitos"]
+        ["Prime Student", "Modalidad para estudiantes", "Si cumples los requisitos"],
+        ["Prime: prueba primero, paga después", "Probar con un pedido antes del primer pago", "Condiciones en la página de Amazon"],
+        ["Lista de bodas o de nacimiento", "Recibir regalos que necesitas", "Qué admite y qué plazos tiene"]
       ]
     },
     fuentes: []

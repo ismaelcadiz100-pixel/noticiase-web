@@ -26,12 +26,15 @@ export function amazonProductUrl(asin, config = SITE_CONFIG) {
 // Páginas de inicio de los programas de suscripción y pruebas gratuitas que Amazon Afiliados admite
 // (tabla «Comisiones del programa especial» de Associates Central). Solo estas URL, siempre con el tag.
 export const AMAZON_PROMOS = {
-  audible: { nombre: "Prueba gratuita de Audible (audiolibros)", url: "https://www.amazon.es/hz/audible/mlp/membership/plus?actionCode=AMSTM1450129210001" },
-  musica: { nombre: "Amazon Music Unlimited (música)", url: "https://www.amazon.es/music/unlimited" },
+  audible: { nombre: "Audible: prueba gratuita o suscripción (audiolibros)", url: "https://www.amazon.es/hz/audible/mlp/mdp/discovery?actionCode=AMSTM1450129210001" },
+  musica: { nombre: "Amazon Music Unlimited (música)", url: "https://www.amazon.es/gp/dmusic/promotions/AmazonMusicUnlimited" },
   kindle: { nombre: "Kindle Unlimited (libros electrónicos)", url: "https://www.amazon.es/kindleunlimited" },
   video: { nombre: "Prime Video (series y películas)", url: "https://www.primevideo.com" },
   prime: { nombre: "Amazon Prime (envíos y servicios)", url: "https://www.amazon.es/pruebaprime" },
-  estudiantes: { nombre: "Prime Student (para estudiantes)", url: "https://www.amazon.es/joinstudent" }
+  pruebaPrimero: { nombre: "Prime: prueba primero, paga después", url: "https://www.amazon.es/primetrybeforeyoubuy" },
+  estudiantes: { nombre: "Prime Student (para estudiantes)", url: "https://www.amazon.es/joinstudent" },
+  boda: { nombre: "Lista de bodas de Amazon", url: "https://www.amazon.es/wedding/" },
+  nacimiento: { nombre: "Lista de nacimiento de Amazon", url: "https://www.amazon.es/baby-reg/homepage" }
 };
 
 // Enlace de afiliado a una de las páginas de AMAZON_PROMOS. Devuelve "" si está apagado o la clave no existe.
