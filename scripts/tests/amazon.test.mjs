@@ -7,7 +7,7 @@ test("Amazon Afiliados con el tag de la web genera enlaces solo con ASIN válido
   assert.equal(amazonEnabled(SITE_CONFIG), true);
   assert.equal(amazonEnabled({ amazonTag: "" }), false);
   assert.equal(amazonProductUrl("B08N5WRWNW", { amazonTag: "" }), "");
-  assert.equal(amazonProductUrl("B08N5WRWNW", SITE_CONFIG), "https://www.amazon.es/dp/B08N5WRWNW?tag=k208a-21");
+  assert.equal(amazonProductUrl("B08N5WRWNW", SITE_CONFIG), "https://www.amazon.es/dp/B08N5WRWNW?tag=k206-21");
 });
 
 test("con tag válido genera el enlace de afiliado de Amazon.es solo para ASIN válidos", () => {
@@ -27,11 +27,11 @@ test("los enlaces de afiliado van marcados como sponsored y con el texto de iden
 test("los enlaces de suscripciones llevan siempre el tag y solo salen de la lista admitida", () => {
   for (const key of Object.keys(AMAZON_PROMOS)) {
     const url = new URL(amazonPromoUrl(key, SITE_CONFIG));
-    assert.equal(url.searchParams.get("tag"), "k208a-21");
+    assert.equal(url.searchParams.get("tag"), "k206-21");
     assert.ok(["www.amazon.es", "www.primevideo.com"].includes(url.hostname), url.hostname);
     assert.equal(url.protocol, "https:");
   }
   assert.equal(amazonPromoUrl("audible", { amazonTag: "" }), "");
   assert.equal(amazonPromoUrl("inexistente", SITE_CONFIG), "");
-  assert.match(amazonPromoUrl("audible", SITE_CONFIG), /actionCode=AMSTM1450129210001&tag=k208a-21/);
+  assert.match(amazonPromoUrl("audible", SITE_CONFIG), /actionCode=AMSTM1450129210001&tag=k206-21/);
 });
