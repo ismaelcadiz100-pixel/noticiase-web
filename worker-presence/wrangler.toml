@@ -9,6 +9,8 @@ class_name = "Presence"
 
 # La clase Presence (SQLite) ya existe en Cloudflare; no se vuelve a declarar la migración.
 
-[[routes]]
-pattern = "noticiase.xyz/api/presence*"
-zone_name = "noticiase.xyz"
+# La ruta de zona noticiase.xyz/api/presence* ya está creada en Cloudflare. El token de GitHub aún no
+# tiene «Zone → Workers Routes: Edit», así que no se gestiona desde aquí (si se añade, descomentar):
+# [[routes]]
+# pattern = "noticiase.xyz/api/presence*"
+# zone_name = "noticiase.xyz"
