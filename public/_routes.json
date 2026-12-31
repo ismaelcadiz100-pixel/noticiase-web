@@ -6,6 +6,8 @@
   "exclude": [
     "/",
     "/index.html",
+    "/offline.html",
+    "/offline",
     "/*.xml",
     "/*.json",
     "/*.ico",
