@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import LiveUpdatesPill from "./components/LiveUpdatesPill.jsx";
+import ActiveUsers from "./components/ActiveUsers.jsx";
 import { Routes, Route, Link } from "react-router";
 import Home from "./pages/Home.jsx";
 import { SECTIONS } from "./config/sections.js";
@@ -123,6 +124,7 @@ export default function App() {
       )}
       <ToastContainer />
       <LiveUpdatesPill />
+      <ActiveUsers />
       <CookieConsent />
     </>
   );
