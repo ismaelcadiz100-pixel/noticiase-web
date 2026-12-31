@@ -1,0 +1,47 @@
+import { amazonEnabled, amazonPromoUrl, AMAZON_DISCLOSURE, AFFILIATE_REL } from "../lib/amazon.js";
+
+// Textos propios de cada bloque. Sin precios ni imágenes de Amazon: solo texto y el botón.
+const BLOQUES = {
+  prime: { etiqueta: "Suscripción", titulo: "Amazon Prime: envíos y servicios en una sola cuota", texto: "Si compras a menudo en Amazon, Prime puede ahorrarte gastos de envío y suma servicios como Prime Video. Mira las condiciones y si hay prueba gratuita disponible antes de decidir.", boton: "Ver Amazon Prime" },
+  pruebaPrimero: { etiqueta: "Prueba", titulo: "Prime: prueba primero, paga después", texto: "Una forma de probar el servicio con un pedido antes de hacer el primer pago. Revisa en la página de Amazon cómo funciona y qué condiciones tiene.", boton: "Ver la prueba" },
+  audible: { etiqueta: "Audiolibros", titulo: "Audible: escucha libros en tus trayectos", texto: "Audiolibros para el coche, el paseo o las tareas de casa. Comprueba si hay prueba gratuita y cómo cancelar antes de contratar.", boton: "Ver Audible" },
+  musica: { etiqueta: "Música", titulo: "Amazon Music Unlimited: música a la carta", texto: "Un servicio de música por suscripción. Compara con el que ya uses y mira las condiciones de cancelación.", boton: "Ver Amazon Music" },
+  kindle: { etiqueta: "Lectura", titulo: "Kindle Unlimited: una biblioteca digital", texto: "Libros electrónicos por suscripción. Compensa si lees mucho y los títulos que te interesan están en el catálogo.", boton: "Ver Kindle Unlimited" },
+  video: { etiqueta: "Series y cine", titulo: "Prime Video: series y películas", texto: "Parte del catálogo puede requerir pago aparte y cambia con el tiempo. Comprueba que lo que quieres ver está incluido.", boton: "Ver Prime Video" },
+  estudiantes: { etiqueta: "Estudiantes", titulo: "Prime Student para quien estudia", texto: "Modalidad pensada para estudiantes que cumplan los requisitos de Amazon. Compara condiciones con Prime general.", boton: "Ver Prime Student" },
+  boda: { etiqueta: "Listas", titulo: "Lista de bodas de Amazon", texto: "Para que familia y amigos te regalen lo que de verdad necesitas. Revisa qué admite y los plazos de Amazon.", boton: "Ver lista de bodas" },
+  nacimiento: { etiqueta: "Listas", titulo: "Lista de nacimiento de Amazon", texto: "Una lista para la llegada del bebé, con lo que necesitas de verdad. Mira ventajas y plazos en la página de Amazon.", boton: "Ver lista de nacimiento" }
+};
+export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
+
+// Bloque grande de afiliado a Amazon. Apagado (no pinta nada) si no hay identificador de afiliado.
+// Altura fija por contenido (sin carga tardía), así no mueve la página. `promo` = clave de AMAZON_PROMOS.
+export default function AmazonBlock({ promo = "prime", className = "" }) {
+  const b = BLOQUES[promo];
+  const href = amazonEnabled() && b ? amazonPromoUrl(promo) : "";
+  if (!href) return null;
+  return (
+    <aside
+      aria-label="Publicidad: enlace de afiliado a Amazon"
+      className={`amazon-block rounded-xl border p-4 sm:p-5 my-6 flex flex-col sm:flex-row sm:items-center gap-4 ${className}`}
+      style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: "4px solid var(--brand-accent)" }}
+    >
+      <div className="min-w-0 flex-1">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+          Publicidad · Enlace de afiliado · {b.etiqueta}
+        </p>
+        <h2 className="font-display text-xl sm:text-2xl leading-tight mt-1 break-words">{b.titulo}</h2>
+        <p className="text-sm mt-1.5 leading-relaxed">{b.texto}</p>
+        <p className="text-[11px] mt-2" style={{ color: "var(--text-secondary)" }}>{AMAZON_DISCLOSURE}</p>
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel={AFFILIATE_REL}
+        className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-md bg-brand text-white font-bold text-sm text-center hover:opacity-90 w-full sm:w-auto"
+      >
+        {b.boton} →
+      </a>
+    </aside>
+  );
+}

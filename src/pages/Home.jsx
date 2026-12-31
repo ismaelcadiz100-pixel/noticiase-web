@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
@@ -1367,6 +1368,7 @@ export default function Home() {
           </div>
         </section>
 
+      <AmazonBlock promo="prime" />
       </main>
 
       {showTop && (

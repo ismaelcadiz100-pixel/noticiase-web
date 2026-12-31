@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SECTIONS } from "../config/sections.js";
@@ -330,6 +331,7 @@ export default function Archivo() {
         )}
 
         <CoffeeDonateInline />
+      <AmazonBlock promo="video" />
       </main>
       <Footer />
     </div>

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp, Rss } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
@@ -587,6 +588,7 @@ export default function SectionPage({ slug }) {
         )}
 
         <CoffeeDonateInline />
+      <AmazonBlock promo="kindle" />
       </main>
 
       {showTop && (

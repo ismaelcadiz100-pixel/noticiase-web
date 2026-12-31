@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SpainUtilitiesStrip } from "../components/SpainUtilitiesStrip.jsx";
 import { fetchExpressBriefing } from "../lib/newsApi.js";
@@ -255,6 +256,7 @@ export default function ResumenExpres() {
         </section>
 
         <CoffeeDonateInline />
+      <AmazonBlock promo="pruebaPrimero" />
       </main>
 
       <Footer />
