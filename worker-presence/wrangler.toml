@@ -7,9 +7,7 @@ workers_dev = false
 name = "PRESENCE"
 class_name = "Presence"
 
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Presence"]
+# La clase Presence (SQLite) ya existe en Cloudflare; no se vuelve a declarar la migración.
 
 [[routes]]
 pattern = "noticiase.xyz/api/presence*"
