@@ -13,6 +13,7 @@ test("solo quedan los workflows en uso", () => {
   assert.deepEqual(ymls, [
     "actualizar-web.yml",
     "desplegar-cloudflare.yml",
+    "desplegar-presencia.yml",
     "editorial-sources-audit.yml",
     "lighthouse-ci.yml",
     "publicar-noticia.yml",
