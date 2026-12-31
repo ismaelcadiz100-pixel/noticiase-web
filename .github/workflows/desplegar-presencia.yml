@@ -1,0 +1,42 @@
+name: Noticiase — publicar contador de usuarios activos (Cloudflare Worker)
+
+# Publica el Worker «noticiase-presence» (contador de usuarios activos) desde GitHub, igual que la
+# web: al fusionar cambios de worker-presence/ en main, o a mano. Usa los mismos secretos y variables
+# que «desplegar-cloudflare.yml». El token necesita, además de Pages, los permisos
+# «Workers Scripts: Edit» y «Zone → Workers Routes: Edit» (zona noticiase.xyz).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker-presence/**"
+      - ".github/workflows/desplegar-presencia.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noticiase-presencia
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: vars.CLOUDFLARE_PAGES_ACTIVO == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Comprobar sintaxis
+        run: node --check worker-presence/index.js
+      - name: Publicar el Worker
+        working-directory: worker-presence
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy
