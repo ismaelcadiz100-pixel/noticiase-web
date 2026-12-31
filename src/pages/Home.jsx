@@ -526,6 +526,14 @@ export default function Home() {
               Ver todas →
             </Link>
           </div>
+          <Link
+            to="/actualidad/guia-suscripciones-amazon-prime-audible-kindle-musica"
+            className="mb-4 rounded-xl border p-3 flex items-center justify-between gap-3 text-sm hover:shadow-md transition-shadow"
+            style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" }}
+          >
+            <span><strong>Guía: suscripciones de Amazon</strong> (Prime, Audible, Kindle, Music). Con enlaces de afiliado.</span>
+            <span className="font-mono text-xs font-bold text-brand whitespace-nowrap">Leer →</span>
+          </Link>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[...automaticIndex.slice(0, 3), ...ACTUALIDAD_ARTICLES].map((art) => (
               <Link

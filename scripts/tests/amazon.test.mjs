@@ -33,5 +33,5 @@ test("los enlaces de suscripciones llevan siempre el tag y solo salen de la list
   }
   assert.equal(amazonPromoUrl("audible", { amazonTag: "" }), "");
   assert.equal(amazonPromoUrl("inexistente", SITE_CONFIG), "");
-  assert.match(amazonPromoUrl("audible", SITE_CONFIG), /actionCode=AMSTM1450129210001&tag=k206-21/);
+  assert.match(amazonPromoUrl("audible", SITE_CONFIG), /mdp\/discovery\?actionCode=AMSTM1450129210001&tag=k206-21/);
 });
