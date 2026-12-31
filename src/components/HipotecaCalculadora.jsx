@@ -74,7 +74,7 @@ export function HipotecaCalculadora({ euribor, euriborPrev }) {
                   <tr key={e.delta} className="border-t" style={{ borderColor: "var(--border-subtle)" }}>
                     <th scope="row" className="p-2 font-bold">{String(e.euribor).replace(".", ",")} % ({e.delta > 0 ? "+" : "−"}{String(Math.abs(e.delta)).replace(".", ",")} puntos)</th>
                     <td className="p-2">{eur(e.cuota)}</td>
-                    <td className="p-2" style={{ color: e.dif > 0 ? "#c8102e" : "#059669" }}>{signo(e.dif)}/mes</td>
+                    <td className={`p-2 ${e.dif > 0 ? "text-[#c8102e]" : "text-[#059669]"}`}>{signo(e.dif)}/mes</td>
                   </tr>
                 ))}
               </tbody>
