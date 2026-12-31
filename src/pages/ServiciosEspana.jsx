@@ -7,6 +7,7 @@ import TradedoublerOfertas from "../components/TradedoublerOfertas.jsx";
 import { HipotecaCalculadora } from "../components/HipotecaCalculadora.jsx";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { safeUrl } from "../lib/textUtils.js";
@@ -170,6 +171,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
             </div>
           </div>
         )}
+
+        <AmazonBlock promo="prime" />
 
         {/* 1. Precio de la Luz PVPC 24 horas */}
         {showLuz && (
@@ -404,6 +407,7 @@ export default function ServiciosEspana({ initialTab = "all" }) {
         </p>
 
         <CoffeeDonateInline />
+      <AmazonBlock promo="musica" />
       </main>
 
       <Footer />

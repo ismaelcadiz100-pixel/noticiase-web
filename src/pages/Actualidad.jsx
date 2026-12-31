@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPieces.js";
@@ -296,6 +297,7 @@ export default function Actualidad() {
                 {article.parrafos.map((p, idx) => (
                   <Fragment key={idx}>
                     <p style={{ color: "var(--text-primary)" }}>{p}</p>
+                    {article.parrafos.length >= 6 && idx === Math.floor(article.parrafos.length / 2) - 1 && <AmazonBlock promo="kindle" className="not-prose" />}
                   </Fragment>
                 ))}
               </div>
@@ -491,6 +493,7 @@ export default function Actualidad() {
             <CoffeeDonateInline />
           </div>
         )}
+      <AmazonBlock promo="estudiantes" />
       </main>
 
       <Footer />

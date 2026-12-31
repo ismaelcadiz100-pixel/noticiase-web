@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { NewsInsights } from "../components/NewsInsights.jsx";
 import { describeTarget } from "../lib/insights.js";
@@ -607,6 +608,8 @@ export default function Noticia() {
 
 
 
+            <AmazonBlock promo="prime" />
+
             <CoffeeDonateInline />
 
             {related.length > 0 && (
@@ -625,6 +628,7 @@ export default function Noticia() {
 
           </article>
         )}
+      <AmazonBlock promo="audible" />
       </main>
       <Footer />
     </div>
