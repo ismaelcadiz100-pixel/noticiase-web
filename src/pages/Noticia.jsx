@@ -478,6 +478,8 @@ export default function Noticia() {
 
               <NewsInsights article={article} members={clusterMembers} />
 
+              <AmazonBlock promo="pruebaPrimero" className="my-0" />
+
               {/* CTA principal con dominio verificado */}
               <div
                 className="p-4 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
