@@ -55,7 +55,7 @@ export const SITE_CONFIG = {
   // que da Publisher Center. Vacío = no se carga swg-basic.js ni se añade isPartOf a los datos estructurados.
   swgProductId: "CAow2Y_PDA:openaccess",
   // CTA insertada «Suscripción a la newsletter» de Reader Revenue Manager (la suscripción la recoge Google).
-  swgNewsletterCtaId: "9a162f88-c453-4b29-b583-7a49b283dc9c",
+  swgNewsletterCtaId: "f7e6c9b7-3541-49a9-baae-9badc66cf161",
 
   // Amazon Afiliados España (programa de afiliación). Vacío = apagado: no se muestra ningún enlace de afiliado.
   // El identificador de afiliado (tag, p. ej. "minombre-21") es público: aparece en los enlaces. Se pone cuando Amazon apruebe la cuenta.

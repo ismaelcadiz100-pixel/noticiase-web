@@ -25,7 +25,7 @@ test("swg-basic.js se carga desde React con la pieza ya pintada, no en el HTML p
 
 test("la CTA insertada del boletín va al final de cada pieza", async () => {
   const { swgNewsletterCtaHtml } = await import("../../src/lib/swg.js");
-  assert.equal(swgNewsletterCtaHtml(), '<div rrm-inline-cta="9a162f88-c453-4b29-b583-7a49b283dc9c"></div>');
+  assert.equal(swgNewsletterCtaHtml(), '<div rrm-inline-cta="f7e6c9b7-3541-49a9-baae-9badc66cf161"></div>');
   const page = fs.readFileSync(new URL("../../src/pages/Actualidad.jsx", import.meta.url), "utf8");
   assert.match(page, /rrm-inline-cta=\{SITE_CONFIG\.swgNewsletterCtaId\}/);
 });
