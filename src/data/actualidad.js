@@ -507,6 +507,181 @@ const GUIAS_BASE = [
     ]
   },
   {
+    slug: "guia-localizador-gatos-perros-llaves-sin-suscripcion-qoosea",
+    relacionadas: ["guia-llave-seguridad-fido2-yubico-security-key-nfc", "guia-mini-pc-oficina-casa-nipogi-ak1plus"],
+    titulo: "Localizador para gatos, perros, llaves o maletas sin cuotas: qué comprobar antes de comprar uno, con el Qoosea como ejemplo",
+    resumen: "Cómo funcionan los localizadores Bluetooth con red de dispositivos, qué límites tienen en interiores y para mascotas, y qué mirar antes de comprar uno. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "tecnologia",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B0GX9RBPTG", nombre: "Qoosea, rastreador para gatos y perros sin suscripción" },
+    fechaPublicacion: "2026-12-31T04:10:00Z",
+    fechaActualizacion: "2026-12-31T04:10:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Un localizador de este tipo no es un GPS: se apoya en una red de móviles cercanos, así que funciona mejor al aire libre y donde hay gente.",
+      "Para una mascota que sale sola, comprueba el peso, el collar, la resistencia al agua y qué hace la app cuando no hay cobertura.",
+      "Antes de comprar, mira con qué ecosistema funciona (iPhone, Android o ambos) y si pide cuota mensual."
+],
+    parrafos: [
+      "Perder las llaves, la maleta o, peor, el gato que sale a pasear al jardín del vecino, es un problema cotidiano. Los pequeños localizadores con batería de botón se han popularizado como solución barata. Esta guía explica cómo funcionan, qué límites tienen y qué conviene comprobar antes de comprar uno.",
+      "La mayoría de estos aparatos no tiene GPS propio. Emiten una señal Bluetooth de baja energía que otros móviles cercanos pueden captar y comunicar a la nube sin que sus dueños lo noten; así, tú ves en la app la última posición registrada. Dicho de otro modo, dependen de que pase cerca algún teléfono compatible con esa red. En una calle concurrida, la localización suele ser útil. En el campo, en un sótano o en una zona poco transitada, puede no actualizarse.",
+      "Esa diferencia es importante para las mascotas. Un localizador de este tipo ayuda a encontrar a un gato que se esconde en un jardín o a un perro que se ha alejado en un barrio con gente, pero no sustituye al microchip ni a la placa identificativa, ni es un seguimiento en tiempo real como el de un GPS con tarjeta SIM, que suele requerir cuota. Conviene llevar siempre los datos del microchip actualizados.",
+      "Antes de comprar, comprueba tres cosas. La primera, con qué móviles funciona: algunos modelos usan la red de un fabricante concreto y solo se integran con iPhone o con Android. La segunda, si pide suscripción para el historial o para funciones extra. La tercera, la batería: muchos usan una pila de botón sustituible y anuncian meses de duración, una cifra que depende del uso y de la temperatura.",
+      "Un ejemplo es el Qoosea que enlazamos con esta guía. Según el título y la ficha pública de Amazon, es un rastreador para gatos y perros compatible con iOS y Android, sin suscripción, resistente al agua con certificación IP67, con una pila reemplazable, un peso de unos 6,5 gramos y un collar incluido. La propia ficha avisa de que el rendimiento óptimo es en espacios abiertos y de que en interiores puede mostrarse la última ubicación conocida. Son datos del vendedor, no una prueba nuestra.",
+      "Si lo vas a usar en un gato, asegúrate de que el collar tenga cierre de seguridad o elástico para que no se enganche, de que el peso sea adecuado para el tamaño del animal y de revisarlo a menudo. Para llaves y maletas, tenlo claro: sirve para saber dónde se quedaron, no para recuperarlas de un robo, y no debes seguir con él a otras personas sin su consentimiento. Su uso para vigilar a terceros es ilegal y puede tener consecuencias penales. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar."
+],
+    tabla: {
+      "caption": "Qué esperar de un localizador Bluetooth frente a un GPS",
+      "headers": [
+            "Aspecto",
+            "Localizador Bluetooth",
+            "GPS con SIM"
+      ],
+      "rows": [
+            [
+                  "Cobertura",
+                  "Depende de móviles cercanos",
+                  "Cobertura móvil propia"
+            ],
+            [
+                  "Cuota mensual",
+                  "Normalmente no",
+                  "Suele haberla"
+            ],
+            [
+                  "Batería",
+                  "Pila de botón, meses",
+                  "Recarga, días o semanas"
+            ],
+            [
+                  "Mejor uso",
+                  "Llaves, maletas, mascotas en zonas con gente",
+                  "Seguimiento continuo en el campo"
+            ]
+      ]
+},
+    fuentes: []
+  },
+  {
+    slug: "guia-cinta-doble-cara-transparente-sin-agujeros-hogar",
+    relacionadas: ["guia-regleta-interruptor-proteccion-sobretensiones-standby"],
+    titulo: "Cinta de doble cara transparente: cuándo sustituye a los taladros y cuándo no, con la cinta lavable de 6 metros como ejemplo",
+    resumen: "Para qué sirve una cinta de doble cara fuerte y transparente, en qué superficies funciona, cuánto peso aguanta de forma realista y cómo evitar daños en la pared. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "inmobiliaria",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B09F69V13Z", nombre: "Cinta adhesiva de doble cara transparente y lavable de 6 m" },
+    fechaPublicacion: "2026-12-31T04:10:00Z",
+    fechaActualizacion: "2026-12-31T04:10:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Sirve para objetos ligeros sobre superficies lisas y limpias: no para estanterías, espejos grandes ni nada que pueda caer sobre alguien.",
+      "La preparación de la superficie decide más que la marca: límpiala, sécala y presiona unos segundos.",
+      "Si vives de alquiler, prueba antes en una zona poco visible: algunas cintas arrancan pintura."
+],
+    parrafos: [
+      "Colgar un marco, fijar el cable de la lámpara o sujetar una alfombra sin hacer agujeros es lo que promete la cinta de doble cara. Con las expectativas correctas es muy práctica; con las equivocadas, acaba con algo en el suelo. Esta guía explica cuándo sirve y cuándo conviene taladrar.",
+      "Las cintas de doble cara transparentes de este tipo suelen ser de gel o de poliuretano, finas y flexibles, que se cortan a la medida. Muchas se anuncian como lavables y reutilizables: se limpian con agua, se dejan secar y vuelven a pegar. Su fuerza se indica en kilos, pero esa cifra depende de la superficie, de la temperatura y de la humedad, así que conviene tomarla como una referencia máxima y no como una garantía.",
+      "Funcionan mejor sobre superficies lisas, limpias y no porosas: vidrio, azulejo, metal, plástico o madera barnizada. Funcionan mal en paredes con pintura mate, yeso, gotelé, papel pintado o superficies húmedas, grasientas o que se calientan mucho. Antes de pegar, limpia con alcohol isopropílico o un paño humedecido y deja secar por completo. Presiona con firmeza durante unos 30 segundos y espera un rato antes de cargar peso.",
+      "Un ejemplo es la cinta de la marca Euiooctory que enlazamos con esta guía. Según la ficha pública de Amazon, es un pack de dos rollos de 6 metros por 20 milímetros de ancho y 1 milímetro de grosor, transparente, lavable y reutilizable, que declara una fuerza adhesiva de 1 kilogramo. La propia ficha indica que no es resistente al agua. Son datos del vendedor, no una prueba nuestra.",
+      "Úsala para objetos ligeros: un marco de fotos pequeño, un organizador de cables, una alfombrilla antideslizante o un soporte de plástico. No la uses para estanterías, espejos, televisores, detectores de humo, objetos pesados o cualquier cosa que, si cae, pueda herir a alguien, ni en techos. Para eso, utiliza tacos y tornillos adecuados o consulta a un profesional.",
+      "Si vives de alquiler, haz una prueba en una zona poco visible antes de pegar nada. Una cinta fuerte puede arrancar pintura al retirarla; para despegarla, calienta con un secador y tira despacio de uno de los extremos, siempre en paralelo a la pared. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar."
+],
+    tabla: {
+      "caption": "Dónde sirve y dónde no una cinta de doble cara",
+      "headers": [
+            "Uso",
+            "¿Adecuado?",
+            "Observación"
+      ],
+      "rows": [
+            [
+                  "Marco o cuadro ligero",
+                  "Sí, con superficie lisa",
+                  "Prueba el peso antes"
+            ],
+            [
+                  "Alfombra sobre suelo liso",
+                  "Sí",
+                  "Limpia el suelo antes"
+            ],
+            [
+                  "Organizador de cables",
+                  "Sí",
+                  "Evita zonas calientes"
+            ],
+            [
+                  "Estantería, espejo o televisor",
+                  "No",
+                  "Usa tacos y tornillos"
+            ]
+      ]
+},
+    fuentes: []
+  },
+  {
+    slug: "guia-kit-disfraz-agente-seguridad-secreto-fiesta",
+    relacionadas: [],
+    titulo: "Disfraz de agente secreto o guardia de seguridad para fiestas: qué comprobar antes de comprar un kit de accesorios y qué no hacer con él",
+    resumen: "Qué suele incluir un kit de accesorios de agente secreto, qué comprobar en la ficha, cómo elegir bien para una fiesta o carnaval y por qué no debe usarse para hacerse pasar por un agente real. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "moda",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B0F37SHNRD", nombre: "Kit de disfraz de agente de seguridad secreto, accesorios" },
+    fechaPublicacion: "2026-12-31T04:20:00Z",
+    fechaActualizacion: "2026-12-31T04:20:00Z",
+    tiempoLectura: "3 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Es un kit de accesorios de disfraz, no un uniforme: comprueba en la ficha qué incluye exactamente antes de comprar.",
+      "La ficha tiene poca información y pocas opiniones: tenlo en cuenta y no esperes materiales de calidad profesional.",
+      "Un disfraz no te da ninguna autoridad: hacerse pasar por un agente real es delito."
+],
+    parrafos: [
+      "Un disfraz de agente secreto es una apuesta segura para una fiesta, un carnaval o una despedida. Los kits de accesorios, con gafas oscuras, un pinganillo o una placa de juguete, son baratos y se combinan con un traje que ya tengas. Esta guía repasa qué comprobar antes de comprar uno y qué límites conviene respetar.",
+      "Lo primero es entender qué estás comprando. Un kit de accesorios no incluye traje ni camisa: sirve para completar un atuendo oscuro. Los componentes varían de un vendedor a otro, así que la clave es leer qué piezas lleva y cuántas. Pregúntate si te falta algo esencial, como corbata, gafas o auricular, y si el tamaño es válido para adulto.",
+      "La ficha pública del producto que enlazamos es escasa: indica que es un kit de traje de guardia de seguridad secreto, con accesorios de disfraz para agente y de tipo juego de rol, para adultos y de unisex. No detalla materiales ni medidas, y tiene pocas opiniones de clientes. Por eso no podemos describir su calidad y no lo hemos probado. Si lo compras, espera un artículo de fiesta, no un producto duradero, y revisa su estado al recibirlo.",
+      "Mira también la seguridad. Si el kit incluye piezas pequeñas, no es adecuado para menores de tres años. Las gafas de fiesta no son gafas de sol homologadas y no deben usarse para conducir. Si el kit incluye una placa o una insignia, comprueba que no imite a la de un cuerpo policial real.",
+      "Sobre ese último punto hay un límite legal claro: usar insignias, uniformes o distintivos que imiten a los de la Policía, la Guardia Civil o la seguridad privada para hacerse pasar por ellos puede constituir un delito de usurpación de funciones públicas o un delito de uso público de uniforme o insignia sin derecho. Un disfraz es para una fiesta, no para dar órdenes a nadie ni acceder a lugares restringidos.",
+      "Para completar el disfraz sin gastar mucho, combina el kit con un traje oscuro y una camisa blanca que ya tengas. Si es para un evento con niños, mejor elige una versión claramente de juguete y evita las que parecen reales. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar."
+],
+    tabla: {
+      "caption": "Qué comprobar en un kit de disfraz",
+      "headers": [
+            "Punto",
+            "Qué mirar"
+      ],
+      "rows": [
+            [
+                  "Contenido",
+                  "Qué piezas incluye y cuántas"
+            ],
+            [
+                  "Talla",
+                  "Si es para adulto y si es ajustable"
+            ],
+            [
+                  "Seguridad",
+                  "Piezas pequeñas y edad recomendada"
+            ],
+            [
+                  "Legalidad",
+                  "Que la insignia no imite a un cuerpo real"
+            ]
+      ]
+},
+    fuentes: []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
