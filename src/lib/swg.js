@@ -27,7 +27,10 @@ export function swgNewsletterCtaHtml() {
   return swgEnabled() && id ? `<div rrm-inline-cta="${id}"></div>` : "";
 }
 
-// En la navegación dentro de la web (React), añade los dos scripts si aún no están.
+// swg-basic.js busca los <div rrm-inline-cta> UNA sola vez, 2 s después de cargarse, y guarda
+// esos nodos. Por eso no va en el HTML prerenderizado: React (createRoot) sustituye ese HTML y las
+// piezas automáticas llegan por fetch, así que en móviles lentos Google encontraba un hueco que
+// luego desaparecía o ninguno. Se carga desde React cuando la pieza ya está pintada con su hueco.
 export function loadSwgBasic(doc = typeof document !== "undefined" ? document : null) {
   if (!doc || !swgEnabled()) return false;
   const has = (src) => Array.from(doc.scripts || []).some((s) => (s.getAttribute("src") || "").endsWith(src));
