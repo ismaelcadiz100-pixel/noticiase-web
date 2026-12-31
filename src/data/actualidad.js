@@ -422,6 +422,91 @@ const GUIAS_BASE = [
     fuentes: []
   },
   {
+    slug: "guia-regleta-interruptor-proteccion-sobretensiones-standby",
+    relacionadas: ["como-ahorrar-factura-luz-pvpc-2026", "guia-medir-consumo-electrico-enchufe-inteligente-tapo-p110"],
+    titulo: "Regleta con interruptor y protección contra sobretensiones: cómo cortar el consumo en espera y proteger tus aparatos, con la Brennenstuhl Eco-Line como ejemplo",
+    resumen: "Qué es el consumo en espera, cuánto puede importar de verdad, qué comprobar al elegir una regleta con interruptor y protección contra sobretensiones y qué no debes enchufar a ella. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "renovables",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B002OJYK5G", nombre: "Brennenstuhl Eco-Line, regleta de 6 tomas con protección contra sobretensiones" },
+    fechaPublicacion: "2026-12-31T03:50:00Z",
+    fechaActualizacion: "2026-12-31T03:50:00Z",
+    tiempoLectura: "4 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Muchos aparatos siguen consumiendo apagados con el piloto encendido: una regleta con interruptor permite cortarlos todos de una vez.",
+      "El ahorro depende de lo que tengas conectado; mídelo antes de comprar nada para no esperar más de lo real.",
+      "Una regleta con protección contra sobretensiones ayuda ante picos, pero no sustituye a la protección de la instalación ni sirve para aparatos de mucha potencia."
+    ],
+    parrafos: [
+      "En muchos hogares hay un rincón donde conviven el televisor, la consola, el reproductor, el router y los cargadores, casi siempre apagados con un piloto encendido. Ese consumo en espera es pequeño aparato a aparato, pero funciona las 24 horas del día todo el año. Esta guía explica cómo comprobar si te importa y qué comprobar al elegir una regleta con interruptor y protección contra sobretensiones.",
+      "El consumo en espera es la electricidad que gasta un aparato que parece apagado: un televisor que espera el mando, un cargador enchufado sin móvil, una consola en reposo o un decodificador que nunca se apaga. Cada uno ronda cifras muy pequeñas, que varían mucho según el modelo y su antigüedad. Lo útil no es fiarse de una media, sino medir tu caso. Con un medidor de consumo o un enchufe inteligente con medición, como el que repasamos en otra guía de esta web, puedes ver cuántos vatios gasta cada aparato en espera y calcular lo que supone al mes con tu tarifa.",
+      "Si el resultado es relevante, una regleta con interruptor general es la solución más sencilla y barata. Con un solo gesto cortas la alimentación de todo lo que cuelga de ella y evitas tener que desenchufar cada aparato. Hay dos detalles que conviene mirar. Primero, que el interruptor sea bipolar, es decir, que corte tanto la fase como el neutro, y que esté iluminado para saber si la regleta está activa. Segundo, que no apagues aparatos que necesitan estar siempre encendidos, como el router, un grabador o un equipo que se actualiza de noche.",
+      "La protección contra sobretensiones es un extra que no todas las regletas incluyen. Se trata de un componente que desvía a tierra parte de un pico de tensión, como los que pueden producirse en una tormenta o por una incidencia en la red, para que llegue atenuado a tus aparatos. Su capacidad se expresa en una corriente máxima de descarga, en amperios o kiloamperios. Una cifra más alta indica una protección más robusta, pero no es una garantía absoluta: un rayo cercano puede dañar cualquier equipo, y estos componentes se desgastan con cada pico que absorben.",
+      "Un ejemplo es la Brennenstuhl Eco-Line que enlazamos con esta guía. Según el título y la ficha pública de Amazon, es una regleta de 6 tomas con cable de 1,5 metros, interruptor iluminado, protección contra sobretensiones de hasta 13.500 A y tomas dispuestas a 45 grados para admitir enchufes angulares. Son datos del vendedor, no una prueba nuestra. Comprueba en la ficha que estás eligiendo una unidad y no un paquete de varias, porque Amazon ofrece variantes distintas del mismo modelo.",
+      "También conviene recordar los límites de cualquier regleta. Mira la potencia máxima que admite, normalmente 3.680 W a 16 A, y no conectes a ella aparatos de mucha potencia como radiadores, hornos, calefactores o aires acondicionados, que deben ir a una toma de pared. Evita encadenar una regleta a otra, no la dejes bajo una alfombra o un mueble y sustitúyela si notas calor, olor a quemado o la carcasa deformada.",
+      "Si en tu casa hay tormentas frecuentes o aparatos delicados, valora también preguntar a un instalador por protecciones en el cuadro eléctrico, que protegen toda la vivienda. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar."
+    ],
+    tabla: {
+      caption: "Qué conviene conectar o no a una regleta con interruptor",
+      headers: ["Aparato", "¿Va bien en la regleta?", "Observación"],
+      rows: [
+        ["Televisor, consola y decodificador", "Sí", "Cortar el interruptor elimina el consumo en espera"],
+        ["Cargadores y ordenador de sobremesa", "Sí", "Comprueba que no estén en plena carga o actualización"],
+        ["Router y grabador", "Mejor no apagarlos", "Necesitan conexión continua"],
+        ["Radiador, horno o aire acondicionado", "No", "Conéctalos a una toma de pared"]
+      ]
+    },
+    fuentes: []
+  },
+  {
+    slug: "guia-router-wifi-6-como-elegir-tp-link-archer-ax55",
+    relacionadas: ["guia-ciberseguridad-espana-2026", "guia-llave-seguridad-fido2-yubico-security-key-nfc"],
+    titulo: "Router wifi 6: cómo elegir uno para casa y configurarlo con seguridad, con el TP-Link Archer AX55 como ejemplo",
+    resumen: "Qué aporta el wifi 6, qué mirar antes de cambiar de router, cómo asegurar la red doméstica con unos pocos ajustes y cuándo no hace falta comprar nada. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    categoria: "ccn-cert",
+    etiqueta: "Guía de compra",
+    autor: "NOTICIASE 24 H",
+    cargoAutor: "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    sinPersona: true,
+    afiliado: { asin: "B09BMXXW6N", nombre: "TP-Link Archer AX55, router wifi 6 AX3000 de doble banda" },
+    fechaPublicacion: "2026-12-31T03:55:00Z",
+    fechaActualizacion: "2026-12-31T03:55:00Z",
+    tiempoLectura: "5 min",
+    imagen: "/og/discover-16x9.png",
+    claves: [
+      "Antes de comprar, comprueba si el problema es el router o la cobertura: a veces basta con recolocarlo o con un repetidor.",
+      "Un router wifi 6 de doble banda sirve para la mayoría de hogares; no necesitas pagar más por velocidades que tu conexión no alcanza.",
+      "Cambiar la contraseña de administración, usar WPA2 o WPA3 y actualizar el firmware importa más que la marca."
+    ],
+    parrafos: [
+      "El router es la puerta de entrada de todo lo que haces en internet en casa, y casi nadie lo toca desde que lo instala el operador. Cambiarlo puede mejorar la cobertura y la estabilidad, pero también puede ser un gasto innecesario. Esta guía ayuda a decidir si te hace falta, qué mirar al elegir uno y cómo dejar la red razonablemente protegida.",
+      "Lo primero es identificar el problema. Si la conexión va lenta solo en una habitación lejana, probablemente sea un problema de cobertura y no de velocidad contratada. Prueba a colocar el router en una zona central y elevada, lejos de microondas y de paredes gruesas, antes de cambiar nada. Si la lentitud es general, mide la velocidad conectando un ordenador por cable y compara con lo que contrataste; si por cable también falla, el problema está en la línea y no en el wifi.",
+      "El wifi 6, también llamado 802.11ax, es la generación actual más extendida. Su principal ventaja no es tanto la velocidad máxima como la capacidad para atender a muchos dispositivos a la vez, algo útil en casas con móviles, televisores, altavoces y bombillas conectadas. Un router de doble banda emite en 2,4 GHz, que llega más lejos pero es más lenta, y en 5 GHz, que es más rápida a corta distancia. Para la mayoría de hogares, un equipo así es suficiente.",
+      "Fíjate en los puertos. Si tu conexión es de fibra con velocidades de un gigabit, necesitas puertos de red gigabit, que son los habituales en este tipo de routers. Revisa también si admite el modo punto de acceso, útil si ya tienes un router del operador y solo quieres mejorar el wifi, y si es compatible con sistemas de malla, que permiten añadir más puntos para ampliar la cobertura sin cambiar de marca.",
+      "Un ejemplo es el TP-Link Archer AX55 que enlazamos con esta guía. Según la ficha pública de Amazon, es un router wifi 6 AX3000 de doble banda, con 2.402 Mbps en 5 GHz y 574 Mbps en 2,4 GHz, cuatro antenas externas, tecnología Beamforming y OFDMA para atender a más dispositivos a la vez. Son datos del fabricante y del vendedor, no una prueba nuestra. Existe también una variante con puerto de 2,5 G, así que comprueba cuál eliges.",
+      "Un router nuevo no sirve de mucho si se queda con la configuración por defecto. Cambia la contraseña de acceso al panel de administración, que no es la del wifi, y desactiva la administración remota si no la necesitas. Usa cifrado WPA2 o, si todos tus dispositivos lo admiten, WPA3, con una contraseña larga y única. Comprueba cada cierto tiempo si hay actualizaciones de firmware, y desactiva WPS, un sistema de emparejamiento cómodo pero que ha tenido fallos de seguridad. Si recibes visitas, crea una red de invitados separada.",
+      "Si el operador te cedió un router, consulta antes de cambiarlo si puedes usar el tuyo y qué ajustes necesita, por ejemplo para la televisión o el teléfono sobre IP. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha de Amazon antes de comprar. Para más consejos sobre seguridad, consulta nuestra guía de ciberseguridad y la de llaves de seguridad."
+    ],
+    tabla: {
+      caption: "Qué ajustar y por qué en un router doméstico",
+      headers: ["Ajuste", "Recomendación", "Motivo"],
+      rows: [
+        ["Contraseña del panel de administración", "Cámbiala por una larga y única", "Las contraseñas de fábrica son conocidas"],
+        ["Cifrado del wifi", "WPA2 o WPA3", "Evita que terceros lean tu tráfico"],
+        ["WPS", "Desactivarlo", "Ha tenido fallos de seguridad"],
+        ["Firmware", "Actualizarlo periódicamente", "Corrige vulnerabilidades"],
+        ["Red de invitados", "Crearla para las visitas", "Separa sus dispositivos de los tuyos"]
+      ]
+    },
+    fuentes: [
+      { nombre: "INCIBE — Oficina de Seguridad del Internauta", url: "https://www.incibe.es/" }
+    ]
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
