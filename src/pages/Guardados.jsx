@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from "react";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { Link } from "react-router";
 import { Bookmark, Trash2, Download, LayoutGrid, Newspaper, List } from "lucide-react";
 import { Header } from "../components/Header.jsx";
@@ -231,6 +232,7 @@ export default function Guardados() {
         )}
 
         <CoffeeDonateInline />
+        <AmazonBlock promo="musica" />
       </main>
 
       <Footer />

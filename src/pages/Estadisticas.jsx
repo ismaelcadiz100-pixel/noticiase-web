@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { Link } from "react-router";
 import { CheckCircle2, XCircle, TrendingUp, ExternalLink, Search } from "lucide-react";
 import { Header } from "../components/Header.jsx";
@@ -341,6 +342,7 @@ export default function Estadisticas() {
           </div>
         )}
         <CoffeeDonateInline />
+        <AmazonBlock promo="video" />
       </main>
 
       <Footer />

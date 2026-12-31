@@ -1276,6 +1276,7 @@ export default function Home() {
         {shouldRenderTrailingDonate(prefs.density, feedItems.length) && <CoffeeDonateInline />}
 
         {!query && tab !== "portada" && ownSection}
+        {!query && tab !== "portada" && !loading && <AmazonBlock promo="kindle" />}
 
 
         {!query && spotlights.length > 0 && (

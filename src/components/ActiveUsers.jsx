@@ -63,7 +63,7 @@ export default function ActiveUsers() {
   if (online === null) return null;
   return (
     <div
-      className="fixed left-3 bottom-20 md:bottom-3 z-[60] inline-flex items-center gap-2 px-3 py-1.5 rounded-full border shadow font-mono text-[11px] font-bold uppercase print:hidden"
+      className="pointer-events-none fixed left-3 bottom-20 md:bottom-3 z-[60] inline-flex items-center gap-2 px-3 py-1.5 rounded-full border shadow font-mono text-[11px] font-bold uppercase print:hidden"
       style={{ background: "var(--bg-surface)", borderColor: "var(--border-subtle)", color: "var(--text-primary)" }}
       role="status"
       aria-live="polite"

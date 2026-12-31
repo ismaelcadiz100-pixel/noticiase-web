@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AmazonBlock from "../components/AmazonBlock.jsx";
 import { Link } from "react-router";
 import { Rss, Copy, Check, Download, Star } from "lucide-react";
 import { Header } from "../components/Header.jsx";
@@ -107,6 +108,7 @@ export default function Suscribirse() {
           novedades de las webs que sigues. Pulsa «Feedly» o «Inoreader» y confirma, o copia el enlace en tu lector. Las fuentes
           de cada titular están en la <Link to="/politica-editorial" className="underline">política editorial</Link>.
         </p>
+        <AmazonBlock promo="estudiantes" />
       </main>
       <Footer />
     </div>
