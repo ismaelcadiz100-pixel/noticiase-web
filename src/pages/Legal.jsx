@@ -80,7 +80,7 @@ const PAGE_META = {
 };
 
 // Texto de la casilla configurada en Reader Revenue Manager (Google). Si se cambia allí, cambiarlo aquí.
-export const BOLETIN_CONSENTIMIENTO = "Al suscribirte estarás en plena actualidad de Noticias.";
+export const BOLETIN_CONSENTIMIENTO = "Acepto recibir por correo el boletín de NOTICIASE y su política de privacidad.";
 
 function BoletinLegal() {
   const box = { backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)" };
@@ -93,7 +93,7 @@ function BoletinLegal() {
         <h2 className={h2}>Cómo funciona el boletín</h2>
         <p style={{ color: "var(--text-secondary)" }}>
           El boletín por correo de NOTICIASE es gratuito y se recibe solo si lo pides. El alta se hace con el formulario de
-          <strong> Google</strong> (Reader Revenue Manager de Google News) que aparece al final de las piezas: puedes continuar con tu
+          <strong> Google</strong> (Reader Revenue Manager de Google News) que aparece al final de las piezas o en una ventana emergente: puedes continuar con tu
           correo o con tu cuenta de Google. NOTICIASE no tiene un formulario propio ni guarda contraseñas. Si prefieres no dar ningún
           dato, puedes seguir las mismas noticias en los <Link to="/suscribirse" className="underline">canales RSS</Link>.
         </p>
@@ -105,7 +105,7 @@ function BoletinLegal() {
           <li><strong>Responsable:</strong> {SITE_CONFIG.owner}, titular de NOTICIASE ({SITE_CONFIG.location}). Contacto: {mail}. Los demás datos identificativos están en el apartado 1 de esta página.</li>
           <li><strong>Finalidad:</strong> enviarte el boletín de NOTICIASE (titulares y piezas propias, con sus enlaces) y gestionar tu alta y tu baja. Tu correo no se usa para nada más, no se elaboran perfiles y no se toman decisiones automatizadas sobre ti.</li>
           <li><strong>Datos que se tratan:</strong> tu dirección de correo electrónico, que Google facilita a NOTICIASE cuando te suscribes en su formulario, junto con la fecha del alta y tu aceptación. NOTICIASE no pide tu nombre. Los envíos de NOTICIASE no llevan píxeles de seguimiento de aperturas.</li>
-          <li><strong>Base jurídica:</strong> tu consentimiento (art. 6.1.a RGPD), que das al marcar la casilla «Al suscribirte estarás en plena actualidad de Noticias» y pulsar «Continuar» en el formulario de Google. Puedes retirarlo cuando quieras, sin que afecte a los envíos anteriores. Si un boletín incluyera publicidad de terceros, iría rotulada como «Publicidad» y quedaría amparada por este mismo consentimiento expreso (art. 21 LSSI-CE).</li>
+          <li><strong>Base jurídica:</strong> tu consentimiento (art. 6.1.a RGPD), que das al marcar la casilla «Acepto recibir por correo el boletín de NOTICIASE y su política de privacidad» y pulsar «Continuar» en el formulario de Google. Puedes retirarlo cuando quieras, sin que afecte a los envíos anteriores. Si un boletín incluyera publicidad de terceros, iría rotulada como «Publicidad» y quedaría amparada por este mismo consentimiento expreso (art. 21 LSSI-CE).</li>
           <li><strong>Edad:</strong> el boletín es para mayores de 14 años (art. 7 LOPDGDD). Si tienes menos, necesitas el consentimiento de tu madre, padre o tutor.</li>
           <li><strong>Google:</strong> el formulario lo presta Google Ireland Limited a través de Reader Revenue Manager. Google trata tus datos para darte ese servicio según sus <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline">Términos del Servicio</a> y su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline">Política de Privacidad</a>, y puede tratar datos fuera del Espacio Económico Europeo con las garantías del RGPD. Lo que NOTICIASE haga con tu correo se rige por esta página.</li>
           <li><strong>Otros destinatarios:</strong> tu correo no se cede ni se vende a nadie. Si NOTICIASE usa un proveedor para enviar los correos, actuará como encargado del tratamiento con contrato (art. 28 RGPD) y se indicará aquí su nombre.</li>
