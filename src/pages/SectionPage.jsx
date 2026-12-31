@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp, Rss } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock from "../components/AmazonBlock.jsx";
+import AmazonBlock, { promoAt } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
@@ -524,6 +524,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
+                {idx % 12 === 11 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 12) + 3)} />}
               </Fragment>
             ))}
           </div>
@@ -532,6 +533,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine accentOverride={config.accent} />
+                {idx % 12 === 11 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 12) + 3)} />}
               </Fragment>
             ))}
           </div>
@@ -544,6 +546,7 @@ export default function SectionPage({ slug }) {
                   lead={idx === 0 && !hasActiveFilter}
                   accentOverride={config.accent}
                 />
+                {idx % 12 === 11 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 12) + 3)} className="col-span-full" />}
               </Fragment>
             ))}
           </div>

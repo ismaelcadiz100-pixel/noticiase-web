@@ -172,6 +172,8 @@ export default function ServiciosEspana({ initialTab = "all" }) {
           </div>
         )}
 
+        <AmazonBlock promo="prime" />
+
         {/* 1. Precio de la Luz PVPC 24 horas */}
         {showLuz && (
           <section

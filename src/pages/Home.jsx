@@ -1137,7 +1137,9 @@ export default function Home() {
 
         {!query && !loading && tab === "portada" && clusters.length >= 3 && <DailyHub clusters={clusters} />}
         {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
+        {!query && tab === "portada" && !loading && <AmazonBlock promo="audible" />}
         {!query && tab === "portada" && ownSection}
+        {!query && tab === "portada" && !loading && <AmazonBlock promo="musica" />}
 
         {loading ? (
           <div className={gridColsClass}>

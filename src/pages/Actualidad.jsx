@@ -297,6 +297,7 @@ export default function Actualidad() {
                 {article.parrafos.map((p, idx) => (
                   <Fragment key={idx}>
                     <p style={{ color: "var(--text-primary)" }}>{p}</p>
+                    {article.parrafos.length >= 6 && idx === Math.floor(article.parrafos.length / 2) - 1 && <AmazonBlock promo="kindle" className="not-prose" />}
                   </Fragment>
                 ))}
               </div>

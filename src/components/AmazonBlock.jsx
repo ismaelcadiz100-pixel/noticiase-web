@@ -13,6 +13,8 @@ const BLOQUES = {
   nacimiento: { etiqueta: "Listas", titulo: "Lista de nacimiento de Amazon", texto: "Una lista para la llegada del bebé, con lo que necesitas de verdad. Mira ventajas y plazos en la página de Amazon.", boton: "Ver lista de nacimiento" }
 };
 export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
+// Programa para el n-ésimo bloque de una lista (rotación fija, sin azar: no cambia entre cargas).
+export const promoAt = (n) => AMAZON_BLOCK_KEYS[Math.abs(n) % AMAZON_BLOCK_KEYS.length];
 
 // Bloque grande de afiliado a Amazon. Apagado (no pinta nada) si no hay identificador de afiliado.
 // Altura fija por contenido (sin carga tardía), así no mueve la página. `promo` = clave de AMAZON_PROMOS.

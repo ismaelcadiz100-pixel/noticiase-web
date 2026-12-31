@@ -608,6 +608,8 @@ export default function Noticia() {
 
 
 
+            <AmazonBlock promo="prime" />
+
             <CoffeeDonateInline />
 
             {related.length > 0 && (
