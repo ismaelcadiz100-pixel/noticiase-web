@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock from "../components/AmazonBlock.jsx";
+import AmazonBlock, { promoSeq, esSensible } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { NewsInsights } from "../components/NewsInsights.jsx";
 import { describeTarget } from "../lib/insights.js";
@@ -258,6 +258,9 @@ export default function Noticia() {
   const saved = article ? isBookmarked(article.id) : false;
   const isMuted = article ? prefs.mutedSources.includes(article.fuente) : false;
   const canSpeak = isTtsSupported();
+  // Anuncios adaptados a la sección de la noticia; ninguno en sucesos ni en titulares de tragedias.
+  const seccionAnuncio = article?.categoria || "";
+  const sensible = !article || esSensible(seccionAnuncio, `${article.titulo || ""} ${article.resumen || ""}`);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -478,7 +481,7 @@ export default function Noticia() {
 
               <NewsInsights article={article} members={clusterMembers} />
 
-              <AmazonBlock promo="pruebaPrimero" className="my-0" />
+              {!sensible && <AmazonBlock promo={promoSeq(1, [], seccionAnuncio)} className="my-0" />}
 
               {/* CTA principal con dominio verificado */}
               <div
@@ -610,7 +613,7 @@ export default function Noticia() {
 
 
 
-            <AmazonBlock promo="prime" />
+            {!sensible && <AmazonBlock promo={promoSeq(0, [], seccionAnuncio)} />}
 
             <CoffeeDonateInline />
 
@@ -630,7 +633,7 @@ export default function Noticia() {
 
           </article>
         )}
-      <AmazonBlock promo="audible" />
+      {!sensible && <AmazonBlock promo={promoSeq(2, [], seccionAnuncio)} />}
       </main>
       <Footer />
     </div>

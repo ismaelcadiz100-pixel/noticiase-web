@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { Info, LayoutGrid, List, Newspaper, Star, ArrowUp, Rss } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock, { promoSeq } from "../components/AmazonBlock.jsx";
+import AmazonBlock, { promoSeq, esSensible } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
@@ -524,7 +524,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
-                {idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), ["kindle"])} className="!my-0 !rounded-none" />}
+                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8) + 1, [], slug)} className="!my-0 !rounded-none" />}
               </Fragment>
             ))}
           </div>
@@ -533,7 +533,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine accentOverride={config.accent} />
-                {idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), ["kindle"])} />}
+                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8) + 1, [], slug)} />}
               </Fragment>
             ))}
           </div>
@@ -546,7 +546,7 @@ export default function SectionPage({ slug }) {
                   lead={idx === 0 && !hasActiveFilter}
                   accentOverride={config.accent}
                 />
-                {idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), ["kindle"])} className="col-span-full" />}
+                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8) + 1, [], slug)} className="col-span-full" />}
               </Fragment>
             ))}
           </div>
@@ -591,7 +591,7 @@ export default function SectionPage({ slug }) {
         )}
 
         <CoffeeDonateInline />
-      <AmazonBlock promo="kindle" />
+      {!esSensible(slug) && <AmazonBlock promo={promoSeq(0, [], slug)} />}
       </main>
 
       {showTop && (
