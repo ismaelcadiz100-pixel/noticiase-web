@@ -1,0 +1,59 @@
+name: Noticiase - auditoría SEO automática (solo lectura)
+
+# Cada lunes revisa la web publicada (sitemaps, títulos, descripciones, canónicas, robots, datos
+# estructurados, enlaces internos). Si encuentra problemas abre o actualiza UNA incidencia
+# «Informe SEO automático»; cuando todo está bien, la cierra. No hace commits ni despliegues.
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: noticiase-auditoria-seo
+  cancel-in-progress: false
+
+jobs:
+  seo:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Auditar la web publicada
+        id: audit
+        continue-on-error: true
+        run: node scripts/seo-audit.mjs
+      - name: Abrir, actualizar o cerrar la incidencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.audit.outcome }}
+        run: |
+          set -eu
+          title="Informe SEO automático"
+          num=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq "[.[] | select(.title==\"$title\")][0].number // empty")
+          if [ "$RESULT" = "success" ]; then
+            if [ -n "$num" ]; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$num/comments" -f body="Revisión semanal sin problemas. Se cierra la incidencia."
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$num" -f state=closed
+            fi
+            exit 0
+          fi
+          body=$(head -c 60000 seo-report.md)
+          if [ -n "$num" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$num" -f body="$body"
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body"
+          fi
