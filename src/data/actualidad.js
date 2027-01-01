@@ -1118,6 +1118,64 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-fuente-de-agua-para-gatos-y-perros-petkit-cybertail-que-mirar",
+    "relacionadas": [],
+    "titulo": "Fuente de agua para gatos y perros (PETKIT Cybertail): qué mirar antes de comprarla",
+    "resumen": "Qué dice la ficha de la fuente de agua PETKIT Cybertail para mascotas, qué comprobar en una fuente con filtro y bomba, y por qué conviene desconfiar de los «antibióticos naturales» para animales. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "hogar",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0C288NXTF",
+      "nombre": "PETKIT Cybertail, fuente de agua para gatos y perros"
+    },
+    "fechaPublicacion": "2027-01-01T01:25:00Z",
+    "fechaActualizacion": "2027-01-01T01:25:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, es una fuente de 1,8 litros con bomba inalámbrica, menos de 25 dB, filtro y luces LED, para gatos, perros y otras mascotas.",
+      "Una fuente con filtro necesita limpieza y cambio de filtro periódicos: comprueba su coste y disponibilidad.",
+      "Ningún producto de venta online sustituye al veterinario: desconfía de los «antibióticos naturales» para mascotas."
+    ],
+    "parrafos": [
+      "Muchos gatos y perros beben más si el agua está en movimiento, y por eso se venden fuentes con bomba y filtro. Esta guía repasa la ficha pública de la PETKIT Cybertail y lo que conviene comprobar en cualquier fuente de este tipo.",
+      "Según la ficha de Amazon, tiene capacidad de 1,8 litros, bomba inalámbrica, menos de 25 decibelios de ruido, filtro de carbón, luces LED y está pensada para gatos, perros y otras mascotas. Son datos del fabricante y del vendedor que no hemos verificado.",
+      "Antes de comprar una fuente, piensa en el tamaño de tu animal y en cuánta agua bebe: 1,8 litros es razonable para un gato o un perro pequeño, pero no para varios animales o un perro grande. Comprueba si es apta para lavavajillas, si las piezas son fáciles de desmontar y cuánto cuestan y dónde se compran los filtros de recambio.",
+      "El mantenimiento importa tanto como el aparato. Hay que limpiarla con regularidad y cambiar el filtro, y conviene vigilar que nunca funcione sin agua para no dañar la bomba. Si tu mascota deja de beber o bebe mucho más de lo habitual, consulta al veterinario: una fuente no resuelve ese problema.",
+      "Una advertencia de salud: en internet se venden líquidos que se anuncian como «antibióticos naturales» para perros o gatos. No hemos encontrado respaldo para que un suplemento pueda tratar una infección, y un tratamiento mal elegido puede retrasar el diagnóstico de un animal enfermo. Los antibióticos los receta el veterinario tras examinar al animal. Por eso no recomendamos este tipo de productos.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar al comprar una fuente para mascotas",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Capacidad",
+          "Suficiente para tu animal o animales"
+        ],
+        [
+          "Ruido",
+          "Decibelios de la bomba, importante para gatos"
+        ],
+        [
+          "Mantenimiento",
+          "Limpieza, filtros de recambio y su precio"
+        ],
+        [
+          "Vendedor",
+          "Quién vende y envía, y la garantía"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
