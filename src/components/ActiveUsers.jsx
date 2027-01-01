@@ -29,8 +29,25 @@ export default function ActiveUsers() {
   const [data, setData] = useState(null);
   const [open, setOpen] = useState(false);
   const wsRef = useRef(null);
+  const pillRef = useRef(null);
   const pathRef = useRef(pathname);
   pathRef.current = pathname;
+
+  // El panel se cierra al pulsar en cualquier otro sitio de la pantalla (o con Escape).
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => {
+      if (pillRef.current && pillRef.current.contains(e.target)) return; // la pastilla ya alterna sola
+      setOpen(false);
+    };
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   useEffect(() => {
     const ws = wsRef.current;
@@ -151,6 +168,7 @@ export default function ActiveUsers() {
         </div>
       )}
       <button
+        ref={pillRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
