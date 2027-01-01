@@ -8,7 +8,7 @@ import AmazonBlock, { AmazonRotator, promoSeq, esSensible } from "../components/
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SectionIcon } from "../components/Icons.jsx";
-import { SECTION_MAP } from "../config/sections.js";
+import { SECTION_MAP, SECTIONS } from "../config/sections.js";
 import { useUserPrefs } from "../context/UserPrefsContext.jsx";
 import { fetchSectionNews, fetchMeta } from "../lib/newsApi.js";
 import { DATE_RANGES, DEFAULT_RANGE_ID, findRange, inRange, rangeCutoff, rangeFromParam, rangeToParam } from "../lib/dateRanges.js";
@@ -317,7 +317,7 @@ export default function SectionPage({ slug }) {
             </div>
           </div>
 
-          <div role="group" aria-label="Rango de días" className="mt-4 flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+          <div role="group" aria-label="Rango de días" className="mt-4 flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5 scroll-fade">
             <span className="shrink-0 font-mono text-[11px] uppercase mr-1" style={{ color: "var(--text-secondary)" }}>
               Días:
             </span>
@@ -358,8 +358,8 @@ export default function SectionPage({ slug }) {
             </div>
           )}
 
-          <div className="mt-4 flex items-center justify-between gap-2.5">
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <div className="mt-4 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2.5 gap-y-2">
+            <div className="order-2 sm:order-1 basis-full sm:basis-auto min-w-0 flex items-center gap-1.5 overflow-x-auto scrollbar-none scroll-fade">
               {config.subcats?.map((sc) => {
                 const active = subcat === sc.id;
                 return (
@@ -385,10 +385,11 @@ export default function SectionPage({ slug }) {
               })}
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
-              <span className="hidden md:inline font-mono text-[11px] mr-1.5" style={{ color: "var(--text-muted)" }}>
-                {filtered.length} noticias
+            <div className="order-1 sm:order-2 w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1 shrink-0">
+              <span className="font-mono text-[11px] sm:mr-1.5" style={{ color: "var(--text-muted)" }} aria-live="polite">
+                {filtered.length.toLocaleString("es-ES")} noticias{dateFilter !== DEFAULT_RANGE_ID ? ` · ${findRange(dateFilter)?.label || ""}` : ""}
               </span>
+              <div className="flex items-center gap-1">
               {[
                 { id: "editorial", label: "Vista Editorial", icon: LayoutGrid },
                 { id: "magazine", label: "Vista Revista", icon: Newspaper },
@@ -413,11 +414,12 @@ export default function SectionPage({ slug }) {
                   </button>
                 );
               })}
+              </div>
             </div>
           </div>
 
           {availableSources.length > 1 && (
-            <div className="mt-3 pt-3 border-t flex items-center gap-1.5 overflow-x-auto scrollbar-none" style={{ borderColor: "var(--border-subtle)" }}>
+            <div className="mt-3 pt-3 border-t flex items-center gap-1.5 overflow-x-auto scrollbar-none scroll-fade" style={{ borderColor: "var(--border-subtle)" }}>
               <span className="font-mono text-[10px] uppercase tracking-widest shrink-0 mr-1" style={{ color: "var(--text-muted)" }}>
                 Medios:
               </span>
@@ -589,6 +591,26 @@ export default function SectionPage({ slug }) {
             )}
           </div>
         )}
+
+        <nav aria-label="Otras secciones" className="mt-10">
+          <h2 className="font-mono text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--text-secondary)" }}>
+            Explora otras secciones
+          </h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+            {SECTIONS.filter((s) => s.slug !== slug).map((s) => (
+              <li key={s.slug}>
+                <Link
+                  to={`/${s.slug}`}
+                  className="flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg border text-sm font-semibold hover:shadow-sm transition-shadow"
+                  style={{ backgroundColor: "var(--bg-surface)", borderColor: "var(--border-subtle)", borderLeft: `3px solid ${s.accent}`, color: "var(--text-primary)" }}
+                >
+                  <SectionIcon name={s.icon} className="w-4 h-4 shrink-0" style={{ color: readableAccent(s.accent) }} />
+                  <span className="truncate">{s.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <CoffeeDonateInline />
       <AmazonBlock promo="kindle" />
