@@ -157,6 +157,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: gh workflow run vigilancia-seguridad.yml --repo "$REPO" --ref main
+      # Auditoría SEO: igual que la anterior, el cron propio puede no arrancar, así que se lanza desde aquí
+      # como mucho una vez al día (si ya hubo una ejecución en las últimas 20 h, se salta).
+      - name: Lanzar la auditoría SEO (una vez al día)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          desde=$(date -u -d "-20 hours" +"%Y-%m-%dT%H:%M:%SZ")
+          recientes=$(gh api "repos/$REPO/actions/workflows/auditoria-seo.yml/runs?per_page=5" --jq "[.workflow_runs[] | select(.created_at >= \"$desde\")] | length")
+          if [ "${recientes:-0}" -gt 0 ]; then echo "Auditoría SEO reciente: se salta"; exit 0; fi
+          gh workflow run auditoria-seo.yml --repo "$REPO" --ref main
 
   avisar-buscadores:
     # Avisa a Bing, Yandex, Seznam, Naver y demás buscadores de IndexNow de que la web ha cambiado.
