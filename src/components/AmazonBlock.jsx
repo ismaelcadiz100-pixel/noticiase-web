@@ -22,6 +22,7 @@ const BLOQUES = {
   powerbank: { etiqueta: "Tecnología", titulo: "Lleva el enchufe en el bolsillo: batería de 10.000 mAh y 45 W", texto: "Tres puertos (dos USB-C y uno USB-A) para móvil, auriculares o un portátil pequeño. No la hemos probado.", puntos: ["Pesa unos 160 g, según la ficha", "Comprueba que tu dispositivo admite los 45 W"], boton: "Ver la batería en Amazon" },
   grabadora: { etiqueta: "Tecnología", titulo: "Una grabadora de voz para clases y reuniones, sin gastar batería del móvil", texto: "La Philips VoiceTracer 1160 es una grabadora visible de marca conocida. No la hemos probado.", puntos: ["Según la ficha, hasta 44 horas con 2 pilas AAA y activación por voz", "Avisa siempre a quien vayas a grabar"], boton: "Ver la grabadora en Amazon" },
   cargador: { etiqueta: "Tecnología", titulo: "Un solo cargador de 65 W para móvil, tableta y portátil pequeño", texto: "El Anker Nano II es un cargador USB-C de marca conocida. No lo hemos probado.", puntos: ["Tres puertos y compatibilidad PPS, según la ficha", "Comprueba que tu dispositivo y tu cable admiten esos vatios"], boton: "Ver el cargador en Amazon" },
+  antiespia: { etiqueta: "Seguridad", titulo: "¿Te preocupa una cámara oculta en un alojamiento? Aprende a buscarla", texto: "El K19 es un detector antiespía de radiofrecuencia y lentes. No lo hemos probado.", puntos: ["Detecta emisiones de radio y lentes, según la ficha", "No garantiza encontrarlo todo: lee antes nuestra guía"], boton: "Ver el detector en Amazon" },
   reloj: { etiqueta: "Relojes", titulo: "El Casio F-91W: el reloj digital de siempre", texto: "Cronómetro, alarma diaria y calendario automático en un reloj ligero. No lo hemos probado.", puntos: ["Sin cargador ni app: es de cuarzo", "Comprueba la referencia exacta, el vendedor y la garantía"], boton: "Ver el Casio en Amazon" },
   nacimiento: { etiqueta: "Listas", titulo: "La lista del bebé, con lo que de verdad necesitáis", texto: "Prepara la llegada con una lista de nacimiento que familia y amigos puedan consultar.", puntos: ["Mira ventajas y plazos en la página de Amazon", "Añade solo lo que vayáis a usar"], boton: "Crear o ver la lista de nacimiento" },
 };
@@ -32,7 +33,7 @@ const SUSCRIPCIONES = ["prime", "pruebaPrimero", "audible", "musica", "kindle", 
 // Qué productos encajan con cada sección. Un producto sin entrada aquí cuenta como «general» (sale en
 // cualquier página no sensible). Para que un producto nuevo se adapte, añádelo a las secciones que le van.
 const TEMAS = {
-  tecnologia: ["portatil", "blackview", "camara", "reloj", "boligrafo", "powerbank", "grabadora", "cargador"],
+  tecnologia: ["portatil", "blackview", "camara", "reloj", "boligrafo", "powerbank", "grabadora", "cargador", "antiespia"],
   ciencia: ["portatil", "blackview", "kindle"],
   espacio: ["kindle", "portatil", "reloj"],
   criptomonedas: ["portatil", "blackview", "camara"],
@@ -45,7 +46,7 @@ const TEMAS = {
   empleo: ["portatil", "estudiantes", "audible", "reloj", "boligrafo", "grabadora"],
   deportes: ["reloj", "musica", "blackview", "powerbank"],
   motor: ["blackview", "camara", "musica"],
-  viajes: ["audible", "musica", "blackview", "reloj", "powerbank", "cargador"],
+  viajes: ["audible", "musica", "blackview", "reloj", "powerbank", "cargador", "antiespia"],
   gastronomia: ["kindle", "video"],
   inmobiliaria: ["camara", "portatil"],
   economia: ["portatil", "kindle", "reloj"],
