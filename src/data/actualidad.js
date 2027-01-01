@@ -928,6 +928,72 @@ const GUIAS_BASE = [
     ]
   },
   {
+    "slug": "guia-camara-vigilancia-wifi-interior-tapo-c210-que-mirar",
+    "relacionadas": [
+      "guia-mini-camara-power-bank-1080p-que-dice-la-ley-antes-de-comprarla",
+      "guia-tarjeta-microsd-que-comprar-netac-128gb"
+    ],
+    "titulo": "Cámara de vigilancia wifi para casa: qué ofrece la Tapo C210 y cómo usar una cámara visible cumpliendo la ley",
+    "resumen": "Qué dice la ficha de la cámara Tapo C210 (2K, giratoria 360°, visión nocturna, microSD), cómo instalar una cámara de vigilancia visible en casa sin problemas legales y qué comprobar antes de comprarla. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B095CLQ1PT",
+      "nombre": "Tapo C210, cámara de vigilancia WiFi interior 360º, 2K"
+    },
+    "fechaPublicacion": "2027-01-01T01:15:00Z",
+    "fechaActualizacion": "2027-01-01T01:15:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, graba en 2K (3 MP), gira 360° en horizontal y hasta 114° en vertical, tiene visión nocturna, detección de movimiento y de llanto de bebé, y guarda en microSD de hasta 512 GB (no incluida).",
+      "Solo funciona con wifi de 2,4 GHz y la ficha indica uso en interior: es una cámara visible, pensada para vigilar tu propia casa.",
+      "Si la cámara capta zonas comunes o a terceros, pon el cartel de zona videovigilada y cumple la normativa de protección de datos."
+    ],
+    "parrafos": [
+      "Una cámara wifi visible es la forma más sencilla y legal de vigilar tu casa, a tu mascota o al bebé mientras no estás. Esta guía repasa lo que dice la ficha pública de la Tapo C210, de TP-Link, y qué hay que tener en cuenta para usarla bien.",
+      "Según la ficha de Amazon, la C210 graba en resolución 2K (3 MP) y tiene un cabezal motorizado que gira hasta 360° en horizontal y hasta 114° en vertical. Incluye visión nocturna, detección de movimiento con notificaciones en la aplicación Tapo, seguimiento del sujeto, alarma de luz y sonido, audio bidireccional y detección de llanto de bebé. La ficha indica además un modo de privacidad que cierra físicamente la lente y un almacenamiento local en tarjeta microSD de hasta 512 GB, que no se incluye, o en la nube con una prueba gratuita de 30 días.",
+      "Hay límites técnicos que conviene conocer. La cámara solo se conecta a redes wifi de 2,4 GHz, necesita corriente con cable y, según la ficha, es para interior. Si quieres guardar grabaciones sin pagar la nube, necesitas comprar aparte una tarjeta microSD; en nuestra guía de tarjetas microSD explicamos qué mirar. Para seguridad, activa la verificación en dos pasos en tu cuenta, cambia la contraseña por defecto y actualiza el firmware.",
+      "Pasemos a lo legal. Una cámara dentro de tu vivienda que grabe solo tu espacio y de la que avises a quien viva o trabaje en ella es un uso razonable. Si la cámara enfoca una zona común, la calle o a otras personas, debes poner un cartel de zona videovigilada visible y cumplir la normativa de protección de datos, y no conviene grabar fuera de tu propiedad. Si tienes a una persona empleada en casa, por ejemplo una cuidadora, debes informarle de la cámara. Nunca la coloques en baños o dormitorios de terceros.",
+      "Por eso recomendamos una cámara visible frente a las cámaras ocultas: cumple su función disuasoria, evita problemas legales y deja claro a todos que hay vigilancia. Tenemos otra guía sobre lo que dice la ley con las cámaras ocultas, por si quieres entender los riesgos.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar antes de comprar una cámara de vigilancia",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Conexión",
+          "Solo wifi de 2,4 GHz y alimentación por cable"
+        ],
+        [
+          "Almacenamiento",
+          "microSD aparte (hasta 512 GB) o nube de pago tras la prueba"
+        ],
+        [
+          "Privacidad",
+          "Modo de privacidad, contraseña fuerte y verificación en dos pasos"
+        ],
+        [
+          "Legalidad",
+          "Cartel de zona videovigilada si capta zonas comunes o terceros"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Agencia Española de Protección de Datos (AEPD)",
+        "url": "https://www.aepd.es/"
+      }
+    ]
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",

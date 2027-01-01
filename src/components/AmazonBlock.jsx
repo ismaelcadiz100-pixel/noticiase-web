@@ -15,6 +15,7 @@ const BLOQUES = {
   everyone: { etiqueta: "Perfumes", titulo: "Calvin Klein Everyone para mujer: eau de parfum floral y especiada", texto: "Según la ficha, notas de bergamota, lirio blanco y sándalo, en varios tamaños. No la hemos probado: lee antes nuestra guía y compara tamaño y vendedor.", boton: "Ver Everyone en Amazon" },
   portatil: { etiqueta: "Informática", titulo: "Portátil de 15,6 pulgadas con 16 GB y 512 GB de SSD", texto: "Monta un procesador Core i5 de séptima generación: útil para tareas básicas. No lo hemos probado; revisa vendedor y garantía antes de comprar.", boton: "Ver el portátil en Amazon" },
   blackview: { etiqueta: "Móviles", titulo: "Blackview Wave 10: Android 16 y 256 GB de almacenamiento", texto: "Ojo con la cifra de RAM: parte es virtual. No lo hemos probado; lee antes nuestra guía y comprueba bandas 4G y garantía.", boton: "Ver el móvil en Amazon" },
+  camara: { etiqueta: "Seguridad", titulo: "Tapo C210: cámara de vigilancia wifi visible para casa", texto: "Cámara 2K giratoria con visión nocturna y detección de movimiento, de marca reconocida. No la hemos probado: lee antes nuestra guía y recuerda poner el cartel de zona videovigilada si capta zonas comunes.", boton: "Ver la Tapo C210 en Amazon" },
   nacimiento: { etiqueta: "Listas", titulo: "Lista de nacimiento de Amazon", texto: "Una lista para la llegada del bebé, con lo que necesitas de verdad. Mira ventajas y plazos en la página de Amazon.", boton: "Ver lista de nacimiento" }
 };
 export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
