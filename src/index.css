@@ -541,3 +541,22 @@ html:not([data-theme="dark"]):not([data-theme="amoled"]) .text-\[\#7c3aed\] { co
 .amazon-progress-track { height: 3px; margin: 2px 12px 0; border-radius: 3px; background: color-mix(in srgb, var(--brand-accent) 15%, transparent); overflow: hidden; }
 .amazon-progress { display: block; height: 100%; width: 100%; background: var(--brand-accent); transform-origin: 0 50%; animation: amazon-progress linear forwards; }
 @keyframes amazon-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Listas con scroll horizontal: difuminado a la derecha que avisa de que hay más (secciones) */
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  padding-right: 20px;
+}
+@media (min-width: 1024px) {
+  .scroll-fade { -webkit-mask-image: none; mask-image: none; padding-right: 0; }
+}
+/* Tarjetas de sección: se elevan un poco al pasar y el titular respira mejor */
+@media (hover: hover) {
+  article.cv-auto:hover { transform: translateY(-2px); }
+}
+article.cv-auto { transition: transform .18s ease, box-shadow .18s ease; }
+@media (prefers-reduced-motion: reduce) {
+  article.cv-auto { transition: none; }
+  article.cv-auto:hover { transform: none; }
+}
