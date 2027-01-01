@@ -10,6 +10,8 @@ const BLOQUES = {
   video: { etiqueta: "Series y cine", titulo: "Prime Video: series y películas", texto: "Parte del catálogo puede requerir pago aparte y cambia con el tiempo. Comprueba que lo que quieres ver está incluido.", boton: "Ver Prime Video" },
   estudiantes: { etiqueta: "Estudiantes", titulo: "Prime Student para quien estudia", texto: "Modalidad pensada para estudiantes que cumplan los requisitos de Amazon. Compara condiciones con Prime general.", boton: "Ver Prime Student" },
   boda: { etiqueta: "Listas", titulo: "Lista de bodas de Amazon", texto: "Para que familia y amigos te regalen lo que de verdad necesitas. Revisa qué admite y los plazos de Amazon.", boton: "Ver lista de bodas" },
+  eternity: { etiqueta: "Perfumes", titulo: "Calvin Klein Eternity para hombre: eau de parfum", texto: "Fragancia masculina de Calvin Klein en varios tamaños. No la hemos probado: compara tamaño, vendedor y condiciones de envío en la página de Amazon antes de comprar.", boton: "Ver Eternity en Amazon" },
+  eternityMujer: { etiqueta: "Perfumes", titulo: "Calvin Klein Eternity para mujer: eau de parfum", texto: "Fragancia femenina de Calvin Klein. No la hemos probado: la disponibilidad y el vendedor cambian, así que compara tamaño, vendedor y condiciones de envío en Amazon antes de comprar.", boton: "Ver Eternity mujer en Amazon" },
   nacimiento: { etiqueta: "Listas", titulo: "Lista de nacimiento de Amazon", texto: "Una lista para la llegada del bebé, con lo que necesitas de verdad. Mira ventajas y plazos en la página de Amazon.", boton: "Ver lista de nacimiento" }
 };
 export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
