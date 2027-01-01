@@ -24,12 +24,56 @@ const BLOQUES = {
 export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
 // Suscripciones y listas de Amazon: van después de los productos en la rotación.
 const SUSCRIPCIONES = ["prime", "pruebaPrimero", "audible", "musica", "kindle", "video", "estudiantes", "boda", "nacimiento"];
+
+// Qué productos encajan con cada sección. Un producto sin entrada aquí cuenta como «general» (sale en
+// cualquier página no sensible). Para que un producto nuevo se adapte, añádelo a las secciones que le van.
+const TEMAS = {
+  tecnologia: ["portatil", "blackview", "camara", "reloj"],
+  ciencia: ["portatil", "blackview", "kindle"],
+  espacio: ["kindle", "portatil", "reloj"],
+  criptomonedas: ["portatil", "blackview", "camara"],
+  "ccn-cert": ["portatil", "camara", "blackview"],
+  cni: ["portatil", "camara", "blackview"],
+  moda: ["eternity", "eternityMujer", "everyone", "reloj"],
+  horoscopo: ["eternity", "eternityMujer", "everyone"],
+  cultura: ["kindle", "audible", "musica", "video", "eternity", "eternityMujer"],
+  educacion: ["estudiantes", "portatil", "kindle", "audible"],
+  empleo: ["portatil", "estudiantes", "audible", "reloj"],
+  deportes: ["reloj", "musica", "blackview"],
+  motor: ["blackview", "camara", "musica"],
+  viajes: ["audible", "musica", "blackview", "reloj"],
+  gastronomia: ["kindle", "video"],
+  inmobiliaria: ["camara", "portatil"],
+  economia: ["portatil", "kindle", "reloj"],
+  salud: ["audible", "reloj"],
+  biomedicina: ["kindle", "audible"],
+  renovables: ["camara", "portatil"],
+  ecosistema: ["kindle", "audible"],
+  agricultura: ["kindle", "reloj"],
+};
+// Secciones y titulares donde no se ponen anuncios (sucesos, muertes, tragedias, violencia): de mal gusto.
+const SECCIONES_SENSIBLES = ["sucesos"];
+const TITULAR_SENSIBLE = /muert|fallec|asesin|tragedi|v[ií]ctim|atentado|homicid|cad[aá]ver|suicid|herid|violaci|agresi[oó]n|apu[ñn]al|tiroteo|masacre|guerra|bombard|ataque|terror|naufrag|incendi|accidente|desaparecid|secuestr|crimen|luto|desgracia/i;
+export const esSensible = (seccion = "", titular = "") => SECCIONES_SENSIBLES.includes(seccion) || TITULAR_SENSIBLE.test(titular);
+
 // Programa para el n-ésimo hueco de una página (rotación fija, sin azar). Sin tope de productos: cada
-// producto que se añada a BLOQUES entra solo. Nunca repite: pasado el último producto devuelve "" y el
-// hueco queda vacío. `exclude` son los bloques que esa página ya pone en otro sitio.
-export const promoSeq = (n, exclude = []) => {
+// producto que se añada a BLOQUES entra solo. Nunca repite: pasado el último devuelve "" y el hueco queda
+// vacío. `exclude` son los bloques que esa página ya pone en otro sitio. `tema` es la sección de la página:
+// primero los productos que encajan con ella y después solo los generales (suscripciones y productos sin
+// etiquetar), nunca uno de otro tema. Sin `tema` (portada mezclada), entran todos.
+export const promoSeq = (n, exclude = [], tema = "") => {
   const libres = AMAZON_BLOCK_KEYS.filter((k) => !exclude.includes(k));
-  const orden = [...libres.filter((k) => !SUSCRIPCIONES.includes(k)), ...libres.filter((k) => SUSCRIPCIONES.includes(k))];
+  let orden;
+  if (tema && Object.hasOwn(TEMAS, tema)) {
+    const propios = TEMAS[tema].filter((k) => libres.includes(k));
+    const etiquetados = new Set(Object.values(TEMAS).flat());
+    const generales = libres.filter((k) => !propios.includes(k) && (SUSCRIPCIONES.includes(k) || !etiquetados.has(k)));
+    orden = [...propios, ...generales];
+  } else if (tema) {
+    orden = libres.filter((k) => SUSCRIPCIONES.includes(k) || !new Set(Object.values(TEMAS).flat()).has(k));
+  } else {
+    orden = [...libres.filter((k) => !SUSCRIPCIONES.includes(k)), ...libres.filter((k) => SUSCRIPCIONES.includes(k))];
+  }
   return orden[n] || "";
 };
 export const promoAt = (n) => AMAZON_BLOCK_KEYS[Math.abs(n) % AMAZON_BLOCK_KEYS.length];
