@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock, { promoAt } from "../components/AmazonBlock.jsx";
+import AmazonBlock, { promoSeq } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
@@ -65,6 +65,9 @@ const TIME_WINDOWS = [
   { id: "6h", label: "6 h", longLabel: "las últimas 6 horas", ms: 6 * 60 * 60 * 1000 },
   ...DATE_RANGES,
 ];
+
+// Bloques que la portada ya pone en su sitio fijo: la rotación del feed no los repite.
+const HOME_FIJOS = ["audible", "prime"];
 
 export default function Home() {
   const automaticIndex = useAutomaticIndex();
@@ -1194,7 +1197,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
-                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 4)} className="!my-0 !rounded-none" />}
+                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), HOME_FIJOS)} className="!my-0 !rounded-none" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1208,7 +1211,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
-                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 4)} />}
+                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), HOME_FIJOS)} />}
                 {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
@@ -1218,7 +1221,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
-                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 4)} className="col-span-full" />}
+                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), HOME_FIJOS)} className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />

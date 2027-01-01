@@ -20,7 +20,16 @@ const BLOQUES = {
   nacimiento: { etiqueta: "Listas", titulo: "Lista de nacimiento de Amazon", texto: "Una lista para la llegada del bebé, con lo que necesitas de verdad. Mira ventajas y plazos en la página de Amazon.", boton: "Ver lista de nacimiento" }
 };
 export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
-// Programa para el n-ésimo bloque de una lista (rotación fija, sin azar: no cambia entre cargas).
+// Suscripciones y listas de Amazon: van después de los productos en la rotación.
+const SUSCRIPCIONES = ["prime", "pruebaPrimero", "audible", "musica", "kindle", "video", "estudiantes", "boda", "nacimiento"];
+// Programa para el n-ésimo hueco de una página (rotación fija, sin azar). Sin tope de productos: cada
+// producto que se añada a BLOQUES entra solo. Nunca repite: pasado el último producto devuelve "" y el
+// hueco queda vacío. `exclude` son los bloques que esa página ya pone en otro sitio.
+export const promoSeq = (n, exclude = []) => {
+  const libres = AMAZON_BLOCK_KEYS.filter((k) => !exclude.includes(k));
+  const orden = [...libres.filter((k) => !SUSCRIPCIONES.includes(k)), ...libres.filter((k) => SUSCRIPCIONES.includes(k))];
+  return orden[n] || "";
+};
 export const promoAt = (n) => AMAZON_BLOCK_KEYS[Math.abs(n) % AMAZON_BLOCK_KEYS.length];
 
 // Bloque grande de afiliado a Amazon. Apagado (no pinta nada) si no hay identificador de afiliado.
