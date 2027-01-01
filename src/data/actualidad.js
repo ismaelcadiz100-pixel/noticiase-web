@@ -1176,6 +1176,70 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-condroprotector-perros-nutrievet-masticables-que-mirar",
+    "relacionadas": [
+      "guia-fuente-de-agua-para-gatos-y-perros-petkit-cybertail-que-mirar"
+    ],
+    "titulo": "Condroprotector para perros (NUTRIEVET, 120 masticables): qué dice la ficha y qué consultar al veterinario",
+    "resumen": "Qué declara la ficha del condroprotector NUTRIEVET con probióticos y mejillón de labio verde para perros, cómo se dosifica según el peso y por qué conviene hablar con el veterinario antes de darlo. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "hogar",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0H6N3XN36",
+      "nombre": "NUTRIEVET condroprotector para perros con probióticos, 120 masticables"
+    },
+    "fechaPublicacion": "2027-01-01T01:35:00Z",
+    "fechaActualizacion": "2027-01-01T01:35:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Es un complemento alimenticio en masticables, no un medicamento: según la ficha combina glucosamina, condroitina, MSM, colágeno tipo II, mejillón de labio verde y probióticos.",
+      "La ficha indica un masticable al día por cada 10 kg de peso, empezando con media dosis los primeros días.",
+      "Si tu perro cojea o le cuesta moverse, el primer paso es el veterinario: un complemento no sustituye al diagnóstico ni al tratamiento."
+    ],
+    "parrafos": [
+      "Con los años, muchos perros se mueven con menos soltura: les cuesta levantarse, subir al sofá o aguantar los paseos. Para apoyar las articulaciones se venden complementos llamados condroprotectores. Esta guía repasa lo que declara la ficha de uno de ellos, el NUTRIEVET en masticables, y qué conviene tener en cuenta.",
+      "Según la ficha de Amazon, cada dosis de dos masticables aporta glucosamina (500 mg), condroitina (150 mg), MSM (200 mg), colágeno tipo II (100 mg), mejillón de labio verde (250 mg), ácido hialurónico, harpagofito, vitaminas C y E y zinc, además de 1.000 millones de UFC del probiótico Enterococcus faecium. Es un masticable blando con sabor a pollo, sin gluten, cereales, maíz ni soja, y fabricado en España. Son datos del fabricante y del vendedor que no hemos verificado.",
+      "La dosis que indica la ficha es un masticable al día por cada 10 kg de peso: uno hasta 10 kg, dos de 11 a 20 kg y tres de 21 a 30 kg, empezando con media dosis los primeros días. Con 120 unidades, el bote dura unos cuatro meses a un perro pequeño y unos dos a uno mediano, por lo que conviene calcular el coste mensual según el peso de tu perro.",
+      "Conviene ser prudente con lo que se espera de estos productos. Se venden como complementos, no como medicamentos, y la evidencia sobre su eficacia en perros es limitada y variable según el ingrediente; los resultados, si los hay, no son inmediatos. Tampoco son adecuados para todos los animales: perros con alergias, enfermedades, en tratamiento o cachorros pueden necesitar otra pauta. Antes de empezar, consulta al veterinario, sobre todo si tu perro cojea o muestra dolor, porque puede haber una causa que requiera diagnóstico.",
+      "Al comprar, comprueba quién vende y envía el producto, la fecha de caducidad y las condiciones de devolución. La ficha indica una valoración muy reciente y con pocas opiniones, así que no hay un historial largo que la respalde.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar antes de dar un condroprotector a tu perro",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Veterinario",
+          "Consultarlo antes, sobre todo si cojea o está medicado"
+        ],
+        [
+          "Dosis",
+          "Según el peso: un masticable por cada 10 kg al día"
+        ],
+        [
+          "Duración",
+          "Cuántos meses dura el bote y su coste mensual"
+        ],
+        [
+          "Expectativas",
+          "Es un complemento, no un tratamiento médico"
+        ],
+        [
+          "Vendedor",
+          "Quién vende y envía, y la caducidad"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
