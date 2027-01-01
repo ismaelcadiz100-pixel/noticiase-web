@@ -685,6 +685,184 @@ const GUIAS_BASE = [
     fuentes: []
   },
   {
+    "slug": "guia-perfume-calvin-klein-everyone-eau-de-parfum-mujer",
+    "relacionadas": [],
+    "titulo": "Calvin Klein Everyone eau de parfum para mujer: notas, tamaños y cómo elegir un perfume sin probarlo",
+    "resumen": "Qué dice la ficha pública de Calvin Klein Everyone para mujer (notas, tamaños, uso), cómo elegir un perfume sin olerlo antes y qué comprobar al comprarlo online. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "moda",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B01CGNBM7S",
+      "nombre": "Calvin Klein Everyone Eau de Parfum para mujer"
+    },
+    "fechaPublicacion": "2027-01-01T00:40:00Z",
+    "fechaActualizacion": "2027-01-01T00:40:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, es una fragancia especiada y floral con bergamota, lirio blanco, rosa blanca y sándalo.",
+      "Se vende en varios tamaños (30, 50 y 100 ml): compara el coste por mililitro en Amazon, no solo el precio total.",
+      "Un perfume es muy personal: no lo hemos probado y no podemos decirte cómo huele sobre tu piel."
+    ],
+    "parrafos": [
+      "Elegir un perfume por internet tiene un problema evidente: no se puede oler. Esta guía no pretende convencerte de nada. Reúne lo que la ficha pública de Calvin Klein Everyone eau de parfum para mujer dice del producto, explica cómo leer una descripción de fragancia y recuerda qué comprobar antes de comprar.",
+      "Según la ficha de Amazon, es una fragancia femenina especiada y floral, descrita como cálida y romántica. Las notas de salida que cita son la bergamota, el lirio blanco y la rosa blanca, y el fondo termina con notas picantes de madera de sándalo. La ficha indica que se pulveriza en los puntos de pulso y en las zonas cálidas, como las muñecas, el cuello y el escote. Son datos de la descripción comercial, no una valoración nuestra.",
+      "Para interpretar esas notas conviene saber que un perfume evoluciona. Las notas de salida son las que se perciben al pulverizar y se evaporan primero; las de corazón aparecen después y las de fondo, como la madera de sándalo, son las que quedan más horas. Por eso una prueba de un minuto en una tienda dice poco: lo habitual es esperar un rato y ver cómo queda sobre tu propia piel, que cambia el resultado de una persona a otra.",
+      "La ficha ofrece varios formatos: 30, 50 y 100 ml. Si ya sabes que te gusta, el tamaño grande suele salir más barato por mililitro, pero si dudas, el pequeño te evita gastar de más. Comprueba en la página de Amazon el precio actual de cada formato, porque cambia con frecuencia, y fíjate en quién vende y envía el producto.",
+      "Al comprar perfumería por internet, revisa que el vendedor sea Amazon o una tienda de confianza, que el producto venga precintado y que la marca y el modelo coincidan con lo que quieres. Desconfía de precios muy por debajo de los habituales y consulta la política de devoluciones: los perfumes abiertos suelen no admitir devolución por motivos de higiene.",
+      "Una última precisión: el nombre «Everyone» alude a una línea pensada para cualquier persona, pero la ficha que enlazamos la presenta en su versión para mujer. Si buscas otra versión, comprueba el nombre exacto del modelo en la página. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar al comprar un perfume online",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Versión",
+          "Que el nombre exacto y la versión (mujer, hombre, tamaño) sean los que buscas"
+        ],
+        [
+          "Tamaño",
+          "Compara precio por mililitro entre 30, 50 y 100 ml"
+        ],
+        [
+          "Vendedor",
+          "Que venda y envíe Amazon o una tienda de confianza"
+        ],
+        [
+          "Devolución",
+          "Los perfumes abiertos suelen no admitir devolución"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
+    "slug": "guia-portatil-15-pulgadas-core-i5-7y54-16gb-512gb-que-mirar",
+    "relacionadas": [
+      "guia-mini-pc-oficina-casa-nipogi-ak1plus"
+    ],
+    "titulo": "Portátil de 15,6 pulgadas con Core i5 7Y54, 16 GB y 512 GB: qué significa ese procesador y qué comprobar antes de comprarlo",
+    "resumen": "Qué dice la ficha de un portátil de 15,6 pulgadas con Core i5 7Y54, 16 GB de RAM y 512 GB de SSD, por qué conviene mirar la generación del procesador y qué comprobar en vendedor, garantía y batería. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0G1M35DM7",
+      "nombre": "Portátil DIAKUOE 15,6 pulgadas Core i5 7Y54, 16 GB RAM, 512 GB SSD"
+    },
+    "fechaPublicacion": "2027-01-01T00:40:00Z",
+    "fechaActualizacion": "2027-01-01T00:40:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "El procesador Core i5 7Y54 es de séptima generación, de dos núcleos y bajo consumo: sirve para ofimática y navegación, no para tareas exigentes.",
+      "La ficha indica 16 GB de RAM DDR3, SSD de 512 GB, pantalla Full HD y Windows 11; comprueba la licencia y la garantía.",
+      "El vendedor no es Amazon y la marca tiene pocas opiniones: revisa devoluciones y garantía antes de comprar."
+    ],
+    "parrafos": [
+      "Un portátil de 15,6 pulgadas con 16 GB de RAM y 512 GB de SSD suena muy completo por el precio que suelen tener, y por eso conviene fijarse en el detalle que más decide cómo irá en el día a día: el procesador. Esta guía repasa qué dice la ficha del modelo que enlazamos y qué conviene comprobar.",
+      "Según la ficha, el equipo monta un Intel Core i5 7Y54, con dos núcleos y cuatro hilos y una frecuencia máxima de 3,2 GHz. La «Y» indica que es un chip de muy bajo consumo pensado para equipos finos, y el «7» que es de séptima generación, una familia que lleva años en el mercado. Para navegar, ver vídeo, trabajar con documentos y videollamadas puede bastar; para edición de vídeo, juegos o muchas aplicaciones abiertas a la vez, no es la mejor opción.",
+      "La memoria RAM que indica la ficha es de 16 GB de tipo DDR3, una tecnología anterior a la actual. Tener 16 GB ayuda con muchas pestañas abiertas, pero no compensa la lentitud de un procesador de dos núcleos. El almacenamiento es un SSD de 512 GB, que es lo que más se nota al arrancar el sistema y abrir programas. La pantalla es de 15,6 pulgadas con resolución Full HD (1920 x 1080), y el teclado, según la descripción, es retroiluminado y con teclado numérico.",
+      "La ficha dice que viene con Windows 11 y con software Office preinstalado. Conviene comprobar al recibirlo que el sistema está activado con una licencia legítima y qué versión de Office incluye exactamente, porque en equipos de marcas poco conocidas esa información no siempre es clara. La batería que indica es de 38 Wh, modesta para 15,6 pulgadas, así que no esperes una autonomía larga.",
+      "Mira también quién lo vende. En la ficha consultada, el vendedor es un comercio distinto de Amazon, aunque el envío lo gestiona Amazon, y la marca tiene pocas valoraciones. Eso no es malo en sí mismo, pero te obliga a leer bien la garantía (la ficha habla de dos años del fabricante), el plazo de devolución y cómo contactar con el vendedor si algo falla.",
+      "Si tu uso es básico y el presupuesto es ajustado, puede ser una opción; si trabajas con programas pesados, compáralo con otros equipos de generaciones más recientes. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar en un portátil de gama básica",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Procesador",
+          "Generación y número de núcleos: uno de séptima generación y dos núcleos es básico"
+        ],
+        [
+          "RAM",
+          "Cantidad y tipo (DDR3 es antiguo; DDR4 o DDR5 son más actuales)"
+        ],
+        [
+          "Sistema",
+          "Licencia de Windows y Office activada al recibirlo"
+        ],
+        [
+          "Vendedor",
+          "Quién vende, garantía y plazo de devolución"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
+    "slug": "guia-movil-blackview-wave-10-android-16-ram-virtual-que-mirar",
+    "relacionadas": [
+      "guia-tarjeta-microsd-que-comprar-netac-128gb"
+    ],
+    "titulo": "Blackview Wave 10: móvil con Android 16, «32 GB de RAM» y 256 GB de almacenamiento, qué significan esas cifras y qué comprobar antes de comprarlo",
+    "resumen": "Qué dice la ficha del Blackview Wave 10, por qué los «32 GB de RAM» incluyen 24 GB virtuales, qué resolución y conectividad tiene y qué comprobar antes de comprar un móvil de una marca poco conocida. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0H6N8JDS5",
+      "nombre": "Blackview Wave 10, Android 16, 6,88 pulgadas 120 Hz, 32 GB + 256 GB"
+    },
+    "fechaPublicacion": "2027-01-01T00:40:00Z",
+    "fechaActualizacion": "2027-01-01T00:40:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "La ficha habla de 32 GB de RAM, pero son 8 GB físicos y 24 GB virtuales: la memoria virtual usa almacenamiento y no equivale a RAM real.",
+      "Pantalla de 6,88 pulgadas a 120 Hz pero de resolución HD+ (720 x 1640), batería de 5000 mAh y conectividad 4G.",
+      "Es una marca poco conocida y con pocas opiniones: comprueba compatibilidad de bandas, garantía y actualizaciones."
+    ],
+    "parrafos": [
+      "Los móviles económicos de marcas menos conocidas suelen presentarse con cifras muy llamativas. Esta guía repasa lo que dice la ficha pública del Blackview Wave 10 y explica cómo leerlo, para que compares con criterio.",
+      "La ficha lo describe con Android 16, pantalla de 6,88 pulgadas con 120 Hz de frecuencia de refresco, una batería de 5000 mAh, doble ranura para SIM más tarjeta de memoria, lector de huella, desbloqueo facial y GPS con los cuatro sistemas de navegación principales. Las cámaras que indica son de 32 MP la trasera y 13 MP la frontal, con grabación de vídeo a 1080p.",
+      "El dato que más confunde es la memoria. La ficha anuncia hasta 32 GB de RAM, pero aclara que son 8 GB físicos y 24 GB virtuales. La RAM virtual reserva parte del almacenamiento para simular memoria; ayuda algo en multitarea, pero es mucho más lenta que la RAM real, así que a efectos prácticos hay que pensar en un móvil de 8 GB. Los 256 GB de almacenamiento son reales y la ficha indica que se puede ampliar con tarjeta hasta 2 TB.",
+      "Fíjate también en la pantalla. Una diagonal de 6,88 pulgadas con 120 Hz se ve fluida, pero la resolución indicada es HD+ (720 x 1640), inferior a la de muchos móviles actuales, lo que se traduce en menos nitidez. Además, la ficha menciona un procesador de gama alta junto a prestaciones de gama económica. Son datos que conviene contrastar con las especificaciones del fabricante y con análisis independientes antes de dar por buena una cifra.",
+      "La ficha también presume de funciones de inteligencia artificial integradas y de asistente de voz. Trátalas como promesas comerciales: no las hemos probado, y lo útil es comprobar qué funciona en español. Comprueba además que el móvil soporta las bandas 4G de tu operador, que no incluye 5G, y cuántos años de actualizaciones de seguridad ofrece la marca, porque es un punto débil habitual en este tipo de terminales.",
+      "Mira quién lo vende, qué garantía ofrece (la ficha habla de dos años del fabricante) y cómo se gestiona una devolución. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar."
+    ],
+    "tabla": {
+      "caption": "Cómo leer las cifras de un móvil económico",
+      "headers": [
+        "Cifra anunciada",
+        "Qué significa"
+      ],
+      "rows": [
+        [
+          "32 GB de RAM",
+          "8 GB físicos más 24 GB virtuales: cuentan los 8 GB"
+        ],
+        [
+          "120 Hz",
+          "Fluidez al desplazar; no mejora la nitidez"
+        ],
+        [
+          "HD+ 720 x 1640",
+          "Resolución baja para 6,88 pulgadas"
+        ],
+        [
+          "Actualizaciones",
+          "Pregunta cuántos años de seguridad promete la marca"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
