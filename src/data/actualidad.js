@@ -1368,6 +1368,70 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-cargador-usb-c-65w-anker-nano-ii-que-mirar",
+    "relacionadas": [
+      "guia-bateria-externa-iniu-p50-10000mah-45w-que-mirar"
+    ],
+    "titulo": "Cargador USB-C de 65 W (Anker Nano II): qué significan los vatios y qué comprobar",
+    "resumen": "Qué indica la ficha del cargador Anker Nano II de 65 W con tres puertos y PPS, cómo saber si tu móvil o portátil lo aprovechan y por qué conviene comprar cargadores de marca y desconfiar de los «cargadores» con funciones ocultas. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0D1RB1L66",
+      "nombre": "Anker Nano II, cargador USB-C de 65 W con 3 puertos"
+    },
+    "fechaPublicacion": "2027-01-01T04:40:00Z",
+    "fechaActualizacion": "2027-01-01T04:40:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según el título de la ficha, es un cargador de 65 W con tres puertos y compatibilidad PPS, de la marca Anker.",
+      "Los vatios máximos solo se aprovechan si tu dispositivo y tu cable admiten esa potencia.",
+      "Un cargador es un producto eléctrico: conviene de marca reconocida, y evitar «cargadores» que esconden otras funciones, como cámaras."
+    ],
+    "parrafos": [
+      "Un solo cargador de 65 W puede servir para el móvil, la tableta y un portátil pequeño. Esta guía repasa lo que indica la ficha pública del Anker Nano II y cómo elegir bien un cargador USB-C.",
+      "Según el título de la ficha de Amazon, es un cargador de carga rápida por USB-C de 65 W con tres puertos y compatibilidad PPS, de la marca Anker. El resto de características, como el tamaño o el reparto de potencia entre puertos, conviene leerlo en la ficha del vendedor antes de comprar.",
+      "Los vatios indican la potencia máxima que el cargador puede entregar, no la que recibirá tu dispositivo: el móvil y el cable negocian entre sí y solo se usa lo que ambos admiten. Un móvil que carga a 25 o 30 W no irá más rápido con 65 W; en cambio, un portátil pequeño puede beneficiarse. Si usas varios puertos a la vez, la potencia suele repartirse, así que comprueba cuánto queda para cada uno.",
+      "El cable importa tanto como el cargador. Para 65 W conviene un cable USB-C preparado para esa potencia, y muchos cables de regalo o muy baratos no la admiten.",
+      "Por seguridad, compra cargadores de marca reconocida y con las marcas de conformidad que correspondan, porque una mala fabricación puede sobrecalentarse. Desconfía también de los «cargadores» que se anuncian con funciones ocultas, como cámaras o micrófonos para grabar sin que se note: no los recomendamos, y grabar a personas sin su conocimiento puede ser ilegal.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar al elegir un cargador USB-C",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Potencia",
+          "Vatios que admite tu dispositivo"
+        ],
+        [
+          "Puertos",
+          "Cuántos y cómo se reparte la potencia"
+        ],
+        [
+          "Cable",
+          "Preparado para la potencia que quieres usar"
+        ],
+        [
+          "Marca y seguridad",
+          "Fabricante reconocido y marcas de conformidad"
+        ],
+        [
+          "Vendedor",
+          "Quién vende y envía, y la garantía"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
