@@ -524,7 +524,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
-                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8) + 1, [], slug)} className="!my-0 !rounded-none" />}
+                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), ["kindle"], slug)} className="!my-0 !rounded-none" />}
               </Fragment>
             ))}
           </div>
@@ -533,7 +533,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine accentOverride={config.accent} />
-                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8) + 1, [], slug)} />}
+                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), ["kindle"], slug)} />}
               </Fragment>
             ))}
           </div>
@@ -546,7 +546,7 @@ export default function SectionPage({ slug }) {
                   lead={idx === 0 && !hasActiveFilter}
                   accentOverride={config.accent}
                 />
-                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8) + 1, [], slug)} className="col-span-full" />}
+                {!esSensible(slug) && idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), ["kindle"], slug)} className="col-span-full" />}
               </Fragment>
             ))}
           </div>
@@ -591,7 +591,7 @@ export default function SectionPage({ slug }) {
         )}
 
         <CoffeeDonateInline />
-      {!esSensible(slug) && <AmazonBlock promo={promoSeq(0, [], slug)} />}
+      <AmazonBlock promo="kindle" />
       </main>
 
       {showTop && (

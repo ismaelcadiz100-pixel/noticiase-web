@@ -481,7 +481,7 @@ export default function Noticia() {
 
               <NewsInsights article={article} members={clusterMembers} />
 
-              {!sensible && <AmazonBlock promo={promoSeq(1, [], seccionAnuncio)} className="my-0" />}
+              {!sensible && <AmazonBlock promo={promoSeq(0, ["prime", "audible"], seccionAnuncio)} className="my-0" />}
 
               {/* CTA principal con dominio verificado */}
               <div
@@ -613,7 +613,7 @@ export default function Noticia() {
 
 
 
-            {!sensible && <AmazonBlock promo={promoSeq(0, [], seccionAnuncio)} />}
+            <AmazonBlock promo="prime" />
 
             <CoffeeDonateInline />
 
@@ -633,7 +633,7 @@ export default function Noticia() {
 
           </article>
         )}
-      {!sensible && <AmazonBlock promo={promoSeq(2, [], seccionAnuncio)} />}
+      <AmazonBlock promo="audible" />
       </main>
       <Footer />
     </div>
