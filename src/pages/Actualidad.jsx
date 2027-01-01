@@ -7,7 +7,7 @@ import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
 import AmazonBlock from "../components/AmazonBlock.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
-import { ACTUALIDAD_ARTICLES, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
+import { ACTUALIDAD_ARTICLES, esIndexable, getActualidadBySlug, mergeArticles } from "../data/actualidad.js";
 import { useAutomaticIndexState, useAutomaticPiece } from "../lib/automaticPieces.js";
 import { loadSwgBasic } from "../lib/swg.js";
 import { SITE_CONFIG } from "../config/site.js";
@@ -56,12 +56,15 @@ export default function Actualidad() {
     speakerRef.current?.stop();
 
     if (article) {
+      // Pieza diaria automática: hasta conocer el índice se deja el robots del HTML prerenderizado.
+      if (article.automatica && !automaticLoaded) return undefined;
       applySectionSEO({
         title: `${article.titulo} | NOTICIASE 24 H`,
         description: article.resumen,
         path: `/actualidad/${article.slug}`,
         section: "Redacción Propia",
         ogImage: articleImage(article),
+        noindex: !esIndexable(article, allArticles),
       });
       const ldId = "seo-actualidad-ld";
       let el = document.getElementById(ldId);
@@ -97,7 +100,7 @@ export default function Actualidad() {
       section: "Redacción Propia",
       count: ACTUALIDAD_ARTICLES.length,
     });
-  }, [article, slug, pieceLoading]);
+  }, [article, slug, pieceLoading, automaticLoaded]);
 
   function handleSpeak() {
     if (!article || !isTtsSupported()) return;

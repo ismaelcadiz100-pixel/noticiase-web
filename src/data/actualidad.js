@@ -1707,6 +1707,24 @@ export function mergeArticles(automaticas = []) {
   return [...fechadas, ...ARTICULOS_FIJOS].filter((a) => !vistos.has(a.slug) && vistos.add(a.slug));
 }
 
+// Piezas diarias automáticas (luz, BOE, generación…): el slug acaba en la fecha (AAAA-MM-DD). Todas las de una misma
+// serie son casi iguales, así que solo la más reciente de cada serie se deja indexable; las demás siguen
+// accesibles en la web pero llevan noindex y no van a los sitemaps.
+export function serieDePieza(slug) {
+  const m = /^(.+)-\d{4}-\d{2}-\d{2}$/.exec(String(slug || ""));
+  return m ? m[1] : null;
+}
+
+export function esIndexable(art, todas = []) {
+  if (!art?.automatica) return true;
+  const serie = serieDePieza(art.slug);
+  if (!serie) return true;
+  const t = new Date(art.fechaPublicacion || 0).getTime();
+  return !todas.some(
+    (o) => o.slug !== art.slug && o.automatica && serieDePieza(o.slug) === serie && new Date(o.fechaPublicacion || 0).getTime() > t
+  );
+}
+
 export function getActualidadBySlug(slug) {
   return ACTUALIDAD_ARTICLES.find((a) => a.slug === slug) || null;
 }

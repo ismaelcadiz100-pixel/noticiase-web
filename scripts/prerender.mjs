@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { esIndexable } from "../src/data/actualidad.js";
 import { ALL_ARTICLES as ACTUALIDAD_ARTICLES, AUTOMATIC_PIECES } from "./lib/all-articles.mjs";
 import { SECTIONS } from "../src/config/sections.js";
 import { articleImage, buildArticleJsonLd, getRelatedArticles, wasUpdated, absoluteUrl } from "../src/lib/ownArticles.js";
@@ -246,6 +247,7 @@ function main() {
         routePath: `/actualidad/${art.slug}`,
         ogImage: articleImage(art),
         ogType: "article",
+        noindex: !esIndexable(art, ACTUALIDAD_ARTICLES),
         jsonLd: buildArticleJsonLd(art, { baseUrl: BASE_URL, sectionLabel: sec?.label }),
         bodyHtml: artBody,
       })

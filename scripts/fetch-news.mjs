@@ -26,6 +26,7 @@ import { decodeFeedBytes, hasBrokenText, resolveFeedLink } from "./lib/decode-fe
 import { refreshSpainUtilities } from "./fetch-spain-utilities.mjs";
 import { extractYouTubeVideoId } from "./lib/youtube.mjs";
 import { ensureOgCards } from "./generate-og.mjs";
+import { esIndexable } from "../src/data/actualidad.js";
 import { ALL_ARTICLES as ACTUALIDAD_ARTICLES } from "./lib/all-articles.mjs";
 import { getSpainUtilityFreshness } from "../src/lib/sourceFreshness.js";
 import { filterFreshClusters } from "../src/lib/newsFreshness.js";
@@ -1022,6 +1023,7 @@ async function main() {
   const newsCutoff = Date.now() - 48 * 60 * 60 * 1000;
   const eligibleNewsArticles = ACTUALIDAD_ARTICLES.filter((art) => {
     if (art.esNoticia !== true) return false;
+    if (!esIndexable(art, ACTUALIDAD_ARTICLES)) return false;
     const published = new Date(art.fechaPublicacion || "").getTime();
     return Number.isFinite(published) && published <= Date.now() + 10 * 60 * 1000 && published >= newsCutoff;
   });
@@ -1045,7 +1047,7 @@ async function main() {
   ];
 
   let articlesXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
-  for (const art of ACTUALIDAD_ARTICLES) {
+  for (const art of ACTUALIDAD_ARTICLES.filter((a) => esIndexable(a, ACTUALIDAD_ARTICLES))) {
     const imgPath = art.imagen || `/og/${art.slug}.png`;
     const articleLastmod = toW3cSec(art.fechaActualizacion || art.fechaPublicacion).slice(0, 10) || todayStr;
     articlesXml += `  <url>\n    <loc>${BASE_URL}/actualidad/${escXml(art.slug)}</loc>\n    <lastmod>${articleLastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n    <image:image>\n      <image:loc>${BASE_URL}${escXml(imgPath)}</image:loc>\n      <image:title>${escXml(cleanNewsTitle(art.titulo))}</image:title>\n    </image:image>\n  </url>\n`;
