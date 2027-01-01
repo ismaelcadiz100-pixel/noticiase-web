@@ -863,6 +863,71 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-mini-camara-power-bank-1080p-que-dice-la-ley-antes-de-comprarla",
+    "relacionadas": [
+      "guia-tarjeta-microsd-que-comprar-netac-128gb"
+    ],
+    "titulo": "Mini cámara con batería externa de 5000 mAh y grabación 1080p: qué dice la ley en España antes de comprar una cámara oculta",
+    "resumen": "Qué dice la ficha de una mini cámara 1080p con batería externa de 5000 mAh, qué límites legales tiene grabar a otras personas en España y qué comprobar antes de comprarla. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0H7XGV1BY",
+      "nombre": "Mini cámara con batería externa de 5000 mAh, 1080p"
+    },
+    "fechaPublicacion": "2027-01-01T00:55:00Z",
+    "fechaActualizacion": "2027-01-01T00:55:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "La ficha describe una mini cámara de 1080p a 30 fotogramas, con batería de 5000 mAh que también carga otros dispositivos, visión nocturna infrarroja y ranura microSD de hasta 128 GB.",
+      "Grabar a otras personas a escondidas en espacios privados puede ser delito en España: úsala solo en lo tuyo, con aviso y sin captar la intimidad ajena.",
+      "Es de un vendedor externo con pocas opiniones: revisa garantía y devoluciones antes de comprar."
+    ],
+    "parrafos": [
+      "Las minicámaras con forma de batería externa se venden como cámaras de seguridad discretas para casa, viajes o el coche. Antes de comprar una conviene entender qué ofrece y, sobre todo, qué se puede hacer legalmente con ella. Esta guía repasa la ficha pública y los límites legales básicos.",
+      "Según la ficha de Amazon, es una cámara de 1080p a 30 fotogramas por segundo que guarda clips automáticos de 20 minutos en una tarjeta microSD de hasta 128 GB, con grabación en bucle que borra lo más antiguo cuando se llena. Incorpora visión nocturna infrarroja con un alcance indicado de cinco metros, un ángulo de visión de 90 grados y una batería de 5000 mAh que, según el vendedor, permite grabar más de 17 horas y cargar un móvil. La ficha también indica que no graba audio y que no es resistente al agua, así que es para interior.",
+      "El punto importante es el legal. En España, captar imágenes de otras personas sin que lo sepan en lugares donde tienen una expectativa razonable de intimidad, como un baño, un dormitorio, un vestuario o la vivienda de un tercero, puede constituir un delito contra la intimidad. Colocar una cámara oculta para vigilar a una pareja, un inquilino, un vecino o un empleado sin informarles es un riesgo penal y también puede infringir la normativa de protección de datos.",
+      "Si quieres usarla de forma legítima, piensa en tu propio espacio: vigilar una vivienda vacía, vigilar a tu mascota o grabar tu coche aparcado. Aun así, si la cámara capta una zona común, la calle o a terceros, debes señalizarlo con un cartel de zona videovigilada y cumplir las obligaciones de protección de datos. En el trabajo, informar a la plantilla es obligatorio. Nunca la uses para grabar a alguien que no lo sabe en un espacio privado.",
+      "Desde el punto de vista técnico, comprueba que la tarjeta microSD admite la capacidad que necesitas, que la batería cumple lo que promete y que puedes descargar los vídeos con facilidad. La ficha indica que el vendedor es externo a Amazon y que tiene pocas valoraciones, así que mira la garantía y el plazo de devolución. No hemos probado el producto y no podemos confirmar ni la calidad de imagen ni la autonomía reales.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. Si tienes dudas sobre un uso concreto, consulta a un abogado o a la Agencia Española de Protección de Datos."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar antes de comprar una minicámara",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Uso legal",
+          "Solo en tu propio espacio, con cartel si capta zonas comunes o a terceros"
+        ],
+        [
+          "Grabación",
+          "Resolución, ranura microSD y si graba audio"
+        ],
+        [
+          "Batería",
+          "Autonomía real y si sirve como cargador"
+        ],
+        [
+          "Vendedor",
+          "Garantía, devolución y soporte"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Agencia Española de Protección de Datos (AEPD)",
+        "url": "https://www.aepd.es/"
+      }
+    ]
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
