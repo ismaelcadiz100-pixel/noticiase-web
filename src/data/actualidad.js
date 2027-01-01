@@ -994,6 +994,66 @@ const GUIAS_BASE = [
     ]
   },
   {
+    "slug": "guia-reloj-digital-casio-f-91w-clasico-que-mirar",
+    "relacionadas": [
+      "guia-camara-vigilancia-wifi-interior-tapo-c210-que-mirar"
+    ],
+    "titulo": "Casio F-91W: el reloj digital clásico, qué ofrece y qué comprobar antes de comprarlo",
+    "resumen": "Qué dice la ficha del reloj digital Casio Classic F-91W (cronómetro de 1/100 s, alarma diaria, señal horaria, calendario automático), por qué sigue siendo un clásico y qué comprobar al comprarlo online. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "moda",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B086RQHJQM",
+      "nombre": "Casio Classic F-91W, reloj digital de cuarzo"
+    },
+    "fechaPublicacion": "2027-01-01T01:35:00Z",
+    "fechaActualizacion": "2027-01-01T01:35:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, es un reloj de cuarzo resistente al agua con cronómetro de 1/100 de segundo, alarma diaria, señal horaria, calendario automático y formato de 12 o 24 horas.",
+      "Es un reloj sencillo y ligero, sin conexión ni aplicaciones: no necesita carga ni móvil.",
+      "Hay muchas versiones y vendedores del mismo modelo: comprueba el código exacto, quién lo vende y la garantía."
+    ],
+    "parrafos": [
+      "El Casio F-91W es uno de los relojes digitales más reconocibles que existen. Su diseño apenas ha cambiado en décadas y sigue siendo una opción sencilla, ligera y asequible frente a los relojes inteligentes. Esta guía repasa lo que dice la ficha pública de la versión Classic F91W y qué conviene comprobar al comprarlo.",
+      "Según la ficha de Amazon, es un reloj de cuarzo resistente al agua, con cronómetro de 1/100 de segundo, alarma diaria, señal horaria cada hora, calendario automático y formato de hora de 12 o 24 horas. Indica también un fondo de caja de acero inoxidable. Son funciones básicas que cubren lo que mucha gente necesita: ver la hora, cronometrar y despertarse.",
+      "Conviene matizar lo de la resistencia al agua. En relojes de este tipo suele significar que aguanta salpicaduras y lluvia, no que sirva para bucear ni para nadar con él en profundidad; comprueba en la ficha y en el manual la indicación exacta. Al ser de cuarzo y sin conectividad, no hay que cargarlo ni emparejarlo con el móvil, y tampoco te notifica nada, algo que hay quien valora como una ventaja.",
+      "A la hora de comprarlo, fíjate en que existen muchas versiones del mismo modelo, con distintos colores, correas y referencias, y que en Amazon lo venden tanto Casio como vendedores externos con precios diferentes. Comprueba la referencia exacta, quién vende y envía el producto, y la garantía. Desconfía de precios muy por debajo de los habituales.",
+      "Si buscas algo más, como pantalla iluminada, resistencia al agua mayor o conexión con el móvil, hay otros relojes de la misma marca y de otras. Pero si lo que quieres es un reloj sencillo y fiable para el día a día, el F-91W es una opción conocida.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar al comprar un reloj digital clásico",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Referencia",
+          "El código exacto del modelo, color y correa"
+        ],
+        [
+          "Resistencia al agua",
+          "Qué significa en el manual: salpicaduras, no buceo"
+        ],
+        [
+          "Vendedor",
+          "Casio, Amazon o un vendedor externo, y garantía"
+        ],
+        [
+          "Funciones",
+          "Cronómetro, alarma, señal horaria y calendario"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
