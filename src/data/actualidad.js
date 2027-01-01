@@ -1567,6 +1567,72 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-libro-manual-del-espia-carlos-alonso-martin-que-mirar",
+    "relacionadas": [
+      "guia-libro-espias-calder-walton-guerra-inteligencia-este-oeste"
+    ],
+    "titulo": "«Manual del Espía», de Carlos Alonso Martin: qué mirar antes de comprarlo",
+    "resumen": "Ficha del libro «Manual del Espía: Tácticas, Estrategias y Futuro del Espionaje», de Carlos Alonso Martin (edición independiente, 2024): datos de la edición y cautelas. Contiene un enlace de afiliado de Amazon; no hemos leído el libro.",
+    "categoria": "cultura",
+    "etiqueta": "Guía de lectura",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Ficha con enlace de afiliado · redactada con ayuda de IA, sin reseña propia del libro",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0DGXT9MRH",
+      "nombre": "«Manual del Espía», de Carlos Alonso Martin"
+    },
+    "fechaPublicacion": "2027-01-01T05:25:00Z",
+    "fechaActualizacion": "2027-01-01T05:25:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Autor: Carlos Alonso Martin; publicado el 12 de septiembre de 2024 en edición independiente (autopublicada).",
+      "Tapa blanda en español de 240 páginas (ISBN-13 979-8339107439); también existe en Kindle y tapa dura.",
+      "Es una obra divulgativa sobre espionaje: conviene leer la sinopsis y compararla con libros de historiadores antes de comprar."
+    ],
+    "parrafos": [
+      "«Manual del Espía: Tácticas, Estrategias y Futuro del Espionaje» es un libro de Carlos Alonso Martin publicado en septiembre de 2024. Esta ficha recoge los datos que figuran en la página del producto; no hemos leído el libro y no incluimos reseña propia.",
+      "Según la ficha de Amazon, la edición en tapa blanda tiene 240 páginas, mide unos 14 x 21,6 cm, pesa unos 372 gramos y su editorial es «Independently published», es decir, una edición autopublicada. Amazon lo clasifica en historia militar, historia del siglo XX y XXI y psicología. Existen también versiones Kindle y en tapa dura.",
+      "Al ser una edición independiente, no ha pasado necesariamente por el control editorial de una editorial tradicional. No es un defecto en sí mismo, pero conviene leer la sinopsis, las primeras páginas disponibles y las opiniones de otros lectores antes de decidir. Si buscas una obra de referencia histórica, puedes compararla con la ficha que publicamos del libro «Espías», de Calder Walton.",
+      "Esta página no muestra precio, valoraciones ni la portada del libro, porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha. El enlace es de afiliado: si compras a través de él, NOTICIASE puede recibir una comisión sin coste extra para ti."
+    ],
+    "tabla": {
+      "caption": "Datos de la edición según la ficha de Amazon",
+      "headers": [
+        "Dato",
+        "Valor"
+      ],
+      "rows": [
+        [
+          "Autor",
+          "Carlos Alonso Martin"
+        ],
+        [
+          "Editorial",
+          "Independently published (autopublicación)"
+        ],
+        [
+          "Publicación",
+          "12 de septiembre de 2024"
+        ],
+        [
+          "Formato y páginas",
+          "Tapa blanda, 240 páginas"
+        ],
+        [
+          "Idioma",
+          "Español"
+        ],
+        [
+          "ISBN-13",
+          "979-8339107439"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
