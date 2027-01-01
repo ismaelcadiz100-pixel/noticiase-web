@@ -1,5 +1,472 @@
 [
   {
+    "slug": "boe-2027-01-01",
+    "titulo": "BOE del viernes 1 de enero: 87 publicaciones",
+    "resumen": "El Boletín Oficial del Estado n.º 1 del viernes 1 de enero publica 87 textos.",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-01T06:48:48.725Z",
+    "fechaActualizacion": "2027-01-01T06:48:48.725Z",
+    "tiempoLectura": "5 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "CONSEJO GENERAL DEL PODER JUDICIAL: Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Luis Miguel Rodríguez Fernández",
+      "CONSEJO GENERAL DEL PODER JUDICIAL: Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria anticipada de la Magistrada doña Cristina…",
+      "MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN: Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 13 de noviembre de 2026"
+    ],
+    "parrafos": [
+      "El BOE n.º 1 del viernes 1 de enero reúne 87 publicaciones. Por secciones: II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (18); II. Autoridades y personal. - B. Oposiciones y concursos (7); III. Otras disposiciones (62).",
+      "Hoy no hay disposiciones generales. En la tabla de abajo están las primeras publicaciones del día, con el organismo que las firma.",
+      "Los organismos con más publicaciones hoy son: Ministerio de la presidencia, justicia y relaciones con las cortes (32), Universidades (14), Ministerio para la transición ecológica y el reto demográfico (9), Consejo general del poder judicial (7), Ministerio de educación, formación profesional y deportes (6).",
+      "Entre las publicaciones destacadas del día figuran: Consejo General del Poder Judicial: «Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Luis Miguel Rodríguez Fernández»; Consejo General del Poder Judicial: «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria anticipada de la Magistrada doña Cristina Fernández Gil»; Ministerio de Agricultura, Pesca y Alimentación: «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 13 de noviembre de 2026»; Ministerio de Política Territorial y Memoria Democrática: «Resolución de 22 de diciembre de 2026, de la Delegación del Gobierno en la Comunidad Autónoma de Cataluña, por la que se dispone el cese de don Pere Parramón Rubio como Subdelegado del Gobierno en Girona»; Ministerio de Política Territorial y Memoria Democrática: «Resolución de 21 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 10 de noviembre de 2026»; Ministerio para la Transición Ecológica y el Reto Demográfico: «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 5 de noviembre de 2026»; Ministerio de Cultura: «Resolución de 17 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 26 de octubre de 2026, en el Instituto Nacional de las Artes Escénicas y de la…»; Ministerio de Economía, Comercio y Empresa: «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 6 de noviembre de 2026»; Ministerio de Sanidad: «Corrección de errores en la Resolución de 15 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Sanitario: Médico/a de Emergencias»; Ministerio para la Transformación Digital y de la Función Pública: «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 20 de octubre de 2026»; Universidades: «Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Catedrático de Universidad a don Josep María Ramón Muñoz»; Universidades: «Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesora Titular de Universidad a doña Ana Isabel Foulquié Rubio».",
+      "Por tipo de texto, según el título oficial de cada publicación, el boletín del día incluye 79 resoluciones, 13 convenios. Un texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, así que las cifras no tienen por qué sumar el total.",
+      "El BOE ordena lo que publica en secciones: la II, de autoridades y personal; la III, de otras disposiciones. Cada una tiene su propia pieza automática del día, con los títulos oficiales organismo por organismo, cuando hay textos suficientes.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del viernes 1 de enero. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "CONSEJO GENERAL DEL PODER JUDICIAL",
+          "Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Luis Miguel Rodríguez Fernández"
+        ],
+        [
+          "CONSEJO GENERAL DEL PODER JUDICIAL",
+          "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria anticipada de la Magistrada doña Cristina Fernández Gil"
+        ],
+        [
+          "MINISTERIO DE AGRICULTURA, PESCA Y ALIMENTACIÓN",
+          "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 13 de noviembre de 2026"
+        ],
+        [
+          "MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA",
+          "Resolución de 22 de diciembre de 2026, de la Delegación del Gobierno en la Comunidad Autónoma de Cataluña, por la que se dispone el cese de don Pere Parramón Rubio como Subdelegado del Gobierno en Girona"
+        ],
+        [
+          "MINISTERIO DE POLÍTICA TERRITORIAL Y MEMORIA DEMOCRÁTICA",
+          "Resolución de 21 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 10 de noviembre de 2026"
+        ],
+        [
+          "MINISTERIO PARA LA TRANSICIÓN ECOLÓGICA Y EL RETO DEMOGRÁFICO",
+          "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 5 de noviembre de 2026"
+        ],
+        [
+          "MINISTERIO DE CULTURA",
+          "Resolución de 17 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 26 de octubre de 2026, en el Instituto Nacional de las Artes Escénicas y de la Música"
+        ],
+        [
+          "MINISTERIO DE ECONOMÍA, COMERCIO Y EMPRESA",
+          "Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 6 de noviembre de 2026"
+        ],
+        [
+          "MINISTERIO DE SANIDAD",
+          "Corrección de errores en la Resolución de 15 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Sanitario: Médico/a de Emergencias"
+        ],
+        [
+          "MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA",
+          "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 20 de octubre de 2026"
+        ],
+        [
+          "UNIVERSIDADES",
+          "Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Catedrático de Universidad a don Josep María Ramón Muñoz"
+        ],
+        [
+          "UNIVERSIDADES",
+          "Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesora Titular de Universidad a doña Ana Isabel Foulquié Rubio"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 1 (viernes 1 de enero)",
+        "url": "https://www.boe.es/boe/dias/2027/01/01/"
+      },
+      {
+        "nombre": "Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-4"
+      },
+      {
+        "nombre": "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-5"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-6"
+      },
+      {
+        "nombre": "Resolución de 22 de diciembre de 2026, de la Delegación del Gobierno en la Comunidad…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-7"
+      }
+    ],
+    "datos": {
+      "fecha": "2027-01-01",
+      "numero": "1",
+      "total": 87
+    }
+  },
+  {
+    "slug": "boe-ii-2027-01-01",
+    "titulo": "BOE del viernes 1 de enero: 25 publicaciones en «Autoridades y personal»",
+    "resumen": "El BOE n.º 1 del viernes 1 de enero publica 25 textos en la sección II («Autoridades y personal») de 10 organismos; el primero es «Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-01T06:48:48.725Z",
+    "fechaActualizacion": "2027-01-01T06:48:48.725Z",
+    "tiempoLectura": "5 min",
+    "imagen": "/img/piezas/boe-ii-2027-01-01.svg",
+    "claves": [
+      "25 textos publicados en la sección II (Autoridades y personal).",
+      "Organismos con más textos: Universidades (10), Administración Local (5), Consejo General del Poder Judicial (2).",
+      "Tipos más frecuentes: 22 resoluciones."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 1 del viernes 1 de enero publica 25 textos en la sección II, «Autoridades y personal», repartidos entre 10 organismos. Los que más firman son Universidades (10), Administración Local (5), Consejo General del Poder Judicial (2).",
+      "La sección II se divide en dos apartados: el A recoge nombramientos, situaciones e incidencias del personal de las administraciones, y el B, las oposiciones y concursos, con sus convocatorias, listas de admitidos y tribunales. Es la sección que miran quienes preparan unas oposiciones, porque los plazos de solicitud empiezan a contar desde la publicación en el BOE.",
+      "Por tipo de texto, según el título oficial de cada publicación: 22 resoluciones. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Universidades publica 10 textos: «Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Catedrático de Universidad a don Josep María Ramón Muñoz»; «Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesora Titular de Universidad a doña Ana Isabel Foulquié Rubio»; «Resolución de 22 de diciembre de 2026, de la Universidad de Murcia, por la que se nombran Profesoras y Profesores Titulares de Universidad»; «Resolución de 22 de diciembre de 2026, de la Universidad del País Vasco/Euskal Herriko Unibertsitatea, por la que se nombra Profesora Titular de Universidad a doña Haizea González Barrio»; y 6 más.",
+      "Administración Local publica 5 textos: «Resolución de 15 de diciembre de 2026, del Ayuntamiento de Pozuelo de Alarcón (Madrid), referente a la convocatoria para proveer puesto de trabajo por el sistema de libre designación»; «Resolución de 15 de diciembre de 2026, del Ayuntamiento de Rivas-Vaciamadrid (Madrid), referente a la convocatoria para proveer puestos de trabajo por el sistema de libre designación»; «Resolución de 22 de diciembre de 2026, del Ayuntamiento de Palencia, referente a la convocatoria para proveer puesto de trabajo por el sistema de libre designación»; «Resolución de 23 de diciembre de 2026, del Ayuntamiento de Barakaldo (Bizkaia), referente a la convocatoria para proveer puestos de trabajo por el sistema de libre designación»; y otro más.",
+      "Consejo General del Poder Judicial publica 2 textos: «Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Luis Miguel Rodríguez Fernández»; «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria anticipada de la Magistrada doña Cristina Fernández Gil».",
+      "Ministerio de Política Territorial y Memoria Democrática publica 2 textos: «Resolución de 22 de diciembre de 2026, de la Delegación del Gobierno en la Comunidad Autónoma de Cataluña, por la que se dispone el cese de don Pere Parramón Rubio como Subdelegado del Gobierno en Girona»; «Resolución de 21 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 10 de noviembre de 2026».",
+      "Ministerio de Agricultura, Pesca y Alimentación publica 1 texto: «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 13 de noviembre de 2026».",
+      "Ministerio de Cultura publica 1 texto: «Resolución de 17 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 26 de octubre de 2026, en el Instituto Nacional de las Artes Escénicas y de la Música».",
+      "Ministerio de Economía, Comercio y Empresa publica 1 texto: «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 6 de noviembre de 2026».",
+      "Ministerio de Sanidad publica 1 texto: «Corrección de errores en la Resolución de 15 de diciembre de 2026, del Instituto Nacional de Gestión Sanitaria, por la que se nombra personal estatutario fijo de la categoría de Titulado/a Sanitario: Médico/a de Emergencias».",
+      "Ministerio para la Transformación Digital y de la Función Pública publica 1 texto: «Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 20 de octubre de 2026».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección II del BOE del viernes 1 de enero, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Universidades",
+          "10"
+        ],
+        [
+          "Administración Local",
+          "5"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "2"
+        ],
+        [
+          "Ministerio de Política Territorial y Memoria Democrática",
+          "2"
+        ],
+        [
+          "Ministerio de Agricultura, Pesca y Alimentación",
+          "1"
+        ],
+        [
+          "Ministerio de Cultura",
+          "1"
+        ],
+        [
+          "Ministerio de Economía, Comercio y Empresa",
+          "1"
+        ],
+        [
+          "Ministerio de Sanidad",
+          "1"
+        ],
+        [
+          "Ministerio para la Transformación Digital y de la Función Pública",
+          "1"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 1 (viernes 1 de enero)",
+        "url": "https://www.boe.es/boe/dias/2027/01/01/"
+      },
+      {
+        "nombre": "Acuerdo de 19 de mayo de 2026, de la Comisión Permanente del Consejo General del Poder…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-4"
+      },
+      {
+        "nombre": "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-5"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-6"
+      },
+      {
+        "nombre": "Resolución de 22 de diciembre de 2026, de la Delegación del Gobierno en la Comunidad…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-7"
+      }
+    ],
+    "datos": {
+      "fecha": "2027-01-01",
+      "seccion": "II",
+      "total": 25
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del viernes 1 de enero: 25 publicaciones en «Autoridades y personal»"
+  },
+  {
+    "slug": "boe-iii-2027-01-01",
+    "titulo": "BOE del viernes 1 de enero: 62 publicaciones en «Otras disposiciones»",
+    "resumen": "El BOE n.º 1 del viernes 1 de enero publica 62 textos en la sección III («Otras disposiciones») de 10 organismos; el primero es «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se dejan sin efecto los acuerdos de…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-01T06:48:48.725Z",
+    "fechaActualizacion": "2027-01-01T06:48:48.725Z",
+    "tiempoLectura": "8 min",
+    "imagen": "/img/piezas/boe-iii-2027-01-01.svg",
+    "claves": [
+      "62 textos publicados en la sección III (Otras disposiciones).",
+      "Organismos con más textos: Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (32), Ministerio para la Transición Ecológica y el Reto Demográfico (8), Ministerio de Educación, Formación Profesional y Deportes (6).",
+      "Tipos más frecuentes: 57 resoluciones, 13 convenios."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 1 del viernes 1 de enero publica 62 textos en la sección III, «Otras disposiciones», repartidos entre 10 organismos. Los que más firman son Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (32), Ministerio para la Transición Ecológica y el Reto Demográfico (8), Ministerio de Educación, Formación Profesional y Deportes (6).",
+      "La sección III agrupa lo que no es una norma general ni una cuestión de personal: convenios entre administraciones, resoluciones de ayudas y subvenciones, premios, convenios colectivos, homologaciones, registros y correcciones de errores. Son textos de menor alcance general, pero a menudo muy concretos para quien los necesita, como las empresas incluidas en un convenio o los beneficiarios de una ayuda.",
+      "Por tipo de texto, según el título oficial de cada publicación: 57 resoluciones, 13 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 32 textos: «Resolución de 10 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación del registrador de la propiedad de San Bartolomé de Tirajana n.º 2, por la que se deniega la práctica de un…»; «Resolución de 10 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación del registrador de la propiedad de San Bartolomé de Tirajana n.º 2, por la que se deniega la práctica de un…»; «Resolución de 10 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación del registrador de la propiedad de San Bartolomé de Tirajana n.º 2, por la que se deniega la práctica de un…»; «Resolución de 10 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación del registrador de la propiedad de San Bartolomé de Tirajana n.º 2, por la que se deniega la práctica de un…»; y 28 más.",
+      "Ministerio para la Transición Ecológica y el Reto Demográfico publica 8 textos: «Resolución de 18 de diciembre de 2026, de la Dirección General del Agua, por la que se publica el Convenio con la Generalitat de Cataluña, para la financiación y construcción de las ITAM de Tordera II Foix»; «Resolución de 15 de diciembre de 2026, de la Confederación Hidrográfica del Miño-Sil, O.A., por la que se publica el Convenio con la Asociación de Traídas de Agua, para la realización de un estudio sobre el régimen económico del uso del agua»; «Resolución de 2 de diciembre de 2026, de la Dirección General de Biodiversidad, Bosques y Desertificación, por la que se actualiza el Inventario español de zonas húmedas, integrando la modificación de la delimitación cartográfica de 27 humedales y la…»; «Resolución de 1 de diciembre de 2026, de la Dirección General de Calidad y Evaluación Ambiental, por la que se formula informe de impacto ambiental del proyecto «Instalación de almacenamiento con baterías Aguasvivas, de 41,39 MW de potencia instalada, y para…»; y 4 más.",
+      "Ministerio de Educación, Formación Profesional y Deportes publica 6 textos: «Resolución de 18 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se concede el ingreso en la Real Orden del Mérito Deportivo, en sus diferentes categorías»; «Resolución de 15 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se publica el Convenio con el Centro de Formación Instituto Format, para la realización de acciones conjuntas que faciliten la formación e inserción laboral…»; «Resolución de 17 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Instituto de Educación Secundaria Rusadir de Melilla»; «Resolución de 17 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Instituto de Educación Secundaria Leopoldo Queipo de Melilla»; y 2 más.",
+      "Consejo General del Poder Judicial publica 5 textos: «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se dejan sin efecto los acuerdos de especialización de los antiguos Juzgados de Familia que constituyen la actual Sección de Familia, Infancia y…»; «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se dejan sin efecto los acuerdos de especialización de los antiguos Juzgados de Familia que constituyen la actual Sección de Familia, Infancia y…»; «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se dejan sin efecto los acuerdos de especialización de los antiguos Juzgados de Familia que constituyen la actual Sección de Familia, Infancia y…»; «Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se modifican los acuerdos de especialización de las plazas de la Sección de Familia, Infancia y Capacidad de los Tribunales de Instancia de…»; y otro más.",
+      "Universidades publica 4 textos: «Resolución de 19 de octubre de 2026, de la Universidad de Vic-Universidad Central de Catalunya, por la que se publica el plan de estudios de Máster Universitario en Asistencia y Gestión en las Emergencias Extrahospitalarias»; «Resolución de 19 de octubre de 2026, de la Universidad de Vic-Universidad Central de Catalunya, por la que se publica el plan de estudios de Máster Universitario en Biomedical Research and Industry»; «Resolución de 19 de octubre de 2026, de la Universidad de Vic-Universidad Central de Catalunya, por la que se publica el plan de estudios de Máster Universitario en Gestión de Datos y Transformación Empresarial»; «Resolución de 19 de noviembre de 2026, de la Universidad de Huelva, por la que se publica el plan de estudios de Máster Universitario en Atención a las Personas con Necesidades Específicas de Apoyo Educativo desde una Mirada Inclusiva».",
+      "Ministerio de Ciencia, Innovación y Universidades publica 2 textos: «Resolución de 18 de diciembre de 2026 de la Agencia Estatal Consejo Superior de Investigaciones Científicas, M.P., por la que se publica el Convenio entre el Centro Andaluz de Investigación en Biología Molecular y Medicina Regenerativa, la Universidad de…»; «Resolución de 18 de diciembre de 2026, de la Presidencia de la Agencia Estatal Consejo Superior de Investigaciones Científicas, M.P., por la que se publica el Convenio con la Universidad de Zaragoza, la Universidad de Oviedo, la Universitat Autònoma de…».",
+      "Ministerio de Transportes y Movilidad Sostenible publica 2 textos: «Resolución de 23 de noviembre de 2026, de la Entidad Pública Empresarial ENAIRE, por la que se publica el Convenio con Ingeniería y Economía del Transporte, S.M.E., M.P., SA, y Servicios y Estudios para la Navegación Aérea y la Seguridad Aeronáutica, S.M.E.,…»; «Resolución de 17 de diciembre de 2026, conjunta de las Subsecretarías de Transportes y Movilidad Sostenible y de Hacienda, sobre emisión y puesta en circulación de dos series de sellos de correo denominadas «Serie bàsica. - 2027. Bandera y Escudo. Principat…».",
+      "Ministerio de Asuntos Exteriores, Unión Europea y Cooperación publica 1 texto: «Resolución de 21 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre el Consorcio Centro Sefarad-Israel y la Federación de Comunidades Judías de España, para la organización de la VIII Cumbre de la Plataforma…».",
+      "Ministerio de Derechos Sociales, Consumo y Agenda 2030 publica 1 texto: «Resolución de 22 de diciembre de 2026, de la Secretaría de Estado de Derechos Sociales, por la que se corrigen errores en la de 26 de junio de 2026, por la que se inicia el procedimiento para la selección de operaciones de acompañamiento a recursos…».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección III del BOE del viernes 1 de enero, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "32"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "8"
+        ],
+        [
+          "Ministerio de Educación, Formación Profesional y Deportes",
+          "6"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "5"
+        ],
+        [
+          "Universidades",
+          "4"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "2"
+        ],
+        [
+          "Ministerio de Transportes y Movilidad Sostenible",
+          "2"
+        ],
+        [
+          "Ministerio de Asuntos Exteriores, Unión Europea y Cooperación",
+          "1"
+        ],
+        [
+          "Ministerio de Derechos Sociales, Consumo y Agenda 2030",
+          "1"
+        ],
+        [
+          "Ministerio de Hacienda",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 1 (viernes 1 de enero)",
+        "url": "https://www.boe.es/boe/dias/2027/01/01/"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-29"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-30"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-31"
+      },
+      {
+        "nombre": "Acuerdo de 22 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-32"
+      }
+    ],
+    "datos": {
+      "fecha": "2027-01-01",
+      "seccion": "III",
+      "total": 62
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del viernes 1 de enero: 62 publicaciones en «Otras disposiciones»"
+  },
+  {
+    "slug": "euribor-2026-12",
+    "titulo": "El euríbor a 12 meses sube en diciembre de 2026 y queda en el 3,335 %",
+    "resumen": "La media mensual del euríbor a 12 meses en diciembre de 2026 fue del 3,335 %, según el Banco Central Europeo: sube 0,021 puntos respecto a noviembre de 2026 (3,314 %).",
+    "categoria": "economia",
+    "etiqueta": "Datos · Euríbor",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-01T06:48:48.725Z",
+    "fechaActualizacion": "2027-01-01T06:48:48.725Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/img/piezas/euribor-2026-12.svg",
+    "claves": [
+      "Euríbor a 12 meses en diciembre de 2026: 3,335 % (noviembre de 2026: 3,314 %).",
+      "Hace un año (diciembre de 2025) estaba en el 2,267 %: sube 1,068 puntos en doce meses.",
+      "Hipoteca de ejemplo (150.000 €, 25 años, euríbor + 0,8): 802,96 € al mes frente a 716,57 € hace un año."
+    ],
+    "parrafos": [
+      "El Banco Central Europeo ha publicado la media mensual del euríbor a 12 meses de diciembre de 2026: 3,335 %. Sube 0,021 puntos respecto a noviembre de 2026, cuando fue del 3,314 %. Hace un año, en diciembre de 2025, estaba en el 2,267 %.",
+      "Para una hipoteca variable de 150.000 € pendientes a 25 años con un diferencial de 0,8 puntos que se revise ahora con este dato, la cuota mensual pasaría de 716,57 € (con el euríbor de diciembre de 2025, 2,267 %) a 802,96 €: unos 86,40 € más al mes, 1036,77 € al año. Es un ejemplo orientativo: cada banco aplica su diferencial, su fecha de revisión y sus redondeos.",
+      "En los plazos más cortos, la media de diciembre de 2026 fue del 3,138 % a seis meses y del 2,877 % a tres meses. Algunos préstamos y cuentas usan estos plazos como referencia.",
+      "En los 13 meses de la serie, de diciembre de 2025 a diciembre de 2026, el euríbor a 12 meses ha oscilado entre un máximo del 3,335 % (diciembre de 2026) y un mínimo del 2,221 % (febrero de 2026), con una media de 2,815 %. El dato de diciembre de 2026 está por encima de esa media en 0,520 puntos.",
+      "Para ver cuánto pesa cada décima, con la misma hipoteca de ejemplo (150.000 € a 25 años y euríbor más 0,8): con el euríbor en el 3,585 % la cuota sería de 823,97 € (+21,01 € al mes); con el euríbor en el 3,085 % la cuota sería de 782,25 € (−20,72 € al mes); con el euríbor en el 3,835 % la cuota sería de 845,27 € (+42,30 € al mes); con el euríbor en el 2,835 % la cuota sería de 761,82 € (−41,14 € al mes). Son cálculos de cuota con el sistema de amortización francés y sin comisiones ni seguros vinculados.",
+      "Qué hipotecas se ven afectadas: las variables se revisan periódicamente sumando al euríbor un diferencial pactado, y por eso su cuota cambia con el índice; las fijas mantienen el mismo tipo durante todo el contrato y no se ven afectadas, y las mixtas combinan un primer tramo fijo con un segundo tramo variable. El euríbor que se aplica en cada revisión es el que indica la escritura, que suele ser el de uno o dos meses antes de la fecha de revisión.",
+      "El euríbor lo calcula el European Money Markets Institute (EMMI) a partir de datos de un panel de bancos y se publica para varios plazos: una semana, uno, tres, seis y doce meses. El valor que se usa en las hipotecas es el de 12 meses y, como tipo oficial de referencia, se toma su media mensual, que es la que recoge el Banco Central Europeo en esta pieza.",
+      "El euríbor a 12 meses es el índice de referencia de la mayoría de las hipotecas variables en España. Las hipotecas se revisan cada seis o doce meses con el último dato publicado, por eso el efecto llega con retraso y depende de la fecha de revisión de cada contrato.",
+      "Esta pieza se genera automáticamente con el portal de datos del Banco Central Europeo (media mensual del euríbor), sin redacción humana. El dato oficial lo elabora el EMMI; el Banco de España publica también el valor como índice hipotecario oficial."
+    ],
+    "tabla": {
+      "caption": "Euríbor a 12 meses, media mensual (%). Fuente: Banco Central Europeo.",
+      "headers": [
+        "Mes",
+        "Euríbor 12 meses",
+        "Cambio mensual"
+      ],
+      "rows": [
+        [
+          "diciembre de 2026",
+          "3,335 %",
+          "+0,021"
+        ],
+        [
+          "noviembre de 2026",
+          "3,314 %",
+          "+0,075"
+        ],
+        [
+          "octubre de 2026",
+          "3,239 %",
+          "−0,008"
+        ],
+        [
+          "septiembre de 2026",
+          "3,247 %",
+          "+0,293"
+        ],
+        [
+          "agosto de 2026",
+          "2,954 %",
+          "+0,099"
+        ],
+        [
+          "julio de 2026",
+          "2,855 %",
+          "+0,057"
+        ],
+        [
+          "junio de 2026",
+          "2,798 %",
+          "−0,007"
+        ],
+        [
+          "mayo de 2026",
+          "2,804 %",
+          "+0,057"
+        ],
+        [
+          "abril de 2026",
+          "2,747 %",
+          "+0,182"
+        ],
+        [
+          "marzo de 2026",
+          "2,565 %",
+          "+0,344"
+        ],
+        [
+          "febrero de 2026",
+          "2,221 %",
+          "−0,024"
+        ],
+        [
+          "enero de 2026",
+          "2,245 %",
+          "−0,022"
+        ],
+        [
+          "diciembre de 2025",
+          "2,267 %",
+          "—"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Banco Central Europeo — Data Portal, euríbor a 12 meses (FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA)",
+        "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA"
+      },
+      {
+        "nombre": "Banco de España — Tipos de interés de referencia hipotecaria",
+        "url": "https://www.bde.es/wbe/es/estadisticas/temas/tipos-interes/"
+      }
+    ],
+    "datos": {
+      "mes": "2026-12",
+      "valor": 3.3348182,
+      "anterior": 3.3139048
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: El euríbor a 12 meses sube en diciembre de 2026 y queda en el 3,335 %"
+  },
+  {
     "slug": "precio-luz-2027-01-01",
     "titulo": "Precio de la luz del viernes 1 de enero: la hora más barata es de 10 a 11 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el viernes 1 de enero es de 0,1355 €/kWh, según Red Eléctrica. La hora más barata, de 10-11 h, cuesta 0,0879 €/kWh y la más cara, de 00-01 h, 0,1775 €/kWh.",
