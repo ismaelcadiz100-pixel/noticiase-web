@@ -524,7 +524,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact accentOverride={config.accent} />
-                {idx % 12 === 11 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 12) + 3)} />}
+                {idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 3)} className="!my-0 !rounded-none" />}
               </Fragment>
             ))}
           </div>
@@ -533,7 +533,7 @@ export default function SectionPage({ slug }) {
             {visibleItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine accentOverride={config.accent} />
-                {idx % 12 === 11 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 12) + 3)} />}
+                {idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 3)} />}
               </Fragment>
             ))}
           </div>
@@ -546,7 +546,7 @@ export default function SectionPage({ slug }) {
                   lead={idx === 0 && !hasActiveFilter}
                   accentOverride={config.accent}
                 />
-                {idx % 12 === 11 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 12) + 3)} className="col-span-full" />}
+                {idx % 8 === 7 && idx < visibleItems.length - 1 && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 3)} className="col-span-full" />}
               </Fragment>
             ))}
           </div>

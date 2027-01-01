@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock from "../components/AmazonBlock.jsx";
+import AmazonBlock, { promoAt } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
@@ -1139,13 +1139,6 @@ export default function Home() {
         {!query && !prefs.calmMode && clusters.length > 0 && <MultiSourceClusterFeed clusters={clusters} />}
         {!query && tab === "portada" && !loading && <AmazonBlock promo="audible" />}
         {!query && tab === "portada" && ownSection}
-        {!query && tab === "portada" && !loading && <AmazonBlock promo="musica" />}
-        {!query && tab === "portada" && !loading && <AmazonBlock promo="eternity" />}
-        {!query && tab === "portada" && !loading && <AmazonBlock promo="eternityMujer" />}
-        {!query && tab === "portada" && !loading && <AmazonBlock promo="everyone" />}
-        {!query && tab !== "portada" && !loading && <AmazonBlock promo="portatil" />}
-        {!query && tab === "portada" && !loading && <AmazonBlock promo="blackview" />}
-        {!query && tab === "portada" && !loading && <AmazonBlock promo="camara" />}
 
         {loading ? (
           <div className={gridColsClass}>
@@ -1201,6 +1194,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
+                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 4)} className="!my-0 !rounded-none" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1214,6 +1208,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
+                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 4)} />}
                 {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
@@ -1223,6 +1218,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
+                {idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoAt(Math.floor(idx / 8) + 4)} className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />
