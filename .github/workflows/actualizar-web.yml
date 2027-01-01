@@ -196,3 +196,34 @@ jobs:
           echo "::error::El despliegue en Cloudflare Pages no terminó en 40 minutos"; exit 1
       - name: Enviar las URL principales a IndexNow
         run: node scripts/ping-indexnow.mjs
+
+  siguiente:
+    # Cadena propia de GitHub: espera hasta el próximo minuto :48 de una hora par (UTC) y vuelve a lanzar
+    # este flujo, así la actualización no depende de la tarea de Claude ni del cron de GitHub (que se retrasa).
+    # Solo hay una espera viva: al arrancar otra, cancela la anterior. Si una ejecución falla, el cron
+    # «17 */2» de arriba reanuda la cadena. Los minutos de Actions son gratis en repositorios públicos.
+    if: github.event_name != 'push'
+    concurrency:
+      group: noticiase-cadena-actualizar
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Esperar al siguiente :48 de hora par y relanzar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ahora=$(date -u +%s)
+          h=$(date -u +%H); m=$(date -u +%M)
+          h=$((10#$h)); m=$((10#$m))
+          # Próximo objetivo: hora par con minuto 48, al menos 30 minutos en el futuro.
+          objetivo=$(date -u -d "$(date -u +%Y-%m-%d) $(printf '%02d' $((h - h % 2))):48:00" +%s)
+          while [ $((objetivo - ahora)) -lt 1800 ]; do objetivo=$((objetivo + 7200)); done
+          espera=$((objetivo - ahora))
+          echo "Espero $espera s hasta $(date -u -d @$objetivo +%H:%M) UTC"
+          sleep "$espera"
+          gh workflow run actualizar-web.yml --repo "$REPO" --ref main
