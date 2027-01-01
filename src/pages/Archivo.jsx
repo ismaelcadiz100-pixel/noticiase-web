@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock, { promoSeq } from "../components/AmazonBlock.jsx";
+import AmazonBlock, { AmazonRotator, promoSeq } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
 import { SECTIONS } from "../config/sections.js";
@@ -311,7 +311,7 @@ export default function Archivo() {
                 {visible.map((item, idx) => (
                   <Fragment key={item.id}>
                     <NewsCard item={item} compact />
-                    {idx % 10 === 9 && idx < visible.length - 1 && <AmazonBlock promo={promoSeq(Math.floor(idx / 10), ["video"])} className="!my-0 !rounded-none" />}
+                    {idx % 10 === 9 && idx < visible.length - 1 && <AmazonRotator slot={Math.floor(idx / 10)} exclude={["video"]} className="!my-0 !rounded-none" />}
                   </Fragment>
                 ))}
               </div>

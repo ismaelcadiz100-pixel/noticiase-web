@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Header } from "../components/Header.jsx";
 import { Footer } from "../components/Footer.jsx";
-import AmazonBlock, { promoSeq, esSensible } from "../components/AmazonBlock.jsx";
+import AmazonBlock, { AmazonRotator, promoSeq, esSensible } from "../components/AmazonBlock.jsx";
 import { NewsCard } from "../components/NewsCard.jsx";
 import { AudioBriefingBar } from "../components/AudioBriefingBar.jsx";
 import { CoffeeDonateInline } from "../components/CoffeeDonate.jsx";
@@ -1197,7 +1197,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} compact />
-                {!esSensible(tab) && idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), HOME_FIJOS, tab === "portada" || tab === "parati" ? "" : tab)} className="!my-0 !rounded-none" />}
+                {!esSensible(tab) && idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonRotator slot={Math.floor(idx / 8)} exclude={HOME_FIJOS} tema={tab === "portada" || tab === "parati" ? "" : tab} className="!my-0 !rounded-none" />}
                 {idx === 14 && (
                   <div className="px-4">
                     <CoffeeDonateInline />
@@ -1211,7 +1211,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} magazine />
-                {!esSensible(tab) && idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), HOME_FIJOS, tab === "portada" || tab === "parati" ? "" : tab)} />}
+                {!esSensible(tab) && idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonRotator slot={Math.floor(idx / 8)} exclude={HOME_FIJOS} tema={tab === "portada" || tab === "parati" ? "" : tab} />}
                 {idx === 11 && <CoffeeDonateInline />}
               </Fragment>
             ))}
@@ -1221,7 +1221,7 @@ export default function Home() {
             {feedItems.map((item, idx) => (
               <Fragment key={item.id}>
                 <NewsCard item={item} />
-                {!esSensible(tab) && idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonBlock promo={promoSeq(Math.floor(idx / 8), HOME_FIJOS, tab === "portada" || tab === "parati" ? "" : tab)} className="col-span-full" />}
+                {!esSensible(tab) && idx % 8 === 7 && idx < feedItems.length - 1 && !query && <AmazonRotator slot={Math.floor(idx / 8)} exclude={HOME_FIJOS} tema={tab === "portada" || tab === "parati" ? "" : tab} className="col-span-full" />}
                 {idx === 14 && (
                   <div className="col-span-full">
                     <CoffeeDonateInline />

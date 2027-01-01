@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { amazonEnabled, amazonPromoUrl, AMAZON_DISCLOSURE, AFFILIATE_REL } from "../lib/amazon.js";
 
 // Textos propios de cada bloque. Sin precios ni imágenes de Amazon: solo texto y el botón.
@@ -68,34 +69,33 @@ export const esSensible = (seccion = "", titular = "") => SECCIONES_SENSIBLES.in
 // vacío. `exclude` son los bloques que esa página ya pone en otro sitio. `tema` es la sección de la página:
 // primero los productos que encajan con ella y después solo los generales (suscripciones y productos sin
 // etiquetar), nunca uno de otro tema. Sin `tema` (portada mezclada), entran todos.
-export const promoSeq = (n, exclude = [], tema = "") => {
+const ordenar = (exclude = [], tema = "") => {
   const libres = AMAZON_BLOCK_KEYS.filter((k) => !exclude.includes(k));
-  let orden;
+  const etiquetados = new Set(Object.values(TEMAS).flat());
   if (tema && Object.hasOwn(TEMAS, tema)) {
     const propios = TEMAS[tema].filter((k) => libres.includes(k));
-    const etiquetados = new Set(Object.values(TEMAS).flat());
     const generales = libres.filter((k) => !propios.includes(k) && (SUSCRIPCIONES.includes(k) || !etiquetados.has(k)));
-    orden = [...propios, ...generales];
-  } else if (tema) {
-    orden = libres.filter((k) => SUSCRIPCIONES.includes(k) || !new Set(Object.values(TEMAS).flat()).has(k));
-  } else {
-    orden = [...libres.filter((k) => !SUSCRIPCIONES.includes(k)), ...libres.filter((k) => SUSCRIPCIONES.includes(k))];
+    return [...propios, ...generales];
   }
-  return orden[n] || "";
+  if (tema) return libres.filter((k) => SUSCRIPCIONES.includes(k) || !etiquetados.has(k));
+  return [...libres.filter((k) => !SUSCRIPCIONES.includes(k)), ...libres.filter((k) => SUSCRIPCIONES.includes(k))];
 };
+export const promoSeq = (n, exclude = [], tema = "") => ordenar(exclude, tema)[n] || "";
+// Los `per` productos del hueco número `slot` (huecos distintos nunca comparten producto en una página).
+export const promoList = (slot, per = 3, exclude = [], tema = "") => ordenar(exclude, tema).slice(slot * per, slot * per + per);
 export const promoAt = (n) => AMAZON_BLOCK_KEYS[Math.abs(n) % AMAZON_BLOCK_KEYS.length];
 
 // Bloque grande de afiliado a Amazon. Apagado (no pinta nada) si no hay identificador de afiliado.
 // Altura fija por contenido (sin carga tardía), así no mueve la página. `promo` = clave de AMAZON_PROMOS.
-export default function AmazonBlock({ promo = "prime", className = "" }) {
+function tarjeta(promo) {
   const b = BLOQUES[promo];
   const href = amazonEnabled() && b ? amazonPromoUrl(promo) : "";
-  if (!href) return null;
+  return href ? { b, href } : null;
+}
+
+function Contenido({ b, href }) {
   return (
-    <aside
-      aria-label="Publicidad: enlace de afiliado a Amazon"
-      className={`amazon-block rounded-xl border p-4 sm:p-5 my-6 flex flex-col sm:flex-row sm:items-center gap-4 ${className}`}
-    >
+    <>
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
           <span className="amazon-chip px-2 py-0.5 rounded-xs">Publicidad</span>
@@ -124,6 +124,94 @@ export default function AmazonBlock({ promo = "prime", className = "" }) {
         <span>{b.boton}</span>
         <span aria-hidden="true" className="amazon-cta-arrow">→</span>
       </a>
+    </>
+  );
+}
+
+export default function AmazonBlock({ promo = "prime", className = "" }) {
+  const t = tarjeta(promo);
+  if (!t) return null;
+  return (
+    <aside
+      aria-label="Publicidad: enlace de afiliado a Amazon"
+      className={`amazon-block rounded-xl border p-4 sm:p-5 my-6 flex flex-col sm:flex-row sm:items-center gap-4 ${className}`}
+    >
+      <Contenido {...t} />
     </aside>
+  );
+}
+
+// Hueco rotativo: cambia solo de producto cada `ms` con un giro, se para al pasar el ratón o el foco por
+// encima, con la pestaña oculta y si el sistema pide menos movimiento (entonces solo cambia a mano con los
+// puntos). Todas las tarjetas ocupan la misma celda, así el hueco mide lo que la más alta y no mueve la página.
+export function AmazonRotator({ slot = 0, per = 2, exclude = [], tema = "", ms = 12000, className = "" }) {
+  const claves = promoList(slot, per, exclude, tema);
+  const tarjetas = claves.map((k) => ({ k, t: tarjeta(k) })).filter((x) => x.t);
+  const [i, setI] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  const [oculta, setOculta] = useState(false);
+  const [menosMovimiento, setMenosMovimiento] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const act = () => setMenosMovimiento(mq.matches);
+    act();
+    mq.addEventListener("change", act);
+    const vis = () => setOculta(document.hidden);
+    document.addEventListener("visibilitychange", vis);
+    return () => { mq.removeEventListener("change", act); document.removeEventListener("visibilitychange", vis); };
+  }, []);
+  const n = tarjetas.length;
+  const [x0, setX0] = useState(null);
+  const auto = n > 1 && !menosMovimiento;
+  useEffect(() => {
+    if (n < 2 || pausa || oculta || menosMovimiento) return undefined;
+    const id = setInterval(() => setI((v) => (v + 1) % n), ms);
+    return () => clearInterval(id);
+  }, [n, pausa, oculta, menosMovimiento, ms]);
+  if (n === 0) return null;
+  if (n === 1) return <AmazonBlock promo={tarjetas[0].k} className={className} />;
+  return (
+    <section
+      aria-label="Publicidad: enlaces de afiliado a Amazon (se van alternando)"
+      className={`amazon-rotor my-6 ${className}`}
+      onMouseEnter={() => setPausa(true)}
+      onMouseLeave={() => setPausa(false)}
+      onFocus={() => setPausa(true)}
+      onBlur={() => setPausa(false)}
+      onTouchStart={(e) => setX0(e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        setX0(null);
+        if (Math.abs(dx) > 50) setI((v) => (v + (dx < 0 ? 1 : n - 1)) % n);
+      }}
+    >
+      <div className="amazon-rotor-stage">
+        {tarjetas.map(({ k, t }, idx) => (
+          <div key={k} className="amazon-rotor-face" data-activa={idx === i ? "1" : "0"} aria-hidden={idx === i ? undefined : "true"}>
+            <div className="amazon-block rounded-xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 h-full">
+              <Contenido {...t} />
+            </div>
+          </div>
+        ))}
+      </div>
+      {auto && (
+        <div className="amazon-progress-track" aria-hidden="true">
+          <span key={i} className="amazon-progress" style={{ animationDuration: `${ms}ms`, animationPlayState: pausa || oculta ? "paused" : "running" }} />
+        </div>
+      )}
+      <div className="flex items-center justify-center gap-1 mt-1" role="group" aria-label="Elegir anuncio (también puedes deslizar)">
+        {tarjetas.map(({ k }, idx) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setI(idx)}
+            aria-label={`Anuncio ${idx + 1} de ${n}`}
+            aria-current={idx === i ? "true" : undefined}
+            className="amazon-dot"
+          ><span aria-hidden="true" /></button>
+        ))}
+      </div>
+    </section>
   );
 }
