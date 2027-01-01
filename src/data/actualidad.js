@@ -1304,6 +1304,70 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-grabadora-de-voz-philips-voicetracer-1160-que-mirar-y-cuando-grabar",
+    "relacionadas": [
+      "guia-boligrafo-grabadora-voz-ia-limu-64gb-que-mirar-y-privacidad"
+    ],
+    "titulo": "Grabadora de voz Philips VoiceTracer 1160: qué ofrece y cuándo puedes grabar",
+    "resumen": "Qué declara la ficha de la grabadora Philips VoiceTracer 1160 (8 GB, 44 horas, activación por voz), qué comprobar al comprarla y por qué conviene avisar siempre antes de grabar a alguien. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B09F9RCHJS",
+      "nombre": "Philips VoiceTracer 1160, grabadora de voz de 8 GB"
+    },
+    "fechaPublicacion": "2027-01-01T04:20:00Z",
+    "fechaActualizacion": "2027-01-01T04:20:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, tiene 8 GB, hasta unas 44 horas de grabación con 2 pilas AAA, pantalla de 1,3 pulgadas, activación por voz y se conecta por USB.",
+      "Es una grabadora visible, pensada para notas, clases y reuniones: no es un dispositivo para grabar a escondidas.",
+      "Antes de grabar a otra persona, avísala y pide su permiso; divulgar una grabación sin consentimiento puede tener consecuencias legales."
+    ],
+    "parrafos": [
+      "Una grabadora de voz clásica sigue siendo útil para tomar notas sin depender del móvil: no gasta su batería ni se interrumpe con llamadas. Esta guía repasa la ficha pública de la Philips VoiceTracer 1160, un modelo sencillo de una marca conocida.",
+      "Según la ficha de Amazon, tiene 8 GB de memoria, una pantalla de 1,3 pulgadas, funciona con dos pilas AAA y ofrece hasta 44 horas de grabación. Graba en formatos ADPCM y WAV, con micrófono mono incorporado, sello de fecha y hora en cada archivo y función de activación por voz para grabar manos libres. Se conecta al ordenador por USB 2.0 y pesa unos 77 gramos. La ficha indica también una garantía de dos años. Son datos del fabricante y del vendedor que no hemos verificado.",
+      "Conviene tener en cuenta algunos límites. El micrófono es mono, por lo que no recoge el espacio en estéreo; para una clase o una entrevista cercana suele bastar, pero en una sala grande la calidad dependerá de la distancia. La ficha indica que el idioma es inglés, así que comprueba si el manual y el menú te sirven. Y al usarse pilas, conviene llevar recambio.",
+      "Grabar tiene implicaciones legales. En España, grabar una conversación en la que participas no suele ser delito, pero difundirla o usarla para otros fines puede tenerlas, y grabar conversaciones ajenas puede vulnerar el derecho a la intimidad. Si grabas a alumnos, pacientes o clientes, puede aplicarse la normativa de protección de datos. La regla práctica es avisar y pedir permiso, y en clase o en el trabajo consultar antes las normas del centro o de la empresa.",
+      "Por eso no recomendamos las micrograbadoras diseñadas para pasar inadvertidas, como las magnéticas o las que se venden como «espía»: su uso más evidente es grabar sin que la otra persona lo sepa.",
+      "Al comprar, comprueba quién vende y envía el producto, el plazo de entrega y la garantía. Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar al elegir una grabadora de voz",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Autonomía",
+          "Horas de grabación y tipo de pilas o batería"
+        ],
+        [
+          "Memoria",
+          "Capacidad y formato del archivo"
+        ],
+        [
+          "Micrófono",
+          "Mono o estéreo, según dónde vayas a grabar"
+        ],
+        [
+          "Uso legal",
+          "Avisar y pedir permiso antes de grabar a otras personas"
+        ],
+        [
+          "Vendedor",
+          "Quién vende y envía, plazo y garantía"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
