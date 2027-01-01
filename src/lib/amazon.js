@@ -34,7 +34,9 @@ export const AMAZON_PROMOS = {
   pruebaPrimero: { nombre: "Prime: prueba primero, paga después", url: "https://www.amazon.es/primetrybeforeyoubuy" },
   estudiantes: { nombre: "Prime Student (para estudiantes)", url: "https://www.amazon.es/joinstudent" },
   boda: { nombre: "Lista de bodas de Amazon", url: "https://www.amazon.es/wedding/" },
-  nacimiento: { nombre: "Lista de nacimiento de Amazon", url: "https://www.amazon.es/baby-reg/homepage" }
+  nacimiento: { nombre: "Lista de nacimiento de Amazon", url: "https://www.amazon.es/baby-reg/homepage" },
+  // Anuncio de producto pedido por Ismael («Eternity»). Búsqueda en Amazon.es: cubre versión de mujer y de hombre.
+  eternity: { nombre: "Perfumes Calvin Klein Eternity", url: "https://www.amazon.es/s?k=Calvin+Klein+Eternity" }
 };
 
 // Enlace de afiliado a una de las páginas de AMAZON_PROMOS. Devuelve "" si está apagado o la clave no existe.
