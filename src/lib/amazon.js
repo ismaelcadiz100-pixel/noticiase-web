@@ -49,6 +49,7 @@ export const AMAZON_PROMOS = {
   grabadora: { nombre: "Philips VoiceTracer 1160, grabadora de voz", url: "https://www.amazon.es/dp/B09F9RCHJS" },
   cargador: { nombre: "Anker Nano II, cargador USB-C 65 W", url: "https://www.amazon.es/dp/B0D1RB1L66" },
   antiespia: { nombre: "Detector antiespía K19 de SMT Security", url: "https://www.amazon.es/dp/B0GZNHGYZF" },
+  espias: { nombre: "«Espías», de Calder Walton", url: "https://www.amazon.es/dp/8412676386" },
   reloj: { nombre: "Casio Classic F-91W, reloj digital", url: "https://www.amazon.es/dp/B086RQHJQM" },
   // Eternity de mujer: búsqueda en Amazon.es (la ficha clásica tiene poca disponibilidad y cambia de vendedor).
   eternityMujer: { nombre: "Calvin Klein Eternity para mujer", url: "https://www.amazon.es/s?k=Calvin+Klein+Eternity+mujer+eau+de+parfum" }

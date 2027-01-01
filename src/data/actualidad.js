@@ -1497,6 +1497,76 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-libro-espias-calder-walton-guerra-inteligencia-este-oeste",
+    "relacionadas": [
+      "guia-detector-antiespia-k19-camaras-ocultas-que-puede-detectar"
+    ],
+    "titulo": "«Espías», de Calder Walton: qué ofrece este libro sobre la guerra de inteligencia entre el Este y el Oeste",
+    "resumen": "Ficha del libro «Espías: La épica guerra de inteligencia entre el Este y el Oeste», de Calder Walton (Ediciones Salamina, 2024): datos de la edición en español y a quién puede interesar. Contiene un enlace de afiliado de Amazon; no hemos leído el libro.",
+    "categoria": "cultura",
+    "etiqueta": "Guía de lectura",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Ficha con enlace de afiliado · redactada con ayuda de IA, sin reseña propia del libro",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "8412676386",
+      "nombre": "«Espías», de Calder Walton (Ediciones Salamina)"
+    },
+    "fechaPublicacion": "2027-01-01T05:10:00Z",
+    "fechaActualizacion": "2027-01-01T05:10:00Z",
+    "tiempoLectura": "3 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Autor: Calder Walton; traducción de Hugo A. Cañete Carrasco; editorial Ediciones Salamina, publicado el 3 de abril de 2024.",
+      "Edición en tapa blanda en español, de 542 páginas (ISBN 978-8412676389).",
+      "Es un libro de historia de la inteligencia y del espionaje, no una obra de ficción."
+    ],
+    "parrafos": [
+      "«Espías: La épica guerra de inteligencia entre el Este y el Oeste» es un libro de no ficción de Calder Walton, traducido al español por Hugo A. Cañete Carrasco y publicado por Ediciones Salamina en abril de 2024. Esta ficha recoge los datos de la edición que figuran en la página del producto; no hemos leído el libro y no incluimos reseña propia.",
+      "Según la ficha de Amazon, la edición en tapa blanda tiene 542 páginas, mide unos 15 x 23 cm, pesa unos 800 gramos y su ISBN-13 es 978-8412676389. Amazon lo clasifica en categorías como ciencias militares, relaciones internacionales e historia militar. También hay versiones en inglés y en otros formatos, por lo que conviene comprobar que eliges la edición en español.",
+      "Por el título y la clasificación, se trata de un libro para quien quiera entender la historia de los servicios de inteligencia y el espionaje entre los bloques occidental y oriental. Puede interesar a lectores de historia contemporánea, de relaciones internacionales o de seguridad. Si prefieres formarte antes de comprar, consulta la sinopsis y las primeras páginas en la ficha de Amazon.",
+      "Por coherencia con nuestras normas, esta página no muestra precio, valoraciones ni la portada del libro, porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. El enlace es de afiliado: si compras a través de él, NOTICIASE puede recibir una comisión sin coste extra para ti."
+    ],
+    "tabla": {
+      "caption": "Datos de la edición según la ficha de Amazon",
+      "headers": [
+        "Dato",
+        "Valor"
+      ],
+      "rows": [
+        [
+          "Autor",
+          "Calder Walton"
+        ],
+        [
+          "Traductor",
+          "Hugo A. Cañete Carrasco"
+        ],
+        [
+          "Editorial",
+          "Ediciones Salamina"
+        ],
+        [
+          "Publicación",
+          "3 de abril de 2024"
+        ],
+        [
+          "Formato y páginas",
+          "Tapa blanda, 542 páginas"
+        ],
+        [
+          "Idioma",
+          "Español"
+        ],
+        [
+          "ISBN-13",
+          "978-8412676389"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
