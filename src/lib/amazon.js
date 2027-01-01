@@ -44,6 +44,7 @@ export const AMAZON_PROMOS = {
   camara: { nombre: "Tapo C210, cámara de vigilancia WiFi interior", url: "https://www.amazon.es/dp/B095CLQ1PT" },
   boligrafo: { nombre: "LIMU bolígrafo grabadora con IA, 64 GB", url: "https://www.amazon.es/dp/B0H4RTT847" },
   fuenteMascotas: { nombre: "PETKIT Cybertail, fuente de agua para mascotas", url: "https://www.amazon.es/dp/B0C288NXTF" },
+  condroprotector: { nombre: "NUTRIEVET condroprotector para perros", url: "https://www.amazon.es/dp/B0H6N3XN36" },
   reloj: { nombre: "Casio Classic F-91W, reloj digital", url: "https://www.amazon.es/dp/B086RQHJQM" },
   // Eternity de mujer: búsqueda en Amazon.es (la ficha clásica tiene poca disponibilidad y cambia de vendedor).
   eternityMujer: { nombre: "Calvin Klein Eternity para mujer", url: "https://www.amazon.es/s?k=Calvin+Klein+Eternity+mujer+eau+de+parfum" }
