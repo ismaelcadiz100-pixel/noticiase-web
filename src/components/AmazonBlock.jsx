@@ -2,14 +2,14 @@ import { amazonEnabled, amazonPromoUrl, AMAZON_DISCLOSURE, AFFILIATE_REL } from 
 
 // Textos propios de cada bloque. Sin precios ni imágenes de Amazon: solo texto y el botón.
 const BLOQUES = {
-  prime: { etiqueta: "Suscripción", titulo: "Amazon Prime: envíos y servicios en una sola cuota", texto: "Si compras a menudo en Amazon, Prime puede ahorrarte gastos de envío y suma servicios como Prime Video. Mira las condiciones y si hay prueba gratuita disponible antes de decidir.", boton: "Ver Amazon Prime" },
-  pruebaPrimero: { etiqueta: "Prueba", titulo: "Prime: prueba primero, paga después", texto: "Una forma de probar el servicio con un pedido antes de hacer el primer pago. Revisa en la página de Amazon cómo funciona y qué condiciones tiene.", boton: "Ver la prueba" },
-  audible: { etiqueta: "Audiolibros", titulo: "Audible: escucha libros en tus trayectos", texto: "Audiolibros para el coche, el paseo o las tareas de casa. Comprueba si hay prueba gratuita y cómo cancelar antes de contratar.", boton: "Ver Audible" },
-  musica: { etiqueta: "Música", titulo: "Amazon Music Unlimited: música a la carta", texto: "Un servicio de música por suscripción. Compara con el que ya uses y mira las condiciones de cancelación.", boton: "Ver Amazon Music" },
-  kindle: { etiqueta: "Lectura", titulo: "Kindle Unlimited: una biblioteca digital", texto: "Libros electrónicos por suscripción. Compensa si lees mucho y los títulos que te interesan están en el catálogo.", boton: "Ver Kindle Unlimited" },
-  video: { etiqueta: "Series y cine", titulo: "Prime Video: series y películas", texto: "Parte del catálogo puede requerir pago aparte y cambia con el tiempo. Comprueba que lo que quieres ver está incluido.", boton: "Ver Prime Video" },
-  estudiantes: { etiqueta: "Estudiantes", titulo: "Prime Student para quien estudia", texto: "Modalidad pensada para estudiantes que cumplan los requisitos de Amazon. Compara condiciones con Prime general.", boton: "Ver Prime Student" },
-  boda: { etiqueta: "Listas", titulo: "Lista de bodas de Amazon", texto: "Para que familia y amigos te regalen lo que de verdad necesitas. Revisa qué admite y los plazos de Amazon.", boton: "Ver lista de bodas" },
+  prime: { etiqueta: "Suscripción", titulo: "¿Compras en Amazon cada semana? Mira si Prime te sale a cuenta", texto: "Envíos más rápidos en productos que lo admiten y servicios como Prime Video, todo en una cuota.", puntos: ["Haz la cuenta: cuántos pedidos al año te ahorrarían gastos de envío", "Comprueba si hay prueba gratuita y cómo cancelar antes de pagar"], boton: "Ver si Prime me compensa" },
+  pruebaPrimero: { etiqueta: "Prueba", titulo: "Prueba Prime con un pedido antes de pagar", texto: "Una forma de probar el servicio antes del primer cobro.", puntos: ["Revisa en Amazon cómo funciona y qué condiciones tiene", "Decide con tu propia experiencia, sin compromiso inmediato"], boton: "Ver cómo funciona la prueba" },
+  audible: { etiqueta: "Audiolibros", titulo: "Convierte tus trayectos en tiempo de lectura", texto: "Audiolibros para el coche, el paseo o las tareas de casa, sin tener que sentarte a leer.", puntos: ["Mira si hay prueba gratuita disponible ahora", "Cancela desde tu cuenta; confirma las condiciones en Audible"], boton: "Escuchar con Audible" },
+  musica: { etiqueta: "Música", titulo: "Toda la música que quieras, a un toque", texto: "Amazon Music Unlimited: catálogo a la carta, sin anuncios de audio.", puntos: ["Compara con el servicio que ya pagas antes de cambiar", "Mira planes y condiciones de cancelación en Amazon"], boton: "Explorar Amazon Music" },
+  kindle: { etiqueta: "Lectura", titulo: "Lee sin comprar cada libro", texto: "Kindle Unlimited funciona como una biblioteca digital por suscripción.", puntos: ["Compensa si lees mucho y tus títulos están en el catálogo", "Busca ahí tus autores antes de suscribirte"], boton: "Ver el catálogo Kindle Unlimited" },
+  video: { etiqueta: "Series y cine", titulo: "Tu próxima serie puede estar en Prime Video", texto: "Series y películas en streaming, incluidas en Prime o en canales aparte.", puntos: ["Parte del catálogo puede costar extra y cambia con el tiempo", "Comprueba que lo que quieres ver está incluido"], boton: "Ver qué hay en Prime Video" },
+  estudiantes: { etiqueta: "Estudiantes", titulo: "Si estudias, Prime puede costarte menos", texto: "Prime Student es una modalidad para estudiantes que cumplan los requisitos de Amazon.", puntos: ["Comprueba si cumples los requisitos", "Compara con Prime general antes de decidir"], boton: "Ver Prime Student" },
+  boda: { etiqueta: "Listas", titulo: "Que os regalen justo lo que necesitáis", texto: "La lista de bodas de Amazon reúne vuestros deseos para que familia y amigos elijan.", puntos: ["Revisa qué artículos admite y los plazos de Amazon", "Comparte la lista con quien quiera regalaros algo"], boton: "Crear o ver mi lista de bodas" },
   eternity: { etiqueta: "Perfumes", titulo: "Calvin Klein Eternity para hombre: eau de parfum", texto: "Fragancia masculina de Calvin Klein en varios tamaños. No la hemos probado: compara tamaño, vendedor y condiciones de envío en la página de Amazon antes de comprar.", boton: "Ver Eternity en Amazon" },
   eternityMujer: { etiqueta: "Perfumes", titulo: "Calvin Klein Eternity para mujer: eau de parfum", texto: "Fragancia femenina de Calvin Klein. No la hemos probado: la disponibilidad y el vendedor cambian, así que compara tamaño, vendedor y condiciones de envío en Amazon antes de comprar.", boton: "Ver Eternity mujer en Amazon" },
   everyone: { etiqueta: "Perfumes", titulo: "Calvin Klein Everyone para mujer: eau de parfum floral y especiada", texto: "Según la ficha, notas de bergamota, lirio blanco y sándalo, en varios tamaños. No la hemos probado: lee antes nuestra guía y compara tamaño y vendedor.", boton: "Ver Everyone en Amazon" },
@@ -21,7 +21,7 @@ const BLOQUES = {
   condroprotector: { etiqueta: "Mascotas", titulo: "Condroprotector para perros en masticables", texto: "Un complemento para apoyar las articulaciones de tu perro. No es un medicamento ni lo hemos probado: consulta antes al veterinario y lee nuestra guía.", boton: "Ver el condroprotector en Amazon" },
   powerbank: { etiqueta: "Tecnología", titulo: "Batería externa mini de 10.000 mAh y 45 W", texto: "Tres puertos para cargar móvil, auriculares o un portátil pequeño. No la hemos probado: lee antes nuestra guía con lo que conviene comprobar.", boton: "Ver la batería en Amazon" },
   reloj: { etiqueta: "Relojes", titulo: "Casio F-91W: el reloj digital clásico", texto: "Cronómetro, alarma diaria y calendario automático en un reloj sencillo y ligero. No lo hemos probado: comprueba la referencia exacta, el vendedor y la garantía.", boton: "Ver el Casio en Amazon" },
-  nacimiento: { etiqueta: "Listas", titulo: "Lista de nacimiento de Amazon", texto: "Una lista para la llegada del bebé, con lo que necesitas de verdad. Mira ventajas y plazos en la página de Amazon.", boton: "Ver lista de nacimiento" }
+  nacimiento: { etiqueta: "Listas", titulo: "La lista del bebé, con lo que de verdad necesitáis", texto: "Prepara la llegada con una lista de nacimiento que familia y amigos puedan consultar.", puntos: ["Mira ventajas y plazos en la página de Amazon", "Añade solo lo que vayáis a usar"], boton: "Crear o ver la lista de nacimiento" },
 };
 export const AMAZON_BLOCK_KEYS = Object.keys(BLOQUES);
 // Suscripciones y listas de Amazon: van después de los productos en la rotación.
@@ -90,23 +90,34 @@ export default function AmazonBlock({ promo = "prime", className = "" }) {
     <aside
       aria-label="Publicidad: enlace de afiliado a Amazon"
       className={`amazon-block rounded-xl border p-4 sm:p-5 my-6 flex flex-col sm:flex-row sm:items-center gap-4 ${className}`}
-      style={{ backgroundColor: "var(--bg-elevated)", borderColor: "var(--border-subtle)", borderLeft: "4px solid var(--brand-accent)" }}
     >
       <div className="min-w-0 flex-1">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
-          Publicidad · Enlace de afiliado · {b.etiqueta}
+        <p className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>
+          <span className="amazon-chip px-2 py-0.5 rounded-xs">Publicidad</span>
+          <span>Enlace de afiliado · {b.etiqueta}</span>
         </p>
-        <h2 className="font-display text-xl sm:text-2xl leading-tight mt-1 break-words">{b.titulo}</h2>
+        <h2 className="font-display text-xl sm:text-2xl leading-tight mt-2 break-words">{b.titulo}</h2>
         <p className="text-sm mt-1.5 leading-relaxed">{b.texto}</p>
-        <p className="text-[11px] mt-2" style={{ color: "var(--text-secondary)" }}>{AMAZON_DISCLOSURE}</p>
+        {b.puntos?.length > 0 && (
+          <ul className="mt-2 space-y-1 text-sm">
+            {b.puntos.map((p) => (
+              <li key={p} className="flex items-start gap-2">
+                <span aria-hidden="true" className="text-brand font-bold leading-snug">✓</span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-[11px] mt-2.5" style={{ color: "var(--text-secondary)" }}>{AMAZON_DISCLOSURE}</p>
       </div>
       <a
         href={href}
         target="_blank"
         rel={AFFILIATE_REL}
-        className="shrink-0 inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-md bg-brand text-white font-bold text-sm text-center hover:opacity-90 w-full sm:w-auto"
+        className="amazon-cta shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-md bg-brand font-bold text-sm text-center w-full sm:w-auto sm:max-w-[15rem]"
       >
-        {b.boton} →
+        <span>{b.boton}</span>
+        <span aria-hidden="true" className="amazon-cta-arrow">→</span>
       </a>
     </aside>
   );
