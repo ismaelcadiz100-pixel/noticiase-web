@@ -1054,6 +1054,70 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-boligrafo-grabadora-voz-ia-limu-64gb-que-mirar-y-privacidad",
+    "relacionadas": [
+      "guia-mini-camara-power-bank-1080p-que-dice-la-ley-antes-de-comprarla"
+    ],
+    "titulo": "Bolígrafo grabadora con IA (LIMU, 64 GB): qué ofrece, qué comprobar y cuándo puedes grabar",
+    "resumen": "Qué dice la ficha del bolígrafo grabadora LIMU con transcripción por IA y 64 GB, qué conviene comprobar antes de comprarlo y qué debes tener en cuenta sobre grabar a otras personas. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0H4RTT847",
+      "nombre": "LIMU bolígrafo grabadora de voz con IA, 64 GB"
+    },
+    "fechaPublicacion": "2027-01-01T01:15:00Z",
+    "fechaActualizacion": "2027-01-01T01:15:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, es un bolígrafo con grabadora de 64 GB, hasta 20 horas por carga, botón físico de grabación y luz indicadora visible.",
+      "Las funciones de IA (transcripción, resúmenes, traducción) funcionan con una app móvil; la ficha indica un año de IA ilimitada y luego 400 minutos gratis al mes.",
+      "Grabar una conversación en la que participas suele ser legal en España, pero difundirla o grabar conversaciones ajenas puede no serlo: avisa siempre y pide permiso."
+    ],
+    "parrafos": [
+      "Un bolígrafo grabadora reúne en un objeto pequeño un bolígrafo y una grabadora de voz. Este modelo de LIMU se dirige a estudiantes y profesionales que quieren grabar clases, reuniones o entrevistas y obtener la transcripción con ayuda de inteligencia artificial.",
+      "Según la ficha de Amazon, el dispositivo tiene 64 GB de memoria, graba hasta 20 horas seguidas por carga, pesa unos 24 gramos y se carga y conecta por USB-C. Tiene un botón físico de grabación y una luz indicadora visible, y se conecta al móvil por Bluetooth 5 para usar su aplicación para iOS y Android.",
+      "La parte de IA es lo que más conviene leer con calma. La ficha indica que incluye un año de funciones de IA sin límite y que, a partir del segundo año, se mantienen 400 minutos gratuitos al mes sin necesidad de suscripción. Antes de comprar, comprueba en la ficha y en las condiciones de la app qué incluye exactamente, en qué idiomas funciona y dónde se procesan y almacenan tus grabaciones. El vendedor afirma que se cifran conforme a la normativa alemana de protección de datos; es una declaración suya que no hemos verificado.",
+      "Grabar tiene implicaciones legales. En España, grabar una conversación en la que participas no suele ser delito, pero divulgarla o usarla para fines distintos puede tener consecuencias, y grabar conversaciones en las que no participas puede vulnerar el derecho a la intimidad. Además, si grabas a alumnos, pacientes o clientes, puede aplicarse la normativa de protección de datos. La regla práctica es avisar y pedir permiso a quienes vayan a ser grabados. En clase o en el trabajo, consulta antes las normas del centro o de la empresa.",
+      "Un dispositivo así es útil para tomar apuntes, pero no sustituye a tu propio criterio: revisa siempre las transcripciones, porque la IA puede equivocarse con nombres, cifras o ruido de fondo. Comprueba también la garantía y quién vende y envía el producto, ya que en Amazon lo pueden vender vendedores externos.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar antes de comprar un bolígrafo grabadora con IA",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "IA incluida",
+          "Cuánto dura lo gratuito y qué ocurre después"
+        ],
+        [
+          "Privacidad",
+          "Dónde se guardan y procesan las grabaciones"
+        ],
+        [
+          "Idiomas",
+          "Si transcribe bien el español y los que necesitas"
+        ],
+        [
+          "Uso legal",
+          "Avisar y pedir permiso antes de grabar a otras personas"
+        ],
+        [
+          "Vendedor",
+          "Quién vende y envía, y la garantía"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
