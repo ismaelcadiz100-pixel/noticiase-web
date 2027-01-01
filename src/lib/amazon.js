@@ -38,6 +38,9 @@ export const AMAZON_PROMOS = {
   // Anuncio de producto pedido por Ismael («Eternity», versión de hombre, B07W6Z2Y8W).
   eternity: { nombre: "Calvin Klein Eternity Eau de Parfum para hombre", url: "https://www.amazon.es/dp/B07W6Z2Y8W" }
   ,
+  everyone: { nombre: "Calvin Klein Everyone Eau de Parfum para mujer", url: "https://www.amazon.es/dp/B01CGNBM7S" },
+  portatil: { nombre: "Portátil 15,6 pulgadas Core i5 7Y54, 16 GB, 512 GB", url: "https://www.amazon.es/dp/B0G1M35DM7" },
+  blackview: { nombre: "Blackview Wave 10, Android 16, 32 GB + 256 GB", url: "https://www.amazon.es/dp/B0H6N8JDS5" },
   // Eternity de mujer: búsqueda en Amazon.es (la ficha clásica tiene poca disponibilidad y cambia de vendedor).
   eternityMujer: { nombre: "Calvin Klein Eternity para mujer", url: "https://www.amazon.es/s?k=Calvin+Klein+Eternity+mujer+eau+de+parfum" }
 };
