@@ -1240,6 +1240,70 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-bateria-externa-iniu-p50-10000mah-45w-que-mirar",
+    "relacionadas": [
+      "guia-movil-blackview-wave-10-android-16-ram-virtual-que-mirar"
+    ],
+    "titulo": "Batería externa INIU de 10.000 mAh y 45 W: qué dice la ficha y cómo elegir un power bank",
+    "resumen": "Qué declara la ficha de la batería externa INIU P50 (10.000 mAh, 45 W, tres puertos), qué significan esas cifras y qué comprobar para viajar con ella en avión. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0DQD457KX",
+      "nombre": "INIU P50, batería externa de 10.000 mAh y 45 W"
+    },
+    "fechaPublicacion": "2027-01-01T01:45:00Z",
+    "fechaActualizacion": "2027-01-01T01:45:00Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, tiene 10.000 mAh, 45 W de potencia, dos puertos USB-C y uno USB-A, pesa 160 g y mide unos 8 x 5 x 2,6 cm.",
+      "Los 45 W sirven para móviles y, según el fabricante, también para portátiles pequeños y consolas portátiles; comprueba que tu dispositivo admite esa potencia.",
+      "Una batería de 10.000 mAh no llega a 100 Wh, por lo que en general se admite en cabina de avión; confirma siempre las normas de tu aerolínea."
+    ],
+    "parrafos": [
+      "Las baterías externas, o power banks, se han vuelto un accesorio básico para viajar o pasar el día fuera. Esta guía repasa la ficha pública de la INIU P50 y explica qué significan sus cifras para que puedas comparar con otros modelos.",
+      "Según la ficha de Amazon, es una batería de polímero de litio de 10.000 mAh con 45 W de potencia máxima y tres puertos: dos USB-C y uno USB-A. Pesa 160 gramos, tiene pantalla digital, incluye un cable USB-C desmontable y la garantía indicada es de dos años, aunque el texto comercial menciona tres. Comprueba cuál es la vigente en la ficha antes de comprar. Son datos del fabricante y del vendedor que no hemos verificado.",
+      "Conviene entender las cifras. Los miliamperios hora (mAh) indican la capacidad: 10.000 mAh equivalen a unos 37 Wh, suficientes para cargar un móvil actual una o dos veces, pero no un portátil entero, y en la práctica se aprovecha algo menos por las pérdidas de conversión. Los vatios indican la velocidad máxima: 45 W solo se alcanza si tu dispositivo y el cable admiten carga rápida por USB-C. Para un móvil que carga a 25 o 30 W no notarás más velocidad.",
+      "Si viajas en avión, las baterías externas deben ir en el equipaje de mano y, por debajo de 100 Wh, se admiten con carácter general; las normas concretas dependen de la aerolínea, así que revísalas antes de volar. Comprueba que la batería lleve la capacidad en Wh o mAh visible y no uses baterías hinchadas, golpeadas o con el cable dañado.",
+      "Al comprar, fíjate en quién vende y envía el producto, en la garantía y en que el cable y el cargador de pared que uses sean también de calidad: un cable barato limita la potencia. Hay muchas versiones por color y número de puertos con la misma marca, así que verifica que eliges la variante con los puertos que necesitas.",
+      "Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué comprobar al elegir una batería externa",
+      "headers": [
+        "Punto",
+        "Qué mirar"
+      ],
+      "rows": [
+        [
+          "Capacidad",
+          "mAh y Wh reales frente a lo que necesitas cargar"
+        ],
+        [
+          "Potencia",
+          "Vatios que admite tu dispositivo por USB-C"
+        ],
+        [
+          "Puertos",
+          "Cuántos y de qué tipo, y qué variante eliges"
+        ],
+        [
+          "Viaje en avión",
+          "Menos de 100 Wh y normas de la aerolínea"
+        ],
+        [
+          "Garantía",
+          "La indicada en la ficha y quién vende y envía"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
