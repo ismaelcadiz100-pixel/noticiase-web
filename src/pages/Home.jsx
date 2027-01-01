@@ -1142,6 +1142,9 @@ export default function Home() {
         {!query && tab === "portada" && !loading && <AmazonBlock promo="musica" />}
         {!query && tab === "portada" && !loading && <AmazonBlock promo="eternity" />}
         {!query && tab === "portada" && !loading && <AmazonBlock promo="eternityMujer" />}
+        {!query && tab === "portada" && !loading && <AmazonBlock promo="everyone" />}
+        {!query && tab !== "portada" && !loading && <AmazonBlock promo="portatil" />}
+        {!query && tab === "portada" && !loading && <AmazonBlock promo="blackview" />}
 
         {loading ? (
           <div className={gridColsClass}>
