@@ -1432,6 +1432,71 @@ const GUIAS_BASE = [
     "fuentes": []
   },
   {
+    "slug": "guia-detector-antiespia-k19-camaras-ocultas-que-puede-detectar",
+    "relacionadas": [
+      "guia-mini-camara-power-bank-1080p-que-dice-la-ley-antes-de-comprarla"
+    ],
+    "titulo": "Detector antiespía K19: qué puede (y qué no) detectar para protegerte de cámaras ocultas",
+    "resumen": "Qué declara la ficha del detector antiespía K19 de SMT Security (RF, lente oculta, infrarrojos), cuáles son sus límites reales y qué hacer si encuentras una cámara oculta en un alojamiento o en casa. Contiene un enlace de afiliado de Amazon; no hemos probado el producto.",
+    "categoria": "tecnologia",
+    "etiqueta": "Guía de compra",
+    "autor": "NOTICIASE 24 H",
+    "cargoAutor": "Guía de compra con enlace de afiliado · redactada con ayuda de IA, sin prueba del producto",
+    "sinPersona": true,
+    "afiliado": {
+      "asin": "B0GZNHGYZF",
+      "nombre": "Detector antiespía K19 de SMT Security"
+    },
+    "fechaPublicacion": "2027-01-01T04:50:00Z",
+    "fechaActualizacion": "2027-01-01T04:50:00Z",
+    "tiempoLectura": "5 min",
+    "imagen": "/og/discover-16x9.png",
+    "claves": [
+      "Según la ficha, combina detección de radiofrecuencia (10 MHz a 12 GHz), un buscador de lentes con LED rojo, detección magnética y una alarma de vibración, con batería de 1,5 horas de uso.",
+      "Un detector no garantiza encontrarlo todo: una cámara sin emisión de radio, como las que graban en tarjeta SD, puede pasar desapercibida para la detección RF.",
+      "Si encuentras una cámara oculta en un alojamiento, no la manipules: fotografía, sal y denuncia."
+    ],
+    "parrafos": [
+      "Las cámaras y micrófonos ocultos en alojamientos turísticos, vestuarios o baños son un riesgo real para la intimidad. Por eso existen los detectores antiespía. Esta guía repasa lo que declara la ficha pública del K19 de SMT Security y, sobre todo, sus límites.",
+      "Según la ficha de Amazon, el dispositivo detecta emisiones de radiofrecuencia en un rango de 10 MHz a 12 GHz, lo que en teoría cubre cámaras wifi, micrófonos GSM, dispositivos Bluetooth y algunos rastreadores GPS. Incluye además un buscador de lentes con LED rojo, detección magnética, una alarma de vibración y un modo para localizar cámaras de visión nocturna por infrarrojos. Pesa unos 65 gramos, se carga por USB-C y la ficha indica unas 1,5 horas de uso continuo. Son datos del fabricante y del vendedor que no hemos verificado.",
+      "Conviene ser realista sobre lo que un detector puede hacer. La detección por radiofrecuencia solo encuentra dispositivos que emiten señal en ese momento. Una cámara que graba en una tarjeta SD sin wifi no emite nada y puede no aparecer; para esas, el buscador de lentes y una revisión visual de objetos sospechosos son más útiles. Además, en un edificio hay muchas emisiones legítimas, como routers o móviles, que pueden dar falsas alarmas. Ningún aparato de este precio garantiza que una habitación esté limpia.",
+      "Un buen método combina varias cosas: apagar las luces y buscar reflejos o pequeños puntos luminosos, revisar enchufes, detectores de humo, relojes, cargadores y peluches, y barrer la habitación con el detector despacio. Si tu alojamiento es de confianza y sospechas de algo, puedes cambiar de habitación.",
+      "Si encuentras una cámara oculta, no la toques ni la desenchufes: fotografía la escena, sal de la habitación, avisa a la Policía o a la Guardia Civil y presenta una denuncia. Grabar a alguien en un espacio íntimo sin su conocimiento puede ser un delito contra la intimidad. Por eso tampoco recomendamos comprar cámaras camufladas para grabar a otras personas.",
+      "Al comprar, comprueba quién vende y envía el producto y la garantía. La ficha mostraba muy pocas valoraciones cuando la consultamos, así que conviene ser prudente con las promesas de «detección total». Esta guía no incluye precio, valoraciones ni fotos del producto porque las condiciones del programa de afiliados de Amazon no permiten mostrarlos sin sus herramientas oficiales; consúltalos en la ficha antes de comprar. No hemos probado el producto."
+    ],
+    "tabla": {
+      "caption": "Qué cubre cada método para detectar cámaras ocultas",
+      "headers": [
+        "Método",
+        "Qué detecta",
+        "Límite"
+      ],
+      "rows": [
+        [
+          "Detección de radiofrecuencia",
+          "Cámaras y micrófonos que emiten señal",
+          "No ve los que graban sin emitir"
+        ],
+        [
+          "Buscador de lentes",
+          "Reflejos de lentes con luz roja",
+          "Requiere revisar con calma y oscuridad"
+        ],
+        [
+          "Revisión visual",
+          "Objetos sospechosos: enchufes, relojes, detectores",
+          "Depende de tu atención"
+        ],
+        [
+          "Denuncia",
+          "Si hay una cámara, no la manipules",
+          "Avisa a las autoridades"
+        ]
+      ]
+    },
+    "fuentes": []
+  },
+  {
     slug: "como-verificar-noticias-tiempo-real",
     titulo: "Cómo verificar noticias de última hora en menos de dos minutos sin caer en bulos virales",
     resumen: "Protocolo editorial en cinco comprobaciones rápidas que aplicamos en NOTICIASE 24 H para contrastar titulares urgentes, cifras económicas y alertas oficiales antes de compartirlas.",
