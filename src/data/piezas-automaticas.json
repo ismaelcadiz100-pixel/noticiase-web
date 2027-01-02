@@ -1,5 +1,356 @@
 [
   {
+    "slug": "boe-2027-01-02",
+    "titulo": "BOE del sábado 2 de enero: 93 publicaciones",
+    "resumen": "El Boletín Oficial del Estado n.º 2 del sábado 2 de enero publica 93 textos.",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-02T06:48:51.722Z",
+    "fechaActualizacion": "2027-01-02T06:48:51.722Z",
+    "tiempoLectura": "5 min",
+    "imagen": "/og/servicios-espana.png",
+    "claves": [
+      "CONSEJO GENERAL DEL PODER JUDICIAL: Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Augusto Maeso Ventureira",
+      "MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA: Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 16 de noviembre de 2026",
+      "UNIVERSIDADES: Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesor Titular de Universidad a don Johnny Di Pierdomenico Spitilli"
+    ],
+    "parrafos": [
+      "El BOE n.º 2 del sábado 2 de enero reúne 93 publicaciones. Por secciones: II. Autoridades y personal. - A. Nombramientos, situaciones e incidencias (4); II. Autoridades y personal. - B. Oposiciones y concursos (9); III. Otras disposiciones (54); IV. Administración de Justicia (26).",
+      "Hoy no hay disposiciones generales. En la tabla de abajo están las primeras publicaciones del día, con el organismo que las firma.",
+      "Los organismos con más publicaciones hoy son: Ministerio de la presidencia, justicia y relaciones con las cortes (23), Tribunales de instancia. sección civil (9), Tribunales de instancia. sección civil y de instrucción (9), Ministerio de transportes y movilidad sostenible (7), Consejo general del poder judicial (6).",
+      "Entre las publicaciones destacadas del día figuran: Consejo General del Poder Judicial: «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Augusto Maeso Ventureira»; Ministerio para la Transformación Digital y de la Función Pública: «Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 16 de noviembre de 2026»; Universidades: «Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesor Titular de Universidad a don Johnny Di Pierdomenico Spitilli»; Universidades: «Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombran Catedráticas de Universidad»; Ministerio de Defensa: «Resolución 430/38499/2026, de 21 de diciembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo para acceso, por promoción interna, a la condición de personal estatutario fijo…»; Ministerio de Defensa: «Resolución 430/38500/2026, de 22 de diciembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo, por el sistema general de acceso libre, para el acceso a la condición de…»; Ministerio de Trabajo y Economía Social: «Resolución de 29 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para el ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Subinspectores Laborales, Escala de…»; Ministerio de Cultura: «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puestos de trabajo, por el sistema de libre designación, en la Biblioteca Nacional de España»; Ministerio de Ciencia, Innovación y Universidades: «Resolución de 21 de diciembre de 2026, de la Dirección de la Agencia Estatal de Investigación, por la que se convoca concurso general para la provisión de puestos de trabajo»; Comisión Nacional de los Mercados y la Competencia: «Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación»; Universidades: «Resolución de 22 de diciembre de 2026, de la Universidad de Burgos, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios»; Universidades: «Resolución de 23 de diciembre de 2026, de la Universidad de Castilla-La Mancha, por la que se corrigen errores en la de 4 de diciembre de 2026, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios».",
+      "Por tipo de texto, según el título oficial de cada publicación, el boletín del día incluye 1 órdenes, 60 resoluciones, 18 convenios. Un texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, así que las cifras no tienen por qué sumar el total.",
+      "El BOE ordena lo que publica en secciones: la II, de autoridades y personal; la III, de otras disposiciones; la IV, de la Administración de Justicia. Cada una tiene su propia pieza automática del día, con los títulos oficiales organismo por organismo, cuando hay textos suficientes.",
+      "El texto completo y con validez oficial de cada disposición está en boe.es; sigue los enlaces de las fuentes. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana. Los títulos se reproducen literalmente."
+    ],
+    "tabla": {
+      "caption": "Publicaciones destacadas del BOE del sábado 2 de enero. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Publicación"
+      ],
+      "rows": [
+        [
+          "CONSEJO GENERAL DEL PODER JUDICIAL",
+          "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Augusto Maeso Ventureira"
+        ],
+        [
+          "MINISTERIO PARA LA TRANSFORMACIÓN DIGITAL Y DE LA FUNCIÓN PÚBLICA",
+          "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 16 de noviembre de 2026"
+        ],
+        [
+          "UNIVERSIDADES",
+          "Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesor Titular de Universidad a don Johnny Di Pierdomenico Spitilli"
+        ],
+        [
+          "UNIVERSIDADES",
+          "Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombran Catedráticas de Universidad"
+        ],
+        [
+          "MINISTERIO DE DEFENSA",
+          "Resolución 430/38499/2026, de 21 de diciembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo para acceso, por promoción interna, a la condición de personal estatutario fijo en plazas de la categoría de Técnico/a Superior en la Red Sanitaria…"
+        ],
+        [
+          "MINISTERIO DE DEFENSA",
+          "Resolución 430/38500/2026, de 22 de diciembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo, por el sistema general de acceso libre, para el acceso a la condición de personal estatutario fijo, en plazas de la categoría de Técnico/a Superior…"
+        ],
+        [
+          "MINISTERIO DE TRABAJO Y ECONOMÍA SOCIAL",
+          "Resolución de 29 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para el ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Subinspectores Laborales, Escala de Empleo y Seguridad Social"
+        ],
+        [
+          "MINISTERIO DE CULTURA",
+          "Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puestos de trabajo, por el sistema de libre designación, en la Biblioteca Nacional de España"
+        ],
+        [
+          "MINISTERIO DE CIENCIA, INNOVACIÓN Y UNIVERSIDADES",
+          "Resolución de 21 de diciembre de 2026, de la Dirección de la Agencia Estatal de Investigación, por la que se convoca concurso general para la provisión de puestos de trabajo"
+        ],
+        [
+          "COMISIÓN NACIONAL DE LOS MERCADOS Y LA COMPETENCIA",
+          "Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación"
+        ],
+        [
+          "UNIVERSIDADES",
+          "Resolución de 22 de diciembre de 2026, de la Universidad de Burgos, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios"
+        ],
+        [
+          "UNIVERSIDADES",
+          "Resolución de 23 de diciembre de 2026, de la Universidad de Castilla-La Mancha, por la que se corrigen errores en la de 4 de diciembre de 2026, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 2 (sábado 2 de enero)",
+        "url": "https://www.boe.es/boe/dias/2027/01/02/"
+      },
+      {
+        "nombre": "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-91"
+      },
+      {
+        "nombre": "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-92"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-93"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-94"
+      }
+    ],
+    "datos": {
+      "fecha": "2027-01-02",
+      "numero": "2",
+      "total": 93
+    }
+  },
+  {
+    "slug": "boe-ii-2027-01-02",
+    "titulo": "BOE del sábado 2 de enero: 13 publicaciones en «Autoridades y personal»",
+    "resumen": "El BOE n.º 2 del sábado 2 de enero publica 13 textos en la sección II («Autoridades y personal») de 8 organismos; el primero es «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria…».",
+    "categoria": "politica",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-02T06:48:51.722Z",
+    "fechaActualizacion": "2027-01-02T06:48:51.722Z",
+    "tiempoLectura": "4 min",
+    "imagen": "/img/piezas/boe-ii-2027-01-02.svg",
+    "claves": [
+      "13 textos publicados en la sección II (Autoridades y personal).",
+      "Organismos con más textos: Universidades (5), Ministerio de Defensa (2), Comisión Nacional de los Mercados y la Competencia (1).",
+      "Tipos más frecuentes: 12 resoluciones."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 2 del sábado 2 de enero publica 13 textos en la sección II, «Autoridades y personal», repartidos entre 8 organismos. Los que más firman son Universidades (5), Ministerio de Defensa (2), Comisión Nacional de los Mercados y la Competencia (1).",
+      "La sección II se divide en dos apartados: el A recoge nombramientos, situaciones e incidencias del personal de las administraciones, y el B, las oposiciones y concursos, con sus convocatorias, listas de admitidos y tribunales. Es la sección que miran quienes preparan unas oposiciones, porque los plazos de solicitud empiezan a contar desde la publicación en el BOE.",
+      "Por tipo de texto, según el título oficial de cada publicación: 12 resoluciones. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Universidades publica 5 textos: «Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra Profesor Titular de Universidad a don Johnny Di Pierdomenico Spitilli»; «Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombran Catedráticas de Universidad»; «Resolución de 22 de diciembre de 2026, de la Universidad de Burgos, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios»; «Resolución de 23 de diciembre de 2026, de la Universidad de Castilla-La Mancha, por la que se corrigen errores en la de 4 de diciembre de 2026, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios»; y otro más.",
+      "Ministerio de Defensa publica 2 textos: «Resolución 430/38499/2026, de 21 de diciembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo para acceso, por promoción interna, a la condición de personal estatutario fijo en plazas de la categoría de…»; «Resolución 430/38500/2026, de 22 de diciembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo, por el sistema general de acceso libre, para el acceso a la condición de personal estatutario fijo, en plazas…».",
+      "Comisión Nacional de los Mercados y la Competencia publica 1 texto: «Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se convoca la provisión de puesto de trabajo por el sistema de libre designación».",
+      "Consejo General del Poder Judicial publica 1 texto: «Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se declara la jubilación voluntaria del Magistrado don Augusto Maeso Ventureira».",
+      "Ministerio de Ciencia, Innovación y Universidades publica 1 texto: «Resolución de 21 de diciembre de 2026, de la Dirección de la Agencia Estatal de Investigación, por la que se convoca concurso general para la provisión de puestos de trabajo».",
+      "Ministerio de Cultura publica 1 texto: «Resolución de 22 de diciembre de 2026, de la Subsecretaría, por la que se convoca la provisión de puestos de trabajo, por el sistema de libre designación, en la Biblioteca Nacional de España».",
+      "Ministerio de Trabajo y Economía Social publica 1 texto: «Resolución de 29 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para el ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Subinspectores Laborales, Escala de Empleo y Seguridad Social».",
+      "Ministerio para la Transformación Digital y de la Función Pública publica 1 texto: «Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la convocatoria de libre designación, efectuada por Resolución de 16 de noviembre de 2026».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección II del BOE del sábado 2 de enero, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Universidades",
+          "5"
+        ],
+        [
+          "Ministerio de Defensa",
+          "2"
+        ],
+        [
+          "Comisión Nacional de los Mercados y la Competencia",
+          "1"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "1"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "1"
+        ],
+        [
+          "Ministerio de Cultura",
+          "1"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "1"
+        ],
+        [
+          "Ministerio para la Transformación Digital y de la Función Pública",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 2 (sábado 2 de enero)",
+        "url": "https://www.boe.es/boe/dias/2027/01/02/"
+      },
+      {
+        "nombre": "Acuerdo de 8 de septiembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-91"
+      },
+      {
+        "nombre": "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se resuelve la…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-92"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se nombra…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-93"
+      },
+      {
+        "nombre": "Resolución de 23 de diciembre de 2026, de la Universidad de Murcia, por la que se…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-94"
+      }
+    ],
+    "datos": {
+      "fecha": "2027-01-02",
+      "seccion": "II",
+      "total": 13
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del sábado 2 de enero: 13 publicaciones en «Autoridades y personal»"
+  },
+  {
+    "slug": "boe-iii-2027-01-02",
+    "titulo": "BOE del sábado 2 de enero: 54 publicaciones en «Otras disposiciones»",
+    "resumen": "El BOE n.º 2 del sábado 2 de enero publica 54 textos en la sección III («Otras disposiciones») de 14 organismos; el primero es «Acuerdo de 15 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de la Sala de…».",
+    "categoria": "economia",
+    "etiqueta": "Datos · BOE",
+    "autor": "NOTICIASE Datos",
+    "cargoAutor": "Pieza automática con datos oficiales",
+    "automatica": true,
+    "esNoticia": true,
+    "fechaPublicacion": "2027-01-02T06:48:51.722Z",
+    "fechaActualizacion": "2027-01-02T06:48:51.722Z",
+    "tiempoLectura": "8 min",
+    "imagen": "/img/piezas/boe-iii-2027-01-02.svg",
+    "claves": [
+      "54 textos publicados en la sección III (Otras disposiciones).",
+      "Organismos con más textos: Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (23), Ministerio de Transportes y Movilidad Sostenible (7), Consejo General del Poder Judicial (5).",
+      "Tipos más frecuentes: 48 resoluciones, 18 convenios, 1 órdenes."
+    ],
+    "parrafos": [
+      "El Boletín Oficial del Estado n.º 2 del sábado 2 de enero publica 54 textos en la sección III, «Otras disposiciones», repartidos entre 14 organismos. Los que más firman son Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (23), Ministerio de Transportes y Movilidad Sostenible (7), Consejo General del Poder Judicial (5).",
+      "La sección III agrupa lo que no es una norma general ni una cuestión de personal: convenios entre administraciones, resoluciones de ayudas y subvenciones, premios, convenios colectivos, homologaciones, registros y correcciones de errores. Son textos de menor alcance general, pero a menudo muy concretos para quien los necesita, como las empresas incluidas en un convenio o los beneficiarios de una ayuda.",
+      "Por tipo de texto, según el título oficial de cada publicación: 1 órdenes, 48 resoluciones, 18 convenios. Un mismo texto puede encajar en más de un tipo, por ejemplo una resolución que publica un convenio, de modo que las cifras no tienen por qué sumar el total.",
+      "A continuación se reproducen, organismo por organismo, los títulos oficiales tal como los publica el BOE:",
+      "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes publica 23 textos: «Resolución de 17 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la negativa del registrador de la propiedad de Cambrils-Mont-roig del Camp a expedir la publicidad formal solicitada respecto…»; «Resolución de 17 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto la calificación del registrador de la propiedad de San Bartolomé de Tirajana n.º 2, por la que se deniega la práctica de un asiento…»; «Resolución de 17 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación de la registradora de la propiedad de Elda n.º 1, por la que se suspende la inscripción de una escritura de…»; «Resolución de 17 de septiembre de 2026, de la Dirección General de Seguridad Jurídica y Fe Pública, en el recurso interpuesto contra la calificación de la registradora de la propiedad de San Bartolomé de Tirajana n.º 1, por la que se deniega la práctica de…»; y 19 más.",
+      "Ministerio de Transportes y Movilidad Sostenible publica 7 textos: «Resolución de 17 de noviembre de 2026, de la Dirección General del Instituto Geográfico Nacional, por la que se publica el Convenio con el Institut Cartogràfic i Geològic de Catalunya, para el desarrollo del Plan Nacional de Ortofotografía Aérea»; «Resolución de 19 de octubre de 2026, de la Entidad Pública Empresarial Administrador de Infraestructuras Ferroviarias, por la que se publica la tercera Adenda de modificación del Convenio con el Consorcio de la Zona Franca de Barcelona y la Autoridad…»; «Resolución de 9 de noviembre de 2026, de la Autoridad Portuaria de Melilla, sobre delegación de competencias»; «Resolución de 18 de diciembre de 2026, de Puertos del Estado, sobre delegación de competencias en materia de personal»; y 3 más.",
+      "Consejo General del Poder Judicial publica 5 textos: «Acuerdo de 15 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de la Sala de Gobierno de la Audiencia Nacional, de 30 de noviembre de 2026, en relación con el acuerdo del Presidente de…»; «Acuerdo de 15 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de la Sala de Gobierno de la Audiencia Nacional, de 30 de noviembre de 2026, en relación con la composición, funcionamiento…»; «Acuerdo de 1 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se publica el Acuerdo de la Sala de Gobierno del Tribunal Superior de Justicia de Cataluña, de 3 de noviembre de 2026, referente a las propuestas…»; «Acuerdo de 10 de diciembre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se toma conocimiento del Acuerdo de la Sala de Gobierno del Tribunal Superior de Justicia de Andalucía, Ceuta y Melilla, de 3 de noviembre de…»; y otro más.",
+      "Ministerio de Educación, Formación Profesional y Deportes publica 4 textos: «Resolución de 17 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se publica el Convenio con la Real Federación Española de Tenis, para la impartición por el Centro Superior de Enseñanzas Deportivas de los bloques comunes…»; «Resolución de 17 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se publica el Convenio con la Universidad Internacional de La Rioja, para la realización de acciones conjuntas que faciliten la formación e inserción…»; «Resolución de 17 de diciembre de 2026, de la Presidencia del Consejo Superior de Deportes, por la que se publica el Convenio con la Universidad Tecnológica Atlántico Mediterráneo, para la realización de acciones conjuntas que faciliten la formación e…»; «Resolución de 18 de diciembre de 2026, de la Secretaría General Técnica, por la que se publican Convenios para el desarrollo de estancias formativas del alumnado del Instituto de Educación Secundaria Leopoldo Queipo de Melilla».",
+      "Ministerio de Asuntos Exteriores, Unión Europea y Cooperación publica 2 textos: «Resolución de 23 de diciembre de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se publica el Convenio con la Corporación Opción Legal, como entidad colaboradora para la gestión de la subvención…»; «Resolución de 23 de diciembre de 2026, de la Dirección de la Agencia Española de Cooperación Internacional para el Desarrollo, por la que se publica el Convenio con la Corporación Opción Legal, como entidad colaboradora para la gestión de la subvención…».",
+      "Ministerio de Ciencia, Innovación y Universidades publica 2 textos: «Resolución de 18 de diciembre de 2026, de la Presidencia de la Agencia Estatal Consejo Superior de Investigaciones Científicas, M.P., por la que se publica el Convenio con la Universidad de Las Palmas de Gran Canaria, para el desarrollo de prácticas…»; «Resolución de 18 de diciembre de 2026, de la Universidad Internacional Menéndez Pelayo, O.A., por la que se publica el Convenio con Cambridge House, SL, para la realización de prácticas académicas externas por parte de estudiantes de postgrado».",
+      "Ministerio de Defensa publica 2 textos: «Resolución 420/38503/2026, de 24 de diciembre, de la Secretaría General Técnica, por la que se publica la Adenda de modificación y prórroga del Convenio con la Universidad Complutense de Madrid, para el desarrollo de actividades docentes, de investigación y…»; «Orden DEF/1418/2026, de 16 de diciembre, por la que se califica de interés general, por afectar directamente a la Defensa Nacional, las obras relativas al proyecto «Campo de Pruebas Avanzadas del Centro Tecnológico de Desarrollo y Experimentación»,…».",
+      "Ministerio de Trabajo y Economía Social publica 2 textos: «Resolución de 18 de diciembre de 2026, de la Dirección General de Trabajo, por la que se registra y publica el VIII Convenio colectivo de Diario ABC, SLU, para los años 2026, 2027, 2028 y 2029»; «Resolución de 18 de diciembre de 2026, de la Dirección General de Trabajo, por la que se registra y publica el Acta de la Comisión paritaria, en la que se recoge el acuerdo de actualización salarial y las tablas para el año 2027, del Convenio colectivo…».",
+      "Ministerio del Interior publica 2 textos: «Resolución de 22 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría de Estado de Seguridad y el Ayuntamiento de Calvià, para la incorporación del Cuerpo de Policía Local al Sistema de Seguimiento…»; «Resolución de 23 de diciembre de 2026, de la Secretaría General Técnica, por la que se publica el Convenio entre la Secretaría de Estado de Seguridad y el Ayuntamiento de Arona, para la incorporación del Cuerpo de Policía Local al Sistema de Seguimiento…».",
+      "El texto completo y con validez oficial de cada publicación está en boe.es. La edición electrónica del BOE tiene carácter oficial y auténtico, según el Real Decreto 181/2008, y las fuentes de esta pieza enlazan al sumario del día y a los primeros textos.",
+      "Esta pieza se genera automáticamente con la API de datos abiertos del BOE, sin redacción humana: no resume ni interpreta los textos, solo cuenta, agrupa y reproduce literalmente los títulos oficiales. Si el BOE no entrega datos completos del día, no se publica."
+    ],
+    "tabla": {
+      "caption": "Publicaciones de la sección III del BOE del sábado 2 de enero, por organismo. Fuente: Agencia Estatal Boletín Oficial del Estado.",
+      "headers": [
+        "Organismo",
+        "Textos"
+      ],
+      "rows": [
+        [
+          "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+          "23"
+        ],
+        [
+          "Ministerio de Transportes y Movilidad Sostenible",
+          "7"
+        ],
+        [
+          "Consejo General del Poder Judicial",
+          "5"
+        ],
+        [
+          "Ministerio de Educación, Formación Profesional y Deportes",
+          "4"
+        ],
+        [
+          "Ministerio de Asuntos Exteriores, Unión Europea y Cooperación",
+          "2"
+        ],
+        [
+          "Ministerio de Ciencia, Innovación y Universidades",
+          "2"
+        ],
+        [
+          "Ministerio de Defensa",
+          "2"
+        ],
+        [
+          "Ministerio de Trabajo y Economía Social",
+          "2"
+        ],
+        [
+          "Ministerio del Interior",
+          "2"
+        ],
+        [
+          "Agencia Española de Protección de Datos",
+          "1"
+        ],
+        [
+          "Consejo de Seguridad Nuclear",
+          "1"
+        ],
+        [
+          "Junta Electoral Central",
+          "1"
+        ],
+        [
+          "Ministerio de Economía, Comercio y Empresa",
+          "1"
+        ],
+        [
+          "Ministerio para la Transición Ecológica y el Reto Demográfico",
+          "1"
+        ]
+      ]
+    },
+    "fuentes": [
+      {
+        "nombre": "Sumario del BOE n.º 2 (sábado 2 de enero)",
+        "url": "https://www.boe.es/boe/dias/2027/01/02/"
+      },
+      {
+        "nombre": "Acuerdo de 15 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-104"
+      },
+      {
+        "nombre": "Acuerdo de 15 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-105"
+      },
+      {
+        "nombre": "Acuerdo de 1 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-106"
+      },
+      {
+        "nombre": "Acuerdo de 10 de diciembre de 2026, de la Comisión Permanente del Consejo General del…",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2027-107"
+      }
+    ],
+    "datos": {
+      "fecha": "2027-01-02",
+      "seccion": "III",
+      "total": 54
+    },
+    "imagenOg": "/og/servicios-espana.png",
+    "imagenAlt": "Gráfico con los datos oficiales: BOE del sábado 2 de enero: 54 publicaciones en «Otras disposiciones»"
+  },
+  {
     "slug": "precio-luz-2027-01-02",
     "titulo": "Precio de la luz del sábado 2 de enero: la hora más barata es de 12 a 13 h",
     "resumen": "El precio medio de la luz en la tarifa regulada (PVPC) para el sábado 2 de enero es de 0,1212 €/kWh, según Red Eléctrica. La hora más barata, de 12-13 h, cuesta 0,0924 €/kWh y la más cara, de 18-19 h, 0,1744 €/kWh.",
