@@ -210,3 +210,37 @@ jobs:
           echo "::error::El despliegue en Cloudflare Pages no terminó en 40 minutos"; exit 1
       - name: Enviar las URL principales a IndexNow
         run: node scripts/ping-indexnow.mjs
+
+  siguiente:
+    # Cadena de 6 h SIN ocupar máquina: este trabajo usa el entorno «pausa-6h», que debe tener un «Wait timer»
+    # de 360 minutos (Settings > Environments). Mientras espera por el temporizador no hay runner ni minutos
+    # de Actions gastados (docs.github.com, «Deployments and environments»: Wait timer, 1-43.200 min, gratis
+    # en repos públicos). Pasado ese tiempo relanza el flujo. Solo sale de una pasada que sí actualizó
+    # (marcar correcto) y `concurrency` deja una única espera viva. El cron de arriba queda de red de seguridad.
+    # Salvaguarda: si el entorno no tiene el temporizador (el trabajo arranca de inmediato), NO relanza,
+    # para que nunca se forme un bucle rápido.
+    needs: marcar
+    if: ${{ needs.marcar.result == 'success' && github.event_name != 'push' }}
+    environment: pausa-6h
+    concurrency:
+      group: noticiase-cadena-6h
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Relanzar la actualización tras la espera
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          inicio=$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          espera=$(( $(date -u +%s) - $(date -u -d "$inicio" +%s) ))
+          echo "Han pasado $espera s desde que empezó esta pasada"
+          if [ "$espera" -lt 18000 ]; then
+            echo "::warning::El entorno pausa-6h no tiene el temporizador de 360 min: no se relanza (seguridad contra bucles)."
+            exit 0
+          fi
+          gh workflow run actualizar-web.yml --repo "$REPO" --ref main
