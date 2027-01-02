@@ -25,10 +25,19 @@ test("news snapshot freshness fails closed when telemetry is absent", () => {
   assert.ok(result.reasons.includes("freshness_check_missing_or_old"));
 });
 
-test("news snapshot freshness rejects data older than six hours", () => {
+test("news snapshot freshness tolerates a 7 hour gap between automatic updates", () => {
   const result = evaluateNewsSnapshotFreshness({
     ...freshSnapshot,
     updatedAt: "2026-12-11T05:00:00.000Z",
+    freshness: { ...freshSnapshot.freshness, lastCheckedAt: "2026-12-11T05:05:00.000Z" },
+  }, NOW);
+  assert.equal(result.fresh, true);
+});
+
+test("news snapshot freshness rejects data older than twelve hours", () => {
+  const result = evaluateNewsSnapshotFreshness({
+    ...freshSnapshot,
+    updatedAt: "2026-12-10T23:00:00.000Z",
   }, NOW);
   assert.equal(result.fresh, false);
   assert.ok(result.reasons.includes("snapshot_missing_or_old"));

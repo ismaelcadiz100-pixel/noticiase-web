@@ -1,4 +1,6 @@
-const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+// Margen de frescura del «snapshot»: 12 h (antes 6 h). La actualización automática corre en GitHub sin garantía
+// de hora exacta (a veces 6-7 h entre pasadas) y la portada no debe marcarse caducada por eso.
+const SNAPSHOT_MAX_AGE_MS = 12 * 60 * 60 * 1000;
 const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
 // Ventana pública de titulares (Ismael, 19/12): desde 3 meses atrás (90 días) hasta lo más reciente.
 // La comprobación de «web viva» (latestArticleRecent) sigue exigiendo un titular de menos de 48 h.
@@ -61,8 +63,8 @@ export function evaluateNewsSnapshotFreshness(snapshot, nowMs = Date.now()) {
     && nowMs - stamp >= -FUTURE_SKEW_MS
     && nowMs - stamp <= maxAge;
 
-  const snapshotRecent = timestampIsRecent(updatedAtMs, SIX_HOURS_MS);
-  const checkRecent = timestampIsRecent(checkedAtMs, SIX_HOURS_MS);
+  const snapshotRecent = timestampIsRecent(updatedAtMs, SNAPSHOT_MAX_AGE_MS);
+  const checkRecent = timestampIsRecent(checkedAtMs, SNAPSHOT_MAX_AGE_MS);
   const latestArticleRecent = Number.isFinite(latestArticleMs)
     && nowMs - latestArticleMs >= -ARTICLE_FUTURE_SKEW_MS
     && nowMs - latestArticleMs <= FORTY_EIGHT_HOURS_MS;
