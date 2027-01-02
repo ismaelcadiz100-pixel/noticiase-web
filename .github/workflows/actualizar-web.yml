@@ -8,11 +8,11 @@ name: Noticiase — actualizar la web publicada cada 2 horas
 # comprobación "test-build": Vercel no asigna el dominio hasta que termina bien.
 on:
   schedule:
-    # Horario denso de GitHub: se despierta tres veces por hora, en minutos impares (los :00 son los que más se retrasan o se pierden) (cada pasada vacía dura unos segundos) y solo
+    # Horario denso de GitHub: se despierta seis veces por hora, en minutos impares (los :00 son los que más se retrasan o se pierden) (cada pasada vacía dura unos segundos) y solo
     # actualiza si main lleva más de 105 minutos sin cambiar; así sale cada ~2 h aunque GitHub retrase o
     # se salte algún aviso, sin esperas largas ni depender de la tarea de Claude (que lo lanza a mano
     # en el :48 de las horas pares y, si GitHub ya actualizó hace <20 min, se salta).
-    - cron: "11,31,51 * * * *"
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -210,34 +210,3 @@ jobs:
           echo "::error::El despliegue en Cloudflare Pages no terminó en 40 minutos"; exit 1
       - name: Enviar las URL principales a IndexNow
         run: node scripts/ping-indexnow.mjs
-
-  siguiente:
-    # Cadena propia de GitHub (mismo método que usa Corredera de Convocatorias): cuando termina una pasada,
-    # este trabajo espera al próximo :48 de hora par (UTC) y vuelve a lanzar el flujo, porque el cron de
-    # GitHub por sí solo se retrasa o se salta avisos (horas sin disparar). Solo hay una espera viva
-    # (concurrency con cancelación). El cron de arriba hace de vigilante: si la cadena se rompe la reanuda,
-    # y la regla de salto (<105 min desde el último cambio) evita actualizaciones dobles.
-    if: ${{ always() && github.event_name != 'push' && needs.decidir.result == 'success' }}
-    needs: [decidir, marcar]
-    concurrency:
-      group: noticiase-cadena-actualizar
-      cancel-in-progress: true
-    runs-on: ubuntu-latest
-    timeout-minutes: 140
-    permissions:
-      contents: read
-      actions: write
-    steps:
-      - name: Esperar al siguiente :48 de hora par y relanzar
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          ahora=$(date -u +%s)
-          h=$((10#$(date -u +%H)))
-          objetivo=$(date -u -d "$(date -u +%Y-%m-%d) $(printf '%02d' $((h - h % 2))):48:00" +%s)
-          while [ $((objetivo - ahora)) -lt 1800 ]; do objetivo=$((objetivo + 7200)); done
-          espera=$((objetivo - ahora))
-          echo "Espero $espera s hasta $(date -u -d @$objetivo +%H:%M) UTC"
-          sleep "$espera"
-          gh workflow run actualizar-web.yml --repo "$REPO" --ref main
