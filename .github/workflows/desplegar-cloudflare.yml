@@ -19,6 +19,11 @@ on:
       - "*.md"
       - "**/*.md"
   workflow_dispatch:
+    inputs:
+      reintento:
+        description: "1 si es el único reintento automático tras un fallo (no encadena más)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -77,3 +82,23 @@ jobs:
             --commit-hash="$GITHUB_SHA" \
             --commit-message="Publicación automática ${GITHUB_SHA::7}" \
             --commit-dirty=true
+
+  # Reintento acotado: si la publicación falla (p. ej. red o Cloudflare un momento caído) se lanza UNA sola
+  # vez más, tras 5 minutos. El reintento lleva reintento=1 y no vuelve a reintentar, así no hay bucles.
+  # Mientras falle, sigue en línea la versión anterior (solo se sube lo que pasa las pruebas y la compilación).
+  reintentar:
+    needs: publicar
+    if: ${{ always() && needs.publicar.result == 'failure' && github.event.inputs.reintento != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Lanzar un único reintento
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          sleep 300
+          gh workflow run desplegar-cloudflare.yml --repo "$REPO" --ref main -f reintento=1
