@@ -70,6 +70,17 @@ jobs:
           else
             npx --yes wrangler@4 pages project create "$PROYECTO" --production-branch=main
           fi
+      # Anota la versión que está en línea ahora, para volver a ella si la nueva no responde bien.
+      - name: Anotar la versión en línea
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          previa=$(curl -fsS --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROYECTO/deployments?per_page=10" \
+            | jq -r '[.result[] | select(.environment=="production" and .latest_stage.name=="deploy" and .latest_stage.status=="success")][0].id // ""' || echo "")
+          echo "VERSION_PREVIA=$previa" >> "$GITHUB_ENV"
+          echo "Versión en línea antes de publicar: ${previa:-desconocida}"
       # Sube dist/ y la carpeta functions/ (cabeceras, rutas sin barra final y /api/titular).
       - name: Publicar en Cloudflare Pages
         env:
@@ -82,6 +93,35 @@ jobs:
             --commit-hash="$GITHUB_SHA" \
             --commit-message="Publicación automática ${GITHUB_SHA::7}" \
             --commit-dirty=true
+      # Comprobación tras publicar: la portada y páginas clave deben responder bien. Si no, se vuelve sola
+      # a la versión anterior (rollback de Pages) y el trabajo falla (lo que activa el reintento único).
+      - name: Comprobar la web publicada
+        id: comprobar
+        env:
+          ORIGEN: ${{ vars.SITE_ORIGIN_URL || 'https://noticiase-bmf.pages.dev' }}
+        run: |
+          ok=0
+          for intento in 1 2 3 4 5 6; do
+            sleep 20
+            fallo=""
+            for ruta in / /politica /luz-hoy; do
+              tam=$(curl -sS --max-time 25 -o /tmp/pagina.html -w '%{http_code} %{size_download}' "$ORIGEN$ruta" || echo "0 0")
+              codigo=${tam% *}; bytes=${tam#* }
+              if [ "$codigo" != "200" ] || [ "$bytes" -lt 1500 ]; then fallo="$fallo $ruta($tam)"; fi
+            done
+            if ! curl -fsS --max-time 25 "$ORIGEN/data/meta.json" | jq -e '.updatedAt' >/dev/null; then fallo="$fallo /data/meta.json"; fi
+            if [ -z "$fallo" ]; then ok=1; echo "Web correcta en el intento $intento"; break; fi
+            echo "Intento $intento con fallos:$fallo"
+          done
+          [ "$ok" = "1" ]
+      - name: Volver a la versión anterior si la nueva falla
+        if: ${{ failure() && steps.comprobar.outcome == 'failure' && env.VERSION_PREVIA != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          curl -fsS --max-time 60 -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROYECTO/deployments/$VERSION_PREVIA/rollback" | jq '{success,errors}'
 
   # Reintento acotado: si la publicación falla (p. ej. red o Cloudflare un momento caído) se lanza UNA sola
   # vez más, tras 5 minutos. El reintento lleva reintento=1 y no vuelve a reintentar, así no hay bucles.
