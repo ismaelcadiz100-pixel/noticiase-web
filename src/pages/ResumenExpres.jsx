@@ -27,8 +27,8 @@ export default function ResumenExpres() {
   const briefingAgeMs = Date.now() - briefingUpdatedAtMs;
   const checkedAtMs = Date.parse(briefing?.freshness?.lastCheckedAt || "");
   const checkedAgeMs = Date.now() - checkedAtMs;
-  const briefingFresh = Number.isFinite(briefingUpdatedAtMs) && briefingAgeMs >= -5 * 60 * 1000 && briefingAgeMs <= 6 * 60 * 60 * 1000
-    && Number.isFinite(checkedAtMs) && checkedAgeMs >= -5 * 60 * 1000 && checkedAgeMs <= 6 * 60 * 60 * 1000
+  const briefingFresh = Number.isFinite(briefingUpdatedAtMs) && briefingAgeMs >= -5 * 60 * 1000 && briefingAgeMs <= 12 * 60 * 60 * 1000
+    && Number.isFinite(checkedAtMs) && checkedAgeMs >= -5 * 60 * 1000 && checkedAgeMs <= 12 * 60 * 60 * 1000
     && briefing?.freshness?.stale === false && Number(briefing?.freshness?.freshArticlesCount) >= 5
     && Array.isArray(briefing?.stories) && briefing.stories.length >= 5;
 
